@@ -805,8 +805,9 @@ object Recruiting {
             RecruitAction.IN_HOME -> { p.inHome = true; p.calls += 2; RecruitingTrail.inHomeGain(c, p) }
             RecruitAction.RAISE_NIL -> { p.userNil = newNil!!.coerceAtLeast(0); p.userRev = newRev!!.coerceAtLeast(0); 25 }
         }
-        // Pipelines help; a coach on his way out (farewell season) recruits with less pull.
-        val gain = (add * (0.45 + fit) * RecruitingTrail.pipelineFactor(c, p) * Retirement.recruitingFactor(c)).roundToInt()
+        // Pipelines help, a good position coach for his spot sells the school better, and a coach on his way out
+        // (farewell season) recruits with less pull.
+        val gain = (add * (0.45 + fit) * RecruitingTrail.pipelineFactor(c, p) * PositionCoaches.recruitingFactor(c, p.position) * Retirement.recruitingFactor(c)).roundToInt()
         p.interest[c.userTeamId] = ((p.interest[c.userTeamId] ?: 0) + gain).coerceAtMost(1000)
         checkCommit(c, p)
         // A raise for a player who already committed changes his deal on the books.
@@ -909,13 +910,17 @@ object Recruiting {
         RecruitingTrail.hostVisits(c, st, log)
         if (st.staffHandlesRecruiting) staffWork(c, st)
         val won = c.schedule.lastOrNull { it.played && it.involves(c.userTeamId) }?.winnerId() == c.userTeamId
+        // A fresh alternate uniform at home gets recruits talking (a small bump, mostly for kids on your board).
+        val (buzz, buzzNote) = UniformDay.recruitBuzz(c)
+        buzzNote?.let { log += it }
         for (p in st.prospects) {
             if (p.signed) continue
             val before = p.committedTo
             for ((id, v) in p.interest.toMap()) {
                 if (id == c.userTeamId) {
                     // Winning keeps recruits warm; neglect cools them off.
-                    val drift = if (p.committedTo == id) (if (won) 6 else -2) else (if (won) 6 else -8) + (if (p.id in st.board) 0 else -4)
+                    val drift = (if (p.committedTo == id) (if (won) 6 else -2) else (if (won) 6 else -8) + (if (p.id in st.board) 0 else -4)) +
+                        (if (p.id in st.board) buzz else buzz / 2)
                     p.interest[id] = (v + drift).coerceIn(0, 1000)
                 } else {
                     val f = fit(c, id, p)

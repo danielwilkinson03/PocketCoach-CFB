@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -76,6 +77,25 @@ class FrontOfficeScreenshotTest {
         PocketCoachTheme {
             CompositionLocalProvider(LocalStudio provides true, LocalAccent provides Fo.Accent) {
                 Box(Modifier.fillMaxSize().background(Fo.Navy)) { content() }
+            }
+        }
+    }
+
+    /** Spring position battles before and after the spring game (Alabama, staff-run game). */
+    @Test
+    fun springBattles() {
+        val c = SeasonEngine.newCareer(DataPackLoader.load(), CareerMode.PICK_ANY, "alabama", Role.HC, Difficulty.NORMAL, 1)
+        c.phase = com.pocketcoach.engine.season.SeasonPhase.OFFSEASON
+        c.offseasonStep = com.pocketcoach.engine.season.OffseasonStep.SPRING
+        val s = com.pocketcoach.engine.season.SpringGame.state(c)
+        val before = s.battles.map { it.copy() }
+        com.pocketcoach.engine.season.SpringGame.simByStaff(c)
+        paparazzi.snapshot {
+            Studio(c) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    com.pocketcoach.app.ui.SpringBattlesCard(c, before, decided = false)
+                    com.pocketcoach.app.ui.SpringBattlesCard(c, s.battles, decided = true)
+                }
             }
         }
     }
@@ -189,6 +209,29 @@ class FrontOfficeScreenshotTest {
         listOf("michigan", "alabama", "purdue").forEach { id ->
             val c = career(id)
             paparazzi.snapshot(id) { Studio(c) { HubShell(c, HubTab.WEEK, act, 0) { WeekTab(c, act, 0) } } }
+        }
+    }
+
+    /** A finished season's yearbook page (Georgia, quick-simmed). */
+    @Test
+    fun yearbookPage() {
+        val c = SeasonEngine.newCareer(DataPackLoader.load(), CareerMode.PICK_ANY, "georgia", Role.HC, Difficulty.NO_FIRING, 21)
+        var guard = 0
+        while (c.phase != com.pocketcoach.engine.season.SeasonPhase.REVIEW && guard++ < 40) {
+            if (c.userGameThisWeek() == null) { SeasonEngine.endWeek(c); continue }
+            SeasonEngine.prepareForGame(c)
+            val sim = com.pocketcoach.engine.sim.GameSim(SeasonEngine.gameSetup(c, com.pocketcoach.engine.sim.PlayMode.QUICK_SIM, true, true))
+            sim.simToEnd()
+            SeasonEngine.finishUserGame(c, sim)
+        }
+        SeasonEngine.reviewSeason(c)
+        val page = com.pocketcoach.engine.season.Scrapbook.page(c, c.season)!!
+        paparazzi.snapshot {
+            Studio(c) {
+                Column(Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(14.dp)) {
+                    com.pocketcoach.app.ui.YearbookPageBody(c, page) {}
+                }
+            }
         }
     }
 

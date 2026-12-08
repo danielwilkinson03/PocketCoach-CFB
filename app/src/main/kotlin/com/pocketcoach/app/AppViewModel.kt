@@ -23,6 +23,7 @@ import com.pocketcoach.engine.season.SimAhead
 import com.pocketcoach.engine.season.SimReport
 import com.pocketcoach.engine.season.SimTarget
 import com.pocketcoach.engine.sim.GameSim
+import com.pocketcoach.engine.season.SpringGame
 import com.pocketcoach.engine.sim.PlayMode
 
 enum class HubTab(val label: String) { WEEK("Week"), RECRUIT("Recruit"), SCHEDULE("Schedule"), RANKINGS("Top 25"), TEAM("Team"), CAREER("Career") }
@@ -73,6 +74,7 @@ sealed interface Screen {
     data class ClinicLesson(val id: String, val back: Screen) : Screen
     data class ClinicDrill(val kind: com.pocketcoach.engine.clinic.DrillKind, val back: Screen) : Screen
     data object Facilities : Screen
+    data object AthleticDirector : Screen
     /** Future non-conference schedules. */
     data object FutureSchedule : Screen
     /** The rules committee's proposal and veto, and the rules your career's games use. */
@@ -100,6 +102,10 @@ sealed interface Screen {
     /** Report cards: coaching grades for every game. */
     data object Grades : Screen
     data class Honors(val tab: com.pocketcoach.app.ui.HonorsTab = com.pocketcoach.app.ui.HonorsTab.AWARDS) : Screen
+    /** The career scrapbook (cover, career firsts, every season's page). */
+    data class Scrapbook(val back: Screen = Hub(HubTab.CAREER)) : Screen
+    /** One season's yearbook page. */
+    data class YearbookPage(val season: Int, val back: Screen) : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
@@ -181,6 +187,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var exhibition by mutableStateOf<ExhibitionConfig?>(null)
         private set
 
+    /** Set while the open game is this offseason's spring game (your own team split into two squads). */
+    var springGame by mutableStateOf(false)
+        private set
+
+    /** Plays from exhibitions and the spring game can't be starred into the career's highlights. */
+    val noHighlights: Boolean get() = exhibition != null || springGame
+
     /** In a standalone game you are always the head coach. */
     val userIsHc: Boolean get() = exhibition != null || career?.role == Role.HC
     val playFast: Boolean get() = career?.settings?.playSpeedFast ?: false
@@ -246,6 +259,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** A background simulation threw: drop the half-changed game (and career), and reload the last save. */
     private fun recoverFromSlowError(s: Int) {
         game = null
+        springGame = false
         sound.stop()
         if (exhibition != null) {
             // A standalone game: no career was touched. Its last saved inputs can be resumed from the title screen.
@@ -313,6 +327,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         exhibition = cfg
+        springGame = false
         exSave.lastUserTeamId = cfg.userTeamId
         exSave.lastOpponentId = cfg.opponentId
         cfg.scenarioId?.let { exSave.scenarioTries[it] = (exSave.scenarioTries[it] ?: 0) + 1 }
@@ -493,6 +508,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         career = c
         com.pocketcoach.engine.season.Atmosphere.announce(c)
         version++
+        springGame = false
+        SpringGame.resume(c)?.let { spring ->
+            exhibition = null
+            springGame = true
+            game = spring
+            if (!spring.isOver) sound.gameStart(true)
+            screen = if (spring.isOver) Screen.PostGame else Screen.Game
+            return
+        }
         val resumed = SeasonEngine.resumeLiveGame(c)
         if (resumed != null) {
             exhibition = null
@@ -571,28 +595,30 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun toTitle() {
         game = null
         exhibition = null
+        springGame = false
         slots = store.slots()
         screen = Screen.Title
     }
 
     // ---------- game day ----------
 
-    fun startGame(mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean) = guarded { startGameNow(mode, hcOffense, hcDefense) }
+    fun startGame(mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, uniform: Int = -1) = guarded { startGameNow(mode, hcOffense, hcDefense, uniform) }
 
-    private fun startGameNow(mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean) {
+    private fun startGameNow(mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, uniform: Int) {
         // Only from the pre-game screen, once: a second tap must not re-roll a quick-simmed game.
         if (screen != Screen.PreGame) return
         val c = career ?: return
         if (mode == PlayMode.QUICK_SIM) {
             // The whole game is simulated at once: in the background, behind the "Simulating..." screen.
             exhibition = null
+            springGame = false
             var sim: GameSim? = null
             runSlow("Simulating the game", work = {
                 c.settings.defaultMode = mode
                 c.settings.hcCallsOffense = hcOffense
                 c.settings.hcCallsDefense = hcDefense
                 SeasonEngine.prepareForGame(c)
-                val g = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense)
+                val g = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense, uniform)
                 g.simToEnd()
                 SeasonEngine.recordLiveGame(c, g)
                 sim = g
@@ -610,22 +636,82 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             SeasonEngine.prepareForGame(it)
         }
         exhibition = null
-        val sim = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense)
+        springGame = false
+        val sim = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense, uniform)
         game = sim
         recordGame()
         startSound(sim, c.userGameThisWeek()?.homeId == c.userTeamId && !sim.setup.neutralSite)
         screen = Screen.Game
     }
 
+    // ---------- spring game ----------
+
+    /** Play, watch or quick-sim this offseason's spring game, coaching squad [squad] (0 or 1). */
+    fun startSpringGame(mode: PlayMode, watch: Boolean, squad: Int) = guarded {
+        if (screen != Screen.Offseason) return@guarded
+        val c = career ?: return@guarded
+        val s = SpringGame.state(c)
+        if (s.played) return@guarded
+        s.userSquad = squad
+        exhibition = null
+        val (off, def) = SpringGame.calls(c, watch)
+        if (mode == PlayMode.QUICK_SIM) {
+            var sim: GameSim? = null
+            runSlow("Simulating the spring game", work = {
+                val g = SpringGame.start(c, mode, off, def)
+                g.simToEnd()
+                SpringGame.record(c, g)
+                sim = g
+            }, then = {
+                game = sim
+                springGame = true
+                savedAfterSlow()
+                screen = Screen.PostGame
+            })
+            return@guarded
+        }
+        val sim = SpringGame.start(c, if (watch) PlayMode.FULL else mode, off, def)
+        game = sim
+        springGame = true
+        recordGame()
+        sound.gameStart(true)
+        screen = Screen.Game
+    }
+
+    /** Leave the spring game unfinished: it can be started again, or the staff run it when spring ends. */
+    fun quitSpringGame() {
+        update { SpringGame.abandon(it) }
+        springGame = false
+        game = null
+        sound.stop()
+        screen = Screen.Offseason
+    }
+
+    private fun finishSpringGame() {
+        val sim = game ?: return
+        sound.stop()
+        update { SpringGame.finish(it, sim) }
+        springGame = false
+        game = null
+        screen = Screen.Offseason
+    }
+
     /** Save the game in progress (its inputs) so closing the app mid-game loses nothing. */
     fun recordGame() {
         val sim = game ?: return
+        if (springGame) { update { SpringGame.record(it, sim) }; return }
         exhibition?.let { cfg ->
             exSave.live = ExhibitionLive(cfg, sim.actions.toMutableList())
             exStore.save(exSave)
             return
         }
         update { SeasonEngine.recordLiveGame(it, sim) }
+    }
+
+    /** Swap in the game rebuilt with a coach's challenge ([GameSim.challenge]) and save it. */
+    fun replaceGame(g: GameSim) {
+        game = g
+        recordGame()
     }
 
     fun simRestOfGame() = guarded {
@@ -687,6 +773,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun finishGameNow() {
         val sim = game ?: return
         if (exhibition != null) { finishExhibition(again = false); return }
+        if (springGame) { finishSpringGame(); return }
         val c = career ?: return
         sound.stop()
         // Finishing the game plays out the rest of the week (every other game, rankings, news): in the background.
@@ -716,7 +803,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** A clip of a play in the current game, for starring from a replay. */
     fun clipOf(r: com.pocketcoach.engine.sim.PlayRecord): com.pocketcoach.engine.sim.Clip? {
         // Standalone games aren't part of a career, so their plays can't go into a career's highlights.
-        if (exhibition != null) return null
+        if (noHighlights) return null
         val sim = game ?: return null
         val c = career ?: return null
         val home = sim.setup.home.info; val away = sim.setup.away.info

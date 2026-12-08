@@ -59,6 +59,7 @@ import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.data.DataPackLoader
 import com.pocketcoach.engine.model.TeamInfo
+import com.pocketcoach.engine.model.Uniform
 import com.pocketcoach.engine.sim.FourthDownChoice
 import com.pocketcoach.engine.sim.GamePlanPoint
 import androidx.compose.ui.unit.IntOffset
@@ -127,6 +128,8 @@ fun GameScreen(vm: AppViewModel) {
         }
     }
     var paused by remember { mutableStateOf(false) }
+    /** Which side of the ball the depth chart opens on (from the energy bars), or null for the first you run. */
+    var depthStart by remember { mutableStateOf<com.pocketcoach.engine.model.Side?>(null) }
     /** The in-game depth chart, opened from the pause menu (the game stays paused under it). */
     var depthOpen by remember { mutableStateOf(false) }
     var playClock by remember { mutableIntStateOf(40) }
@@ -160,10 +163,16 @@ fun GameScreen(vm: AppViewModel) {
     }
     /** A play being watched again (instant replay). Clocks stop while it's open. */
     var replayRec by remember { mutableStateOf<com.pocketcoach.engine.sim.PlayRecord?>(null) }
+    /** The referee is under the hood with your challenge: clocks stop and nothing can be tapped. */
+    var reviewing by remember { mutableStateOf(false) }
+    /** "OVERTURNED" / "UPHELD" over the field for a few seconds after a review. */
+    var reviewBanner by remember { mutableStateOf<String?>(null) }
+    /** The close call you let go without a challenge. */
+    var waivedSnap by remember { mutableIntStateOf(-1) }
     /** Plays the user has called since this screen opened (the first-week tour's "read the result" tip waits for one). */
     var userSnaps by remember { mutableIntStateOf(0) }
     // The first-week tour's tip for the call waiting, if any. Clocks stop while it is open.
-    val guideSpot: com.pocketcoach.engine.clinic.GuideSpot? = if (paused || replayRec != null || halftime || anim != null) null else {
+    val guideSpot: com.pocketcoach.engine.clinic.GuideSpot? = if (paused || replayRec != null || reviewing || halftime || anim != null) null else {
         val call = when (pending) {
             is Pending.OffenseCall -> com.pocketcoach.engine.clinic.GuideSpot.OFFENSE_CALL
             is Pending.DefenseCall -> com.pocketcoach.engine.clinic.GuideSpot.DEFENSE_CALL
@@ -174,7 +183,7 @@ fun GameScreen(vm: AppViewModel) {
             .firstOrNull { guideTipAt(vm, it) != null }
     }
     val guideOpen = guideSpot != null && guideTipAt(vm, guideSpot) != null
-    val frozen = paused || replayRec != null || guideOpen
+    val frozen = paused || replayRec != null || reviewing || guideOpen
 
     BackHandler { if (replayRec != null) replayRec = null else if (depthOpen) depthOpen = false else paused = true }
 
@@ -260,6 +269,7 @@ fun GameScreen(vm: AppViewModel) {
             log.add(0, o.text)
             showWeatherNews()
             showBooth()
+            o.review?.let { reviewBanner = if (it.overturned) "OVERTURNED" else "RULING UPHELD" }
             vm.haptics.react(o.events, good)
             vm.sound.react(o.events, good)
             refreshPending()
@@ -271,7 +281,7 @@ fun GameScreen(vm: AppViewModel) {
 
     /** True when a user tap should be ignored: a play is running, or it's a queued double tap. */
     fun tapBlocked(): Boolean =
-        busy || anim != null || android.os.SystemClock.elapsedRealtime() - lastUserSnapEnd < 500
+        busy || reviewing || anim != null || android.os.SystemClock.elapsedRealtime() - lastUserSnapEnd < 500
 
     /** Run one snap. [user] taps are dropped while a play runs or right after the last one (double taps). */
     fun doSnap(user: Boolean = true, block: () -> SnapOutcome) {
@@ -310,7 +320,36 @@ fun GameScreen(vm: AppViewModel) {
         }
     }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(reviewBanner) {
+        if (reviewBanner != null) { delay(3500); reviewBanner = null }
+    }
+
+    /** Throw the challenge flag on the last play: the game is rebuilt with the review while the referee looks. */
+    fun throwFlag() {
+        if (tapBlocked() || sim.challengeOffer() == null) return
+        reviewing = true
+        vm.haptics.flag()
+        val before = sim
+        scope.launch {
+            val t0 = android.os.SystemClock.elapsedRealtime()
+            val next = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { runCatching { before.challenge() }.getOrNull() }
+            val wait = 2800 - (android.os.SystemClock.elapsedRealtime() - t0)
+            if (wait > 0) delay(wait)
+            if (next != null) {
+                val rec = next.plays.lastOrNull { it.text.contains("CHALLENGE:") }
+                val won = rec != null && GameEvent.OVERTURNED in rec.events
+                vm.replaceGame(next)
+                lastText = rec?.text ?: next.log.lastOrNull() ?: lastText
+                log.add(0, lastText)
+                reviewBanner = if (won) "OVERTURNED" else "RULING UPHELD"
+                if (won) vm.haptics.kickGood() else vm.haptics.tick()
+            }
+            reviewing = false
+        }
+    }
+
+    // Also runs again when a challenge swaps in the rebuilt game.
+    LaunchedEffect(sim) {
         weatherSound()
         refreshPending()
     }
@@ -336,6 +375,7 @@ fun GameScreen(vm: AppViewModel) {
             log.add(0, o.text)
             showWeatherNews()
             showBooth()
+            o.review?.let { reviewBanner = if (it.overturned) "OVERTURNED" else "RULING UPHELD" }
             vm.haptics.react(o.events, pendingGood)
             vm.sound.react(o.events, pendingGood)
         }
@@ -346,9 +386,15 @@ fun GameScreen(vm: AppViewModel) {
     }
 
     // AI-controlled snaps run on their own, a beat apart. HC "watch mode" shows the dots.
-    LaunchedEffect(pending, frozen, anim, refresh, halftime) {
+    LaunchedEffect(pending, frozen, anim, refresh, halftime, waivedSnap) {
         if (frozen || anim != null || halftime) return@LaunchedEffect
         if (pending !is Pending.Auto) return@LaunchedEffect
+        // A close call you could challenge: give the head coach a few seconds before the next snap.
+        sim.challengeOffer()?.takeIf { isHc && it.snapNo != waivedSnap }?.let { o ->
+            delay(8000)
+            waivedSnap = o.snapNo
+            return@LaunchedEffect
+        }
         delay(if (fast) 250 else 550)
         val watch = !sim.userCallsCurrentSide && sim.mode == PlayMode.FULL && isHc
         doSnap(user = false) { sim.simNext(withAnimation = watch) }
@@ -378,6 +424,8 @@ fun GameScreen(vm: AppViewModel) {
     @Suppress("UNUSED_VARIABLE") val r = refresh
     // Lined up at the line (a play is called, the snap hasn't happened): changes stay here until the snap.
     val lineUi = if (calling && anim == null) rememberLineUpUi(sim) else null
+    // The package the user picked for the defense they lined up in (null = staff matches).
+    var linePkg by remember { mutableStateOf<com.pocketcoach.engine.sim.DefPackage?>(null) }
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
@@ -407,8 +455,11 @@ fun GameScreen(vm: AppViewModel) {
             }
             Box(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 8.dp, vertical = 6.dp).clip(RoundedCornerShape(10.dp))) {
                 val offSide = if (anim != null) animOffense else sim.possession
-                FieldView(dots, ball, ballOn, firstDown, teamColor(offInfo.primaryColor), teamColor(defInfo.primaryColor), sim.setup.home.info, offSide == TeamSide.HOME,
-                    art = if (a == null) lineUi?.art(sim) ?: emptyList() else emptyList())
+                FieldView(
+                    dots, ball, ballOn, firstDown, teamColor(offInfo.primaryColor), teamColor(defInfo.primaryColor), sim.setup.home.info, offSide == TeamSide.HOME,
+                    offKit = sim.kit(offSide), defKit = sim.kit(offSide.other()),
+                    art = if (a == null) lineUi?.art(sim) ?: emptyList() else emptyList(),
+                )
                 WeatherOverlay(sim.conditions)
                 weatherBanner?.let { WeatherBanner(it, Modifier.align(Alignment.BottomCenter)) }
                 Column(Modifier.align(Alignment.TopCenter).fillMaxWidth()) {
@@ -416,13 +467,23 @@ fun GameScreen(vm: AppViewModel) {
                         lastText,
                         style = PcType.bodyStrong.copy(fontSize = 14.sp),
                         modifier = Modifier.fillMaxWidth().background(Pc.NavyDark.copy(alpha = 0.82f)).padding(8.dp),
-                        maxLines = 3,
+                        maxLines = 4,
                     )
                     // The booth: hidden while a play runs, so it never gives the result away.
                     val b = booth
                     if (b != null && a == null) {
                         if (vm.prefs.paAnnouncer) b.pa?.let { BoothLine("PA", it) }
                         if (vm.prefs.radioCall) b.radio?.let { BoothLine("RADIO", it) }
+                    }
+                }
+                if (reviewing || reviewBanner != null) {
+                    Column(
+                        Modifier.align(Alignment.Center).clip(CardShape).background(Pc.NavyDark.copy(alpha = 0.92f)).border(1.dp, Pc.Gold, CardShape)
+                            .padding(horizontal = 18.dp, vertical = 12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(if (reviewing) "UNDER REVIEW" else reviewBanner ?: "", style = PcType.title.copy(color = Pc.Gold))
+                        if (reviewing) Text("The referee is at the replay monitor…", style = PcType.small)
                     }
                 }
                 grade?.let { gr ->
@@ -454,6 +515,11 @@ fun GameScreen(vm: AppViewModel) {
             }
             // Bottom panel
             Column(Modifier.fillMaxWidth().heightIn(min = 200.dp).background(Pc.Navy).verticalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp)) {
+                val offer = if (a == null && !busy && !reviewing && isHc) sim.challengeOffer()?.takeIf { it.snapNo != waivedSnap } else null
+                if (offer != null) {
+                    val lastPlay = sim.plays.lastOrNull { it.kind == com.pocketcoach.engine.sim.PlayKind.SCRIMMAGE }?.takeIf { it.canReplay }
+                    ChallengeCard(offer, onChallenge = { throwFlag() }, onReplay = lastPlay?.let { pl -> { replayRec = pl } }, onLetGo = { waivedSnap = offer.snapNo })
+                }
                 if (a != null) Text("…", style = PcType.body) else when (val p = pending) {
                     is Pending.OffenseCall -> if (lineUi != null && lineUi.lineUp.offense) {
                         Box(Modifier.crowdShake(p.noise)) { Column {
@@ -482,6 +548,7 @@ fun GameScreen(vm: AppViewModel) {
                             vm.haptics.tick()
                             refresh++
                         }
+                        EnergyStrip(sim, offense = true) { depthStart = com.pocketcoach.engine.model.Side.OFFENSE; paused = true; depthOpen = true }
                         if (sim.userSide == TeamSide.AWAY && !sim.setup.neutralSite) {
                             SilentCountChip(sim.silentCount, p.noise) {
                                 sim.setSilentCount(!sim.silentCount)
@@ -556,6 +623,9 @@ fun GameScreen(vm: AppViewModel) {
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, true, sit, id) { lastText = it } },
                             tempo = tempo,
                             onTempo = { tempo = it },
+                            byPersonnel = vm.prefs.pickByPersonnel,
+                            onByPersonnel = { vm.prefs.savePickByPersonnel(it) },
+                            answer = { pers, t -> sim.expectedPackage(pers, t) },
                         ) { play, flipped, t ->
                             callOff(play.id, flipped, t)
                         } }
@@ -567,7 +637,9 @@ fun GameScreen(vm: AppViewModel) {
                             gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, id) }
                             doSnap {
                                 sim.adjustDefense(lineUi.adjust)
-                                sim.submitDefense(id, elapsed)
+                                val pkg = linePkg
+                                linePkg = null
+                                sim.submitDefense(id, elapsed, pkg)
                             }
                         }
                     } else {
@@ -578,10 +650,12 @@ fun GameScreen(vm: AppViewModel) {
                             vm.haptics.tick()
                             refresh++
                         }
-                        ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
+                        EnergyStrip(sim, offense = false) { depthStart = com.pocketcoach.engine.model.Side.DEFENSE; paused = true; depthOpen = true }
+                        ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""} · ${p.personnel.code} personnel (${p.personnel.label})") {}
                         val sit = CallSheets.situation(sim)
-                        val callDef = { id: String ->
+                        val callDef = { id: String, pkg: com.pocketcoach.engine.sim.DefPackage? ->
                             if (!tapBlocked() && sim.lineUp(id)) {
+                                linePkg = pkg
                                 vm.recordGame()
                                 vm.haptics.tick()
                                 sim.lineUp?.note?.let { lastText = it }
@@ -589,15 +663,19 @@ fun GameScreen(vm: AppViewModel) {
                             }
                         }
                         if (sheetCareer != null) {
-                            CallSheetStrip(sheetDefense(sheetCareer, sit, sim.ballOn >= 90), sit) { id -> callDef(id) }
+                            CallSheetStrip(sheetDefense(sheetCareer, sit, sim.ballOn >= 90), sit) { id -> callDef(id, null) }
                         }
                         DefensePicker(
                             goalLine = sim.ballOn >= 90,
                             custom = sim.customDefense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, false, sit, id) } ?: false },
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, false, sit, id) { lastText = it } },
-                        ) { def ->
-                            callDef(def.id)
+                            byPersonnel = vm.prefs.pickByPersonnel,
+                            onByPersonnel = { vm.prefs.savePickByPersonnel(it) },
+                            match = p.match,
+                            locked = p.locked,
+                        ) { def, pkg ->
+                            callDef(def.id, pkg)
                         }
                     }
                     is Pending.FourthDown -> {
@@ -709,11 +787,12 @@ fun GameScreen(vm: AppViewModel) {
                 onResume = { paused = false },
                 onFullGame = { sim.changeMode(PlayMode.FULL); vm.recordGame(); paused = false; refreshPending() },
                 onSimRest = { paused = false; vm.simRestOfGame() },
-                onQuit = if (vm.exhibition != null) ({ paused = false; vm.quitExhibition() }) else null,
-                onDepth = { depthOpen = true },
+                onQuit = if (vm.exhibition != null) ({ paused = false; vm.quitExhibition() }) else if (vm.springGame) ({ paused = false; vm.quitSpringGame() }) else null,
+                quitLabel = if (vm.springGame) "Leave the spring game" else "Quit to menu",
+                onDepth = { depthStart = null; depthOpen = true },
             )
             if (depthOpen) {
-                GameDepthOverlay(sim, onChanged = { vm.recordGame() }, onClose = { depthOpen = false; refresh++ })
+                GameDepthOverlay(sim, depthStart, onChanged = { vm.recordGame() }, onClose = { depthOpen = false; refresh++ })
             }
         }
         GuideOverlay(vm, guideSpot)
@@ -721,8 +800,29 @@ fun GameScreen(vm: AppViewModel) {
             val id = vm.clipIdOf(r)
             @Suppress("UNUSED_VARIABLE") val v = vm.version
             replayItemOf(r, sim, null, id)?.let { item ->
-                ReplayViewer(item, starred = if (vm.exhibition != null) null else vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replayRec = null }, startSpeed = if (r.highlightScore >= 40) 0.5f else 1f)
+                ReplayViewer(item, starred = if (vm.noHighlights) null else vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replayRec = null }, startSpeed = if (r.highlightScore >= 40) 0.5f else 1f)
             }
+        }
+    }
+}
+
+/**
+ * A close call went against you and the booth didn't stop the game: throw the challenge flag before the next snap.
+ * Real 2026 college rules: it takes a timeout, which you keep if the call is overturned.
+ */
+@Composable
+private fun ChallengeCard(o: com.pocketcoach.engine.sim.ChallengeOffer, onChallenge: () -> Unit, onReplay: (() -> Unit)?, onLetGo: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(CardShape).background(Pc.NavyDark).border(1.dp, Pc.Gold, CardShape).padding(10.dp),
+    ) {
+        Text("CLOSE CALL · ${o.kind.label.uppercase()}", style = PcType.label.copy(color = Pc.Gold))
+        Text("Ruled ${o.ruled} on the field. You want ${o.wanted}.", style = PcType.small)
+        Text(o.hint, style = PcType.small.copy(color = Pc.Text2), modifier = Modifier.padding(top = 2.dp))
+        Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            BigButton("Challenge", Modifier.weight(1.3f), gold = true,
+                sub = "${o.challengesLeft} left · a timeout if it stands") { onChallenge() }
+            if (onReplay != null) BigButton("Watch replay", Modifier.weight(1f)) { onReplay() }
+            BigButton("Let it go", Modifier.weight(0.9f)) { onLetGo() }
         }
     }
 }
@@ -817,6 +917,9 @@ private fun turfFor(home: TeamInfo): Color =
 @Composable
 internal fun FieldView(
     dots: List<Dot>, ball: Pt?, ballOn: Int, firstDown: Float?, offColor: Color, defColor: Color, home: TeamInfo, homeOnOffense: Boolean,
+    /** What each side wears; null draws the plain team-color dots (clinic pictures, older saved highlights). */
+    offKit: Uniform? = null,
+    defKit: Uniform? = null,
     /** Play art drawn on the field under the dots (your routes while lined up at the line). */
     art: List<com.pocketcoach.engine.sim.ArtLine> = emptyList(),
 ) {
@@ -883,6 +986,21 @@ internal fun FieldView(
         val labelStyle = TextStyle(fontSize = 8.sp, fontWeight = FontWeight.Bold, fontFamily = Inter)
         for (d in dots) {
             val c = Offset(sx(d.p.x), sy(d.p.y))
+            val kit = if (d.offense) offKit else defKit
+            if (kit != null) {
+                // The player in uniform: jersey fill, helmet-color ring, a thin edge so every look reads on the turf.
+                val rad = if (d.highlight) r * 1.25f else r
+                drawCircle(kitColor(kit.jersey), radius = rad, center = c)
+                drawCircle(kitColor(kit.helmet), radius = rad - r * 0.14f, center = c, style = Stroke(width = r * 0.28f))
+                kit.stripe?.let { st -> drawLine(kitColor(st), Offset(c.x, c.y - rad + 1f), Offset(c.x, c.y - rad + r * 0.3f), strokeWidth = r * 0.16f) }
+                drawCircle(if (kit.light) Pc.NavyDark.copy(alpha = 0.75f) else Color.White.copy(alpha = 0.8f), radius = rad + 1f, center = c, style = Stroke(width = 1.5f))
+                if (d.highlight) drawCircle(Pc.Gold, radius = rad + 3f, center = c, style = Stroke(width = 3f))
+                if (d.label.length <= 2 && (d.offense || d.label != "DL")) {
+                    val m = measurer.measure(d.label, labelStyle.copy(color = kitNumbers(kit)))
+                    drawText(m, topLeft = Offset(c.x - m.size.width / 2f, c.y - m.size.height / 2f))
+                }
+                continue
+            }
             if (d.offense) {
                 drawCircle(offColor, radius = if (d.highlight) r * 1.25f else r, center = c)
                 drawCircle(Color.White, radius = if (d.highlight) r * 1.25f else r, center = c, style = Stroke(width = if (d.highlight) 4f else 2f))
@@ -902,6 +1020,18 @@ internal fun FieldView(
         }
     }
 }
+
+private fun kitColor(rgb: Int) = Color(0xFF000000.toInt() or rgb)
+
+/** The jersey's number color, or white/navy when the real one would be hard to read at dot size. */
+internal fun kitNumbers(kit: Uniform): Color =
+    if (com.pocketcoach.engine.model.TeamTheme.contrast(kit.numbers, kit.jersey) >= 2.4) kitColor(kit.numbers) else onColor(kitColor(kit.jersey))
+
+/** What each team wears in this game (the usual sets for games set up without a pick). */
+internal fun GameSim.kits(): com.pocketcoach.engine.model.UniformMatchup =
+    setup.uniforms ?: com.pocketcoach.engine.model.Uniforms.matchup(setup.home.info, setup.away.info, setup.seed)
+
+internal fun GameSim.kit(side: TeamSide): Uniform = kits().let { if (side == TeamSide.HOME) it.home else it.away }
 
 private fun DrawScope.endZoneText(measurer: androidx.compose.ui.text.TextMeasurer, text: String, centerY: Float, color: Color = Color.White) {
     if (centerY < -40 || centerY > size.height + 40) return
@@ -968,7 +1098,7 @@ internal fun CallGrid(labels: List<String>, extra: String?, onPick: (Int) -> Uni
 }
 
 @Composable
-private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.PlayRecord) -> Unit, onResume: () -> Unit, onFullGame: () -> Unit, onSimRest: () -> Unit, onQuit: (() -> Unit)? = null, onDepth: () -> Unit = {}) {
+private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.PlayRecord) -> Unit, onResume: () -> Unit, onFullGame: () -> Unit, onSimRest: () -> Unit, onQuit: (() -> Unit)? = null, onDepth: () -> Unit = {}, quitLabel: String = "Quit to menu") {
     // Pausing hides the field and play menus so it can't be used to study the defense.
     var tab by remember { mutableStateOf<StatsTab?>(null) }
     Column(Modifier.fillMaxSize().background(Pc.NavyDark).clickable(enabled = false) {}.padding(horizontal = 16.dp, vertical = 12.dp)) {
@@ -991,14 +1121,14 @@ private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.Pla
                 }
                 if (sim.userDepthSides.isNotEmpty() && !sim.isOver) {
                     val resting = sim.userRestingSides().isNotEmpty()
-                    BigButton("Depth chart & subs", Modifier.fillMaxWidth(), sub = if (resting) "Your backups are in" else "Change who plays, for this game", onClick = onDepth)
+                    BigButton("Depth chart, rotation & subs", Modifier.fillMaxWidth(), sub = if (resting) "Your backups are in" else "Change who plays and how they rotate", onClick = onDepth)
                     Gap()
                 }
                 BigButton("Sim the rest of the game", Modifier.fillMaxWidth(), onClick = onSimRest)
                 if (onQuit != null) {
                     Gap()
                     var sure by remember { mutableStateOf(false) }
-                    BigButton(if (sure) "Tap again to quit" else "Quit to menu", Modifier.fillMaxWidth(), sub = if (sure) "This game won't be saved" else null) {
+                    BigButton(if (sure) "Tap again to quit" else quitLabel, Modifier.fillMaxWidth(), sub = if (sure) "This game won't be saved" else null) {
                         if (sure) onQuit() else sure = true
                     }
                 }

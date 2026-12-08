@@ -217,15 +217,15 @@ private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewM
             Gap(6.dp)
             BigButton("Future schedules", Modifier.fillMaxWidth(), sub = futureScheduleLine(c)) { vm.go(Screen.FutureSchedule) }
         }
-        SectionLabel("Players asking for more NIL")
-        Text("Before the portal opens (January 2), breakout players want raises. Say no and they may enter the portal.", style = FoType.small)
+        SectionLabel("Players asking for a raise")
+        Text("Before the portal opens (January 2), breakout players want raises. A raise comes from next season's school pay (revenue sharing) if there's room, otherwise from booster NIL. Say no and they may enter the portal.", style = FoType.small)
         Gap(6.dp)
         if (st.raises.isEmpty()) PcCard(Modifier.fillMaxWidth()) { Text("Nobody is asking this year.", style = FoType.small) }
         st.raises.forEach { r ->
             val p = c.roster.firstOrNull { it.id == r.playerId } ?: return@forEach
             PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = r.answer == null) {
                 Text("${p.position.label} ${p.name} (${p.overall}, ${p.classLabel})", style = FoType.bodyStrong)
-                Text("Wants ${Recruiting.money(r.askK)} next season. NIL left: ${Recruiting.money(Recruiting.nilLeftK(c))}.", style = FoType.small)
+                Text("Earns ${Recruiting.money(com.pocketcoach.engine.season.RevenueShare.payOf(c, p.id))}; wants ${Recruiting.money(r.askK)} more next season. Room: ${Recruiting.money(com.pocketcoach.engine.season.RevenueShare.nextRoomK(c).coerceAtLeast(0))} school pay, ${Recruiting.money(Recruiting.nilLeftK(c).coerceAtLeast(0))} NIL.", style = FoType.small)
                 Gap(4.dp)
                 when (r.answer) {
                     null -> Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

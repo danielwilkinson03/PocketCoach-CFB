@@ -134,12 +134,14 @@ class QaCareerRegressionTest {
             val draft = c.pros.drafts.last()
             assertEquals(Pros.TOTAL_PICKS, draft.picks.size, "a full draft in ${draft.year}")
             assertTrue(draft.picks.map { it.school }.toSet().size >= 40, "players drafted from many schools")
-            // Junior college signees arrive as sophomores or juniors; a generated name can match a departing player's.
+            // Names can repeat: a portal transfer or junior college signee who shares a departing player's name isn't him.
+            val transfersIn = c.recruiting?.takeIf { it.season == c.season }?.prospects.orEmpty().filter { it.transfer && it.committedTo != null }
+                .map { it.committedTo to (it.player.name + "|" + it.player.position) }.toSet()
             val jucoSignees = Recruiting.state(c).prospects.filter { it.juco && it.committedTo != null }.map { it.committedTo to (it.name + "|" + it.position) }.toSet()
             SeasonEngine.advanceOffseason(c) // next season
             for (school in gone.map { it.first }.toSet()) {
                 val roster = League.roster(c, school).players.filter { it.year != ClassYear.FR && (school to (it.name + "|" + it.position)) !in jucoSignees }
-                val back = gone.filter { g -> g.first == school && roster.any { it.name + "|" + it.position == g.second && it.year >= goneYear[g]!! } }
+                val back = gone.filter { g -> g.first == school && g !in transfersIn && roster.any { it.name + "|" + it.position == g.second && it.year >= goneYear[g]!! } }
                 assertTrue(back.isEmpty(), "drafted / declared players are gone from $school in ${c.season}: $back")
             }
             assertTrue(c.roster.size <= Recruiting.ROSTER_LIMIT)
@@ -162,8 +164,10 @@ class QaCareerRegressionTest {
         assertTrue(c.roster.size >= 75, "a full roster (${c.roster.size})")
         assertTrue(c.roster.count { it.year == ClassYear.FR } < c.roster.size / 2, "not a team of freshmen")
         assertEquals(seen.map { it.name to it.overall }, c.roster.map { it.name to it.overall }, "the roster you saw on the field")
-        // The school's legacy pros played the NFL season that just ended.
-        assertTrue(c.pros.players.any { it.legacy && it.school == "michigan" && it.draftYear == c.season && it.games > 0 }, "new school's history is up to date")
+        // The school's legacy pros played the NFL season that just ended: someone has more games than they could have
+        // played without it (17 a season). Any recent class works, since one class can be a single pick who never played.
+        assertTrue(c.pros.players.any { it.legacy && it.school == "michigan" && it.games > 17 * (c.season - it.draftYear) }, "new school's history is up to date: " +
+            c.pros.players.filter { it.legacy && it.school == "michigan" }.groupBy { it.draftYear }.mapValues { (_, v) -> v.map { it.games } } + " season ${c.season}")
         while (c.offseasonStep != OffseasonStep.DRAFT) SeasonEngine.advanceOffseason(c)
         val proIds = Pros.declaredJuniorIds(c)
         assertTrue(c.roster.none { it.id in proIds }, "declared juniors left after spring")

@@ -305,6 +305,21 @@ its own offense; neutral sites stay fair. When the visitors have the ball a loud
 and delays by more than half, but the line gets off the ball a step late (slightly worse
 blocking). Computer road teams use it when it gets loud. Your staff tells you when to use it.
 
+**Hard count** (`sim/HardCount.kt`, Dec 2026): the quarterback tries to draw the defense offside.
+- On a snap: tap Hard count above the play picker (one snap only; it replaces the silent count for
+  that snap). Adds about 3.5% defensive offside for an average QB at home, and the pass rush waits
+  on the ball (+1.5 protection). Own false starts go up slightly, more on the road.
+- As a bluff with no plan to snap: clock menu "Hard count + TO" (head coach, timeout left) and
+  "Hard count + delay", also on the head coach's 4th-down card with the odds shown. If nobody bites,
+  timeout (same spot) or delay of game on purpose (back 5). One bluff a down. About 10% of defenses
+  jump on 4th and 1 at home with an average QB; up to ~16% with an elite QB against a young front,
+  under 3% in a deafening road stadium. Own line flinches about 3% at home, ~9% when deafening.
+- Odds scale with QB awareness + decisions, the defensive front's awareness, crowd noise against
+  the offense, distance to go, and fall with every hard count used in the game.
+- Computer offenses use hard counts on ~5% of snaps (~30% on 3rd/4th and 2 or less), and bluff
+  before about a third of 4th-and-short punts (then delay) and a fifth of short field goals (then
+  timeout, only with 2+ timeouts and outside the last 2 minutes of a half).
+
 Sound and vibration follow the pulse: the crowd bed swells and rumbles, roars when it peaks, rain
 hisses and wind gusts; the phone gives a rolling buzz when a road crowd is deafening and a sharp
 double buzz on a false start.
@@ -349,8 +364,10 @@ strategies and play styles to be adjustable at half. All of it lives in
   fix one thing (no team-wide lift, a boost on one problem: run game, pass
   protection, ball security, run defense, pass coverage), or say nothing.
   A head coach talks to the whole team; a coordinator only to his own side.
-- **Size**: modest. The biggest lift (0.2) is a bit more than one step of team
-  chemistry (0.15). Full strength in the 3rd quarter, half in the 4th, gone in
+- **Size**: modest. The biggest lift (0.07) is about half of one step of team
+  chemistry (0.15); a fix-one-thing boost is 0.12 on its one problem. First tried
+  at 0.2, which made trailing teams win about 10 points more often than the live
+  win-probability chart expects; at 0.07 the chart stays calibrated. Full strength in the 3rd quarter, half in the 4th, gone in
   overtime. Speeches roll their own dice, so they never shift other results.
 - **Styles**: second-half offense (balanced, run first, pass first, ball
   control, aggressive) and defense (balanced, pressure, bend don't break, stop

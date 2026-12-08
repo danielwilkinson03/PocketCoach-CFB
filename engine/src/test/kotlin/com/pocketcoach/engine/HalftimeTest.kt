@@ -63,7 +63,7 @@ class HalftimeTest {
                 val fiery = Halftime.speak(HalftimeSpeech.FIERY, null, diff, chem, rng)
                 assertTrue(fiery.lift in -0.1..Halftime.MAX_LIFT)
                 val fix = Halftime.speak(HalftimeSpeech.FIX, FixTarget.RUN_DEFENSE, diff, chem, rng)
-                assertEquals(0.0, fix.lift); assertEquals(FixTarget.RUN_DEFENSE, fix.fix); assertTrue(fix.fixLift in 0.2..0.4)
+                assertEquals(0.0, fix.lift); assertEquals(FixTarget.RUN_DEFENSE, fix.fix); assertTrue(fix.fixLift in 0.08..0.16)
                 assertEquals(0.0, Halftime.speak(HalftimeSpeech.NONE, null, diff, chem, rng).lift)
             }
         }

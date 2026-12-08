@@ -54,7 +54,7 @@ data class SpeechResult(
  */
 object Halftime {
     /** Biggest team-wide lift a speech can give. For scale: one step of team chemistry is 0.15. */
-    const val MAX_LIFT = 0.2
+    const val MAX_LIFT = 0.07
 
     /**
      * Roll the speech. [diff] is the speaker's lead (negative when trailing), [chemistry] the team's -1..1 locker
@@ -64,9 +64,9 @@ object Halftime {
         HalftimeSpeech.NONE -> SpeechResult(speech, 0.0, text = "The captains talk it over. Same team in the second half.")
         HalftimeSpeech.CALM -> {
             val lift = when {
-                diff >= 0 -> 0.08
-                diff >= -8 -> 0.07
-                else -> 0.03 // down big, "stay calm" doesn't move anyone much
+                diff >= 0 -> 0.03
+                diff >= -8 -> 0.025
+                else -> 0.01 // down big, "stay calm" doesn't move anyone much
             } * (1.0 + 0.25 * chemistry)
             SpeechResult(speech, lift, text = if (diff < -8) "They nod, but a calm talk doesn't move a team down this much. A small lift."
                 else "The room settles. They come out focused: a small lift.")
@@ -76,15 +76,15 @@ object Halftime {
             // A close locker room rallies behind the coach; a fractured one tunes him out or tightens up.
             val works = rng.nextDouble() < (if (trailing) 0.55 else 0.35) + 0.2 * chemistry
             when {
-                works && trailing -> SpeechResult(speech, if (diff <= -8) MAX_LIFT else 0.15,
+                works && trailing -> SpeechResult(speech, if (diff <= -8) MAX_LIFT else 0.05,
                     text = "The room comes alive. They storm out of the tunnel: a big lift.")
-                works -> SpeechResult(speech, 0.1, text = "They don't need it, but they take it to heart: a lift.")
-                else -> SpeechResult(speech, -0.06, text = "It falls flat. Some players look tight coming out: a small drop.")
+                works -> SpeechResult(speech, 0.035, text = "They don't need it, but they take it to heart: a lift.")
+                else -> SpeechResult(speech, -0.02, text = "It falls flat. Some players look tight coming out: a small drop.")
             }
         }
         HalftimeSpeech.FIX -> {
             val t = fix ?: return speak(HalftimeSpeech.NONE, null, diff, chemistry, rng)
-            val fl = 0.3 * (1.0 + 0.2 * chemistry)
+            val fl = 0.12 * (1.0 + 0.2 * chemistry)
             SpeechResult(speech, 0.0, t, fl, text = "You spend the break on one thing: ${t.label.lowercase()}.")
         }
     }

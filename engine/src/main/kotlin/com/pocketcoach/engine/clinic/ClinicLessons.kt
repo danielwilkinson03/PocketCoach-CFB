@@ -2430,7 +2430,8 @@ object ClinicLessons {
                 "What the committee rewards",
                 listOf(
                     "It starts from a clean slate every week: no preseason ranking, no brand names. Only what you have done this season counts.",
-                    "Wins over good teams count most. A loss to a strong team, on the road or by a few points, costs much less than a loss to a weak one. Strength of schedule is shown for every team (No. 1 is the toughest).",
+                    "Who you beat counts most: one win over a top-10 team is worth about ten over weak teams, so a long run of easy wins can't match a résumé of real ones. A loss to a strong team, on the road or by a few points, costs much less than a loss to a weak one. Strength of schedule counts too and is shown for every team (No. 1 is the toughest).",
+                    "Where you play matters: a one-loss Group of 6 champion with a soft schedule usually lands somewhere around No. 8 to No. 20 and gets in on its automatic bid, while a Power 4 team with three losses against a top-10 schedule can stay in the top 25.",
                     "Head-to-head matters: if you beat a team with a similar résumé, you stay ahead of it. Conference titles count too, and a Power 4 title more than a Group of 6 one.",
                     "Running up the score earns nothing. Margin only helps up to about three touchdowns.",
                 ),

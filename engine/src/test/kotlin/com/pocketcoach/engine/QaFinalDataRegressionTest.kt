@@ -69,6 +69,20 @@ class QaFinalDataRegressionTest {
         assertEquals(setOf("army", "navy"), setOf(late[0].home, late[0].away))
     }
 
+    /** Capacity used to be the biggest crowd of one season (UTEP's Sun Bowl showed 24,580); now it's the real seats. */
+    @Test
+    fun stadiumsHaveRealCapacitiesAndPlaces() {
+        val v = DataPackLoader.venues().associateBy { it.name }
+        assertEquals(45_971, v.getValue("Sun Bowl").capacity)
+        assertTrue(v.values.all { it.capacity >= 5_000 }, "no stadium without a capacity: ${v.values.filter { it.capacity < 5_000 }.map { it.name }}")
+        val dublin = v.getValue("Aviva Stadium")
+        assertTrue(dublin.lat > 53 && dublin.timezone == "Europe/Dublin", "Aviva Stadium is in Dublin, Ireland")
+        assertEquals("Europe/London", v.getValue("Wembley Stadium").timezone)
+        assertEquals("America/Puerto_Rico", v.getValue("Hiram Bithorn Stadium").timezone)
+        assertTrue(v.values.all { it.lat != 0.0 && it.timezone.isNotBlank() }, "every stadium has a place")
+        for (team in pack.teams) assertTrue(v.getValue(team.stadium).capacity >= 10_000, "${team.id} home stadium size")
+    }
+
     @Test
     fun houstonsStadiumHasItsCurrentName() {
         assertTrue(DataPackLoader.venues().none { it.name == "Reliant Stadium" })

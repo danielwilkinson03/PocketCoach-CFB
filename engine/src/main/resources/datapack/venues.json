@@ -9,7 +9,7 @@
    "elevationFt": 604,
    "lat": 32.736,
    "timezone": "America/Chicago",
-   "capacity": 63416,
+   "capacity": 80000,
    "climate": {
     "8": {
      "high": 94,
@@ -131,7 +131,7 @@
    "elevationFt": 764,
    "lat": 40.441,
    "timezone": "America/New_York",
-   "capacity": 51416,
+   "capacity": 68400,
    "climate": {
     "8": {
      "high": 84,
@@ -192,7 +192,7 @@
    "elevationFt": 3908,
    "lat": 32.312,
    "timezone": "America/Denver",
-   "capacity": 25024,
+   "capacity": 28853,
    "climate": {
     "8": {
      "high": 90,
@@ -253,7 +253,7 @@
    "elevationFt": 650,
    "lat": 29.424,
    "timezone": "America/Chicago",
-   "capacity": 33403,
+   "capacity": 64000,
    "climate": {
     "8": {
      "high": 95,
@@ -314,7 +314,7 @@
    "elevationFt": 2700,
    "lat": 43.614,
    "timezone": "America/Boise",
-   "capacity": 35084,
+   "capacity": 35500,
    "climate": {
     "8": {
      "high": 90,
@@ -376,7 +376,7 @@
    "elevationFt": 961,
    "lat": 36.1,
    "timezone": "America/New_York",
-   "capacity": 34952,
+   "capacity": 31500,
    "climate": {
     "8": {
      "high": 88,
@@ -437,7 +437,7 @@
    "elevationFt": 2001,
    "lat": 36.175,
    "timezone": "America/Los_Angeles",
-   "capacity": 33894,
+   "capacity": 65000,
    "climate": {
     "8": {
      "high": 104,
@@ -498,7 +498,7 @@
    "elevationFt": 253,
    "lat": 32.449,
    "timezone": "America/New_York",
-   "capacity": 26236,
+   "capacity": 25000,
    "climate": {
     "8": {
      "high": 89,
@@ -559,7 +559,7 @@
    "elevationFt": 197,
    "lat": 42.331,
    "timezone": "America/New_York",
-   "capacity": 40611,
+   "capacity": 44500,
    "climate": {
     "8": {
      "high": 79,
@@ -620,7 +620,7 @@
    "elevationFt": 709,
    "lat": 33.814,
    "timezone": "America/Chicago",
-   "capacity": 20476,
+   "capacity": 22500,
    "climate": {
     "8": {
      "high": 90,
@@ -681,7 +681,7 @@
    "elevationFt": 653,
    "lat": 32.725,
    "timezone": "America/Chicago",
-   "capacity": 46139,
+   "capacity": 53294,
    "climate": {
     "8": {
      "high": 95,
@@ -742,7 +742,7 @@
    "elevationFt": 430,
    "lat": 44.052,
    "timezone": "America/Los_Angeles",
-   "capacity": 59262,
+   "capacity": 60129,
    "climate": {
     "8": {
      "high": 83,
@@ -800,58 +800,58 @@
    "state": "",
    "indoor": false,
    "turf": false,
-   "elevationFt": 220,
-   "lat": 32.54,
-   "timezone": "America/New_York",
-   "capacity": 0,
+   "elevationFt": 0,
+   "lat": 53.335,
+   "timezone": "Europe/Dublin",
+   "capacity": 49000,
    "climate": {
     "8": {
-     "high": 92,
-     "low": 73,
-     "rain": 0.24,
+     "high": 65,
+     "low": 54,
+     "rain": 0.19,
      "heavy": 0.05,
      "snow": 0.0,
-     "wind": 10
+     "wind": 13
     },
     "9": {
-     "high": 85,
-     "low": 67,
-     "rain": 0.2,
-     "heavy": 0.04,
+     "high": 63,
+     "low": 53,
+     "rain": 0.36,
+     "heavy": 0.1,
      "snow": 0.0,
-     "wind": 10
+     "wind": 15
     },
     "10": {
-     "high": 77,
-     "low": 56,
-     "rain": 0.08,
-     "heavy": 0.02,
+     "high": 59,
+     "low": 50,
+     "rain": 0.45,
+     "heavy": 0.05,
      "snow": 0.0,
-     "wind": 9
+     "wind": 16
     },
     "11": {
-     "high": 69,
-     "low": 51,
-     "rain": 0.21,
-     "heavy": 0.09,
+     "high": 52,
+     "low": 45,
+     "rain": 0.3,
+     "heavy": 0.07,
      "snow": 0.0,
-     "wind": 10
+     "wind": 16
     },
     "12": {
-     "high": 60,
-     "low": 42,
-     "rain": 0.17,
-     "heavy": 0.03,
-     "snow": 0.0,
-     "wind": 10
+     "high": 49,
+     "low": 41,
+     "rain": 0.35,
+     "heavy": 0.04,
+     "snow": 0.02,
+     "wind": 17
     },
     "1": {
-     "high": 58,
-     "low": 37,
-     "rain": 0.2,
-     "heavy": 0.09,
-     "snow": 0.0,
-     "wind": 11
+     "high": 46,
+     "low": 39,
+     "rain": 0.31,
+     "heavy": 0.04,
+     "snow": 0.04,
+     "wind": 17
     }
    }
   },
@@ -864,7 +864,7 @@
    "elevationFt": 751,
    "lat": 35.227,
    "timezone": "America/New_York",
-   "capacity": 39377,
+   "capacity": 75037,
    "climate": {
     "8": {
      "high": 89,
@@ -925,7 +925,7 @@
    "elevationFt": 1142,
    "lat": 40.802,
    "timezone": "America/New_York",
-   "capacity": 114419,
+   "capacity": 106304,
    "climate": {
     "8": {
      "high": 81,
@@ -986,7 +986,7 @@
    "elevationFt": 177,
    "lat": 29.652,
    "timezone": "America/New_York",
-   "capacity": 90683,
+   "capacity": 88548,
    "climate": {
     "8": {
      "high": 91,
@@ -1047,7 +1047,7 @@
    "elevationFt": 1020,
    "lat": 39.184,
    "timezone": "America/Chicago",
-   "capacity": 52134,
+   "capacity": 50000,
    "climate": {
     "8": {
      "high": 91,
@@ -1169,7 +1169,7 @@
    "elevationFt": 896,
    "lat": 36.116,
    "timezone": "America/Chicago",
-   "capacity": 52168,
+   "capacity": 52305,
    "climate": {
     "8": {
      "high": 92,
@@ -1230,7 +1230,7 @@
    "elevationFt": 1326,
    "lat": 38.45,
    "timezone": "America/New_York",
-   "capacity": 25225,
+   "capacity": 24877,
    "climate": {
     "8": {
      "high": 87,
@@ -1291,7 +1291,7 @@
    "elevationFt": 600,
    "lat": 42.886,
    "timezone": "America/New_York",
-   "capacity": 11449,
+   "capacity": 25013,
    "climate": {
     "8": {
      "high": 77,
@@ -1352,7 +1352,7 @@
    "elevationFt": 33,
    "lat": 33.836,
    "timezone": "America/New_York",
-   "capacity": 22116,
+   "capacity": 21000,
    "climate": {
     "8": {
      "high": 87,
@@ -1475,7 +1475,7 @@
    "elevationFt": 85,
    "lat": 37.339,
    "timezone": "America/Los_Angeles",
-   "capacity": 18256,
+   "capacity": 18203,
    "climate": {
     "8": {
      "high": 85,
@@ -1536,7 +1536,7 @@
    "elevationFt": 0,
    "lat": 29.955,
    "timezone": "America/Chicago",
-   "capacity": 0,
+   "capacity": 73208,
    "climate": {
     "8": {
      "high": 89,
@@ -1597,7 +1597,7 @@
    "elevationFt": 171,
    "lat": 37.872,
    "timezone": "America/Los_Angeles",
-   "capacity": 54283,
+   "capacity": 52428,
    "climate": {
     "8": {
      "high": 76,
@@ -1658,7 +1658,7 @@
    "elevationFt": 876,
    "lat": 43.073,
    "timezone": "America/Chicago",
-   "capacity": 72651,
+   "capacity": 76030,
    "climate": {
     "8": {
      "high": 80,
@@ -1719,7 +1719,7 @@
    "elevationFt": 98,
    "lat": 28.538,
    "timezone": "America/New_York",
-   "capacity": 0,
+   "capacity": 60219,
    "climate": {
     "8": {
      "high": 89,
@@ -1902,7 +1902,7 @@
    "elevationFt": 2490,
    "lat": 32.222,
    "timezone": "America/Phoenix",
-   "capacity": 49820,
+   "capacity": 50782,
    "climate": {
     "8": {
      "high": 99,
@@ -1963,7 +1963,7 @@
    "elevationFt": 325,
    "lat": 35.842,
    "timezone": "America/Chicago",
-   "capacity": 19087,
+   "capacity": 30406,
    "climate": {
     "8": {
      "high": 89,
@@ -2024,7 +2024,7 @@
    "elevationFt": 1050,
    "lat": 33.749,
    "timezone": "America/New_York",
-   "capacity": 19452,
+   "capacity": 24333,
    "climate": {
     "8": {
      "high": 89,
@@ -2085,7 +2085,7 @@
    "elevationFt": 16,
    "lat": 21.307,
    "timezone": "Pacific/Honolulu",
-   "capacity": 15014,
+   "capacity": 15194,
    "climate": {
     "8": {
      "high": 85,
@@ -2207,7 +2207,7 @@
    "elevationFt": 240,
    "lat": 32.367,
    "timezone": "America/Chicago",
-   "capacity": 0,
+   "capacity": 25000,
    "climate": {
     "8": {
      "high": 92,
@@ -2268,7 +2268,7 @@
    "elevationFt": 659,
    "lat": 33.215,
    "timezone": "America/Chicago",
-   "capacity": 23443,
+   "capacity": 30100,
    "climate": {
     "8": {
      "high": 94,
@@ -2329,7 +2329,7 @@
    "elevationFt": 489,
    "lat": 30.267,
    "timezone": "America/Chicago",
-   "capacity": 105044,
+   "capacity": 100119,
    "climate": {
     "8": {
      "high": 95,
@@ -2390,7 +2390,7 @@
    "elevationFt": 863,
    "lat": 38.972,
    "timezone": "America/Chicago",
-   "capacity": 32000,
+   "capacity": 41525,
    "climate": {
     "8": {
      "high": 90,
@@ -2451,7 +2451,7 @@
    "elevationFt": 331,
    "lat": 33.45,
    "timezone": "America/Chicago",
-   "capacity": 60417,
+   "capacity": 60311,
    "climate": {
     "8": {
      "high": 91,
@@ -2512,7 +2512,7 @@
    "elevationFt": 125,
    "lat": 39.684,
    "timezone": "America/New_York",
-   "capacity": 19182,
+   "capacity": 18500,
    "climate": {
     "8": {
      "high": 86,
@@ -2634,7 +2634,7 @@
    "elevationFt": 1401,
    "lat": 36.063,
    "timezone": "America/Chicago",
-   "capacity": 72890,
+   "capacity": 76212,
    "climate": {
     "8": {
      "high": 90,
@@ -2695,7 +2695,7 @@
    "elevationFt": 59,
    "lat": 35.613,
    "timezone": "America/New_York",
-   "capacity": 43772,
+   "capacity": 51000,
    "climate": {
     "8": {
      "high": 89,
@@ -2756,7 +2756,7 @@
    "elevationFt": 696,
    "lat": 41.375,
    "timezone": "America/New_York",
-   "capacity": 22265,
+   "capacity": 23272,
    "climate": {
     "8": {
      "high": 83,
@@ -2817,7 +2817,7 @@
    "elevationFt": 371,
    "lat": 30.724,
    "timezone": "America/Chicago",
-   "capacity": 12182,
+   "capacity": 14000,
    "climate": {
     "8": {
      "high": 93,
@@ -2878,7 +2878,7 @@
    "elevationFt": 16,
    "lat": 30.332,
    "timezone": "America/New_York",
-   "capacity": 0,
+   "capacity": 67814,
    "climate": {
     "8": {
      "high": 87,
@@ -3000,7 +3000,7 @@
    "elevationFt": 906,
    "lat": 46.877,
    "timezone": "America/Chicago",
-   "capacity": 18586,
+   "capacity": 18700,
    "climate": {
     "8": {
      "high": 79,
@@ -3061,7 +3061,7 @@
    "elevationFt": 46,
    "lat": 42.358,
    "timezone": "America/New_York",
-   "capacity": 0,
+   "capacity": 37305,
    "climate": {
     "8": {
      "high": 79,
@@ -3122,7 +3122,7 @@
    "elevationFt": 39,
    "lat": 29.763,
    "timezone": "America/Chicago",
-   "capacity": 19437,
+   "capacity": 47000,
    "climate": {
     "8": {
      "high": 91,
@@ -3244,7 +3244,7 @@
    "elevationFt": 13,
    "lat": 26.359,
    "timezone": "America/New_York",
-   "capacity": 23736,
+   "capacity": 30000,
    "climate": {
     "8": {
      "high": 88,
@@ -3305,7 +3305,7 @@
    "elevationFt": 5328,
    "lat": 40.015,
    "timezone": "America/Denver",
-   "capacity": 52489,
+   "capacity": 50183,
    "climate": {
     "8": {
      "high": 83,
@@ -3366,7 +3366,7 @@
    "elevationFt": 696,
    "lat": 33.151,
    "timezone": "America/Chicago",
-   "capacity": 0,
+   "capacity": 12000,
    "climate": {
     "8": {
      "high": 94,
@@ -3427,7 +3427,7 @@
    "elevationFt": 600,
    "lat": 42.331,
    "timezone": "America/Detroit",
-   "capacity": 12656,
+   "capacity": 65000,
    "climate": {
     "8": {
      "high": 81,
@@ -3549,7 +3549,7 @@
    "elevationFt": 420,
    "lat": 32.783,
    "timezone": "America/Chicago",
-   "capacity": 33571,
+   "capacity": 33200,
    "climate": {
     "8": {
      "high": 95,
@@ -3671,7 +3671,7 @@
    "elevationFt": 289,
    "lat": 42.065,
    "timezone": "America/New_York",
-   "capacity": 61293,
+   "capacity": 64628,
    "climate": {
     "8": {
      "high": 80,
@@ -3732,7 +3732,7 @@
    "elevationFt": 610,
    "lat": 41.664,
    "timezone": "America/New_York",
-   "capacity": 29216,
+   "capacity": 26038,
    "climate": {
     "8": {
      "high": 82,
@@ -3793,7 +3793,7 @@
    "elevationFt": 722,
    "lat": 36.154,
    "timezone": "America/Chicago",
-   "capacity": 28520,
+   "capacity": 30000,
    "climate": {
     "8": {
      "high": 92,
@@ -3854,7 +3854,7 @@
    "elevationFt": 10,
    "lat": 30.694,
    "timezone": "America/Chicago",
-   "capacity": 22269,
+   "capacity": 25450,
    "climate": {
     "8": {
      "high": 93,
@@ -3915,7 +3915,7 @@
    "elevationFt": 7,
    "lat": 25.942,
    "timezone": "America/New_York",
-   "capacity": 66790,
+   "capacity": 64767,
    "climate": {
     "8": {
      "high": 89,
@@ -3973,58 +3973,58 @@
    "state": "",
    "indoor": false,
    "turf": false,
-   "elevationFt": 108,
-   "lat": 26.189,
-   "timezone": "America/Chicago",
-   "capacity": 0,
+   "elevationFt": 7,
+   "lat": 18.417,
+   "timezone": "America/Puerto_Rico",
+   "capacity": 19125,
    "climate": {
     "8": {
-     "high": 96,
-     "low": 78,
-     "rain": 0.43,
+     "high": 92,
+     "low": 76,
+     "rain": 0.38,
      "heavy": 0.05,
      "snow": 0.0,
-     "wind": 13
+     "wind": 10
     },
     "9": {
-     "high": 94,
+     "high": 90,
      "low": 76,
-     "rain": 0.22,
-     "heavy": 0.07,
+     "rain": 0.56,
+     "heavy": 0.08,
      "snow": 0.0,
-     "wind": 13
+     "wind": 10
     },
     "10": {
-     "high": 88,
-     "low": 69,
-     "rain": 0.18,
-     "heavy": 0.04,
+     "high": 90,
+     "low": 75,
+     "rain": 0.38,
+     "heavy": 0.06,
      "snow": 0.0,
-     "wind": 14
+     "wind": 9
     },
     "11": {
-     "high": 78,
-     "low": 62,
-     "rain": 0.24,
-     "heavy": 0.03,
+     "high": 86,
+     "low": 74,
+     "rain": 0.41,
+     "heavy": 0.09,
      "snow": 0.0,
-     "wind": 13
+     "wind": 10
     },
     "12": {
-     "high": 75,
-     "low": 57,
-     "rain": 0.12,
-     "heavy": 0.0,
+     "high": 85,
+     "low": 71,
+     "rain": 0.23,
+     "heavy": 0.04,
      "snow": 0.0,
-     "wind": 12
+     "wind": 11
     },
     "1": {
-     "high": 73,
-     "low": 54,
-     "rain": 0.13,
+     "high": 84,
+     "low": 70,
+     "rain": 0.31,
      "heavy": 0.0,
      "snow": 0.0,
-     "wind": 14
+     "wind": 10
     }
    }
   },
@@ -4037,7 +4037,7 @@
    "elevationFt": 30,
    "lat": 38.582,
    "timezone": "America/Los_Angeles",
-   "capacity": 18523,
+   "capacity": 21195,
    "climate": {
     "8": {
      "high": 97,
@@ -4098,7 +4098,7 @@
    "elevationFt": 528,
    "lat": 36.99,
    "timezone": "America/Chicago",
-   "capacity": 17247,
+   "capacity": 22113,
    "climate": {
     "8": {
      "high": 90,
@@ -4159,7 +4159,7 @@
    "elevationFt": 830,
    "lat": 44.98,
    "timezone": "America/Chicago",
-   "capacity": 53004,
+   "capacity": 50805,
    "climate": {
     "8": {
      "high": 81,
@@ -4220,7 +4220,7 @@
    "elevationFt": 879,
    "lat": 41.929,
    "timezone": "America/Chicago",
-   "capacity": 17582,
+   "capacity": 28211,
    "climate": {
     "8": {
      "high": 83,
@@ -4281,7 +4281,7 @@
    "elevationFt": 184,
    "lat": 47.606,
    "timezone": "America/Los_Angeles",
-   "capacity": 71056,
+   "capacity": 72132,
    "climate": {
     "8": {
      "high": 75,
@@ -4342,7 +4342,7 @@
    "elevationFt": 144,
    "lat": 32.525,
    "timezone": "America/Chicago",
-   "capacity": 0,
+   "capacity": 50000,
    "climate": {
     "8": {
      "high": 93,
@@ -4403,7 +4403,7 @@
    "elevationFt": 955,
    "lat": 41.081,
    "timezone": "America/New_York",
-   "capacity": 10032,
+   "capacity": 30000,
    "climate": {
     "8": {
      "high": 82,
@@ -4464,7 +4464,7 @@
    "elevationFt": 397,
    "lat": 43.048,
    "timezone": "America/New_York",
-   "capacity": 44693,
+   "capacity": 42784,
    "climate": {
     "8": {
      "high": 78,
@@ -4525,7 +4525,7 @@
    "elevationFt": 942,
    "lat": 42.035,
    "timezone": "America/Chicago",
-   "capacity": 52724,
+   "capacity": 61500,
    "climate": {
     "8": {
      "high": 83,
@@ -4586,7 +4586,7 @@
    "elevationFt": 751,
    "lat": 35.227,
    "timezone": "America/New_York",
-   "capacity": 14311,
+   "capacity": 15314,
    "climate": {
     "8": {
      "high": 89,
@@ -4647,7 +4647,7 @@
    "elevationFt": 568,
    "lat": 38.419,
    "timezone": "America/New_York",
-   "capacity": 25710,
+   "capacity": 38000,
    "climate": {
     "8": {
      "high": 88,
@@ -4708,7 +4708,7 @@
    "elevationFt": 335,
    "lat": 32.523,
    "timezone": "America/Chicago",
-   "capacity": 20444,
+   "capacity": 28562,
    "climate": {
     "8": {
      "high": 92,
@@ -4769,7 +4769,7 @@
    "elevationFt": 610,
    "lat": 35.846,
    "timezone": "America/Chicago",
-   "capacity": 16227,
+   "capacity": 27303,
    "climate": {
     "8": {
      "high": 91,
@@ -4888,11 +4888,60 @@
    "state": "",
    "indoor": false,
    "turf": false,
-   "elevationFt": 0,
-   "lat": 0.0,
-   "timezone": "",
-   "capacity": 0,
-   "climate": {}
+   "elevationFt": 46,
+   "lat": 18.393,
+   "timezone": "America/Puerto_Rico",
+   "capacity": 24000,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 75,
+     "rain": 0.52,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 89,
+     "low": 75,
+     "rain": 0.67,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 88,
+     "low": 74,
+     "rain": 0.58,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 85,
+     "low": 73,
+     "rain": 0.46,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 84,
+     "low": 70,
+     "rain": 0.24,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 83,
+     "low": 69,
+     "rain": 0.38,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 10
+    }
+   }
   },
   {
    "name": "Kelly/Shorts Stadium",
@@ -4903,7 +4952,7 @@
    "elevationFt": 771,
    "lat": 43.598,
    "timezone": "America/Detroit",
-   "capacity": 25352,
+   "capacity": 35127,
    "climate": {
     "8": {
      "high": 80,
@@ -5025,7 +5074,7 @@
    "elevationFt": 3219,
    "lat": 36.217,
    "timezone": "America/New_York",
-   "capacity": 33664,
+   "capacity": 40168,
    "climate": {
     "8": {
      "high": 79,
@@ -5147,7 +5196,7 @@
    "elevationFt": 968,
    "lat": 37.989,
    "timezone": "America/New_York",
-   "capacity": 61897,
+   "capacity": 61000,
    "climate": {
     "8": {
      "high": 88,
@@ -5208,7 +5257,7 @@
    "elevationFt": 338,
    "lat": 30.628,
    "timezone": "America/Chicago",
-   "capacity": 109570,
+   "capacity": 102733,
    "climate": {
     "8": {
      "high": 95,
@@ -5269,7 +5318,7 @@
    "elevationFt": 466,
    "lat": 38.254,
    "timezone": "America/Kentucky/Louisville",
-   "capacity": 50199,
+   "capacity": 60800,
    "climate": {
     "8": {
      "high": 88,
@@ -5330,7 +5379,7 @@
    "elevationFt": 4551,
    "lat": 40.234,
    "timezone": "America/Denver",
-   "capacity": 65179,
+   "capacity": 62073,
    "climate": {
     "8": {
      "high": 86,
@@ -5391,7 +5440,7 @@
    "elevationFt": 591,
    "lat": 44.519,
    "timezone": "America/Chicago",
-   "capacity": 75939,
+   "capacity": 81441,
    "climate": {
     "8": {
      "high": 79,
@@ -5513,7 +5562,7 @@
    "elevationFt": 39,
    "lat": 39.952,
    "timezone": "America/New_York",
-   "capacity": 61714,
+   "capacity": 67594,
    "climate": {
     "8": {
      "high": 87,
@@ -5574,7 +5623,7 @@
    "elevationFt": 292,
    "lat": 34.052,
    "timezone": "America/Los_Angeles",
-   "capacity": 75500,
+   "capacity": 77500,
    "climate": {
     "8": {
      "high": 88,
@@ -5635,7 +5684,7 @@
    "elevationFt": 715,
    "lat": 39.768,
    "timezone": "America/Indiana/Indianapolis",
-   "capacity": 0,
+   "capacity": 63000,
    "climate": {
     "8": {
      "high": 85,
@@ -5696,7 +5745,7 @@
    "elevationFt": 171,
    "lat": 31.327,
    "timezone": "America/Chicago",
-   "capacity": 27608,
+   "capacity": 36000,
    "climate": {
     "8": {
      "high": 92,
@@ -5757,7 +5806,7 @@
    "elevationFt": 4505,
    "lat": 39.53,
    "timezone": "America/Los_Angeles",
-   "capacity": 21679,
+   "capacity": 30000,
    "climate": {
     "8": {
      "high": 89,
@@ -5818,7 +5867,7 @@
    "elevationFt": 75,
    "lat": 32.509,
    "timezone": "America/Chicago",
-   "capacity": 20653,
+   "capacity": 27617,
    "climate": {
     "8": {
      "high": 93,
@@ -5879,7 +5928,7 @@
    "elevationFt": 2352,
    "lat": 46.731,
    "timezone": "America/Los_Angeles",
-   "capacity": 28288,
+   "capacity": 32952,
    "climate": {
     "8": {
      "high": 80,
@@ -5940,7 +5989,7 @@
    "elevationFt": 4534,
    "lat": 41.735,
    "timezone": "America/Denver",
-   "capacity": 22037,
+   "capacity": 25513,
    "climate": {
     "8": {
      "high": 86,
@@ -6001,7 +6050,7 @@
    "elevationFt": 469,
    "lat": 31.549,
    "timezone": "America/Chicago",
-   "capacity": 46765,
+   "capacity": 45140,
    "climate": {
     "8": {
      "high": 96,
@@ -6062,7 +6111,7 @@
    "elevationFt": 705,
    "lat": 38.952,
    "timezone": "America/Chicago",
-   "capacity": 63690,
+   "capacity": 63609,
    "climate": {
     "8": {
      "high": 88,
@@ -6123,7 +6172,7 @@
    "elevationFt": 771,
    "lat": 39.165,
    "timezone": "America/Indiana/Indianapolis",
-   "capacity": 55313,
+   "capacity": 53524,
    "climate": {
     "8": {
      "high": 86,
@@ -6245,7 +6294,7 @@
    "elevationFt": 1204,
    "lat": 40.8,
    "timezone": "America/Chicago",
-   "capacity": 86217,
+   "capacity": 85458,
    "climate": {
     "8": {
      "high": 88,
@@ -6306,7 +6355,7 @@
    "elevationFt": 1171,
    "lat": 35.223,
    "timezone": "America/Chicago",
-   "capacity": 83487,
+   "capacity": 80126,
    "climate": {
     "8": {
      "high": 92,
@@ -6367,7 +6416,7 @@
    "elevationFt": 1050,
    "lat": 33.749,
    "timezone": "America/New_York",
-   "capacity": 72541,
+   "capacity": 71000,
    "climate": {
     "8": {
      "high": 89,
@@ -6428,7 +6477,7 @@
    "elevationFt": 79,
    "lat": 40.834,
    "timezone": "America/New_York",
-   "capacity": 0,
+   "capacity": 82500,
    "climate": {
     "8": {
      "high": 84,
@@ -6489,7 +6538,7 @@
    "elevationFt": 154,
    "lat": 41.391,
    "timezone": "America/New_York",
-   "capacity": 33575,
+   "capacity": 35647,
    "climate": {
     "8": {
      "high": 81,
@@ -6550,7 +6599,7 @@
    "elevationFt": 883,
    "lat": 42.278,
    "timezone": "America/Detroit",
-   "capacity": 111276,
+   "capacity": 107600,
    "climate": {
     "8": {
      "high": 81,
@@ -6611,7 +6660,7 @@
    "elevationFt": 889,
    "lat": 39.63,
    "timezone": "America/New_York",
-   "capacity": 57756,
+   "capacity": 60000,
    "climate": {
     "8": {
      "high": 84,
@@ -6672,7 +6721,7 @@
    "elevationFt": 1181,
    "lat": 33.415,
    "timezone": "America/Phoenix",
-   "capacity": 54166,
+   "capacity": 53599,
    "climate": {
     "8": {
      "high": 107,
@@ -6733,7 +6782,7 @@
    "elevationFt": 39,
    "lat": 29.763,
    "timezone": "America/Chicago",
-   "capacity": 0,
+   "capacity": 72220,
    "climate": {
     "8": {
      "high": 91,
@@ -6794,7 +6843,7 @@
    "elevationFt": 39,
    "lat": 38.979,
    "timezone": "America/New_York",
-   "capacity": 33166,
+   "capacity": 34000,
    "climate": {
     "8": {
      "high": 85,
@@ -6977,7 +7026,7 @@
    "elevationFt": 558,
    "lat": 36.166,
    "timezone": "America/Chicago",
-   "capacity": 57390,
+   "capacity": 69143,
    "climate": {
     "8": {
      "high": 90,
@@ -7038,7 +7087,7 @@
    "elevationFt": 614,
    "lat": 42.041,
    "timezone": "America/Chicago",
-   "capacity": 12023,
+   "capacity": 22000,
    "climate": {
     "8": {
      "high": 81,
@@ -7160,7 +7209,7 @@
    "elevationFt": 771,
    "lat": 39.961,
    "timezone": "America/New_York",
-   "capacity": 105708,
+   "capacity": 102780,
    "climate": {
     "8": {
      "high": 85,
@@ -7221,7 +7270,7 @@
    "elevationFt": 36,
    "lat": 30.224,
    "timezone": "America/Chicago",
-   "capacity": 21211,
+   "capacity": 30392,
    "climate": {
     "8": {
      "high": 90,
@@ -7282,7 +7331,7 @@
    "elevationFt": 719,
    "lat": 39.329,
    "timezone": "America/New_York",
-   "capacity": 21368,
+   "capacity": 24000,
    "climate": {
     "8": {
      "high": 87,
@@ -7343,7 +7392,7 @@
    "elevationFt": 7,
    "lat": 25.774,
    "timezone": "America/New_York",
-   "capacity": 18202,
+   "capacity": 20000,
    "climate": {
     "8": {
      "high": 88,
@@ -7404,7 +7453,7 @@
    "elevationFt": 52,
    "lat": 41.782,
    "timezone": "America/New_York",
-   "capacity": 36901,
+   "capacity": 38066,
    "climate": {
     "8": {
      "high": 83,
@@ -7465,7 +7514,7 @@
    "elevationFt": 614,
    "lat": 33.521,
    "timezone": "America/Chicago",
-   "capacity": 24647,
+   "capacity": 47100,
    "climate": {
     "8": {
      "high": 90,
@@ -7526,7 +7575,7 @@
    "elevationFt": 3,
    "lat": 27.948,
    "timezone": "America/New_York",
-   "capacity": 41847,
+   "capacity": 69218,
    "climate": {
     "8": {
      "high": 89,
@@ -7587,7 +7636,7 @@
    "elevationFt": 233,
    "lat": 44.565,
    "timezone": "America/Los_Angeles",
-   "capacity": 39257,
+   "capacity": 35548,
    "climate": {
     "8": {
      "high": 83,
@@ -7648,7 +7697,7 @@
    "elevationFt": 4262,
    "lat": 40.761,
    "timezone": "America/Denver",
-   "capacity": 52901,
+   "capacity": 54383,
    "climate": {
     "8": {
      "high": 90,
@@ -7709,7 +7758,7 @@
    "elevationFt": 1299,
    "lat": 37.215,
    "timezone": "America/Chicago",
-   "capacity": 16010,
+   "capacity": 17500,
    "climate": {
     "8": {
      "high": 88,
@@ -7831,7 +7880,7 @@
    "elevationFt": 610,
    "lat": 40.426,
    "timezone": "America/Indiana/Indianapolis",
-   "capacity": 52273,
+   "capacity": 61441,
    "climate": {
     "8": {
      "high": 84,
@@ -7953,7 +8002,7 @@
    "elevationFt": 719,
    "lat": 42.241,
    "timezone": "America/Detroit",
-   "capacity": 10373,
+   "capacity": 26188,
    "climate": {
     "8": {
      "high": 81,
@@ -8136,7 +8185,7 @@
    "elevationFt": 98,
    "lat": 40.499,
    "timezone": "America/New_York",
-   "capacity": 48650,
+   "capacity": 52454,
    "climate": {
     "8": {
      "high": 85,
@@ -8258,7 +8307,7 @@
    "elevationFt": 932,
    "lat": 40.193,
    "timezone": "America/Indiana/Indianapolis",
-   "capacity": 12518,
+   "capacity": 22500,
    "climate": {
     "8": {
      "high": 83,
@@ -8319,7 +8368,7 @@
    "elevationFt": 466,
    "lat": 38.029,
    "timezone": "America/New_York",
-   "capacity": 62779,
+   "capacity": 61500,
    "climate": {
     "8": {
      "high": 90,
@@ -8441,7 +8490,7 @@
    "elevationFt": 66,
    "lat": 32.716,
    "timezone": "America/Los_Angeles",
-   "capacity": 28474,
+   "capacity": 35000,
    "climate": {
     "8": {
      "high": 78,
@@ -8502,7 +8551,7 @@
    "elevationFt": 856,
    "lat": 42.737,
    "timezone": "America/Detroit",
-   "capacity": 72083,
+   "capacity": 74866,
    "climate": {
     "8": {
      "high": 80,
@@ -8563,7 +8612,7 @@
    "elevationFt": 75,
    "lat": 37.424,
    "timezone": "America/Los_Angeles",
-   "capacity": 37648,
+   "capacity": 50424,
    "climate": {
     "8": {
      "high": 83,
@@ -8624,7 +8673,7 @@
    "elevationFt": 1152,
    "lat": 33.539,
    "timezone": "America/Phoenix",
-   "capacity": 0,
+   "capacity": 63400,
    "climate": {
     "8": {
      "high": 107,
@@ -8685,7 +8734,7 @@
    "elevationFt": 3717,
    "lat": 31.759,
    "timezone": "America/Denver",
-   "capacity": 24580,
+   "capacity": 45971,
    "climate": {
     "8": {
      "high": 90,
@@ -8746,7 +8795,7 @@
    "elevationFt": 39,
    "lat": 29.763,
    "timezone": "America/Chicago",
-   "capacity": 42544,
+   "capacity": 39700,
    "climate": {
     "8": {
      "high": 91,
@@ -8807,7 +8856,7 @@
    "elevationFt": 627,
    "lat": 39.127,
    "timezone": "America/New_York",
-   "capacity": 19188,
+   "capacity": 26000,
    "climate": {
     "8": {
      "high": 87,
@@ -8929,7 +8978,7 @@
    "elevationFt": 617,
    "lat": 29.883,
    "timezone": "America/Chicago",
-   "capacity": 23627,
+   "capacity": 28388,
    "climate": {
     "8": {
      "high": 94,
@@ -8990,7 +9039,7 @@
    "elevationFt": 4958,
    "lat": 35.084,
    "timezone": "America/Denver",
-   "capacity": 37440,
+   "capacity": 39224,
    "climate": {
     "8": {
      "high": 87,
@@ -9051,7 +9100,7 @@
    "elevationFt": 308,
    "lat": 36.748,
    "timezone": "America/Los_Angeles",
-   "capacity": 43086,
+   "capacity": 40727,
    "climate": {
     "8": {
      "high": 101,
@@ -9112,7 +9161,7 @@
    "elevationFt": 505,
    "lat": 34.367,
    "timezone": "America/Chicago",
-   "capacity": 70033,
+   "capacity": 64038,
    "climate": {
     "8": {
      "high": 91,
@@ -9173,7 +9222,7 @@
    "elevationFt": 541,
    "lat": 31.809,
    "timezone": "America/Chicago",
-   "capacity": 26634,
+   "capacity": 30470,
    "climate": {
     "8": {
      "high": 91,
@@ -9234,7 +9283,7 @@
    "elevationFt": 784,
    "lat": 42.292,
    "timezone": "America/Detroit",
-   "capacity": 29700,
+   "capacity": 30200,
    "climate": {
     "8": {
      "high": 81,
@@ -9295,7 +9344,7 @@
    "elevationFt": 1089,
    "lat": 34.023,
    "timezone": "America/New_York",
-   "capacity": 11040,
+   "capacity": 10200,
    "climate": {
     "8": {
      "high": 88,
@@ -9417,7 +9466,7 @@
    "elevationFt": 7166,
    "lat": 41.311,
    "timezone": "America/Denver",
-   "capacity": 24105,
+   "capacity": 29181,
    "climate": {
     "8": {
      "high": 77,
@@ -9478,7 +9527,7 @@
    "elevationFt": 269,
    "lat": 42.367,
    "timezone": "America/New_York",
-   "capacity": 17119,
+   "capacity": 17000,
    "climate": {
     "8": {
      "high": 80,
@@ -9536,57 +9585,57 @@
    "state": "",
    "indoor": false,
    "turf": false,
-   "elevationFt": 1053,
-   "lat": 39.886,
-   "timezone": "America/New_York",
-   "capacity": 46523,
+   "elevationFt": 151,
+   "lat": 51.556,
+   "timezone": "Europe/London",
+   "capacity": 90000,
    "climate": {
     "8": {
-     "high": 83,
-     "low": 64,
-     "rain": 0.19,
-     "heavy": 0.0,
+     "high": 70,
+     "low": 54,
+     "rain": 0.05,
+     "heavy": 0.05,
      "snow": 0.0,
-     "wind": 10
+     "wind": 11
     },
     "9": {
-     "high": 77,
-     "low": 58,
-     "rain": 0.2,
-     "heavy": 0.04,
+     "high": 68,
+     "low": 53,
+     "rain": 0.3,
+     "heavy": 0.07,
      "snow": 0.0,
-     "wind": 10
+     "wind": 12
     },
     "10": {
-     "high": 65,
-     "low": 46,
-     "rain": 0.15,
-     "heavy": 0.02,
+     "high": 61,
+     "low": 49,
+     "rain": 0.35,
+     "heavy": 0.04,
      "snow": 0.0,
-     "wind": 13
+     "wind": 12
     },
     "11": {
-     "high": 53,
-     "low": 37,
-     "rain": 0.18,
-     "heavy": 0.07,
-     "snow": 0.04,
-     "wind": 14
+     "high": 52,
+     "low": 42,
+     "rain": 0.34,
+     "heavy": 0.08,
+     "snow": 0.02,
+     "wind": 13
     },
     "12": {
-     "high": 43,
-     "low": 29,
-     "rain": 0.28,
-     "heavy": 0.05,
-     "snow": 0.08,
+     "high": 47,
+     "low": 39,
+     "rain": 0.29,
+     "heavy": 0.01,
+     "snow": 0.02,
      "wind": 14
     },
     "1": {
-     "high": 35,
-     "low": 23,
-     "rain": 0.24,
-     "heavy": 0.09,
-     "snow": 0.2,
+     "high": 46,
+     "low": 36,
+     "rain": 0.33,
+     "heavy": 0.07,
+     "snow": 0.07,
      "wind": 15
     }
    }
@@ -9600,7 +9649,7 @@
    "elevationFt": 630,
    "lat": 37.414,
    "timezone": "America/New_York",
-   "capacity": 18330,
+   "capacity": 25000,
    "climate": {
     "8": {
      "high": 89,
@@ -9661,7 +9710,7 @@
    "elevationFt": 292,
    "lat": 34.001,
    "timezone": "America/New_York",
-   "capacity": 79193,
+   "capacity": 77559,
    "climate": {
     "8": {
      "high": 89,
@@ -9722,7 +9771,7 @@
    "elevationFt": 929,
    "lat": 39.507,
    "timezone": "America/New_York",
-   "capacity": 18515,
+   "capacity": 24286,
    "climate": {
     "8": {
      "high": 84,
@@ -9783,7 +9832,7 @@
    "elevationFt": 92,
    "lat": 40.938,
    "timezone": "America/New_York",
-   "capacity": 0,
+   "capacity": 54251,
    "climate": {
     "8": {
      "high": 83,
@@ -9844,7 +9893,7 @@
    "elevationFt": 0,
    "lat": 29.955,
    "timezone": "America/Chicago",
-   "capacity": 27539,
+   "capacity": 30000,
    "climate": {
     "8": {
      "high": 89,
@@ -9905,7 +9954,7 @@
    "elevationFt": 1066,
    "lat": 41.154,
    "timezone": "America/New_York",
-   "capacity": 13022,
+   "capacity": 25319,
    "climate": {
     "8": {
      "high": 82,

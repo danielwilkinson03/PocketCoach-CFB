@@ -13,6 +13,12 @@
     "Wembley Stadium": {
       "lat": 51.556,
       "lon": -0.28
+    },
+    "Memorial Stadium (Norman, OK)": {
+      "capacity": 80126
+    },
+    "Williams Stadium (VA)": {
+      "capacity": 25000
     }
   }
 }

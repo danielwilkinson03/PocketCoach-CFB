@@ -118,7 +118,10 @@ object SaveCodec {
         // 34 -> 35: post-game report cards for coaches and key calls ("grades"). Starts empty; games played from
         // here on are graded.
         { it },
-        // 35 -> 36: the athletic director (Career.ad). Created from the school on first use, with no demand or
+        // 35 -> 36: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
+        // "summer" defaults to an empty plan (the strength staff's picks); a save sitting on draft night moves on to it.
+        { it },
+        // 36 -> 37: the athletic director (Career.ad). Created from the school on first use, with no demand or
         // meeting until the next season starts.
         { it },
     )

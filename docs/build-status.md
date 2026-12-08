@@ -7,7 +7,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Playable spring game** on the Spring practice step: the returning roster (no one out of eligibility, early NFL entries or departing transfers) plus early enrollees and winter transfers splits into two squads named for the school colors (Team Crimson vs Team White). Call the plays for one squad (your usual side), play key moments, watch the staff call it, or quick sim. Skipping it lets the staff run it.
 - **Position battles**: up to 4 close races for the last starting spot (QB first, then the closest of RB, WR, TE, DL, LB, CB, S, within 5 overall). The two players start for opposite squads; the winner is decided mostly by his spring game stats, a little by overall, a little by luck. Winners get +1 overall and start ahead of the player they beat next season (the staff's lineup honors it while both are healthy and the winner isn't 3+ points worse).
 - Spring game MVPs and battle results make the news. A spring game left halfway resumes where it was. It doesn't count toward stats, records, film or highlights.
-- New coach's clinic lesson "The spring game". Save format version 28 (old saves load with no spring game yet).
+- New coach's clinic lesson "The spring game". Save format version 29 (old saves load with no spring game yet).
 
 ## Playoff committee rankings (December 2026)
 - **Weekly CFP rankings**: the selection committee's own top 25, separate from the poll, comes out the Tuesday after each of the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then the final ranking on Selection Sunday (Dec 6) picks the 12-team field under the real 2026 bid rules, sets the seeds and orders the bowls.

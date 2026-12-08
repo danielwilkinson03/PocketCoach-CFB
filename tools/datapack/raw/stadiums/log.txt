@@ -1,0 +1,215 @@
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=29.417&longitude=-98.479&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=32.412&longitude=-81.783&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=33.82&longitude=-85.766&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=35.226&longitude=-80.853&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=33.773&longitude=-84.393&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 Brooks Stadium (SC) stadium: HTTP Error 429: Too Many Requests; waiting 19s
+  retry 1 Camp Randall Stadium: HTTP Error 429: Too Many Requests; waiting 45s
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=32.229&longitude=-110.949&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 Cotton Bowl (stadium): HTTP Error 429: Too Many Requests; waiting 12s
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=38.963&longitude=-95.246&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=35.596&longitude=-77.365&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=38.997&longitude=-104.843&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=36.144&longitude=-86.809&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=33.111&longitude=-96.828&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=40.099&longitude=-88.236&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=30.697&longitude=-88.192&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=38.556&longitude=-121.423&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=44.976&longitude=-93.225&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=32.476&longitude=-93.792&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=35.311&longitude=-80.74&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=32.602&longitude=-85.489&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=35.907&longitude=-79.048&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=30.61&longitude=-96.341&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=37.22&longitude=-80.418&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=31.329&longitude=-89.331&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=46.732&longitude=-117.16&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=38.936&longitude=-92.333&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=39.181&longitude=-86.526&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  AT&T Stadium -> AT&T Stadium: capacity 80000, at 32.748,-97.093
+  Acrisure Bounce House -> Acrisure Bounce House: capacity 45906, at 28.609,-81.192
+  Acrisure Stadium -> Acrisure Stadium: capacity 68400, at 40.447,-80.016
+  Aggie Memorial Stadium -> Aggie Memorial Stadium: capacity 28853, at 32.28,-106.741
+  Alamodome -> Alamodome: capacity 64000, at 29.417,-98.479
+  Albertsons Stadium -> Albertsons Stadium: capacity 35500, at 43.603,-116.196
+  Allegacy Federal Credit Union Stadium -> Allegacy Federal Credit Union Stadium: capacity 31500, at 36.131,-80.255
+  Allegiant Stadium -> Allegiant Stadium: capacity 65000, at 36.091,-115.184
+  Allen E. Paulson Stadium -> Allen E. Paulson Stadium: capacity 25000, at 32.412,-81.783
+  Alumni Stadium (Chestnut Hill, MA) -> Alumni Stadium: capacity 44500, at 42.335,-71.166
+  AmFirst Stadium -> AmFirst Stadium: capacity 22500, at 33.82,-85.766
+  Amon G. Carter Stadium -> Amon G. Carter Stadium: capacity 53294, at 32.71,-97.368
+  Autzen Stadium -> Autzen Stadium: capacity 60129, at 44.058,-123.069
+  Aviva Stadium -> Aviva Stadium: capacity 51711, at 53.335,-6.228
+  Bank of America Stadium -> Bank of America Stadium: capacity 75037, at 35.226,-80.853
+  Beaver Stadium -> Beaver Stadium: capacity 106304, at 40.812,-77.856
+  Ben Hill Griffin Stadium -> Ben Hill Griffin Stadium: capacity 88548, at 29.65,-82.349
+  Bill Snyder Family Stadium -> Bill Snyder Family Football Stadium: capacity 50000, at 39.202,-96.594
+  Bobby Dodd Stadium -> Bobby Dodd Stadium: capacity 52113, at 33.773,-84.393
+  Boone Pickens Stadium -> Boone Pickens Stadium: capacity 52305, at 36.126,-97.066
+  Bridgeforth Stadium -> Bridgeforth Stadium: capacity 24877, at 38.435,-78.873
+  Broadview Stadium -> Broadview Stadium: capacity 25013, at 42.999,-78.778
+  MISSING Brooks Stadium (SC) (Conway)
+  Bryant-Denny Stadium -> Bryant–Denny Stadium: capacity 100077, at 33.208,-87.55
+  CEFCU Stadium -> CEFCU Stadium: capacity 18203, at 37.32,-121.868
+  Caesars Superdome -> Caesars Superdome: capacity 73208, at 29.951,-90.081
+  California Memorial Stadium -> California Memorial Stadium: capacity 52428, at 37.871,-122.251
+  Camp Randall Stadium -> Camp Randall Stadium: capacity 76030, at 43.07,-89.413
+  Camping World Stadium -> Camping World Stadium: capacity 60219, at 28.539,-81.403
+  Canvas Stadium -> Canvas Stadium: capacity 41000, at 40.57,-105.088
+  Carter-Finley Stadium -> Carter–Finley Stadium: capacity 56919, at 35.801,-78.719
+  Casino Del Sol Stadium -> Casino Del Sol Stadium: capacity 50782, at 32.229,-110.949
+  Centennial Bank Stadium -> Centennial Bank Stadium: capacity 30406, at 35.849,-90.667
+  Center Parc Stadium -> Center Parc Stadium: capacity 24333, at 33.735,-84.389
+  Clarence T.C. Ching Athletics Complex -> Clarence T. C. Ching Athletics Complex: capacity 15194, at 21.294,-157.818
+  Cotton Bowl -> Cotton Bowl (stadium): capacity 92100, at 32.779,-96.76
+  Cramton Bowl -> Cramton Bowl: capacity 25000, at 32.379,-86.293
+  DATCU Stadium -> DATCU Stadium: capacity 30100, at 33.204,-97.159
+  DKR-Texas Memorial Stadium -> Darrell K Royal–Texas Memorial Stadium: capacity 100119, at None,None
+  David Booth Kansas Memorial Stadium -> David Booth Kansas Memorial Stadium: capacity 41525, at 38.963,-95.246
+  Davis Wade Stadium -> Davis Wade Stadium: capacity 60311, at 33.456,-88.794
+  Delaware Stadium -> Delaware Stadium: capacity 18500, at 39.662,-75.749
+  Doak Campbell Stadium -> Doak Campbell Stadium: capacity 67277, at 30.438,-84.304
+  Donald W. Reynolds Razorback Stadium -> Razorback Stadium: capacity 76212, at 36.068,-94.179
+  Dowdy-Ficklen Stadium -> Dowdy–Ficklen Stadium: capacity 51000, at 35.596,-77.365
+  Doyt L. Perry Stadium -> Doyt Perry Stadium: capacity 23272, at 41.378,-83.622
+  Elliott T. Bowers Stadium -> Bowers Stadium: capacity 14000, at 30.714,-95.542
+  EverBank Stadium -> EverBank Stadium: capacity 67814, at 30.324,-81.638
+  Falcon Stadium -> Falcon Stadium: capacity 39441, at 38.997,-104.843
+  Fargodome -> Fargodome: capacity 18700, at 46.903,-96.802
+  Fenway Park -> Fenway Park: capacity 37305, at 42.346,-71.098
+  First Community Stadium -> First Community Stadium: capacity 47000, at 29.716,-95.409
+  FirstBank Stadium -> FirstBank Stadium: capacity 35000, at 36.144,-86.809
+  Flagler Credit Union Stadium -> Flagler Credit Union Stadium: capacity 30000, at 26.376,-80.102
+  Folsom Field -> Folsom Field: capacity 50183, at 40.009,-105.267
+  Ford Center At The Star -> Ford Center at The Star: capacity 12000, at 33.111,-96.828
+  Ford Field -> Ford Field: capacity 65000, at 42.34,-83.046
+  Galaxy Stadium -> Galaxy Stadium: capacity 60229, at 33.591,-101.873
+  Gerald J. Ford Stadium -> Gerald J. Ford Stadium: capacity 33200, at 32.837,-96.784
+  Gies Memorial Stadium -> Gies Memorial Stadium: capacity 60670, at 40.099,-88.236
+  Gillette Stadium -> Gillette Stadium: capacity 64628, at None,None
+  Glass Bowl -> Glass Bowl: capacity 26038, at 41.657,-83.614
+  H. A. Chapman Stadium -> Skelly Field at H. A. Chapman Stadium: capacity 30000, at 36.149,-95.944
+  Hancock Whitney Stadium -> Hancock Whitney Stadium: capacity 25450, at 30.697,-88.192
+  Hard Rock Stadium -> Hard Rock Stadium: capacity 64767, at 25.958,-80.239
+  Hiram Bithorn Stadium -> Hiram Bithorn Stadium: capacity 19125, at 18.417,-66.073
+  Hornet Stadium -> Hornet Stadium (Sacramento): capacity 21195, at 38.556,-121.423
+  Houchens Industries-L.T. Smith Stadium -> Houchens Industries–L. T. Smith Stadium: capacity 22113, at 36.985,-86.459
+  Huntington Bank Stadium -> Huntington Bank Stadium: capacity 50805, at 44.976,-93.225
+  Huskie Stadium -> Huskie Stadium: capacity 28211, at 41.934,-88.778
+  Husky Stadium -> Husky Stadium: capacity 72132, at 47.65,-122.302
+  Independence Stadium -> Independence Stadium (Shreveport): capacity 50000, at 32.476,-93.792
+  InfoCision Stadium -> InfoCision Stadium–Summa Field: capacity 30000, at 41.072,-81.508
+  JMA Wireless Dome -> JMA Wireless Dome: capacity 42784, at 43.036,-76.136
+  Jack Trice Stadium -> Jack Trice Stadium: capacity 61500, at 42.014,-93.636
+  Jerry Richardson Stadium -> Jerry Richardson Stadium: capacity 15314, at 35.311,-80.74
+  Joan C. Edwards Stadium -> Joan C. Edwards Stadium: capacity 38000, at 38.425,-82.421
+  Joe Aillet Stadium -> Joe Aillet Stadium: capacity 28562, at 32.532,-92.656
+  Johnny "Red" Floyd Stadium -> Johnny "Red" Floyd Stadium: capacity 27303, at 35.851,-86.368
+  Jordan-Hare Stadium -> Jordan–Hare Stadium: capacity 88043, at 32.602,-85.489
+  Juan Ramón Loubriel Stadium -> Juan Ramón Loubriel Stadium: capacity 24000, at 18.393,-66.151
+  Kelly/Shorts Stadium -> Kelly/Shorts Stadium: capacity 35127, at 43.578,-84.771
+  Kenan Stadium -> Kenan Stadium: capacity 50500, at 35.907,-79.048
+  Kidd Brewer Stadium -> Kidd Brewer Stadium: capacity 40168, at 36.212,-81.686
+  Kinnick Stadium -> Kinnick Stadium: capacity 69250, at 41.659,-91.551
+  Kroger Field -> Kroger Field: capacity 61000, at 38.023,-84.505
+  Kyle Field -> Kyle Field: capacity 102733, at 30.61,-96.341
+  L&N Federal Credit Union Stadium -> L&N Federal Credit Union Stadium: capacity 60800, at 38.206,-85.759
+  LaVell Edwards Stadium -> LaVell Edwards Stadium: capacity 62073, at 40.258,-111.655
+  Lambeau Field -> Lambeau Field: capacity 81441, at 44.501,-88.062
+  Lane Stadium -> Lane Stadium: capacity 65632, at 37.22,-80.418
+  Lincoln Financial Field -> Lincoln Financial Field: capacity 67594, at 39.901,-75.168
+  Los Angeles Memorial Coliseum -> Los Angeles Memorial Coliseum: capacity 77500, at 34.014,-118.288
+  Lucas Oil Stadium -> Lucas Oil Stadium: capacity 70000, at 39.76,-86.164
+  M. M. Roberts Stadium -> Renasant Stadium: capacity 36000, at 31.329,-89.331
+  Mackay Stadium -> Mackay Stadium: capacity 30000, at 39.547,-119.817
+  Malone Stadium -> FMOL Health/St. Francis Stadium: capacity 27617, at 32.531,-92.066
+  Martin Stadium -> Martin Stadium (Washington): capacity 32952, at 46.732,-117.16
+  Maverik Stadium -> Maverik Stadium: capacity 25513, at 41.752,-111.812
+  McLane Stadium -> McLane Stadium: capacity 45140, at 31.558,-97.116
+  Memorial Stadium -> Faurot Field: capacity 63609, at 38.936,-92.333
+  Memorial Stadium (Bloomington, IN) -> Memorial Stadium (Indiana University): capacity 53524, at 39.181,-86.526  retry 1 Memorial Stadium (Lincoln, NE) stadium: HTTP Error 429: Too Many Requests; waiting 21s
+  retry 1 2021 Oklahoma Sooners football team: HTTP Error 429: Too Many Requests; waiting 46s
+  retry 1 MetLife Stadium: HTTP Error 429: Too Many Requests; waiting 47s
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=33.426&longitude=-111.933&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 Nissan Stadium (Nashville): HTTP Error 429: Too Many Requests; waiting 12s
+  retry 1 https://api.open-meteo.com/v1/elevation?latitude=30.216&longitude=-92.042: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/elevation?latitude=33.528&longitude=-86.809: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=40.76&longitude=-111.849&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/elevation?latitude=34.161&longitude=-118.168: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=42.066&longitude=-87.693&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=40.514&longitude=-74.465&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=35.121&longitude=-89.977&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 Tiger Stadium (LA): HTTP Error 429: Too Many Requests; waiting 12s
+  retry 1 List of stadiums by capacity: HTTP Error 429: Too Many Requests; waiting 47s
+  retry 1 https://api.open-meteo.com/v1/elevation?latitude=35.069&longitude=-106.63: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 Veterans Memorial Stadium (AL): HTTP Error 429: Too Many Requests; waiting 13s
+  retry 1 Memorial Stadium (Lincoln): HTTP Error 429: Too Many Requests; waiting 46s
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=35.995&longitude=-78.942&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 War Memorial Stadium (Wyoming): HTTP Error 429: Too Many Requests; waiting 13s
+  retry 1 Williams Stadium (VA) stadium: HTTP Error 429: Too Many Requests; waiting 46s
+  retry 1 2025 Miami RedHawks football team: HTTP Error 429: Too Many Requests; waiting 47s
+  retry 1 https://api.open-meteo.com/v1/forecast?latitude=41.139&longitude=-81.313&timezone=auto&current=temperature_2m: <urlopen error _ssl.c:994: The handshake operation timed out>
+
+  Memorial Stadium (Clemson, SC) -> Memorial Stadium (Clemson): capacity 81500, at 34.679,-82.843
+  MISSING Memorial Stadium (Lincoln, NE) (Lincoln)
+  MISSING Memorial Stadium (Norman, OK) (Norman)
+  Mercedes-Benz Stadium -> Mercedes-Benz Stadium: capacity 71000, at 33.756,-84.4
+  MetLife Stadium -> MetLife Stadium: capacity 82500, at 40.814,-74.074
+  Michie Stadium -> Michie Stadium: capacity 35647, at 41.388,-73.964
+  Michigan Stadium -> Michigan Stadium: capacity 107600, at 42.266,-83.749
+  Milan Puskar Stadium -> Milan Puskar Stadium: capacity 60000, at 39.65,-79.955
+  Mountain America Stadium -> Mountain America Stadium: capacity 53599, at 33.426,-111.933
+  Navy-Marine Corps Memorial Stadium -> Navy–Marine Corps Memorial Stadium: capacity 34000, at 38.985,-76.507
+  Neyland Stadium -> Neyland Stadium: capacity 101915, at 35.955,-83.925
+  Nippert Stadium -> Nippert Stadium: capacity 38088, at 39.131,-84.516
+  Nissan Stadium -> Nissan Stadium (Nashville): capacity 69143, at 36.166,-86.771
+  Northwestern Medicine Field at Martin Stadium -> Martin Stadium (Northwestern University): capacity 12023, at 42.058,-87.671
+  Notre Dame Stadium -> Notre Dame Stadium: capacity 77622, at 41.698,-86.234
+  Ohio Stadium -> Ohio Stadium: capacity 102780, at 40.002,-83.02
+  Our Lady of Lourdes Stadium -> Cajun Field: capacity 30392, at 30.216,-92.042
+  Peden Stadium -> Peden Stadium: capacity 24000, at 39.321,-82.103
+  Pitbull Stadium -> Pitbull Stadium: capacity 20000, at 25.753,-80.378
+  Pratt & Whitney Stadium -> Pratt & Whitney Stadium at Rentschler Field: capacity 38066, at 41.76,-72.619
+  Protective Stadium -> Protective Stadium: capacity 47100, at 33.528,-86.809
+  Raymond James Stadium -> Raymond James Stadium: capacity 69218, at 27.976,-82.503
+  Reliant Stadium -> Reliant Stadium: capacity 72220, at 29.685,-95.411
+  Reser Stadium -> Reser Stadium: capacity 35548, at 44.559,-123.281
+  Rice-Eccles Stadium -> Rice–Eccles Stadium: capacity 54383, at 40.76,-111.849
+  Robert W. Plaster Stadium -> Robert W. Plaster Stadium: capacity 17500, at 37.198,-93.28
+  Rose Bowl -> Rose Bowl (stadium): capacity 81258, at 34.161,-118.168
+  Ross-Ade Stadium -> Ross–Ade Stadium: capacity 61441, at 40.434,-86.918
+  Ryan Field -> Ryan Field (2026): capacity 35000, at 42.066,-87.693
+  Rynearson Stadium -> Rynearson Stadium: capacity 26188, at 42.256,-83.647
+  S.B. Ballard Stadium -> S.B. Ballard Stadium: capacity 21944, at 36.889,-76.305
+  SECU Stadium -> SECU Stadium: capacity 46185, at 38.99,-76.947
+  SHI Stadium -> SHI Stadium: capacity 52454, at 40.514,-74.465
+  Sanford Stadium -> Sanford Stadium: capacity 93033, at 33.95,-83.373
+  Scheumann Stadium -> Scheumann Stadium: capacity 22500, at 40.216,-85.417
+  Scott Stadium -> Scott Stadium: capacity 61500, at 38.031,-78.514
+  Simmons Bank Liberty Stadium -> Simmons Bank Liberty Stadium: capacity 45632, at 35.121,-89.977
+  Snapdragon Stadium -> Snapdragon Stadium: capacity 35000, at 32.784,-117.123
+  Spartan Stadium -> Spartan Stadium: capacity 74866, at 42.728,-84.485
+  Stanford Stadium -> Stanford Stadium: capacity 50424, at 37.434,-122.161
+  State Farm Stadium -> State Farm Stadium: capacity 63400, at None,None
+  Sun Bowl -> Sun Bowl (stadium): capacity 45971, at 31.773,-106.508
+  TDECU Stadium -> TDECU Stadium: capacity 39700, at 29.722,-95.349
+  TQL Stadium -> TQL Stadium: capacity 26000, at 39.111,-84.522
+  MISSING Tiger Stadium (LA) (Baton Rouge)
+  UFCU Stadium -> UFCU Stadium: capacity 28388, at 29.891,-97.926
+  University Stadium (NM) -> Albuquerque Sports Stadium: capacity 10510, at 35.069,-106.63
+  Valley Children's Stadium -> Valley Children's Stadium: capacity 30000, at 36.814,-119.758
+  Vaught-Hemingway Stadium -> Vaught–Hemingway Stadium: capacity 64038, at 34.362,-89.534
+  MISSING Veterans Memorial Stadium (AL) (Troy)
+  Waldo Stadium -> Waldo Stadium: capacity 30200, at 42.286,-85.601
+  Walens Family Field at Fifth Third Stadium -> Fifth Third Stadium: capacity 10200, at 34.029,-84.568
+  Wallace Wade Stadium -> Wallace Wade Stadium: capacity 35018, at 35.995,-78.942
+  War Memorial Stadium -> War Memorial Stadium (Wyoming): capacity 29181, at 41.312,-105.568
+  Warren McGuirk Alumni Stadium -> Warren McGuirk Alumni Stadium: capacity 17000, at 42.377,-72.536
+  Wembley Stadium -> Wembley Stadium: capacity 90000, at None,None
+  MISSING Williams Stadium (VA) (Lynchburg)
+  Williams-Brice Stadium -> Williams–Brice Stadium: capacity 77559, at 33.973,-81.019
+  Yager Stadium -> Yager Stadium (Miami University): capacity 24286, at 39.519,-84.733
+  Yankee Stadium -> Yankee Stadium: capacity 46537, at 40.829,-73.926
+  Yulman Stadium -> Yulman Stadium: capacity 30000, at 29.945,-90.117
+  Zoeller Field at Dix Stadium -> Dix Stadium: capacity 25319, at 41.139,-81.313
+158 of 164 stadiums found

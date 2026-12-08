@@ -382,6 +382,8 @@ class GameSim(val setup: GameSetup) {
     val scoringSummary = mutableListOf<String>()
     /** The whole play-by-play, oldest first. */
     val plays = mutableListOf<PlayRecord>()
+    /** The home team's chance of winning before each play in [plays] (same order). Rebuilt on replay, never saved. */
+    private val homeWinBefore = mutableListOf<Double>()
     /** Everyone hurt in this game so far, both teams, oldest first. */
     val injuries = mutableListOf<GameInjury>()
     /** Every possession, oldest first (for the drive chart). */
@@ -534,6 +536,8 @@ class GameSim(val setup: GameSetup) {
     private class Before(
         val period: String, val clock: Int, val offense: TeamSide, val down: Int, val distance: Int, val ballOn: Int,
         val situation: String, val margin: Int, val quarter: Int, val overtime: Int, val drive: Int,
+        /** The home team's win chance before this play (see [WinProbability]). */
+        val homeWin: Double,
     )
 
     private fun snapshot(situational: Boolean = true): Before {
@@ -541,7 +545,8 @@ class GameSim(val setup: GameSetup) {
         val dist = if (ballOn + distance >= 100) "goal" else distance.toString()
         return Before(periodText(), clock, possession, down, distance, ballOn,
             if (situational) "$d & $dist at ${yardText(ballOn)}" else "",
-            score(possession) - score(possession.other()), quarter, overtime, (drive ?: drives.lastOrNull())?.index ?: -1)
+            score(possession) - score(possession.other()), quarter, overtime, (drive ?: drives.lastOrNull())?.index ?: -1,
+            homeWinChance())
     }
 
     private fun record(b: Before, kind: PlayKind, text: String, events: Set<GameEvent>, type: PlayType? = null, yards: Int = 0, anim: PlayAnim? = null, user: Boolean = false, driveIdx: Int = b.drive, who: PlayResult? = null) {
@@ -552,6 +557,7 @@ class GameSim(val setup: GameSetup) {
             quarterNumber = b.quarter, overtime = b.overtime,
             carrierId = who?.ballCarrierId, passerId = who?.passerId, defenderId = who?.defenderId,
         )
+        homeWinBefore += b.homeWin
         updateWeather()
     }
 
@@ -574,6 +580,52 @@ class GameSim(val setup: GameSetup) {
         recordingWeather = true
         record(snapshot(false), PlayKind.PERIOD, text, setOf(GameEvent.WEATHER))
         recordingWeather = false
+    }
+
+    // ---------- win probability ----------
+
+    /** The home team's expected margin before kickoff, fixed when the game starts. */
+    private val pregameHomeMargin: Double by lazy { WinProbability.pregameHomeMargin(setup.home, setup.away, setup.neutralSite) }
+
+    /** The home team's chance of winning right now, 0..1. */
+    fun homeWinChance(): Double {
+        val secondsLeft = if (overtime > 0) 0 else (3600 - gameSeconds()).coerceAtLeast(0)
+        val (side, value) = when (phase) {
+            Phase.KICKOFF -> kickingTeam.other() to WinProbability.kickoffValue()
+            Phase.PAT -> possession to WinProbability.patValue()
+            else -> possession to WinProbability.scrimmageValue(ballOn, down, distance)
+        }
+        val lead = score(side) - score(side.other())
+        val kneel = phase == Phase.SCRIMMAGE && overtime == 0 && quarter == 4 &&
+            WinProbability.canKneelOut(lead > 0, down, secondsLeft, timeouts(side.other()), clockRunning)
+        return WinProbability.homeChance(WinProbability.State(
+            homeScore, awayScore, secondsLeft, overtime, side, value, kneel, phase == Phase.OVER, pregameHomeMargin,
+        ))
+    }
+
+    /** [side]'s chance of winning right now, in whole percent. */
+    fun winPercent(side: TeamSide): Int = pct(homeWinChance(), side)
+
+    private fun pct(home: Double, side: TeamSide): Int =
+        Math.round((if (side == TeamSide.HOME) home else 1.0 - home) * 100).toInt()
+
+    /** [side]'s chance before every play so far, then now: the points of the live chart. */
+    fun winChart(side: TeamSide): List<Int> = homeWinBefore.map { pct(it, side) } + winPercent(side)
+
+    /** [side]'s chance before kickoff (the first point of the chart). */
+    fun pregameWinPercent(side: TeamSide): Int = winChart(side).first()
+
+    /**
+     * The plays that moved [side]'s win chance the most, biggest first: each play's change from its own snap to
+     * the next one's. Timeouts and quarter breaks never count.
+     */
+    fun swingPlays(side: TeamSide, limit: Int = 5): List<WinProbability.Swing> {
+        val chart = winChart(side)
+        return plays.indices.filter { plays[it].kind != PlayKind.TIMEOUT && plays[it].kind != PlayKind.PERIOD }
+            .map { WinProbability.Swing(plays[it], chart[it], chart[it + 1]) }
+            .filter { it.size >= 1 }
+            .sortedByDescending { it.size }
+            .take(limit)
     }
 
     private fun gameSeconds() = if (overtime > 0) 3600 else (quarter - 1) * 900 + (900 - clock)

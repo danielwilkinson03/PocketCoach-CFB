@@ -104,7 +104,10 @@ object SaveCodec {
         // 29 -> 30: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
         // data pack are placed from the data pack each time the save is opened (not stored) (seasons after the one being played).
         { it },
-        // 30 -> 31: in-game rotation by position group ("rotation" starts empty: every group uses the staff's default).
+        // 30 -> 31: coach profile game log ("coachLog"). The log
+        // starts empty and fills in the season in progress the first time it's used; older seasons keep their totals.
+        { it },
+        // 31 -> 32: in-game rotation by position group ("rotation" starts empty: every group uses the staff's default).
         { it },
     )
 

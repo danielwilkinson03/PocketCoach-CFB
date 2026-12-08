@@ -420,6 +420,7 @@ object SeasonEngine {
     }
 
     fun applyResult(c: Career, g: ScheduledGame) {
+        if (g.involves(c.userTeamId)) CoachProfile.recordGame(c, g)
         val headlines = Rivalries.recordGame(c, g)
         if (headlines.isNotEmpty()) {
             if (g.involves(c.userTeamId)) headlines.forEach { c.news.add(0, it) } else c.legacy.pending += headlines

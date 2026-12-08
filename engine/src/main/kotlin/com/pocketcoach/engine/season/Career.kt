@@ -304,7 +304,9 @@ class Career(
     var fans: FanState = FanState(),
     /** Non-conference games signed for future seasons, real and your own (save version 30+). */
     var future: FutureState = FutureState(),
-    /** How hard each position group rotates in your games (save version 31+); missing groups use the staff's default. */
+    /** Every game you've coached, for your coach profile (save version 31+; starts with the season in progress). */
+    var coachLog: CoachLog = CoachLog(),
+    /** How hard each position group rotates in your games (save version 32+); missing groups use the staff's default. */
     var rotation: MutableMap<com.pocketcoach.engine.model.Position, com.pocketcoach.engine.sim.RotationPlan> = mutableMapOf(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -319,7 +321,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 31
+        const val CURRENT_SAVE_VERSION = 32
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

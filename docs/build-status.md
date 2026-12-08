@@ -3,6 +3,11 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Rival coaches and feuds (December 2026)
+- **Every school has a named head coach** with a personality that changes how he calls games (4th downs, trick plays, mercy), a full career record and job security. Coaches are fired, retire and move up every offseason (the coaching carousel), and your departing coordinators take real open jobs.
+- **Feud meter** with each coach: grows from running up the score, upsets, close finishes, press-conference quotes and taking his job; a heated feud fires his team up next meeting (and yours, if he won the last one). Postgame handshakes, news stories and Saturday Countdown lines. Rival coaches screen on the Career tab; coach lines on the week hub and pregame.
+- Not built: feuds between two computer coaches, recruiting battles feeding the feud, press conference questions about a feud.
+
 ## Coach profile and career stats (December 2026)
 - Career tab > Coach profile (`season/CoachProfile.kt`, `ui/CoachProfileScreens.kt`): four tabs. Overview: career record, titles, playoff trips, by role, by school, postseason records (conference title games, bowls, playoff, national title games), records by situation (home/away/neutral, conference, rivalry, vs ranked/top 10/top 5, as a ranked team, one-score games, blowouts), signature wins, toughest losses, coaching honors, streaks. Seasons: every year with finish, final rank and grade, plus every postseason game. Opponents: record, streak and last result vs every team. Produced: your coaching tree (coaches, head coaches, their records and titles), Heismans, national awards, All-Americans, draft picks, Pro Bowls, All-Pros, rings, Hall of Famers.
 - Every game you coach is logged with both teams' rankings going into it (`Career.coachLog`, save version 31). Older saves start the log with the season in progress; older seasons still count in the season table and the by-role and by-school records, and opponent W-L reaches back to save version 8 via the rivalry book.

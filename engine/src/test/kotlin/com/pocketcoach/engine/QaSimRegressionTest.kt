@@ -222,7 +222,8 @@ class QaSimRegressionTest {
             val g = quick(seed, GameStart(4, 330, 14, 24, TeamSide.HOME, 99, 1, 1, 3, 3))
             var steps = 0
             while (!g.isOver && steps++ < 30 && g.plays.none { it.kind == PlayKind.KICKOFF }) g.simNext(false)
-            if (g.plays.lastOrNull { it.kind == PlayKind.KICKOFF }?.text?.contains("nside", true) == true) early++
+            // Only count it if real time is still left (a stalled drive that scores at 0:40 should go onside).
+            if (g.clock > 180 && g.plays.lastOrNull { it.kind == PlayKind.KICKOFF }?.text?.contains("nside", true) == true) early++
             // Down 7 with 1:20 left: always onside.
             val h = quick(seed, GameStart(4, 85, 10, 24, TeamSide.HOME, 99, 1, 1, 3, 3))
             steps = 0

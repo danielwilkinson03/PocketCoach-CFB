@@ -133,7 +133,7 @@ object RecruitingTrail {
             val g = game?.takeIf { p.visitWeek == c.week }
             val f = visitFactor(c, g)
             val base = 230 * Facilities.visitFactor(c, true) * f * (g?.let { atmosphereLift(c, it) } ?: 1.0)
-            val gain = (base * (0.45 + Recruiting.fit(c, c.userTeamId, p)) * pipelineFactor(c, p)).roundToInt()
+            val gain = (base * (0.45 + Recruiting.fit(c, c.userTeamId, p)) * pipelineFactor(c, p) * PositionCoaches.recruitingFactor(c, p.position)).roundToInt()
             p.visited = true
             p.interest[c.userTeamId] = ((p.interest[c.userTeamId] ?: 0) + gain).coerceAtMost(1000)
             if (p.id in st.board) {
@@ -297,7 +297,7 @@ object RecruitingTrail {
         for (p in attendees) {
             p.campAttended = true
             p.scouted = (p.scouted + scout).coerceAtMost(3)
-            val gain = (boost * (0.45 + Recruiting.fit(c, c.userTeamId, p)) * pipelineFactor(c, p)).roundToInt()
+            val gain = (boost * (0.45 + Recruiting.fit(c, c.userTeamId, p)) * pipelineFactor(c, p) * PositionCoaches.recruitingFactor(c, p.position)).roundToInt()
             p.interest[c.userTeamId] = ((p.interest[c.userTeamId] ?: 0) + gain).coerceAtMost(1000)
         }
         if (plan.kind == CampKind.SATELLITE && plan.state.isNotEmpty()) t.pipelines[plan.state] = ((t.pipelines[plan.state] ?: 0) + 6).coerceAtMost(100)

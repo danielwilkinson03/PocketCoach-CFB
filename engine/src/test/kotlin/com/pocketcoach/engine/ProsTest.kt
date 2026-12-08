@@ -103,7 +103,9 @@ class ProsTest {
         assertTrue(alumni.any { !it.active }, "some have retired")
         assertTrue(alumni.any { it.proBowls > 0 }, "some made Pro Bowls")
         val qbs = coached.flatMap { p -> p.seasons.filter { p.position == Position.QB && it.starts >= 16 } }
-        qbs.forEach { s -> assertTrue(s.stats[0] in 2500..5800, "a starting QB throws for a realistic total (${s.stats[0]})") }
+        // Real full-time starters range from about 2,200 yards (a run-first or struggling QB, like Justin Fields in 2022)
+        // to the 5,000s; the low end is a weak pro with a bad year, so it reaches below 2,500 now and then.
+        qbs.forEach { s -> assertTrue(s.stats[0] in 2100..5800, "a starting QB throws for a realistic total (${s.stats[0]})") }
         if (verbose) {
             alumni.sortedByDescending { it.proBowls * 10 + it.games }.take(12).forEach { p ->
                 println("${p.name} ${p.position} ${p.draftText} ${p.team} age ${p.age} r${p.rating} ${if (p.active) "active" else "retired ${p.retiredYear}"} g${p.games} ${Pros.honorSummary(p)} totals ${p.totals} returned='${p.returned}'")

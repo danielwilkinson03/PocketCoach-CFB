@@ -166,7 +166,7 @@ class PreSnapTest {
         fun sacks(play: com.pocketcoach.engine.sim.OffPlay): Int {
             val r = PlayResolver(Random(11))
             return (0 until 1500).count {
-                val ctx = PlayContext(home, away, OffenseCall(play), blitz, 40, 2, 8, 0.0, 0.0, 0.0, withAnimation = false)
+                val ctx = PlayContext(home, away, OffenseCall(play), blitz, 40, 2, 8, 0.0, withAnimation = false)
                 r.resolve(ctx, com.pocketcoach.engine.sim.DefLook.of(DefCall.BLITZ, emptySet())).type == PlayType.SACK
             }
         }

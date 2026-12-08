@@ -6,7 +6,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Playoff committee rankings (December 2026)
 - **Weekly CFP rankings**: the selection committee's own top 25, separate from the poll, comes out the Tuesday after each of the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then the final ranking on Selection Sunday (Dec 6) picks the 12-team field under the real 2026 bid rules, sets the seeds and orders the bowls.
 - **The reveal**: a home-screen card when a new ranking is out opens a 25-to-1 reveal (tap by tap or Show all), every team with a short reason (best wins, worst loss, head-to-head, schedule strength), the chair's comments, the bracket "if the season ended today" and the first four out. Every release this season stays on the Rankings tab under Playoff (CFP). The news section and the preview show's playoff picture use it.
-- Conference tiebreaker steps that use the playoff ranking use the committee's ranking once it is out. New coach's clinic lesson "The playoff selection committee". Save format version 26 (older saves start getting rankings at the next release week).
+- Conference tiebreaker steps that use the playoff ranking use the committee's ranking once it is out. New coach's clinic lesson "The playoff selection committee". Save format version 27 (older saves start getting rankings at the next release week).
 - Simplified: the committee's "other factors" (injuries to key players) are not modeled; the eye test uses team strength.
 
 ## Home screen widget (December 2026)

@@ -28,8 +28,8 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, hardCount, callSheet, gameSubs, gameRotation, weather, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
-            callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
+            callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
         )
     }
 
@@ -1158,6 +1158,54 @@ object ClinicLessons {
         ),
     )
 
+    private val reportCard = ClinicLesson(
+        id = "report_card", chapter = ClinicChapter.DEFENSE, title = "Your report card",
+        summary = "Grades for every coach after every game, and how your key calls are judged.",
+        pages = listOf(
+            ClinicPage(
+                "Coach grades",
+                listOf(
+                    "After every game, the head coach and both coordinators on each sideline get a grade from 0 to 100, on the same scale as player film grades.",
+                    "Coordinators are graded on their unit against what both teams' talent projected: points, the share of snaps it won, 3rd downs and turnovers. A defense's grade is the mirror of the offense it faced.",
+                    "The head coach is graded on the result against the odds before kickoff, both units, the big decisions and penalties. Beating a favorite grades well; losing as a big favorite doesn't.",
+                ),
+                Table(listOf(
+                    "90+" to "Elite",
+                    "80-89" to "Very good",
+                    "70-79" to "Good",
+                    "60-69" to "Average day",
+                    "50-59" to "Below average",
+                    "Under 50" to "Poor",
+                )),
+            ),
+            ClinicPage(
+                "Key calls",
+                listOf(
+                    "Up to eight of your team's biggest calls are graded: 4th-down decisions, two-point decisions, 3rd downs in a close second half or in the red zone, and two-minute drives. Garbage time doesn't count.",
+                    "Each one is replayed from that exact snap many times with every other choice, and the rest of the game is simulated. Your win chance with your call is compared with the others, on the same dice, so luck on the play itself doesn't decide the grade.",
+                    "A call as good as any choice grades 70 or better; one clearly better than most grades in the 80s or 90s; giving up real win chance grades lower.",
+                    "Calls made by your computer coordinators count too, and go into their grades. On the post-game screen, tap a key call to watch that snap again.",
+                ),
+            ),
+            ClinicPage(
+                "Grades over a season",
+                listOf("The Career tab's Coaching grades page keeps every report card for two seasons, with season averages for you and your staff. Use it to spot a coordinator who keeps losing the big moments."),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You punt on 4th and 1 near midfield and the defense holds. Why could the punt still grade low?",
+                listOf("Going for it won more often when the rest of the game was replayed", "The punt was short", "Punts always grade low"), 0,
+                "Key calls are graded by win chance over many replays of the rest of the game, not by how that one game went.",
+            ),
+            ClinicQuestion(
+                "Your offense scores 24 against a defense it was projected to score 35 on. What happens to the OC's grade?",
+                listOf("It drops: the unit fell short of what the matchup projected", "It rises: 24 points is a lot", "Nothing: only wins count"), 0,
+                "Coordinator grades compare the day with what both teams' talent projected.",
+            ),
+        ),
+    )
+
     private val historicMoments = ClinicLesson(
         id = "historic_moments", chapter = ClinicChapter.DEFENSE, title = "Historic moments and call grades",
         summary = "Famous finishes with the real players, and how your calls are graded.",
@@ -2078,6 +2126,44 @@ object ClinicLessons {
         ),
     )
 
+    private val summerConditioning = ClinicLesson(
+        id = "summer_conditioning", chapter = ClinicChapter.PROGRAM, title = "Summer conditioning",
+        summary = "Speed, size, endurance or recovery for each position group.",
+        pages = listOf(
+            ClinicPage(
+                "After the draft, before fall camp",
+                listOf(
+                    "In June and July players lift and run with the strength staff. Every school does it, and normal summer growth is already part of each player's yearly development.",
+                    "On the Summer conditioning screen you pick a focus for each position group. Each focus moves real ratings, and most of them cost something too.",
+                    "As head coach you set every group. As OC you set the offense, as DC the defense; the strength staff pick for the rest.",
+                ),
+                Table(com.pocketcoach.engine.season.SummerFocus.entries.map { it.label to it.blurb }),
+            ),
+            ClinicPage(
+                "How big the changes are",
+                listOf(
+                    "Small on purpose: a focus that fits the position adds about 1 overall on average. Speed work for receivers and corners, strength work for linemen. Speed work for linemen can cost overall.",
+                    "Freshmen change the most in their first college weight program, seniors the least. A better weight room makes every change a bit bigger.",
+                    "Summer work never lifts a player past his potential, but stamina and durability can still go up.",
+                    "Stamina matters late in games: tired players lose a step. Durability (the injury rating) lowers the chance of getting hurt in practice and games all season.",
+                    "Push it makes the changes about 50% bigger, but some players get hurt in workouts and miss the first weeks of the season. Recovery never causes injuries.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your offensive line is a step slow but strong. You need them to win at the point of attack. What fits best?",
+                listOf("Speed and agility", "Strength and size", "Recovery and mobility"), 1,
+                "Offensive line ratings lean on blocking and strength. Speed work costs strength, so it can lower a lineman's overall.",
+            ),
+            ClinicQuestion(
+                "What does Push it add?",
+                listOf("Bigger changes with a chance of summer injuries", "Bigger changes with no downside", "Nothing for freshmen"), 0,
+                "Pushing makes changes about 50% bigger, but some players get hurt and miss early-season games.",
+            ),
+        ),
+    )
+
     private val facilities = ClinicLesson(
         id = "facilities", chapter = ClinicChapter.PROGRAM, title = "Facilities",
         summary = "Five buildings that quietly win games.", forRole = "HC",
@@ -2274,7 +2360,8 @@ object ClinicLessons {
                     "Transfer portal" to "Keep your players, add transfers.",
                     "Signing Day" to "Final recruiting battles, then the class is set.",
                     "Spring practice" to "Pick a growth focus and settle position battles.",
-                    "NFL Draft" to "Watch your players get picked, then the new season starts.",
+                    "NFL Draft" to "Watch your players get picked.",
+                    "Summer conditioning" to "Pick a strength focus for each position group, then the new season starts.",
                 )),
             ),
             ClinicPage(

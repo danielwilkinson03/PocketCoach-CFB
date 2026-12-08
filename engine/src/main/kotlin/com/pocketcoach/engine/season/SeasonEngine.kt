@@ -283,7 +283,7 @@ object SeasonEngine {
     }
 
     /** Record the user's finished game, simulate the rest of the week, and move on. */
-    fun finishUserGame(c: Career, sim: GameSim) {
+    fun finishUserGame(c: Career, sim: GameSim, keyCalls: List<KeyCallGrade> = emptyList()) {
         c.liveGame = null
         // Rotation changes you made during the game carry into the next one (only for the groups you run).
         val mine = sim.team(sim.setup.userSide)
@@ -297,6 +297,8 @@ object SeasonEngine {
         // The odds before kickoff, for judging the result (a loss as a big favorite hurts more).
         val preChance = Analysis.winChance(c, game)
         val (prePf, prePa) = Analysis.projectedScore(c, game)
+        // The report card, graded against the odds before kickoff.
+        GameGrades.forCareer(c, sim, game, keyCalls, preChance, prePf, prePa)
         game.homeScore = sim.homeScore
         game.awayScore = sim.awayScore
         applyResult(c, game)
@@ -684,7 +686,11 @@ object SeasonEngine {
                 finishSpring(c, springFocus ?: Focus.FUNDAMENTALS)
                 c.offseasonStep = OffseasonStep.DRAFT
             }
-            OffseasonStep.DRAFT -> startNextSeason(c)
+            OffseasonStep.DRAFT -> c.offseasonStep = OffseasonStep.SUMMER
+            OffseasonStep.SUMMER -> {
+                Conditioning.runSummer(c)
+                startNextSeason(c)
+            }
         }
     }
 

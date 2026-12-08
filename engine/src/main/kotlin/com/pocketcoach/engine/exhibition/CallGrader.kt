@@ -1,13 +1,18 @@
 package com.pocketcoach.engine.exhibition
 
+import com.pocketcoach.engine.sim.CallMoment
 import com.pocketcoach.engine.sim.DefCall
+import com.pocketcoach.engine.sim.FourthDownChoice
 import com.pocketcoach.engine.sim.GameSim
 import com.pocketcoach.engine.sim.GameStart
+import com.pocketcoach.engine.sim.MomentKind
 import com.pocketcoach.engine.sim.OffConcept
+import com.pocketcoach.engine.sim.PatChoice
 import com.pocketcoach.engine.sim.Pending
 import com.pocketcoach.engine.sim.PlayMode
 import com.pocketcoach.engine.sim.Playbook
 import com.pocketcoach.engine.sim.Tempo
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /**
@@ -24,7 +29,23 @@ object CallGrader {
 
     data class Option(val label: String, val winPct: Int)
 
-    data class Result(val grade: Grade, val chosen: Option, val best: Option, val options: List<Option>) {
+    data class Result(
+        val grade: Grade, val chosen: Option, val best: Option, val options: List<Option>,
+        /** Win-chance points behind the best option, after the what-if games' own luck is taken off. */
+        val gap: Double = 0.0,
+    ) {
+        /**
+         * The call on the 0-100 film-grade scale: how it compares with the average other choice (about 74 for an
+         * ordinary call, 85+ for one clearly better than most), minus any real gap to the best choice.
+         */
+        val score: Int get() {
+            val others = options.filter { it.label != chosen.label }.map { it.winPct }
+            val vsAverage = if (others.isEmpty()) 0.0 else chosen.winPct - others.average()
+            val raw = (74.0 + vsAverage - gap * 1.6).roundToInt()
+            // No real gap to the best choice: a sound call, whatever the what-if games' luck says.
+            return (if (gap <= 0.0) maxOf(raw, 70) else raw).coerceIn(30, 97)
+        }
+
         /** One line for the screen. */
         val text: String get() = if (best.label == chosen.label || grade == Grade.GREAT) {
             "${grade.label}: ${chosen.winPct}% win chance with ${chosen.label}."
@@ -67,6 +88,107 @@ object CallGrader {
         return result(chosen, options)
     }
 
+    /**
+     * Grade a call from a finished (or running) game's [CallMoment]s, for the post-game report card: any team, any
+     * moment (a 3rd-down or two-minute play call, a 4th-down or two-point decision), whoever made the call. The
+     * what-if games start at the moment with that team's choices made the same way, then the computer plays the rest.
+     * Null when the moment can't be replayed (the what-if game isn't waiting for that call).
+     */
+    fun gradeMoment(sim: GameSim, m: CallMoment, sims: Int = 24): Result? {
+        val probe = whatIf(sim, m, 0L)
+        val ready = when (m.kind) {
+            MomentKind.SNAP -> probe.readyForWhatIfSnap().let { if (m.offense) it is Pending.OffenseCall else it is Pending.DefenseCall }
+            MomentKind.FOURTH -> probe.pending() is Pending.FourthDown
+            MomentKind.TRY -> probe.pending() is Pending.Pat
+        }
+        if (!ready) return null
+        return when (m.kind) {
+            MomentKind.SNAP -> if (m.offense) {
+                val chosenPlay = sim.offPlay(m.call)
+                val reps = OffConcept.entries.mapNotNull { c -> Playbook.forConcept(c, m.start.ballOn >= 85).firstOrNull()?.let { c.label to it.id } }
+                val chosen = Candidate(chosenPlay.name, momentWins(sim, m, sims) { it.submitOffense(m.call, m.flipped, Tempo.NORMAL, 0) })
+                result(chosen, reps.filter { it.first != chosenPlay.concept.label }.map { (label, id) ->
+                    Candidate(label, momentWins(sim, m, sims) { it.submitOffense(id, false, Tempo.NORMAL, 0) })
+                } + chosen)
+            } else {
+                val chosenPlay = sim.defPlay(m.call)
+                val reps = DefCall.entries.filter { it != DefCall.GOAL_LINE || m.start.ballOn >= 90 }
+                    .mapNotNull { c -> Playbook.forCategory(c).firstOrNull()?.let { c.label to it.id } }
+                val chosen = Candidate(chosenPlay.name, momentWins(sim, m, sims) { it.submitDefense(m.call, 0) })
+                result(chosen, reps.filter { it.first != chosenPlay.category.label }.map { (label, id) ->
+                    Candidate(label, momentWins(sim, m, sims) { it.submitDefense(id, 0) })
+                } + chosen)
+            }
+            MomentKind.FOURTH -> {
+                val picked = FourthDownChoice.entries.firstOrNull { it.name == m.call } ?: return null
+                val fgDist = 100 - m.start.ballOn + 17
+                val choices = listOfNotNull(FourthDownChoice.GO, FourthDownChoice.PUNT.takeIf { m.start.ballOn < 75 },
+                    FourthDownChoice.FIELD_GOAL.takeIf { fgDist <= GameSim.MAX_FIELD_GOAL }, picked).distinct()
+                val all = choices.map { ch ->
+                    Candidate(ch.label, momentWins(sim, m, sims * 2) { g ->
+                        g.decideFourth(ch)
+                        // Going for it: the computer calls the 4th-down play.
+                        if (ch == FourthDownChoice.GO && !g.isOver) { g.pending(); g.simNext(false) }
+                    })
+                }
+                result(all.first { it.label == picked.label }, all)
+            }
+            MomentKind.TRY -> {
+                val picked = PatChoice.entries.firstOrNull { it.name == m.call } ?: return null
+                val all = PatChoice.entries.map { ch ->
+                    Candidate(ch.label, momentWins(sim, m, sims * 2) { g ->
+                        g.decidePat(ch)
+                        if (ch == PatChoice.TWO && !g.isOver) { g.pending(); g.simNext(false) }
+                    })
+                }
+                result(all.first { it.label == picked.label }, all)
+            }
+        }
+    }
+
+    /**
+     * A quick look at [m]'s team's win chance (percent) with the call it made, from a few what-if games: to skip
+     * moments when the game was already decided before spending a full grade on them.
+     */
+    fun quickChance(sim: GameSim, m: CallMoment, sims: Int = 10): Int {
+        val won = momentWins(sim, m, sims) { g ->
+            when (m.kind) {
+                MomentKind.SNAP -> if (m.offense) g.submitOffense(m.call, m.flipped, Tempo.NORMAL, 0) else g.submitDefense(m.call, 0)
+                MomentKind.FOURTH -> FourthDownChoice.entries.firstOrNull { it.name == m.call }?.let { ch ->
+                    g.decideFourth(ch)
+                    if (ch == FourthDownChoice.GO && !g.isOver) { g.pending(); g.simNext(false) }
+                }
+                MomentKind.TRY -> PatChoice.entries.firstOrNull { it.name == m.call }?.let { ch ->
+                    g.decidePat(ch)
+                    if (ch == PatChoice.TWO && !g.isOver) { g.pending(); g.simNext(false) }
+                }
+            }
+        }
+        return won.count { it } * 100 / won.size.coerceAtLeast(1)
+    }
+
+    /** A what-if game from [m]: that team makes every call that comes up, so the moment waits for its choice. */
+    private fun whatIf(sim: GameSim, m: CallMoment, seed: Long): GameSim {
+        val live = sim.setup
+        return GameSim(live.copy(
+            home = live.home.copyForSim(), away = live.away.copyForSim(), seed = seed, start = m.start, mode = PlayMode.FULL,
+            userSide = m.side, userCallsOffense = true, userCallsDefense = true, userBigDecisions = true,
+            scouting = false, userFilm = null, recordAnims = false,
+        ))
+    }
+
+    /** What-if games from [m] after [call]: true for each one [m]'s team wins. Game i rolls the same dice for every option. */
+    private fun momentWins(sim: GameSim, m: CallMoment, sims: Int, call: (GameSim) -> Unit): BooleanArray =
+        BooleanArray(sims) { i ->
+            val seed = 91_000L + i * 7919L
+            val g = whatIf(sim, m, seed)
+            if (m.kind == MomentKind.SNAP) g.readyForWhatIfSnap() else g.pending()
+            call(g)
+            g.reseedForWhatIf(seed * 31 + 5)
+            g.simToEnd()
+            g.score(m.side) > g.score(m.side.other())
+        }
+
     /** One option's what-if results: game i won or not. */
     private class Candidate(val label: String, val won: BooleanArray) {
         val pct: Int get() = (won.count { it } * 100 + won.size / 2) / won.size
@@ -96,7 +218,7 @@ object CallGrader {
             gap <= 15 -> Grade.RISKY
             else -> Grade.COSTLY
         }
-        return Result(grade, chosen.option(), best.option(), all.map { it.option() }.sortedByDescending { it.winPct })
+        return Result(grade, chosen.option(), best.option(), all.map { it.option() }.sortedByDescending { it.winPct }, gap)
     }
 
     /**

@@ -112,12 +112,12 @@ class ScrapbookTest {
 
     @Test
     fun oldSavesGetPagesForSeasonsAlreadyPlayed() {
-        // A save from version 29 (before the yearbook) with one finished season in its history.
+        // A save from version 30 (before the yearbook) with one finished season in its history.
         val c = SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, "oregon", Role.HC, Difficulty.NO_FIRING, 9)
         playSeason(c)
         val obj = Json.parseToJsonElement(SaveCodec.encode(c)).jsonObject
-        val v29 = JsonObject(obj - "yearbook" + ("saveVersion" to JsonPrimitive(29))).toString()
-        val old = SaveCodec.decode(v29)
+        val v30 = JsonObject(obj - "yearbook" + ("saveVersion" to JsonPrimitive(30))).toString()
+        val old = SaveCodec.decode(v30)
         assertEquals(Career.CURRENT_SAVE_VERSION, old.saveVersion)
         assertTrue(old.yearbook.pages.isEmpty())
         val page = assertNotNull(Scrapbook.page(old, c.season))
@@ -126,7 +126,7 @@ class ScrapbookTest {
         assertEquals(Scrapbook.page(c, c.season)!!.awards, page.awards)
 
         // The real version 12 save fixture loads and writes a full page at its next season review.
-        val text = javaClass.classLoader!!.getResource("saves/v12-before-roster-ageing.json")!!.readText()
+        val text = javaClass.classLoader!!.getResource("saves/v30-before-roster-ageing.json")!!.readText()
         val f = SaveCodec.decode(text)
         assertTrue(Scrapbook.pages(f).isEmpty())
         playSeason(f)

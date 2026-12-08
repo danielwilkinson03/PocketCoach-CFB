@@ -110,7 +110,9 @@ object SaveCodec {
         // 31 -> 32: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
         // used, following the computer programs' head coaches (Career.league), with his school's old 4th-down habits.
         { it },
-        // 32 -> 33: the spring game ("spring" starts empty; it is set up when spring practice opens).
+        // 32 -> 33: opponent film room (WeekPrep.filmQuiz, this week's quiz answers). Defaults to empty: no film studied.
+        { it },
+        // 33 -> 34: the spring game ("spring" starts empty; it is set up when spring practice opens).
         { it },
     )
 

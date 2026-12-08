@@ -34,6 +34,8 @@ sealed interface Screen {
     data class Hub(val tab: HubTab = HubTab.WEEK) : Screen
     data object Practice : Screen
     data object GamePlan : Screen
+    /** This week's opponent film with quiz questions. */
+    data object OpponentFilm : Screen
     data object DepthChart : Screen
     data object LockerRoom : Screen
     data object InjuryReport : Screen

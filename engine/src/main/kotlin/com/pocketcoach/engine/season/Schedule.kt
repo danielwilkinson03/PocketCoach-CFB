@@ -53,6 +53,8 @@ object Schedule {
         if (fixed.isEmpty()) return
         val known = c.teams.map { it.id }.toSet()
         val regular = FutureSchedule.regularWeeks()
+        // Each school's regular-season game count before any signed game (12, or 13 with a trip to Hawaii).
+        val usual = known.associateWith { t -> games.count { it.involves(t) && it.week <= regular } }
         fun replaceable(g: ScheduledGame) = !g.conference && g.week <= regular && !FutureSchedule.isAnnual(g.homeId, g.awayId)
         fun nonConf(t: String) = games.count { it.involves(t) && it.week <= regular && !it.conference }
         val baseCount = mutableMapOf<String, Int>()
@@ -104,6 +106,49 @@ object Schedule {
                         fcsName = if (fcs.isEmpty()) "" else fcs[rng.nextInt(fcs.size)])
                 }
             }
+        }
+        balance(c, games, usual, placed, regular, season, rng)
+    }
+
+    /**
+     * Last pass: every school ends with its usual number of regular-season games. A school with too many drops a
+     * placeholder game (an FCS one first, since that touches nobody else; a signed game only if nothing else is left);
+     * schools left one short play each other on a shared open date, or host an FCS team.
+     */
+    private fun balance(c: Career, games: MutableList<ScheduledGame>, usual: Map<String, Int>, placed: Set<ScheduledGame>, regular: Int, season: Int, rng: Random) {
+        fun count(t: String) = games.count { it.involves(t) && it.week <= regular }
+        fun droppable(g: ScheduledGame) = !g.conference && g.week <= regular && !FutureSchedule.isAnnual(g.homeId, g.awayId)
+        for (t in usual.keys.sorted()) {
+            while (count(t) > usual.getValue(t)) {
+                val extra = games.filter { it.involves(t) && droppable(it) }.maxWithOrNull(compareBy(
+                    { if (it in placed) 0 else 1 },
+                    { if (it.opponentOf(t) == "fcs") 1 else 0 },
+                    { val o = it.opponentOf(t); if (o != "fcs" && count(o) > (usual[o] ?: 0)) 1 else 0 },
+                    { it.week },
+                )) ?: break
+                games.remove(extra)
+            }
+        }
+        val fcs = FutureSchedule.fcsNames
+        fun free(t: String) = (1..regular).filter { w -> games.none { it.week == w && it.involves(t) } }
+        val short = usual.keys.filter { count(it) < usual.getValue(it) }.shuffled(rng).toMutableList()
+        while (short.isNotEmpty()) {
+            val t = short.removeAt(0)
+            val opp = short.firstOrNull { o ->
+                (c.info(o).conference != c.info(t).conference || c.info(t).conference == "Independent") &&
+                    games.none { it.involves(t) && it.involves(o) } && free(t).any { it in free(o) }
+            }
+            val week = if (opp != null) free(t).first { it in free(opp) } else free(t).firstOrNull() ?: continue
+            if (opp != null) {
+                val tHome = rng.nextBoolean()
+                val h = if (tHome) t else opp
+                val a = if (tHome) opp else t
+                games += ScheduledGame(week, h, a, conference = false, date = FutureSchedule.weekDate(week, season), rivalry = Rivalries.nameFor(h, a))
+                if (count(opp) >= usual.getValue(opp)) short.remove(opp)
+            } else {
+                games += ScheduledGame(week, t, "fcs", conference = false, date = FutureSchedule.weekDate(week, season), fcsName = if (fcs.isEmpty()) "" else fcs[rng.nextInt(fcs.size)])
+            }
+            if (count(t) < usual.getValue(t)) short += t
         }
     }
 

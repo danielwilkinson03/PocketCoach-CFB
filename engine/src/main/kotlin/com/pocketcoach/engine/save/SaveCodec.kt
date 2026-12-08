@@ -97,7 +97,9 @@ object SaveCodec {
         // 26 -> 27: the playoff selection committee's weekly rankings ("committee" starts empty; a season in progress
         // gets its first committee ranking at the next release week, and the playoff is picked from the final one).
         { it },
-        // 27 -> 28: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
+        // 27 -> 28: veteran mentors for freshmen. "mentorPicks" starts empty, so the staff pairs every freshman.
+        { it },
+        // 28 -> 29: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
         // the school's budget across the roster the first time the save is used.
         { it },
     )

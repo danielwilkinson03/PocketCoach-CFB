@@ -62,6 +62,7 @@ object WeekPlanner {
         val injured = mutableListOf<String>()
         val growth = Facilities.practiceGrowthFactor(c)
         val injuryFactor = Facilities.practiceInjuryFactor(c)
+        val mentoring = Mentoring.weeklyFactors(c)
         c.roster = c.roster.map { p ->
             if (p.injured) return@map p
             val days = (c.prep.practice[p.position.group] ?: emptyList()).let { if (Discipline.skipsThursday(c, p)) it.take(3) else it }
@@ -69,7 +70,7 @@ object WeekPlanner {
             var hurtNow: Player? = null
             val practice = Development.practiceFactor(days, Development.focusCovers(c.prep.focus, p.position.group), rested)
             // A player new to his position keeps learning it in practice (and on game day, even when rested).
-            val grown = PositionChanges.learn(Development.growWeek(p, practice, growth, rng), if (rested) PositionChanges.WEEK_LEARN / 2 else PositionChanges.WEEK_LEARN)
+            val grown = PositionChanges.learn(Development.growWeek(p, practice * (mentoring[p.id] ?: 1.0), growth, rng), if (rested) PositionChanges.WEEK_LEARN / 2 else PositionChanges.WEEK_LEARN)
             if (!rested) {
                 val injuryRisk = days.sumOf { it.injury } * (110 - p.ratings.injury) / 60.0 * injuryFactor
                 if (rng.nextDouble() < injuryRisk) {

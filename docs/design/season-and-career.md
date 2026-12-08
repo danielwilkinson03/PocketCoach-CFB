@@ -75,6 +75,14 @@ Built in `season/Contracts.kt` (save version 13, `Career.contracts`).
 - **Job security**: years of guaranteed money buy up to 5 extra hot-seat points before a hot-seat firing (Normal and Ruthless). Missed-goal firings are unchanged.
 - Career earnings show on the Career tab.
 
+## Rival coaches and feuds
+Every computer school has a named head coach (season/RivalCoaches.kt, `Career.coaches`, save v32). A head coach from your coaching tree is the rival coach at his school. Claude's choices, not yet confirmed by Daniel:
+- **Personalities** (Fiery, Showman, Old school, Professor, CEO, Grinder, Players' coach) set his 4th-down boldness, how often he runs trick plays and fakes, his temper (how fast feuds start and how slowly they cool) and whether he shows mercy. Each coach starts with his school's old fixed 4th-down habit, so schools play the same as before; the style moves with him when he changes jobs.
+- **Careers**: who coaches where (hiring, firing, skill) comes from the computer programs' carousel in `League` (PR 99); RivalCoaches follows it and keeps each coach's age, stops with records and how each ended, conference titles, playoff trips and national titles, so a coach hired away carries his personality and feud with him. Your coordinators hired away replace the head coach at a smaller school. Taking a job with a coach in it pushes him out (+30 feud).
+- **Feud meter** 0-100 with you: rises for late scores or 4th-down tries up 21+ in the 4th quarter (both ways), upsets, last-minute wins, big blowouts, rivalry wins and bulletin-board press quotes; scaled by his temper and 1.4x in rivalries. Calling off the dogs cools it; offseasons cool it (grudge holders slower). Levels: Friendly, Cool (20), Heated (40), Bitter feud (65).
+- **Extra edge**: Heated+ = his team fired up (+1 chemistry) next meeting; if he won the last one your team is fired up too. Bitter = bolder on 4th down, 1.5x trick plays, and Fiery/Showman coaches (or any at 80+) keep starters in while leading.
+- Shown on the week hub's next match, pregame, the postgame handshake card, news (handshake watch, carousel) and Saturday Countdown, and the Rival coaches screen (Career tab). Your boss as a coordinator is the school's league coach.
+
 ## Facilities
 
 Approved December 2026. Each school has five facility areas, each with a level (1 to 5 stars) and a condition that wears down 5-9% a year (rivals keep building, so standing still means slipping):
@@ -129,6 +137,9 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - **Ring of Honor** for every school: its real Heisman winners, then players honored when their careers end (Heisman, 2x first-team All-American, or All-American plus a national award or school career record), and you as head coach after a national title or 8+ winning seasons there.
 - **College Football Hall of Fame**: the real rule that only first-team All-Americans qualify, chosen **3 seasons** after their college careers end (Daniel, Dec 5 2026; the real wait is 10), up to 6 a year. Your own coaching résumé is tracked against the real coaching standard (10 seasons as head coach, 100 games, .600).
 - Real history lives in the data folder (`history.json`: every Heisman winner since 1935 and the official FBS records), so it can be swapped with the rest of the real data.
+
+## Coach profile
+Your resume in one screen (Career > Coach profile): record overall, by season, by school and by role; postseason records (conference title games, bowls, playoff, national title games); records against ranked, top 10 and top 5 teams using rankings going into each game; record vs every opponent with streaks; coaching awards; and the players your programs produced (Heisman winners, All-Americans, NFL draft picks and pro honors). Every coached game is logged so the splits stay exact.
 
 ## Eligibility (five seasons to play five)
 - Follows the NCAA's age-based rule adopted June 23, 2026: every player gets five seasons to play five. No redshirts, no four-game limit, no medical hardship waivers; every season on a roster counts. (Daniel, Dec 7 2026: real 2026 rules only, no classic redshirt option.)

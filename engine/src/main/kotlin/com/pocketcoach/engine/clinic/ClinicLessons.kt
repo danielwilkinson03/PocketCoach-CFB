@@ -29,7 +29,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, halftimeLockerRoom, otherSideline, quickPlay, historicMoments,
-            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
         )
     }
 
@@ -1382,6 +1382,52 @@ object ClinicLessons {
         ),
     )
 
+    private val filmRoom = ClinicLesson(
+        id = "film_room", chapter = ClinicChapter.WEEK, title = "The film room",
+        summary = "Study the opponent's favorite calls before the game.",
+        pages = listOf(
+            ClinicPage(
+                "Watch their film",
+                listOf(
+                    "Every game week the Film room (on the Week screen and in the Game plan, not to be confused with Film grades) has six clips of your next opponent: the calls they really like on 1st down, 3rd and long, short yardage and more.",
+                    "Each clip asks one easy question: name the formation, the kind of play, the coverage, or count the deep safeties. After you answer, it shows what they ran, the tell, and what beats it.",
+                    "A head coach sees three clips of their offense and three of their defense. An offensive coordinator studies their defense, a defensive coordinator their offense.",
+                ),
+                Field(look(DefCall.TWO_DEEP), Formation.I_FORM),
+            ),
+            ClinicPage(
+                "Why it matters",
+                listOf(
+                    "Every call you identify is one your players recognize on game day. When the opponent runs it, your side reacts a beat sooner: a small edge on those snaps.",
+                    "It's smaller than a game plan point and it never wins a game by itself. Miss a clip and nothing bad happens, you just don't get that edge.",
+                    "The film room is optional and closes at kickoff. Answers are final, so look before you tap.",
+                ),
+            ),
+            ClinicPage(
+                "Quick guide to formations",
+                listOf(
+                    "Under center with a fullback and tailback stacked behind: I-Form, a running formation.",
+                    "QB 5 yards back (the gun) with three receivers to one side: Gun Trips. Two on each side: Gun Doubles. Nobody next to the QB: Empty, almost always a pass.",
+                    "Pistol puts the QB 4 yards back with the back right behind him, good for both runs and passes.",
+                ),
+                OffArt("power_o"),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You named their 3rd-and-long blitz on film. What happens in the game?",
+                listOf("They can't blitz anymore", "Your offense gets a small edge when they blitz", "You win automatically on 3rd down"), 1,
+                "Film study gives a small edge on snaps where they use a call you recognized. They still call it, and it still has to be beaten.",
+            ),
+            ClinicQuestion(
+                "The QB is under center with a fullback and tailback lined up behind him. What formation is it?",
+                listOf("Gun Empty", "I-Form", "Gun Trips"), 1,
+                "Two backs stacked behind a QB under center is the I-formation, a running look.",
+                Field(look(DefCall.BASE_ZONE), Formation.I_FORM),
+            ),
+        ),
+    )
+
     private val shortcuts = ClinicLesson(
         id = "week_shortcuts", chapter = ClinicChapter.WEEK, title = "To-do list, plans and sim ahead",
         summary = "Spend your time on what matters and skip ahead safely.",
@@ -2481,6 +2527,61 @@ object ClinicLessons {
         ),
     )
 
+    private val rivalCoaches = ClinicLesson(
+        id = "rival_coaches", chapter = ClinicChapter.PROGRAM, title = "Rival coaches and feuds",
+        summary = "Every school's head coach, his style, the carousel and the feud meter.",
+        pages = listOf(
+            ClinicPage(
+                "Know the man across the field",
+                listOf(
+                    "Every other school has a head coach with a name, an age, a career record and a personality. His personality shapes how he calls a game.",
+                    "Read his scouting line before kickoff (opponent card and the coach's page under Career, Rival coaches): does he go for it on 4th down, does he love trick plays?",
+                ),
+                Table(listOf(
+                    "Professor" to "Trusts the numbers: goes for it on 4th down. Rarely takes things personally.",
+                    "Old school" to "Punts, kicks and plays field position.",
+                    "Showman" to "Trick plays and fakes on a big stage.",
+                    "Fiery and Grinder" to "Remember every slight. Feuds start fast and cool slowly.",
+                    "CEO and Players' coach" to "Calm and hard to make an enemy of.",
+                )),
+            ),
+            ClinicPage(
+                "The feud meter",
+                listOf(
+                    "Your games with a coach move a feud meter: Friendly, Cool, Heated, Bitter feud. It rises when you keep scoring up big late, pull an upset, beat him at the gun, give him bulletin-board quotes at your press conference or take his job. It rises when he runs it up on you too.",
+                    "Calling off the dogs in a blowout (no late scores or 4th-down tries up 21 in the 4th quarter) cools it. Feuds also cool a little every offseason, slowest with coaches who hold grudges.",
+                ),
+            ),
+            ClinicPage(
+                "The extra edge",
+                listOf(
+                    "Heated or worse: his team plays fired up the next time you meet. If he won the last meeting, your players are fired up too.",
+                    "A bitter feud: he goes for it more, runs more trick plays, and a fiery coach keeps his starters in and keeps scoring when he's ahead.",
+                    "Feuds follow the coach, not the school. When he moves jobs, the grudge moves with him.",
+                ),
+            ),
+            ClinicPage(
+                "The coaching carousel",
+                listOf(
+                    "After every season, coaches who miss their school's expectations get fired and older coaches retire. Winners at smaller schools get hired away by bigger programs, and their personality and grudges go with them.",
+                    "Your own coordinators can leave to become head coaches. If you take a job with a coach still in it, he's pushed out and won't forget it.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You're up 31 in the 4th quarter. What keeps the other coach from turning into a rival?",
+                listOf("Go for it on 4th down", "Kneel it out and stop scoring", "Throw deep"), 1,
+                "Calling off the dogs cools the feud meter. Late scores and 4th-down tries up big heat it up.",
+            ),
+            ClinicQuestion(
+                "You have a bitter feud with a coach who just moved to a new school. What happens?",
+                listOf("The feud is over", "The feud follows him to his new school", "His old school keeps it"), 1,
+                "Feuds belong to the coach, so his new team will be fired up to play you too.",
+            ),
+        ),
+    )
+
     private val coachingTree = ClinicLesson(
         id = "coaching_tree", chapter = ClinicChapter.PROGRAM, title = "Your coaching tree",
         summary = "Assistants who worked for you, the head coaches they become, and hiring them back.",
@@ -2524,6 +2625,39 @@ object ClinicLessons {
                 "Who from your tree can show up in your hiring pool?",
                 listOf("Only current head coaches", "Coaches in your tree who aren't head coaches right now", "Anyone in the country"), 1,
                 "Head coaches won't leave their programs to be your coordinator, but your other former assistants might.",
+            ),
+        ),
+    )
+
+    private val coachProfile = ClinicLesson(
+        id = "coach_profile", chapter = ClinicChapter.PROGRAM, title = "Your coach profile",
+        summary = "Your whole career record, cut every way, and the players you produced.",
+        pages = listOf(
+            ClinicPage(
+                "Your resume in one place",
+                listOf(
+                    "Open Career > Coach profile to see your record the way athletic directors read it: overall, by role (head coach, OC, DC) and by every school you've worked at, with titles, playoff trips and bowls.",
+                    "The Seasons tab lists every year: school, role, record, how it ended, your final ranking and your season grade.",
+                ),
+            ),
+            ClinicPage(
+                "Records that matter",
+                listOf(
+                    "Every game you coach is kept, so the profile can show your record at home and away, in conference play, in rivalry games, in one-score games, and against ranked, top 10 and top 5 teams.",
+                    "Rankings are the ones going into each game, so a win over a No. 3 team counts as a top-5 win even if they fall later.",
+                    "Bowls, playoff games, conference title games and national title games each get their own record, along with your signature wins and toughest losses.",
+                ),
+                Table(listOf(
+                    "Opponents" to "Your record, current streak and last result against every team you've faced.",
+                    "Produced" to "Your coaching tree, plus Heisman winners, All-Americans, draft picks, Pro Bowls and Super Bowl rings from your players.",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You beat the No. 4 team, and they finish the year unranked. How does your profile count it?",
+                listOf("As a win over an unranked team", "As a top-5 win", "It isn't counted"), 1,
+                "The profile uses each team's ranking going into the game.",
             ),
         ),
     )

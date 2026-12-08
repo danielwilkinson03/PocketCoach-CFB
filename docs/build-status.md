@@ -8,8 +8,12 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Pick your look** on the Game day screen (and in exhibitions). The home team picks first (NCAA rule): on the road, your sets that clash with the home jerseys are off limits; at home the visitors change to fit you. LSU wears white at home. Computer teams break out alternates now and then, more for night, rivalry and big games, and dress for their Blackout.
 - **On the field** every dot wears its uniform: jersey fill, helmet-color ring and stripe, real number color. Instant replays too.
 - **Recruits** get a small interest bump (mostly on your board) from a fresh alternate worn at home.
-- New coach's clinic lesson "Uniforms". Save version 33 (older saves load with no uniform history).
+- New coach's clinic lesson "Uniforms". Save version 34 (older saves load with no uniform history).
 - Simplified: uniform sets were compiled by hand from public photos of the 2025 sets; smaller schools are approximate. Saved highlights and Historic Moments use each school's usual sets. Sim-ahead games wear the usual sets.
+
+## Film room (December 2026)
+- **Opponent film room** before every game (Week screen and Game plan): 6 clips of the opponent's favorite calls by down and distance, each with one easy question (formation, kind of play, coverage, deep safeties) and a short lesson after. Right answers give a small edge in the game when they use those calls. New clinic lesson "The film room". Save format version 33 (older saves load with no film studied).
+- Simplified: clips show a still pre-snap picture and the play art, not an animated replay; computer opponents don't watch film on you (they already learn your tendencies during games).
 
 ## Rival coaches and feuds (December 2026)
 - **Every school has a named head coach** with a personality that changes how he calls games (4th downs, trick plays, mercy), a full career record and job security. Coaches are fired, retire and move up every offseason (the coaching carousel), and your departing coordinators take real open jobs.
@@ -27,7 +31,6 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Fan feed**: posts from each school's eight fictional regulars (the die-hard, the student, the alum, the doomer, the optimist, the stats nerd, the booster, the old-timer), rival fans after rivalry games and upsets, an insider account for hires, and recruits announcing commitments and transfers. Filters: All, Fans, Recruits, Rivals.
 - A new job starts a new fan base. New coach's clinic lesson "Fan pulse". Save format version 29 (older saves start with neutral fans and an empty feed).
 - Not built: fan mood doesn't change crowd size or noise yet (a natural fit for ticket sales and attendance).
-
 
 ## Playoff committee rankings (December 2026)
 - **Weekly CFP rankings**: the selection committee's own top 25, separate from the poll, comes out the Tuesday after each of the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then the final ranking on Selection Sunday (Dec 6) picks the 12-team field under the real 2026 bid rules, sets the seeds and orders the bowls.
@@ -86,7 +89,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Rivalry week (December 2026)
 - **Countdown** on the Week screen all season: days to your next rivalry game, opening a rivalry page with the series (first meeting, streaks, biggest win, your record as a coach) and the **past meetings**: the last ten real games of each series before 2026 (ESPN, `fetch_rivalry_games.py`), then every game you play.
 - **Hate week** (the week of the game): a news story, a rivalry segment on Saturday Countdown with the recent results, and the press conference after your last game always asks about the rival (series streak, trophy). Storylines are built from the real series, last year's score, rankings, the conference race and your players from the rival's state.
-- **Your approach** (pick once, locked at kickoff): Embrace the hate (+1 game-day fire for your team; bigger hot-seat swing either way), Business as usual (no edge; a loss stings less), Bring back the legends (+4 chemistry now, recruits warm up). Save version 33.
+- **Your approach** (pick once, locked at kickoff): Embrace the hate (+1 game-day fire for your team; bigger hot-seat swing either way), Business as usual (no edge; a loss stings less), Bring back the legends (+4 chemistry now, recruits warm up). Save version 34.
 - New coach's clinic lesson "Rivalry week: the countdown and hate week".
 
 ## Coach contracts and buyouts (December 2026)

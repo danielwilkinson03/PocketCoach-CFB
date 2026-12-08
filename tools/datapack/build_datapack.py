@@ -8,7 +8,7 @@ Writes engine/src/main/resources/datapack/:
   schedule.json  the real 2026 regular season (weeks, home/away, neutral sites, venues)
   rosters.json   real roster names, positions, class years, hometowns (ratings are generated in the game)
   bowls.json     the real 2026-27 bowl and playoff lineup
-  venues.json    real stadiums: roof, turf, elevation, time zone, biggest crowd, and local climate by month
+  venues.json    real stadiums: roof, turf, elevation, time zone, seating capacity (biggest crowd until fetch_stadiums.py has run), and local climate by month
                  (plus hand-kept painted field colors from venue_overrides.json)
   logos/         team logos (light and dark versions)
 
@@ -297,6 +297,9 @@ def main():
     dump("bowls.json", {"season": SEASON, "bowls": bowls})
     if venues_out:
         dump("venues.json", {"venues": venues_out})
+        if os.path.exists(os.path.join(RAW, "stadiums", "stadiums.json")):
+            import build_stadiums  # real seating capacities and stadium locations (fetch_stadiums.py)
+            build_stadiums.build(os.path.join(RAW, "stadiums"))
     if os.path.exists(os.path.join(RAW, "nfl", "teams.json")):
         import build_nfl
         build_nfl.build(RAW)

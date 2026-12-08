@@ -3,6 +3,12 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Playoff committee rankings (December 2026)
+- **Weekly CFP rankings**: the selection committee's own top 25, separate from the poll, comes out the Tuesday after each of the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then the final ranking on Selection Sunday (Dec 6) picks the 12-team field under the real 2026 bid rules, sets the seeds and orders the bowls.
+- **The reveal**: a home-screen card when a new ranking is out opens a 25-to-1 reveal (tap by tap or Show all), every team with a short reason (best wins, worst loss, head-to-head, schedule strength), the chair's comments, the bracket "if the season ended today" and the first four out. Every release this season stays on the Rankings tab under Playoff (CFP). The news section and the preview show's playoff picture use it.
+- Conference tiebreaker steps that use the playoff ranking use the committee's ranking once it is out. New coach's clinic lesson "The playoff selection committee". Save format version 27 (older saves start getting rankings at the next release week).
+- Simplified: the committee's "other factors" (injuries to key players) are not modeled; the eye test uses team strength.
+
 ## Home screen widget (December 2026)
 - **Android home screen widget** (4 x 2, resizable). When placed, pick the career save it follows (a slot, or "Last played"), up to five lines in tap order, and the look (black and metallic gold, or the career school's colors). Change it later from the widget's pencil (Android 12+). Tap it to open the game.
 - Lines: season record and ranking, next game (with rivalry name and date), last result, conference record and place, career record, trophy case, job security, top player, recruiting class, today's Daily Moment and whether it's played, the daily streak (with best), Historic Moments won, scenarios beaten.
@@ -173,7 +179,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - New features add their own lesson in `ClinicLessons.kt` (rule in CLAUDE.md); finished players see them tagged NEW.
 
 ## Ticket sales and attendance (December 2026)
-- Real stadium sizes, season tickets, walk-up crowds by record, opponent, rivalry, kickoff and weather; expected crowd on the week hub and game-day card; fuller stadiums are louder; 15% of ticket money goes into the facilities fund; ticket price choice for head coaches in the Ticket office (Facilities screen). Save format version 27.
+- Real stadium sizes, season tickets, walk-up crowds by record, opponent, rivalry, kickoff and weather; expected crowd on the week hub and game-day card; fuller stadiums are louder; 15% of ticket money goes into the facilities fund; ticket price choice for head coaches in the Ticket office (Facilities screen). Save format version 28.
 
 ## Facility upgrades (December 2026)
 - **Facilities screen** (Career tab, and in the offseason for head coaches): weight room, training room, indoor practice facility, football building and stadium, each 1-5 stars with a condition meter. Grade and national rank, facilities fund, yearly donations, a once-a-year donor campaign, upgrade and renovate buttons, "let the athletic director decide".

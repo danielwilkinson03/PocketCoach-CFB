@@ -320,8 +320,13 @@ class Career(
     var fans: FanState = FanState(),
     /** Non-conference games signed for future seasons, real and your own (save version 30+). */
     var future: FutureState = FutureState(),
+<<<<<<< HEAD
     /** Bowl season: opt-outs, bowl practices and the bowl trip (save version 31+). */
     var bowl: BowlState? = null,
+=======
+    /** Every game you've coached, for your coach profile (save version 31+; starts with the season in progress). */
+    var coachLog: CoachLog = CoachLog(),
+>>>>>>> origin/main
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2

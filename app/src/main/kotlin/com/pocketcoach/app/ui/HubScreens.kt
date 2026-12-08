@@ -727,6 +727,15 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Text("Hot seat", style = FoType.small)
             Meter(c.hotSeat, color = if (c.hotSeat >= 70) Fo.Bad else if (c.hotSeat >= 45) Fo.Gold else Fo.Good)
         }
+        Gap(8.dp)
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.CoachProfile) }) {
+            val total = com.pocketcoach.engine.season.CoachProfile.overall(c)
+            val (natl, conf, _) = com.pocketcoach.engine.season.CoachProfile.titles(c)
+            Text("Coach profile: ${total.record} career", style = FoType.bodyStrong)
+            Text("Record by season, school, role and opponent; bowls, playoffs and ranked wins; awards; players you sent to the NFL." +
+                (if (natl + conf > 0) " $natl national, $conf conference title${if (conf == 1) "" else "s"}." else ""),
+                style = FoType.small.copy(color = Fo.Muted))
+        }
         PcCard(Modifier.fillMaxWidth().padding(top = 8.dp), onClick = { vm.go(Screen.Fans(Screen.Hub(HubTab.CAREER))) }) {
             Text("Fan mood: ${com.pocketcoach.engine.season.Fans.moodLabel(c.fans.mood)} (${c.fans.mood})", style = FoType.bodyStrong)
             Gap(4.dp)

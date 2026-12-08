@@ -419,8 +419,10 @@ All of it lives in `AiCoach`; the same logic powers your staff's advice.
   trailing with too little time to punt and get the ball back means go; a tying or
   winning field goal gets kicked; leading late plays safe and takes a field goal
   that makes it a two-score game. Overtime: nobody punts.
-- **Two-point chart** (4th quarter only): go when down 2, 5 or 10, or up 1, 5 or
-  12 after the touchdown. Otherwise kick.
+- **Two-point chart** (second half): go when down 2, 5, 8, 10, 13 or 16, or up
+  1, 5, 12 or 15 after the touchdown. Otherwise kick. In the first half only bold
+  coaches go, and only down 2 or 5 or up 1. About 0.23 tries per team game in
+  regulation (real FBS 2024: about 0.25, 416 tries).
 - **Timeouts**: an offense driving for points stops the clock in the last 90
   seconds (150 when two scores down) and keeps its last timeout for the field
   goal team; a defense behind late uses its timeouts from about 3:50 (three left)

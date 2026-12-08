@@ -556,10 +556,11 @@ object Pros {
         data class Cand(val p: Player, val school: String, val mine: Boolean, val base: Double, val honors: String)
         val cands = mutableListOf<Cand>()
         val legacies = Honors.state(c).legacies.associateBy { it.key }
-        fun add(p: Player, school: String, mine: Boolean) {
+        fun add(p: Player, school: String, mine: Boolean, starters: Set<Int>) {
             if (p.year != ClassYear.SR && p.year != ClassYear.JR) return
             val leg = legacies[PlayerKeys.of(school, p)]
-            cands += Cand(p, school, mine, baseGrade(p, rng) + honorBonus(leg), leg?.honors?.takeLast(3)?.joinToString(", ") ?: "")
+            val tape = if (p.id in starters) 0.0 else -BACKUP_TAPE
+            cands += Cand(p, school, mine, baseGrade(p, rng) + honorBonus(leg) + tape, leg?.honors?.takeLast(3)?.joinToString(", ") ?: "")
         }
         st.userBoost = 0.0
         // Computer juniors who turn pro: decided with their school's roster, so they are gone from it next season.
@@ -569,17 +570,26 @@ object Pros {
             // The same players you saw on the field all season, grown by the same rules as yours (see Development),
             // so scouts grade everyone on one yardstick and your good development shows on the board.
             val roster = League.roster(c, t.id, Development.seasonWeeks(c, t.id))
-            roster.players.forEach { add(it, t.id, false) }
+            val starters = startersOf(roster.players)
+            roster.players.forEach { add(it, t.id, false, starters) }
             roster.earlyEntrants.forEach { earlyEntrants += t.id to it }
         }
-        c.roster.forEach { add(it, c.userTeamId, true) }
+        val mineStart = startersOf(c.roster)
+        c.roster.forEach { add(it, c.userTeamId, true, mineStart) }
         // Normalize each position by the player at its usual draft count, then add positional value.
         val thresholds = QUOTA.mapValues { (pos, q) ->
             val sorted = cands.filter { it.p.position == pos }.map { it.base }.sortedDescending()
             // Never below the usual national bar, so a thin class can't make backups look like draft picks.
             max(sorted.getOrElse(q - 1) { sorted.lastOrNull() ?: 70.0 }, CUTOFF_FLOOR[pos] ?: 80.0)
         }
-        fun value(cd: Cand) = cd.base - thresholds[cd.p.position]!! + PREMIUM[cd.p.position]!!
+        fun raw(cd: Cand) = cd.base - thresholds[cd.p.position]!! + PREMIUM[cd.p.position]!!
+        // A loaded roster's depth splits the snaps and the stats, so scouts see less of its lesser draft prospects:
+        // past a school's first [DEEP_ROOM] prospects, each one grades a little lower than the one before.
+        val crowd = java.util.IdentityHashMap<Cand, Double>()
+        cands.filter { it.mine || Eligibility.finalSeason(it.p) || (it.school to it.p.id) in earlyEntrants }.groupBy { it.school }.values.forEach { list ->
+            list.sortedByDescending { raw(it) }.forEachIndexed { i, cd -> if (i >= DEEP_ROOM) crowd[cd] = (i - DEEP_ROOM + 1) * DEEP_STEP }
+        }
+        fun value(cd: Cand) = raw(cd) - (crowd[cd] ?: 0.0)
         // Computer players coming back to school (juniors, and fourth-year seniors using a fifth season) aren't in the
         // draft, so the board's places go to players who are: the draft fills all 257 picks.
         val ranked = cands.filter { it.mine || Eligibility.finalSeason(it.p) || (it.school to it.p.id) in earlyEntrants }
@@ -599,6 +609,24 @@ object Pros {
     }
 
     private const val BOARD_SIZE = 560
+
+    /**
+     * Grade taken off a player who was a backup on his own team: less game tape for scouts. Real loaded programs
+     * send 10-15 players to a draft, not 18-20, because their deep backups rarely get drafted.
+     */
+    private const val BACKUP_TAPE = 1.5
+
+    /**
+     * A school's first [DEEP_ROOM] draft prospects are graded on their own; each one after that grades [DEEP_STEP]
+     * lower than the one before. Keeps the top school near the real 12-15 picks a year (the record is 15).
+     */
+    private const val DEEP_ROOM = 9
+    private const val DEEP_STEP = 0.9
+
+    /** Each team's starters by overall at every position (the players with game tape). */
+    fun startersOf(players: List<Player>): Set<Int> = Position.entries.flatMap { pos ->
+        players.filter { it.position == pos }.sortedByDescending { it.overall }.take(com.pocketcoach.engine.data.RosterGen.startersAt(pos))
+    }.map { it.id }.toSet()
 
     /** A little below the grade of the last player usually drafted at each position on a full national board. */
     private val CUTOFF_FLOOR = mapOf(
@@ -627,9 +655,11 @@ object Pros {
         st.board.removeAll { it.school == c.userTeamId }
         val floor = st.board.minOf { it.value }
         var nextId = (st.board.maxOf { it.id }) + 1
+        val starters = startersOf(c.roster)
         for (p in c.roster.filter { it.year == ClassYear.SR || it.year == ClassYear.JR }) {
             val leg = Honors.honorsFor(c, c.userTeamId, p)
-            val v = baseGrade(p, rng) + honorBonus(leg) - (st.cutoffs[p.position] ?: 84.0) + PREMIUM[p.position]!!
+            val tape = if (p.id in starters) 0.0 else -BACKUP_TAPE
+            val v = baseGrade(p, rng) + honorBonus(leg) + tape - (st.cutoffs[p.position] ?: 84.0) + PREMIUM[p.position]!!
             if (v < floor) continue
             val pick = st.board.count { it.declared != false && it.value > v } + 1
             st.board += prospect(nextId++, p, c.userTeamId, v, pick, if (Eligibility.finalSeason(p)) true else if (effectiveRound(pick, v) <= 5) null else false, true,

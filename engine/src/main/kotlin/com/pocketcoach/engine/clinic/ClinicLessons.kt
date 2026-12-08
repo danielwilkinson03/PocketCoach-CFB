@@ -1316,8 +1316,9 @@ object ClinicLessons {
             ClinicPage(
                 "Two-point tries",
                 listOf(
-                    "In the 4th quarter they follow the real two-point chart. Down 2: tie it. Down 5: make it a field goal game. Down 10: make it one score. Up 1, 5 or 12: stretch the lead to 3, 7 or 14.",
-                    "Earlier than that they kick the extra point.",
+                    "In the second half they follow the real two-point chart. Down 2: tie it. Down 5: make it a field goal game. Down 10, 13 or 16: save a possession. Up 1, 5, 12 or 15: stretch the lead to 3, 7, 14 or 17.",
+                    "Down 8 they go for two too, the modern analytics call: make it and the next touchdown and kick wins; miss it and a touchdown plus two still ties.",
+                    "In the first half most kick. The boldest coaches go for two down 2 or 5 or up 1 even then. Real FBS teams try about one two-pointer every four games.",
                 ),
             ),
             ClinicPage(
@@ -3435,6 +3436,7 @@ object ClinicLessons {
                 listOf(
                     "After spring practice comes the 7-round, 257-pick draft. Tap through pick by pick, jump to your next player, or skip to the end.",
                     "Award winners and All-Americans rise on draft boards. Seniors who go undrafted may still sign with an NFL team as free agents.",
+                    "Starters get drafted more than backups: scouts need game tape. Even a loaded roster rarely sends more than about 15 players in one draft, so a deep backup may be better off playing.",
                 ),
             ),
             ClinicPage(

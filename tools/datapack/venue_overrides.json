@@ -1,5 +1,5 @@
 {
-  "_note": "Hand-kept venue facts that no free source provides, merged into venues.json by stadium name. turfColor: the painted field color (hex) for the few famous non-green fields; leave it out for green. name: the stadium's current name when ESPN still uses an old one. capacity, state, city: hand-checked facts that win over the Wikipedia snapshot (build_stadiums.py).",
+  "_note": "Hand-kept venue facts that no free source provides, merged into venues.json by stadium name. turfColor: the painted field color (hex) for the few famous non-green fields; leave it out for green. name: the stadium's current name when ESPN still uses an old one. capacity, state, city: hand-checked facts that win over the Wikipedia snapshot (build_stadiums.py). lat, lon: coordinates for fetch_stadiums.py when the stadium's article has none in its wikitext.",
   "venues": {
     "Albertsons Stadium": {
       "turfColor": "#1F4FB8"
@@ -9,6 +9,10 @@
     },
     "Reliant Stadium": {
       "name": "NRG Stadium"
+    },
+    "Wembley Stadium": {
+      "lat": 51.556,
+      "lon": -0.28
     }
   }
 }

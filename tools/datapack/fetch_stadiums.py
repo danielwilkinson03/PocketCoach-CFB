@@ -11,6 +11,7 @@ Put [stadiums-only] in a data-refresh commit message to run just this.
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -63,7 +64,8 @@ def find(v):
     if page and capacity(page["infobox"]):
         return page
     city = (v.get("city") or "").lower()
-    for q in (f'{v["name"]} {v.get("city") or ""}', f'{v["name"]} stadium'):
+    bare = re.sub(r"\s*\([^)]*\)\s*$", "", v["name"])  # ESPN's "Memorial Stadium (Lincoln, NE)"
+    for q in (f'{bare} {v.get("city") or ""}', f'{bare} stadium', f'{v["name"]} {v.get("city") or ""}'):
         d = api({"action": "query", "list": "search", "srsearch": q, "srlimit": "5"})
         for hit in ((d or {}).get("query") or {}).get("search", []):
             cand = article(hit["title"])
@@ -115,20 +117,33 @@ def place(lat, lon, want_climate):
 def main():
     with open(os.path.join(ROOT, "engine", "src", "main", "resources", "datapack", "venues.json")) as f:
         venues = json.load(f)["venues"]
+    with open(os.path.join(HERE, "venue_overrides.json")) as f:
+        overrides = json.load(f).get("venues", {})
+    # STADIUMS="A,B" fetches only those and keeps the rest of an existing snapshot.
+    only = {x.strip() for x in os.environ.get("STADIUMS", "").split(",") if x.strip()}
+    path = os.path.join(OUT, "stadiums.json")
     out = {}
+    if only and os.path.exists(path):
+        with open(path) as f:
+            out = json.load(f)
     for v in venues:
+        if only and v["name"] not in only:
+            continue
         page = find(v)
         if not page:
             print(f"  MISSING {v['name']} ({v.get('city')})")
             out[v["name"]] = {}
             continue
         rec = {"title": page["title"], "infobox": page["infobox"]}
+        o = overrides.get(v["name"], {})
+        if page["lat"] is None and "lat" in o and "lon" in o:
+            page["lat"], page["lon"] = o["lat"], o["lon"]  # no coordinates in the article's wikitext (Wembley)
         if page["lat"] is not None:
             far = abs(page["lat"] - (v.get("lat") or 0)) > 0.5
             rec["place"] = place(page["lat"], page["lon"], want_climate=far)
         out[v["name"]] = rec
         print(f"  {v['name']} -> {page['title']}: capacity {capacity(page['infobox'])}, at {page['lat']},{page['lon']}")
-    with open(os.path.join(OUT, "stadiums.json"), "w") as f:
+    with open(path, "w") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{sum(1 for r in out.values() if r)} of {len(out)} stadiums found")
 

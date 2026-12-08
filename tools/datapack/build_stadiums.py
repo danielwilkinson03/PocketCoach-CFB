@@ -32,7 +32,9 @@ def capacity(box):
     seat count; years, refs and record crowds don't count."""
     raw = infobox_field(box, "capacity") or infobox_field(box, "seating_capacity")
     raw = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>|<!--.*?-->", "", raw, flags=re.S)
-    raw = re.sub(r"\{\{(?:formatnum|nowrap):\s*([^{}]*)\}\}", r"\1", raw, flags=re.I)
+    raw = re.sub(r"(?i)\{\{\s*(?:br|bull)\s*\}\}", "\n", raw)
+    raw = re.sub(r"(?i)\{\{\s*(?:formatnum:|nowrap\s*\||nobr\s*\||small\s*\||ubli\s*\||plainlist\s*\||unbulleted list\s*\|)", "", raw)
+    raw = raw.replace("}}", "")
     lines = [x for x in re.split(r"<br\s*/?>|\n|\*", raw) if x.strip() and not re.search(r"(?i)record|attendance", x)]
 
     def seats(line):
@@ -44,7 +46,10 @@ def capacity(box):
                 return n
         return 0
     for line in lines:
-        if re.search(r"(?i)present|current", line) and seats(line):
+        if re.search(r"(?i)american football", line) and seats(line):
+            return seats(line)  # Dublin's Aviva Stadium seats fewer for American football
+    for line in lines:
+        if re.search(r"(?i)present|current|since", line) and seats(line):
             return seats(line)
     return next((seats(x) for x in lines if seats(x)), 0)
 

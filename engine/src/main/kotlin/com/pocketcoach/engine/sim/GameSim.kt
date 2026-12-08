@@ -3379,8 +3379,11 @@ class GameSim(val setup: GameSetup) {
          * 22: halftime locker room: speeches (calm, fiery, fix one thing) and second-half styles; computer staffs adjust at half.
          * 23: special teams calls: return side, fair catch, punt block, hands team, pooch and coffin-corner punts,
          *    icing the kicker; blocked and muffed punts, roughing the kicker, return touchdowns by call and returner.
+         * 24: final QA pass fixes.
+         * 25: the red zone squeezes the field (deep zones stop at the end line, tighter throws, stuffed runs near the
+         *    goal line) and completions between the 20s are a touch easier.
          */
-        const val RULES_VERSION = 24
+        const val RULES_VERSION = 25
         /** Marks a halftime input that carries matchup adjustments (see [halftimeChanges]). */
         const val MATCHUP_MARK = "MATCHUPS"
 

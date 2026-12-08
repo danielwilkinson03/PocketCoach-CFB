@@ -237,9 +237,8 @@ class SimRealismTest {
         check("sacks", 1.6..2.6)
         check("turnovers", 1.0..1.6)
         check("rzScore%", 78.0..92.0)
-        // The sim runs high here (about 71.7% in December 2026 vs the real 62.1%), so any change to how games play
-        // out nudged it past 72. Room to 73 until the red zone is tuned down; don't let it creep further.
-        check("rzTd%", 55.0..73.0)
+        // The short field (PlayResolver.RZ_RUN / RZ_COMP) brought this down from about 71% to about 62% (real 62.1%).
+        check("rzTd%", 56.0..68.0)
     }
 
     /** Box scores made up for games you don't play (from the final score only) should read like real ones too. */

@@ -99,11 +99,11 @@ class LeagueTest {
         assertTrue(top5.all { it in 86.0..94.5 }, "the best teams stay elite but don't run away: $top5")
         assertTrue(bottom.all { it in 58.0..66.0 }, "the bottom stays the bottom: $bottom")
         // The country neither inflates nor squeezes to the middle: every season's average stays near the data pack's
-        // (75.6). The spread (7.0) dips while elite rosters reload after losing juniors to the NFL draft, then
-        // recovers; before the final QA fix it fell to about 5.1-5.8 and stayed there.
+        // (75.6). The spread (7.0) holds too: elite teams' backups are nearly as good as their starters, so losing
+        // juniors to the NFL draft no longer sinks them for three seasons (it used to dip to about 6.0 in season 3).
         val spread = r.seasons.indices.map { r.ratingSpread(it) }
         assertTrue(spread.all { kotlin.math.abs(it.first - spread[0].first) <= 1.0 }, "the national average holds: ${spread.map { "%.1f".format(it.first) }}")
-        assertTrue(spread.all { it.second - spread[0].second in -1.2..1.0 }, "the spread holds: ${spread.map { "%.1f".format(it.second) }}")
+        assertTrue(spread.all { it.second - spread[0].second in -0.7..0.7 }, "the spread holds: ${spread.map { "%.1f".format(it.second) }}")
         assertTrue(r.top25Overlap in 11.0..18.5, "about 14 of each final top 25 repeat (real: about 14): ${r.top25Overlap}")
         assertTrue(r.seasons.flatMap { it.classTop.take(3) }.toSet().size >= 4, "different schools land top classes")
     }

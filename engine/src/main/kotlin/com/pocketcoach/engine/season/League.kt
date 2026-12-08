@@ -83,13 +83,13 @@ object League {
      * Stronger schools also land relatively better classes than the plain scale gives (the national pool's 3-stars
      * lift weaker schools more than its 4-stars lift elite ones); without this the country slowly squeezes to the middle.
      */
-    const val FILL_SPREAD = 0.2
+    const val FILL_SPREAD = 0.27
     /**
      * Below the national middle the gap is wider: weak programs keep their starters (nobody drafts them early and few
      * get poached), so their rosters gain more experience each year than elite ones that lose juniors to the NFL, and
      * their unseen recruits come in further down to balance it. Without this the bottom of the country climbs.
      */
-    const val FILL_SPREAD_LOW = 0.35
+    const val FILL_SPREAD_LOW = 0.42
 
     // ---------- building and reading the league ----------
 

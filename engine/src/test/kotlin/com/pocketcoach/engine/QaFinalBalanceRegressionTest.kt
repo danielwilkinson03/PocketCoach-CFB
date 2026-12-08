@@ -58,9 +58,9 @@ class QaFinalBalanceRegressionTest {
         fun change(p4: Boolean) = r.seasons[0].rating.keys.filter { power(it) == p4 }.map { r.seasons[1].rating[it]!! - r.seasons[0].rating[it]!! }.average()
         println("mean %.2f -> %.2f, sd %.2f -> %.2f, bottom 10 $bottom, Power 4 change %.2f, others %.2f".format(m0, m1, sd0, sd1, change(true), change(false)))
         assertTrue(kotlin.math.abs(m1 - m0) <= 1.0, "national average holds: $m0 -> $m1")
-        // Elite rosters lose juniors to the NFL draft and only reload with freshmen, so the spread still dips (7.0 to
-        // about 6.3; it used to fall to 6.0 and keep shrinking).
-        assertTrue(kotlin.math.abs(sd1 - sd0) <= 0.85, "spread holds: $sd0 -> $sd1")
+        // Elite rosters lose juniors to the NFL draft but reload from a deep two-deep, so the spread holds (7.1 to
+        // about 6.9; it used to dip to 6.3, then 6.0).
+        assertTrue(kotlin.math.abs(sd1 - sd0) <= 0.5, "spread holds: $sd0 -> $sd1")
         assertTrue(bottom[1] <= 65.0, "the bottom ten stay near their start: $bottom")
         assertTrue(change(false) - change(true) <= 1.5, "smaller schools don't gain much more than the Power 4: ${change(false)} vs ${change(true)}")
     }

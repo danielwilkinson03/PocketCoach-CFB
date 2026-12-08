@@ -171,4 +171,30 @@ class FutureScheduleTest {
         val again = SaveCodec.decode(SaveCodec.encode(old))
         assertEquals(st.all().size, FutureSchedule.state(again).all().size)
     }
+
+    /**
+     * Every school keeps its 2026 number of regular-season games (12, or 13 for a trip to Hawaii) in every later season,
+     * with no game after the last regular week except Army-Navy. (A James Madison career once gave Notre Dame and
+     * San Jose State 14 games in 2027.)
+     */
+    @Test
+    fun everySchoolKeepsItsRegularSeasonGameCountInLaterSeasons() {
+        val weeks = FutureSchedule.regularWeeks()
+        for (team in listOf("james-madison", "notre-dame")) {
+            val c = career(team)
+            val base = Schedule.forSeason(c, Random(1), c.season, preview = true)
+            for (season in c.season + 1..c.season + 10) {
+                val games = Schedule.forSeason(c, Random(season.toLong()), season, preview = true)
+                for (t in c.teams.map { it.id }) {
+                    val before = base.count { it.involves(t) && it.week <= weeks }
+                    val mine = games.filter { it.involves(t) }
+                    val regular = mine.filter { it.week <= weeks }
+                    assertEquals(before, regular.size, "$t regular-season games in $season ($team career): ${regular.sortedBy { it.week }.map { "${it.week}:${it.opponentOf(t)}" }}")
+                    assertEquals(regular.size, regular.map { it.week }.toSet().size, "$t plays twice in a week in $season")
+                    assertTrue(mine.count { it.week > weeks } == base.count { it.involves(t) && it.week > weeks },
+                        "$t games after the regular season in $season: ${mine.filter { it.week > weeks }.map { "${it.week}:${it.opponentOf(t)}" }}")
+                }
+            }
+        }
+    }
 }

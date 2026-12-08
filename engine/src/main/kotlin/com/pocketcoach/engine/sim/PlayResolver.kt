@@ -1627,7 +1627,7 @@ class PlayResolver(
 
     companion object {
         /** How much passRush a doubled rusher loses (a guard sliding over plus a chip from the back). */
-        const val DOUBLED_RUSH = 12
+        const val DOUBLED_RUSH = 9
         /** Sack chance once the rush gets home before the throw (FBS teams are sacked on about 6% of dropbacks). */
         const val SACK_BASE = 0.19
         const val SACK_MIN = 0.08

@@ -64,7 +64,7 @@ enum class MatchupAdjustment(val side: Side, val label: String, val cost: String
                 }
                 Side.OFFENSE -> {
                     val rusher = topRusher(opp)
-                    if (rusher != null && rusher.ratings.passRush >= 85) out += DOUBLE_TOP_RUSHER
+                    if (rusher != null && rusher.ratings.passRush >= 90) out += DOUBLE_TOP_RUSHER
                     val mine = topReceiver(own)
                     if (mine != null && mine.overall >= 88) out += FEED_TOP_RECEIVER
                 }

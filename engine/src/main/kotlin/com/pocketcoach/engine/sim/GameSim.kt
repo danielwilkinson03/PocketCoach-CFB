@@ -1845,7 +1845,9 @@ class GameSim(val setup: GameSetup) {
             val back = margin < 17 || q < 3
             // The user's own sub calls win over the staff's rule; then the staff's change isn't announced.
             val announce = t.subs(Side.OFFENSE) == SubMode.AUTO && t.subs(Side.DEFENSE) == SubMode.AUTO
-            if (!t.resting && pull && (lead > 0 || margin >= 28)) {
+            // A coach in a bitter feud keeps his starters in and keeps scoring (until it's truly silly).
+            val noMercy = t.style.noMercy && side != setup.userSide && lead > 0 && margin < 45
+            if (!t.resting && pull && (lead > 0 || margin >= 28) && !noMercy) {
                 t.resting = true
                 if (announce) log += "${t.info.abbr} sends in the backups."
             } else if (t.resting && back) {

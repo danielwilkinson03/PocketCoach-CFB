@@ -42,7 +42,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Film grades (December 2026)
 - **Weekly 0-100 film grades** for every player on your team after each game, graded snap by snap from the play itself (blocks, routes, throws, tackles, coverage, penalties). Season grade, trend, and game-by-game grades on the player page.
 - **Film grades screen** (Team tab, or Film on the depth chart): what the film says about the depth chart (a backup outgrading a starter, a starter in a slump), best and worst of the last game, every position's last, season and trend. The depth chart shows each player's season grade and adds a Film grade row to the starter-vs-backup comparison. The final score screen lists the top and bottom grades.
-- New coach's clinic lesson "Film grades". Save format version 17 (older saves start with an empty film room).
+- New coach's clinic lesson "Film grades". Save format version 18 (older saves start with an empty film room).
 - Simplified: only your own team is graded; two-point tries and kick returns aren't graded; grades advise but don't change the staff's Auto-fill.
 
 ## Early enrollees (December 2026)
@@ -77,10 +77,18 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Coaching carousel**: each offer shows its terms and who pays your buyout; negotiate once per offer (more money, more security, or both). Your school can offer an extension after a good season, before a deal runs out, or to counter a bigger school.
 - Fired coaches collect their guaranteed money; deals that run out on a hot seat aren't renewed. Big guaranteed deals buy a little hot-seat patience. Save version 13.
 
+## Future non-conference scheduling (December 2026)
+- **Future schedules** (Schedule tab, and the offseason screen for head coaches): your school's next 10 seasons week by week. Conference games follow the league rotation; non-conference rivals that meet every year (Florida-Florida State, Iowa-Iowa State, Army-Navy...) stay on the calendar.
+- **Real signed games are locked**: about 1,260 real future non-conference games (2027-2040) from every school's Wikipedia future-schedule table (as of December 2026) are on the calendar and can't be changed. Most come from both schools' tables; a few odd table layouts are missed.
+- **Sign your own games** as head coach: home-and-home series, buy games (FBS or FCS), guarantee games at a bigger school, and neutral-site classics at the real neutral-site stadiums. Schools say yes or no for realistic reasons (prestige gap, open dates). Home games bring gate money into the facilities fund when the season starts; buy games cost a guarantee. Backing out of a game two or more seasons away costs a buyout.
+- Open dates left when a season starts are filled by the athletic director. Each school keeps its real number of non-conference games and its conference weeks.
+- Save format version 30 (older saves get the real signed games the first time they're opened). New clinic lesson "Scheduling non-conference games".
+- Simplified: real games without a date go in the first week both schools are free; computer schools don't sign new games of their own (their open dates are filled each season).
+
 ## Athletic director (December 2026)
 - Every school has an athletic director with a personality (six styles, plus their own patience and spending). Career tab > Athletic director; also on the season review and offseason screens, and on the week's to-do list when the AD wants to meet.
 - The AD sets the staff budget and facilities donations, meets you three times a season (preseason, week 7, after the season), makes one demand a season, can save your job once or fire you on low trust, can leave and be replaced, and can be overruled by the university president once per job. Job offers show the hiring school's AD. Details in docs/design/season-and-career.md.
-- New coach's clinic lesson "Your athletic director". Save format version 30 (older saves get their school's AD the first time they load; no demand until the next season).
+- New coach's clinic lesson "Your athletic director". Save format version 31 (older saves get their school's AD the first time they load; no demand until the next season).
 - Simplified: coordinators only see the AD's profile (their boss is the head coach).
 
 ## Realism tuning (December 2026)
@@ -246,7 +254,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Practice**: Light / Normal / Hard / Rest per position group per day (Mon-Thu), focus of the week, rest individual players, energy preview. As OC/DC the head coach sets intensity (role limit).
 - **Game plan**: scouting report built from the opponent's real tendencies; pick up to 3 points for small in-game bonuses.
 - **Depth chart**: reorder with up/down arrows, Best lineup button, injury and fatigue warnings. OC/DC only edit their side.
-- **Locker room**: team chemistry meter, position-group chemistry, at most one event per week with 2-3 one-tap choices, morale faces.
+- **Locker room**: team chemistry meter, position-group chemistry, at most one event per week with 2-3 one-tap choices, morale faces. Player personalities (Steady, Film junkie, Coaster, Team first, Leader, Hothead, Diva) shown on profiles and scouted recruits, with small effects on practice growth, benching, press answers, chemistry and the transfer portal.
 - **Discipline and academics** (`season/Discipline.kt`, save v25): team-rule cases, arrests, conference fight suspensions and rare NCAA betting suspensions; GPAs, study hall, week-7 midterms and tutoring, fall grades (bowl eligibility and the 9-hour rule) and the NCAA's progress-toward-degree check each summer. Suspended or ineligible players don't dress; suspensions count games. Shown in the Locker room, on player pages and in the roster; sim ahead can stop for these decisions.
 - **Game day**: Full game / Key moments / Quick sim. HC chooses to call offense, defense, both or neither. Broadcast score bar, real-time game clock and play clock (delay of game when it hits zero), 8 offense concept buttons with optional aim and tempo, "More" picks a formation, 6-7 defense calls. The field shows the defense's real pre-snap look (safeties, box count, press, blitz walk-ups, corner shading) with disguises; as DC you read the offense's formation. Every play is simulated player by player and shown as moving dots that are the real result. Staff advice in your ear. HC makes 4th-down and two-point decisions and calls timeouts. Pause hides the field and menus. College overtime rules. Scores and stats match real college football (tested over hundreds of sims); starters rest in blowouts. Mid-game depth chart changes and a "Sub in backups" button from the pause menu (this game only).
 - **Season**: 12-game schedule (non-conference first, then conference), other games simulated each week, weekly Top 25, conference standings, conference title games, 12-team playoff with straight seeding, bowls.

@@ -128,6 +128,8 @@ object Staff {
                     c.staff.remove(co)
                     news += "Your ${co.role.label} ${co.name} left to become head coach at ${dest?.let { c.info(it.id).school } ?: "another school"}."
                     if (dest != null) CoachingTree.leftStaff(c, co, dest.id, Role.HC)?.let { news += "${co.name} joins your coaching tree." }
+                    // He replaces the head coach there and becomes a rival you may face.
+                    RivalCoaches.hireAssistant(c, co, dest?.id)
                 }
             }
         }

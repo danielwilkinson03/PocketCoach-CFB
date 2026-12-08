@@ -154,7 +154,7 @@ object SeasonEngine {
         }
         val gt = computerTeam(c, opponentId)
         val report = opponentReport(c, opponentId, gt.players)
-        return preparedLikeYou(GameTeam(gt.info, Injuries.applyReport(gt.players, report), TeamFactory.bestDepth(gt.players), gt.offenseCoach, gt.defenseCoach, gt.defTendencies, gt.offTendencies, gt.gamePlan, gt.chemistry))
+        return preparedLikeYou(GameTeam(gt.info, Injuries.applyReport(gt.players, report), TeamFactory.bestDepth(gt.players), gt.offenseCoach, gt.defenseCoach, gt.defTendencies, gt.offTendencies, gt.gamePlan, gt.chemistry), RivalCoaches.style(c, opponentId))
     }
 
     /** A computer team's availability report this week (empty for an FCS opponent). */
@@ -170,9 +170,9 @@ object SeasonEngine {
      * Your opponent practiced this week too: its players take the field at the energy of a standard week, the same
      * as yours would, so neither side gets a free edge from fatigue.
      */
-    private fun preparedLikeYou(gt: GameTeam): GameTeam {
+    private fun preparedLikeYou(gt: GameTeam, style: com.pocketcoach.engine.sim.CoachStyle = gt.style): GameTeam {
         val players = gt.players.map { if (it.energy > STANDARD_WEEK_ENERGY) it.copy(energy = STANDARD_WEEK_ENERGY) else it }
-        return GameTeam(gt.info, players, TeamFactory.bestDepth(players), gt.offenseCoach, gt.defenseCoach, gt.defTendencies, gt.offTendencies, gt.gamePlan, gt.chemistry)
+        return GameTeam(gt.info, players, TeamFactory.bestDepth(players), gt.offenseCoach, gt.defenseCoach, gt.defTendencies, gt.offTendencies, gt.gamePlan, gt.chemistry, style)
     }
 
     /** A computer team as it stands this week, in-season development included. */
@@ -199,6 +199,11 @@ object SeasonEngine {
         val opp = opponentGameTeam(c, game.opponentOf(c.userTeamId))
         // Bulletin-board material from your press conference fires them up.
         if (Media.opponentFiredUp(c)) opp.chemistry = (opp.chemistry + 1).coerceAtMost(1)
+        // A feud with the other head coach: his team plays fired up, and yours does too if he won the last one.
+        RivalCoaches.edge(c, game.opponentOf(c.userTeamId))?.let { e ->
+            if (e.opponentFiredUp) opp.chemistry = (opp.chemistry + 1).coerceAtMost(1)
+            if (e.revenge) me.chemistry = (me.chemistry + 1).coerceAtMost(1)
+        }
         // Hate week: "Embrace the hate" sends your team out with extra fire (it can go one past the usual best).
         me.chemistry += RivalryWeek.gameFire(c)
         val callsOff = when (c.role) { Role.OC -> true; Role.DC -> false; Role.HC -> hcOffense }
@@ -230,10 +235,10 @@ object SeasonEngine {
     /**
      * Version of the rules that build the two teams for your game (computer rosters that age year to year,
      * opponents' game-day energy, big-game crowds and prime-time kickoffs, computer rosters from real classes and their
-     * head coach's game-day rating, 5: opponents' injury report). A game in progress from older rules would
+     * head coach's game-day rating, 5: opponents' injury report, 6: rival coaches' styles and feud edges). A game in progress from older rules would
      * replay differently, so it restarts.
      */
-    const val TEAM_RULES = 5
+    const val TEAM_RULES = 6
 
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
@@ -299,6 +304,8 @@ object SeasonEngine {
         c.news.add(0, "${if (won) "W" else "L"} $us-$them ${if (game.homeId == c.userTeamId) "vs" else "at"} ${opp.school}")
         c.hotSeat = (c.hotSeat + Goals.hotSeatAfterGame(c, won, us, them, preChance, prePf, prePa)).coerceIn(0, 100)
         val media = Media.context(c, game, sim)
+        RivalCoaches.afterUserGame(c, game, sim, preChance, Media.opponentFiredUp(c)).forEach { c.news.add(0, it) }
+        News.trimFeed(c)
         Media.afterGame(c, media)
         Fans.afterGame(c, game, media, preChance)
         // Rivalry games matter more to fans, boosters and the locker room.
@@ -533,6 +540,8 @@ object SeasonEngine {
         Honors.coachRing(c)
         // Paid for the season; a deal that ran out is renewed or not (which can put you on the market).
         Contracts.closeSeason(c, grade)
+        // Every computer head coach's season goes on his record.
+        RivalCoaches.reviewSeason(c)
         c.offers = Jobs.offers(c).toMutableList()
         c.offers.forEach { Contracts.terms(c, it) }
         Contracts.offerExtension(c, grade)
@@ -602,6 +611,7 @@ object SeasonEngine {
             c.positionPool.clear()
             CoachingTree.arrived(c)
             Staff.ensureStaff(c)
+            RivalCoaches.syncBoss(c)
             // Your old school's NIL deals stay there; the new school's commits become yours.
             c.recruiting?.let { st ->
                 st.deals.clear()
@@ -616,6 +626,9 @@ object SeasonEngine {
         c.fired = false
         c.news.addAll(0, treeNews)
         c.news.addAll(0, Staff.carousel(c))
+        RivalCoaches.coolDown(c)
+        c.news.addAll(0, RivalCoaches.afterCarousel(c))
+        News.trimFeed(c)
         c.phase = SeasonPhase.OFFSEASON
         c.offseasonStep = OffseasonStep.PORTAL_KEEP
         Recruiting.openKeepPhase(c)

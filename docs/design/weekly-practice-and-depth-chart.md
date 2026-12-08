@@ -75,7 +75,7 @@ Goal: adds story and stakes without pulling focus from football. At most **one e
 Owner's call (December 2026): captains steady chemistry, with no big penalty and no luck involved.
 - Every player has a **Leadership** number (on his player page), from class year, fifth-year status (a senior in his fifth season under the NCAA five-in-five rule), awareness, overall, weeks in a row as a starter, and a fixed "natural leader" trait.
 - **Preseason vote**: before every season the players vote 4 captains, 2 on offense and 2 on defense. The vote shares are shown in the Locker Room. Captains stay captains all season.
-- **Coach's pick**: once a season the coach may replace one captain with his own pick, for a small team chemistry cost (2 points).
+- **Coach's pick**: once a season the head coach may replace one captain with his own pick, for a small team chemistry cost (2 points). As OC or DC the user sees the captains but can't change them (December 2026 QA follow-up; the computer head coach owns that call).
 - **Steadiness** (Young / Solid / Strong) comes from the captains' average leadership. Steady captains:
   - cut chemistry drops after a loss, unhappy stars or a rivalry loss by up to 2 points (never turn a drop into a gain);
   - pull team chemistry below 50 back up by 1 or 2 points a week (never above 50);

@@ -6,6 +6,7 @@ import com.pocketcoach.engine.model.personality
 import com.pocketcoach.engine.model.ClassYear
 import com.pocketcoach.engine.model.Morale
 import com.pocketcoach.engine.model.Player
+import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.model.Side
 import kotlinx.serialization.Serializable
 import kotlin.math.roundToInt
@@ -24,7 +25,7 @@ class CaptainState(
     var captains: MutableList<Int> = mutableListOf(),
     /** The vote, most votes first (the top nominees only). */
     var votes: MutableList<CaptainVote> = mutableListOf(),
-    /** The coach may name one captain of his own each season. */
+    /** The head coach may name one captain of his own each season. */
     var coachPickUsed: Boolean = false,
 )
 
@@ -106,8 +107,15 @@ object Captains {
             .sortedByDescending { leadership(it) }.take(n)
     }
 
-    /** Once a season the coach may replace one voted captain with his own pick. The locker room notices a little. */
+    /**
+     * Only the head coach may overrule the team's captain vote (Daniel's call, December 2026). As OC or DC the
+     * computer head coach owns captains, like in real college programs.
+     */
+    fun canPickCaptain(role: Role) = role == Role.HC
+
+    /** Once a season the head coach may replace one voted captain with his own pick. The locker room notices a little. */
     fun coachPick(c: Career, outId: Int, inId: Int): Boolean {
+        if (!canPickCaptain(c.role)) return false
         val s = state(c)
         if (s.coachPickUsed || outId !in s.captains || inId in s.captains) return false
         val newGuy = c.roster.firstOrNull { it.id == inId } ?: return false

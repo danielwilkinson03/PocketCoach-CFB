@@ -441,3 +441,27 @@ Daniel picked this from the December 2026 ideas list. It follows the real 2026 c
 - **Challenges (head coach only).** Two per game; winning either of the first two earns a third. A challenge needs a timeout: a lost challenge costs it, a won challenge doesn't. It must come before the next snap and can't target a play the booth already reviewed. A CLOSE CALL card shows the ruling, a hint from the booth coaches (right more often than not) and Challenge / Watch replay / Let it go. Computer-run snaps wait about 8 seconds for the decision. As OC or DC, and in quick sims, the computer head coach decides.
 - **How it's built.** `sim/ReplayReview.kt` finds close calls and settles reviews on its own dice per snap, so reviews never shift the field dice. A user challenge is recorded as `GameAction.CHALLENGE` (n = the challenged snap) and the game is rebuilt from its inputs with the challenge settled on that snap (`GameSim.challenge`). Rules version 18.
 - **Tuning (Claude's call, not yet confirmed by Daniel).** About 2 reviews a game, about 40% overturned, about 0.25 computer challenges a game (`ReplayReviewTest`).
+
+## Report card: coach and coordinator grades (built, December 2026)
+Daniel asked for a full-game grade for the head coach and grades for the
+coordinators "just like the grades for players", plus a report card on key
+calls. After every career game (engine `season/GameGrades.kt`, saved in
+`Career.grades`, save version 31):
+- **Every coach on both sidelines** gets a 0-100 grade on the film-grade
+  scale (60s ordinary, 80+ very good, 90+ elite), with two or three reasons.
+- **Coordinators:** their unit against what both teams' talent projected
+  (points vs the pre-game projection, share of snaps won by the 40/60/100%
+  success rule, 3rd downs, turnovers). A defense's grade mirrors the offense it
+  faced. Blended 65/35 with their graded key calls when there are any.
+- **Head coach:** result against the pre-game win chance and expected margin,
+  the two units, 4th-down and two-point decisions, penalties.
+- **Key calls** (your team only, made by you or your computer staff): up to 8
+  of the biggest 4th-down decisions, two-point decisions, close second-half or
+  red-zone 3rd downs and two-minute snaps, skipping garbage time. Each is
+  replayed from that snap with every other choice (`CallGrader.gradeMoment`,
+  same dice for every option), graded by win chance against the average other
+  choice minus any real gap to the best. Sound calls never grade under 70.
+  Grading runs in the background on the post-game screen; sim-ahead games are
+  graded from stats only.
+- Claude's choices, not yet confirmed by Daniel: grades are information only
+  (no effect on hot seat or staff), two seasons of report cards are kept.

@@ -218,6 +218,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewM
             BigButton("Facilities", Modifier.fillMaxWidth(), sub = facilitiesLine(c)) { vm.go(Screen.Facilities) }
             Gap(6.dp)
             BigButton("Athletic director", Modifier.fillMaxWidth(), sub = adLine(c) + if (c.ad?.meeting != null) " · wants to meet" else "") { vm.go(Screen.AthleticDirector) }
+            Gap(6.dp)
             BigButton("Future schedules", Modifier.fillMaxWidth(), sub = futureScheduleLine(c)) { vm.go(Screen.FutureSchedule) }
         }
         SectionLabel("Players asking for more NIL")

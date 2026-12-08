@@ -1,5 +1,8 @@
 package com.pocketcoach.engine.season
 
+import com.pocketcoach.engine.model.Personality
+import com.pocketcoach.engine.model.personality
+
 import com.pocketcoach.engine.model.ClassYear
 import com.pocketcoach.engine.model.Morale
 import com.pocketcoach.engine.model.Player
@@ -46,7 +49,7 @@ object Captains {
         val year = when (p.year) { ClassYear.FR -> 22; ClassYear.SO -> 36; ClassYear.JR -> 50; ClassYear.SR -> 62 }
         val natural = ((p.id * 2654435761L) ushr 7).mod(23L).toInt() // 0..22
         val v = year + (if (p.redshirted) 4 else 0) + (p.ratings.awareness - 55) * 0.35 + (p.overall - 65) * 0.3 +
-            minOf(p.startStreak, 10) + natural - 6
+            minOf(p.startStreak, 10) + natural - 6 + (if (p.personality == Personality.LEADER) 10 else 0)
         return v.roundToInt().coerceIn(1, 99)
     }
 

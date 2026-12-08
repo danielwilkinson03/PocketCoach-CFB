@@ -25,11 +25,11 @@ object ClinicLessons {
 
     private val lessons: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, callSheet, gameSubs, gameRotation, weather, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, hardCount, callSheet, gameSubs, gameRotation, weather, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -239,6 +239,8 @@ object ClinicLessons {
                     "Kneel" to "About 40 seconds off a running clock, clock keeps running",
                     "Take delay (−5)" to "Burn the whole play clock on purpose for 5 yards",
                     "Kick field goal" to "Head coach: any down, last 40 seconds of a half or overtime",
+                    "Hard count + TO" to "Head coach: try to draw them offside, timeout if nobody bites",
+                    "Hard count + delay" to "Try to draw them offside, take the delay if nobody bites",
                 )),
             ),
             ClinicPage(
@@ -314,6 +316,56 @@ object ClinicLessons {
                 "Up 6 with 4 minutes left, you call a quick out. What should the ball carrier do at the sideline?",
                 listOf("Get out of bounds", "Stay in bounds", "It doesn't matter"), 1,
                 "Ahead late, you want the clock running. Staying in bounds costs about a yard but keeps the clock moving.",
+            ),
+        ),
+    )
+
+    private val hardCount = ClinicLesson(
+        id = "hard_count", chapter = ClinicChapter.GAME_DAY, title = "The hard count",
+        summary = "Draw the defense offside: a hard count on a snap, or a 4th-down bluff with a timeout or a delay.",
+        pages = listOf(
+            ClinicPage(
+                "What it is",
+                listOf(
+                    "A hard count is the quarterback barking the snap count louder, or with a hitch, to get a defender to jump before the ball is snapped. If one does, it's 5 free yards: offside, encroachment or a neutral zone infraction.",
+                    "It works best with a smart, experienced quarterback, against a young or undisciplined defensive front, and at home. On the road the crowd drowns out the cadence, so the defense just watches the ball.",
+                    "Defenses catch on. Every hard count you use in a game makes the next one less likely to work.",
+                ),
+            ),
+            ClinicPage(
+                "On a play",
+                listOf(
+                    "Tap Hard count above the play picker, or at the line before you tap SNAP. It lasts for that one snap.",
+                    "The defense jumps a few times in a hundred, and even when it doesn't, the pass rush has to wait for the ball instead of timing the snap.",
+                    "The risk is your own line flinching: a false start. That's rare at home and real on the road. A hard count can't go with the silent count, so it replaces it for that snap.",
+                ),
+            ),
+            ClinicPage(
+                "The 4th-down bluff",
+                listOf(
+                    "On 4th and short, offenses line up as if going for it with no plan to snap. If the defense jumps and the 5 yards get the first down, the drive goes on.",
+                    "If nobody bites, you stop it before the play clock runs out. Hard count + TO uses a timeout (head coach only) and keeps your yards, so it's the one before a field goal. Hard count + delay takes the delay of game on purpose and backs you up 5 yards, which is a fine price before a punt.",
+                    "Real defenses rarely fall for it: about 1 time in 10 at home with an average quarterback, more with a great one, and hardly ever in a loud road stadium. The 4th-down card shows the odds. You get one bluff a down.",
+                    "Computer coaches use it too, before punts and field goals on 4th and short, and their quarterbacks use hard counts on snaps, mostly on 3rd and short.",
+                ),
+                Table(listOf(
+                    "Defense jumps" to "5 yards, first down if that's enough",
+                    "Nobody bites, + TO" to "Timeout used, same spot",
+                    "Nobody bites, + delay" to "Back 5 yards, play clock gone",
+                    "Your line flinches" to "False start, back 5 yards",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "4th and 1 at midfield and you plan to punt. Which bluff fits?",
+                listOf("Hard count + delay", "Hard count + TO", "Neither: just punt"), 0,
+                "Backing the punter up 5 yards barely hurts a punt from midfield, and you keep your timeout.",
+            ),
+            ClinicQuestion(
+                "Where does a hard count work worst?",
+                listOf("At home with a senior quarterback", "On the road in a deafening stadium", "Against a freshman defensive line"), 1,
+                "The defense can't hear the cadence over the crowd, so it just watches the ball. Your own line is more likely to flinch, too.",
             ),
         ),
     )
@@ -1958,6 +2010,45 @@ object ClinicLessons {
                 "Which building matters most to recruits judging your facilities?",
                 listOf("Training room", "Football building", "Indoor practice facility"), 1,
                 "The football building weighs most in the facilities grade recruits see, and it makes official visits go better.",
+            ),
+        ),
+    )
+
+    private val nonConference = ClinicLesson(
+        id = "non-conference-scheduling", chapter = ClinicChapter.PROGRAM, title = "Scheduling non-conference games",
+        summary = "Build your schedule years ahead.", forRole = "HC",
+        pages = listOf(
+            ClinicPage(
+                "Who sets your schedule",
+                listOf(
+                    "Your conference sets its league games, and a few rivals outside the league meet every year (Florida and Florida State, Army and Navy). The rest of your games are non-conference dates your school signs years ahead.",
+                    "Games already signed in real life are on the calendar with a lock and can't be changed. Open them from the Schedule tab: Future schedules.",
+                    "Any open date left when a season starts is filled by the athletic director, often with a team you'd rather not play.",
+                ),
+            ),
+            ClinicPage(
+                "Four kinds of deals",
+                listOf(
+                    "Home-and-home: one game at each school in back-to-back seasons. A school more than ${com.pocketcoach.engine.season.FutureSchedule.HOME_AND_HOME_GAP} prestige points above you won't make the return trip.",
+                    "Buy game: a smaller school or an FCS team visits you once and you pay a guarantee. They must be at least ${com.pocketcoach.engine.season.FutureSchedule.BUY_GAP} points below you.",
+                    "Guarantee game: you visit a much bigger school once and they pay you. Good money for a smaller program.",
+                    "Neutral-site game: a showcase at a big stadium, usually opening weekend. Both schools need to be big names and close in prestige.",
+                ),
+            ),
+            ClinicPage(
+                "Money and strength of schedule",
+                listOf(
+                    "Home games bring gate money into the facilities fund when the season starts; buy games cost the guarantee; neutral-site games pay both schools.",
+                    "Tough games help your strength of schedule for the polls and the playoff committee, but every loss counts. Your boss's win goal also looks at who you play.",
+                    "You can back out of a game two or more seasons away by paying a buyout from the facilities fund. Next season's games are set.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A much bigger school wants you to visit once and won't come back. What kind of game is that?",
+                listOf("Home-and-home", "Guarantee game", "Neutral-site game"), 1,
+                "They pay you a guarantee to come to their stadium. It's money for your fund and a big stage, but a tough road game.",
             ),
         ),
     )

@@ -140,6 +140,9 @@ Decided (Daniel, December 2026): position changes happen **only in the offseason
 - **College Football Hall of Fame**: the real rule that only first-team All-Americans qualify, chosen **3 seasons** after their college careers end (Daniel, Dec 5 2026; the real wait is 10), up to 6 a year. Your own coaching résumé is tracked against the real coaching standard (10 seasons as head coach, 100 games, .600).
 - Real history lives in the data folder (`history.json`: every Heisman winner since 1935 and the official FBS records), so it can be swapped with the rest of the real data.
 
+## Coach profile
+Your resume in one screen (Career > Coach profile): record overall, by season, by school and by role; postseason records (conference title games, bowls, playoff, national title games); records against ranked, top 10 and top 5 teams using rankings going into each game; record vs every opponent with streaks; coaching awards; and the players your programs produced (Heisman winners, All-Americans, NFL draft picks and pro honors). Every coached game is logged so the splits stay exact.
+
 ## Eligibility (five seasons to play five)
 - Follows the NCAA's age-based rule adopted June 23, 2026: every player gets five seasons to play five. No redshirts, no four-game limit, no medical hardship waivers; every season on a roster counts. (Daniel, Dec 7 2026: real 2026 rules only, no classic redshirt option.)
 - Classes run FR, SO, JR, SR, then a fifth season as a senior ("5th"). A fifth-year senior always leaves after the season.

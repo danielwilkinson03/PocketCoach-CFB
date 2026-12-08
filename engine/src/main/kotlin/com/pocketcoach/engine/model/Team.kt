@@ -149,7 +149,7 @@ data class VenueInfo(
     val lat: Double = 0.0,
     /** IANA time zone ("America/New_York"), for local kickoff times. */
     val timezone: String = "",
-    /** Biggest real crowd seen there this season (a stand-in for capacity). */
+    /** Real seating capacity (from the stadium's Wikipedia infobox; the biggest crowd ESPN reported where none was found). */
     val capacity: Int = 0,
     /** Month number ("9" = September) to typical weather. */
     val climate: Map<String, MonthClimate> = emptyMap(),

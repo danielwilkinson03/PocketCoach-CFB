@@ -143,6 +143,9 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - Save format version 12 (version 11 saves load and keep playing).
 - Simplified: computer-vs-computer games get box scores built from the final score, not snap by snap. School record books start empty at the start of a career (real school record books aren't in the free data); real national records held by a school's player are shown in its book.
 
+## Replay review and coach challenges (December 2026)
+- Close calls (sideline catches, goal-line and first-down spots, fumbles, interceptions) can be ruled wrong on the field. The replay booth checks scoring plays and turnovers and stops the game for some other close calls. The head coach gets two challenges a game (a third after winning one); a lost challenge costs a timeout. A CLOSE CALL card under the field offers Challenge, Watch replay and Let it go. Coach's clinic lesson "Replay review and challenges".
+
 ## Instant replay, highlights and live box score (December 2026)
 - **Instant replay**: every play's dots are recorded; REPLAY on the field shows the last play, and any play in the play-by-play can be watched again with slow motion and a scrubber. Clocks stop during a replay.
 - **Highlights**: star any replay to keep it (up to 40). National **Top 5 plays of the week** from the week's biggest games (played out snap by snap by the real engine) plus your own game, on the week hub and a Highlights screen.

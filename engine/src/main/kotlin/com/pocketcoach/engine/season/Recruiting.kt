@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
+
 package com.pocketcoach.engine.season
 
 import com.pocketcoach.engine.data.DataPackLoader
@@ -69,7 +71,10 @@ class Prospect(
     @EncodeDefault(EncodeDefault.Mode.NEVER) var visited: Boolean = false,
     /** The user's yearly NIL offer in $K and the best rival offer. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) var userNil: Int = 0,
+    /** Best rival total offer (school pay plus NIL) per year, in $K. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) var topRivalNil: Int = 0,
+    /** The user's yearly revenue-share (school pay) offer in $K, on top of [userNil] (save version 34+). */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var userRev: Int = 0,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val transfer: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val fromTeam: String = "",
     @EncodeDefault(EncodeDefault.Mode.NEVER) var calls: Int = 0,
@@ -114,6 +119,9 @@ class Prospect(
     }
 
     fun potentialKnown() = transfer || scouted >= 3
+
+    /** Your whole yearly offer: school pay plus booster NIL. */
+    val userTotal get() = userRev + userNil
 
     val juco get() = origin == RecruitOrigin.JUCO
     val international get() = origin == RecruitOrigin.INTERNATIONAL
@@ -617,9 +625,9 @@ object Recruiting {
     }
 
     private fun nilGrade(p: Prospect): Int {
-        if (p.userNil <= 0) return 15
+        if (p.userTotal <= 0) return 15
         val best = max(p.topRivalNil, p.nilAsk)
-        return (55 + (p.userNil - best) * 100 / max(best, 1)).coerceIn(10, 99)
+        return (55 + (p.userTotal - best) * 100 / max(best, 1)).coerceIn(10, 99)
     }
 
     private val regions = listOf(
@@ -661,7 +669,7 @@ object Recruiting {
                 period != RecruitPeriod.CONTACT -> "Only in a contact period"
                 else -> null
             }
-            RecruitAction.RAISE_NIL -> if (c.userTeamId !in p.offers) "Offer him first" else if (nilLeftK(c) <= 0) "No NIL money left" else null
+            RecruitAction.RAISE_NIL -> if (c.userTeamId !in p.offers) "Offer him first" else if (nilLeftK(c) <= 0 && RevenueShare.nextRoomK(c) <= 0) "No money left" else null
             RecruitAction.CALL -> null
         }
     }
@@ -696,24 +704,48 @@ object Recruiting {
         return if (newNilK - already > left) "Not enough NIL money left (${money(left.coerceAtLeast(0))} to offer)" else null
     }
 
+    /** Why a revenue-share figure doesn't fit under next season's budget, or null. */
+    fun revProblem(c: Career, p: Prospect, newRevK: Int): String? {
+        if (newRevK > 0 && !RevenueShare.pays(c.userTeam)) return RevenueShare.rules.notPayingReason
+        val already = if (c.userTeamId in p.offers) p.userRev else 0
+        val left = RevenueShare.nextRoomK(c)
+        return if (newRevK - already > left) "Not enough revenue-share room next season (${money(left.coerceAtLeast(0))} left)" else null
+    }
+
+    /** Why NIL Go would refuse a booster deal this big, or null. */
+    fun nilGoProblem(c: Career, p: Prospect, newNilK: Int): String? {
+        val limit = RevenueShare.nilGoLimitK(c, p)
+        return if (newNilK > limit) "NIL Go won't clear booster money above ${money(limit)} a year for him. Put the rest in school pay." else null
+    }
+
     /** Do an action. Returns a short result line for the screen. */
     /**
      * [visitWeek]: for an official visit during the season, the week of the home game he visits for (the boost comes
      * after that game, bigger after a big win). Null = a campus visit right now, with no game.
+     * [revOfferK]: the school-pay (revenue share) part of an offer or raise, on top of [nilOfferK].
      */
-    fun act(c: Career, p: Prospect, a: RecruitAction, nilOfferK: Int? = null, visitWeek: Int? = null): String {
+    fun act(c: Career, p: Prospect, a: RecruitAction, nilOfferK: Int? = null, visitWeek: Int? = null, revOfferK: Int? = null): String {
         canAct(c, p, a)?.let { return it }
         val st = state(c)
         // The money has to be there: a new offer or a raise can't spend more than is left.
-        val newNil = when (a) {
-            RecruitAction.OFFER -> nilOfferK ?: p.userNil.takeIf { it > 0 } ?: suggestedNil(p)
-            RecruitAction.RAISE_NIL -> nilOfferK ?: (p.userNil * 1.2).roundToInt().coerceAtLeast(p.userNil + 10)
-            else -> null
+        val (newRev, newNil) = when (a) {
+            RecruitAction.OFFER -> if (nilOfferK == null && revOfferK == null) {
+                if (p.userTotal > 0) p.userRev to p.userNil else suggestedSplit(c, p, suggestedNil(p))
+            } else (revOfferK ?: 0) to (nilOfferK ?: 0)
+            RecruitAction.RAISE_NIL -> if (nilOfferK == null && revOfferK == null) {
+                suggestedSplit(c, p, (p.userTotal * 1.2).roundToInt().coerceAtLeast(p.userTotal + 10))
+            } else (revOfferK ?: p.userRev) to (nilOfferK ?: p.userNil)
+            else -> null to null
         }
-        if (newNil != null) nilProblem(c, p, newNil.coerceAtLeast(0))?.let { return it }
+        if (newRev != null && newNil != null) {
+            if (a == RecruitAction.RAISE_NIL && newRev + newNil <= p.userTotal) return "That isn't a raise: offer more than ${money(p.userTotal)} a year."
+            revProblem(c, p, newRev.coerceAtLeast(0))?.let { return it }
+            nilProblem(c, p, newNil.coerceAtLeast(0))?.let { return it }
+            nilGoProblem(c, p, newNil.coerceAtLeast(0))?.let { return it }
+        }
         // OC/DC: the head coach signs off on offers and money.
         if ((a == RecruitAction.OFFER || a == RecruitAction.RAISE_NIL) && c.role != Role.HC) {
-            val approve = 70 + (c.reputation - 40) / 2 + (if ((nilOfferK ?: p.userNil) <= p.nilAsk * 1.2) 10 else -15)
+            val approve = 70 + (c.reputation - 40) / 2 + (if (((newRev ?: 0) + (newNil ?: 0)) <= p.nilAsk * 1.2) 10 else -15)
             if (Random(c.worldSeed + p.id * 31L + c.week).nextInt(100) >= approve) {
                 st.hoursLeft -= 1
                 return "The head coach turned it down: not in the budget right now."
@@ -729,13 +761,14 @@ object Recruiting {
                 p.offers += c.userTeamId
                 if (st.board.size < BOARD_LIMIT && p.id !in st.board) st.board += p.id
                 p.userNil = newNil!!.coerceAtLeast(0)
+                p.userRev = newRev!!.coerceAtLeast(0)
                 90
             }
             RecruitAction.VISIT -> if (visitGame != null) { p.visitWeek = visitGame.week; 15 } else {
                 p.visited = true; (160 * Facilities.visitFactor(c, false)).roundToInt()
             }
             RecruitAction.IN_HOME -> { p.inHome = true; p.calls += 2; RecruitingTrail.inHomeGain(c, p) }
-            RecruitAction.RAISE_NIL -> { p.userNil = newNil!!.coerceAtLeast(0); 25 }
+            RecruitAction.RAISE_NIL -> { p.userNil = newNil!!.coerceAtLeast(0); p.userRev = newRev!!.coerceAtLeast(0); 25 }
         }
         // Pipelines help, a good position coach for his spot sells the school better, and a coach on his way out
         // (farewell season) recruits with less pull.
@@ -746,28 +779,43 @@ object Recruiting {
         if (a == RecruitAction.RAISE_NIL && p.committedTo == c.userTeamId) syncDeals(c, st)
         return when (a) {
             RecruitAction.SCOUT -> "Scouted: overall ${rangeText(p)}${if (p.potentialKnown()) ", potential ${p.player.potential}" else ""}."
-            RecruitAction.OFFER -> "Offer made with NIL of ${money(p.userNil)} a year. Interest +$gain."
+            RecruitAction.OFFER -> "Offer made: ${money(p.userTotal)} a year (${money(p.userRev)} school pay, ${money(p.userNil)} NIL). Interest +$gain."
             RecruitAction.VISIT -> if (visitGame != null) "Official visit set for week ${visitGame.week} vs ${c.info(visitGame.opponentOf(c.userTeamId)).school}. The big boost comes after the game." else "Campus visit done. Interest +$gain."
             RecruitAction.IN_HOME -> "You sat in his family's living room. Interest +$gain."
             else -> "Interest +$gain."
         } + (if (p.committedTo == c.userTeamId) " HE COMMITS!" else "")
     }
 
+    /** A total yearly offer that should win the money race: a little over his ask or the best rival offer. */
     fun suggestedNil(p: Prospect) = (max(p.nilAsk, p.topRivalNil) * 1.05).roundToInt()
+
+    /**
+     * Split a total yearly offer into school pay (revenue share) and booster NIL. Booster money goes first, up to
+     * what NIL Go clears and what's left in the pool; school pay covers the rest while there's room next season.
+     * Returns (revenue share, NIL) in $K.
+     */
+    fun suggestedSplit(c: Career, p: Prospect, totalK: Int, reserveRevK: Int = 0, reserveNilK: Int = 0): Pair<Int, Int> {
+        val nilRoom = (nilLeftK(c) - reserveNilK + (if (c.userTeamId in p.offers) p.userNil else 0)).coerceAtLeast(0)
+        val nil = minOf(totalK, RevenueShare.nilGoLimitK(c, p), nilRoom).coerceAtLeast(0)
+        val revRoom = if (RevenueShare.pays(c.userTeam)) (RevenueShare.nextRoomK(c) - reserveRevK + (if (c.userTeamId in p.offers) p.userRev else 0)).coerceAtLeast(0) else 0
+        val rev = min(totalK - nil, revRoom).coerceAtLeast(0)
+        return rev to nil
+    }
 
     /**
      * The NIL your staff put in an offer: the suggested figure (within your per-player limit when they handle NIL),
      * never more than is left after keeping a reserve for raises and the portal. Null = they can't afford him
      * (a recruit who cares about NIL won't take a lowball).
      */
-    fun staffNil(c: Career, p: Prospect): Int? {
+    fun staffNil(c: Career, p: Prospect): Pair<Int, Int>? {
         val st = state(c)
-        val reserve = if (st.portalStage == PortalStage.OPEN) 0 else (st.nilPoolK * 0.15).roundToInt()
-        val room = nilLeftK(c) - reserve
+        val open = st.portalStage == PortalStage.OPEN
+        val nilReserve = if (open) 0 else (st.nilPoolK * 0.15).roundToInt()
+        val revReserve = if (open) 0 else (RevenueShare.budgetK(c, c.season + 1) * 0.06).roundToInt()
         val want = if (st.staffHandlesNil) min(suggestedNil(p), st.staffNilLimitK) else suggestedNil(p)
-        val nil = min(want, room).coerceAtLeast(0)
-        if (Motive.NIL in p.motives && nil < p.nilAsk * 0.8) return null
-        return nil
+        val split = suggestedSplit(c, p, want, revReserve, nilReserve)
+        if (Motive.NIL in p.motives && split.first + split.second < p.nilAsk * 0.8) return null
+        return split
     }
 
     fun addToBoard(c: Career, p: Prospect): Boolean {
@@ -804,7 +852,7 @@ object Recruiting {
         if (top.key == c.userTeamId && p.committedTo != c.userTeamId && p.fromTeam != c.userTeamId && classRoom(c) <= 0) return
         if (p.committedTo == null && top.value >= COMMIT_LEVEL && top.value - second >= COMMIT_LEAD) {
             // NIL-driven recruits won't commit to a lowball.
-            if (top.key == c.userTeamId && Motive.NIL in p.motives && p.userNil < p.nilAsk * 0.8) return
+            if (top.key == c.userTeamId && Motive.NIL in p.motives && p.userTotal < p.nilAsk * 0.8) return
             p.committedTo = top.key
         } else if (p.committedTo != null && p.committedTo != top.key && top.value - (p.interest[p.committedTo!!] ?: 0) > COMMIT_LEAD * 2) {
             // Flip!
@@ -837,7 +885,7 @@ object Recruiting {
                     val pace = if (p.committedTo != null && p.committedTo != id) 0.25 else 1.0
                     p.interest[id] = (v + (rng.nextInt(20, 70) * (0.4 + f) * pace).roundToInt()).coerceAtMost(1000)
                     if (id !in p.offers && rng.nextInt(100) < 4 + p.stars) p.offers += id
-                    val bid = (p.nilAsk * (0.8 + rng.nextDouble() * 0.6) * (if (Motive.NIL in p.motives) 1.1 else 0.9)).roundToInt()
+                    val bid = (p.nilAsk * (0.8 + rng.nextDouble() * 0.6) * (if (Motive.NIL in p.motives) 1.1 else 0.9) * RevenueShare.rivalPayFactor(c, id)).roundToInt()
                     if (id in p.offers) p.topRivalNil = max(p.topRivalNil, bid)
                 }
             }
@@ -895,10 +943,10 @@ object Recruiting {
                 else -> RecruitAction.CALL
             }
             if (canAct(c, t, action) != null) continue
-            val nil = if (action == RecruitAction.OFFER) staffNil(c, t) ?: continue else null
+            val money = if (action == RecruitAction.OFFER) staffNil(c, t) ?: continue else null
             // Staff book official visits for the biggest home game left.
             val week = if (action == RecruitAction.VISIT) RecruitingTrail.visitGames(c).maxByOrNull { RecruitingTrail.gameAppeal(c, it) - it.week * 0.01 }?.week else null
-            act(c, t, action, nil, week)
+            act(c, t, action, money?.second, week, money?.first)
         }
         var guard = 0
         while (st.hoursLeft > 0 && guard++ < 30) {
@@ -1030,17 +1078,23 @@ object Recruiting {
         for (p in c.roster.filter { FifthYears.hasYearLeft(it, gone) }) {
             val good = p.overall >= c.userTeam.overall - 8
             if (good && p.year != ClassYear.FR && rng.nextInt(100) < 18) {
-                st.raises += RaiseRequest(p.id, (p.overall - 55).coerceAtLeast(5) * rng.nextInt(8, 16))
+                // He asks for more toward his market value (a raise on top of his school pay).
+                val gap = RevenueShare.marketK(p) - RevenueShare.payOf(c, p.id)
+                val ask = (max(25, (gap * (0.4 + rng.nextDouble() * 0.5)).roundToInt()) / 5) * 5
+                st.raises += RaiseRequest(p.id, ask)
             }
         }
         // The rest of the risk is decided when the window opens.
         @Suppress("UNUSED_VARIABLE") val unused = starters
     }
 
-    /** Why a raise can't be paid, or null. */
+    /** Why a raise can't be paid, or null. School pay (revenue share) is used first, then booster NIL. */
     fun raiseProblem(c: Career, r: RaiseRequest): String? {
+        if (RevenueShare.pays(c.userTeam) && RevenueShare.nextRoomK(c) >= r.askK) return null
+        val p = c.roster.firstOrNull { it.id == r.playerId }
         val left = nilLeftK(c)
-        return if (r.askK > left) "Not enough NIL money left (${money(left.coerceAtLeast(0))})" else null
+        if (r.askK <= left && (p == null || r.askK <= RevenueShare.nilGoLimitK(c, p))) return null
+        return "Not enough money left (${money(RevenueShare.nextRoomK(c).coerceAtLeast(0))} revenue share, ${money(left.coerceAtLeast(0))} NIL)"
     }
 
     /** Pay or refuse a raise. Returns why paying isn't possible (nothing changes then), or null. */
@@ -1050,7 +1104,10 @@ object Recruiting {
         if (pay) {
             raiseProblem(c, r)?.let { return it }
             val p = c.roster.firstOrNull { it.id == r.playerId } ?: return "He's no longer on the roster"
-            st.deals += NilDeal(p.name, r.askK, c.season + 1, 1, p.id)
+            if (RevenueShare.pays(c.userTeam) && RevenueShare.nextRoomK(c) >= r.askK) {
+                val now = RevenueShare.state(c).nextPay[p.id] ?: RevenueShare.payOf(c, p.id)
+                RevenueShare.agreeRaise(c, p.id, now + r.askK)
+            } else st.deals += NilDeal(p.name, r.askK, c.season + 1, 1, p.id)
         }
         r.answer = pay
         return null
@@ -1075,6 +1132,7 @@ object Recruiting {
             if (p.id !in starterIds && p.overall >= c.userTeam.overall - 12) chance += 14 // wants to play
             if (p.morale == com.pocketcoach.engine.model.Morale.UPSET) chance += 25
             if (refused) chance += 45
+            chance += RevenueShare.transferRisk(c, p)
             chance += p.personality.portalShift
             if (paid) chance = 2
             if (rng.nextInt(100) < chance) leaving += p
@@ -1120,7 +1178,7 @@ object Recruiting {
             for ((id, v) in p.interest.toMap()) {
                 if (id == c.userTeamId) continue
                 p.interest[id] = (v + (rng.nextInt(40, 140) * (0.4 + fit(c, id, p))).roundToInt()).coerceAtMost(1000)
-                if (id in p.offers) p.topRivalNil = max(p.topRivalNil, (p.nilAsk * (0.9 + rng.nextDouble() * 0.5)).roundToInt())
+                if (id in p.offers) p.topRivalNil = max(p.topRivalNil, (p.nilAsk * (0.9 + rng.nextDouble() * 0.5) * RevenueShare.rivalPayFactor(c, id)).roundToInt())
                 else if (rng.nextInt(100) < 30) p.offers += id
             }
             checkCommit(c, p)

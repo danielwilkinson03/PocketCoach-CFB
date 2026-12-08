@@ -143,6 +143,9 @@ object SaveCodec {
         // 43 -> 44: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
         // RecruitingState.bonusNextK). All default to a neutral booster with this season's wish still open.
         { it },
+        // 44 -> 45: Signing Day shows (RecruitingState.shows). Starts empty; a save past this year's early signing
+        // period simply has no December show to watch, and February's show is built when Signing Day comes.
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

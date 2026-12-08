@@ -318,7 +318,8 @@ private fun HighlightsPanel(c: Career, act: HubActions) {
 private fun NewsPanel(c: Career, act: HubActions) {
     val stories = c.desk.stories.take(4)
     val show = com.pocketcoach.engine.season.News.hasShow(c)
-    if (stories.isEmpty() && !show) return
+    val signing = com.pocketcoach.engine.season.SigningDay.show(c, national = false)
+    if (stories.isEmpty() && !show && signing == null) return
     val unread = c.desk.unread
     Panel("News", trailing = if (unread > 0) "$unread new · All news" else "All news", onTrailing = { act.go(Screen.News()) }) {
         if (show) {
@@ -327,8 +328,14 @@ private fun NewsPanel(c: Career, act: HubActions) {
                 status = "On air", statusColor = Fo.Gold, first = true,
             ) { act.go(Screen.PreviewShow(Screen.Hub())) }
         }
+        if (signing != null) {
+            PanelRow(
+                "Early Signing Day", "${signing.dateLabel}: hat ceremonies, flips and the class rankings",
+                status = if (signing.watched) "Replay" else "Watch", statusColor = if (signing.watched) Fo.Text2 else Fo.Gold, first = !show,
+            ) { act.go(Screen.SigningShow(national = false, back = Screen.Hub())) }
+        }
         stories.forEachIndexed { i, st ->
-            if (i > 0 || show) Hairline(Fo.LineSoft)
+            if (i > 0 || show || signing != null) Hairline(Fo.LineSoft)
             Row(Modifier.fillMaxWidth().clickable { act.go(Screen.News()) }.heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(st.category.label.uppercase(), style = FoType.small.copy(fontSize = 11.sp, color = if (st.big) Fo.Gold else Fo.Muted), modifier = Modifier.width(84.dp), maxLines = 1)
                 Text(st.headline, style = FoType.bodyStrong.copy(fontSize = 13.sp), maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f))

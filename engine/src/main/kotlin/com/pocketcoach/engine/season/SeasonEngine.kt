@@ -403,10 +403,9 @@ object SeasonEngine {
             // Early signing period: the week of the conference title games (early December).
             if (c.phase == SeasonPhase.CONF_CHAMP) {
                 val signed = Recruiting.earlySigning(c)
-                if (signed.isNotEmpty()) {
+                SigningDay.show(c, national = false)?.let { show ->
                     val early = signed.count { Recruiting.isEarlyEnrollee(c, it) }
-                    c.news.add(0, "Early signing day: ${plural(signed.size, "recruit")} signed with you" +
-                        (if (early > 0) "; $early will enroll in January for spring practice." else "."))
+                    c.news.add(0, SigningDay.summary(c, show) + (if (early > 0) " $early will enroll in January for spring practice." else "") + " Watch the show from the week screen.")
                 }
             }
         }
@@ -701,7 +700,7 @@ object SeasonEngine {
                     val place = if (Recruiting.classRank(c) == 1) "No. 2" else "No. 1"
                     c.news.add(0, "${c.info(id).school} signed the $place class in the country (${prog.signeeStars.count { it >= 4 }} four- and five-star recruits).")
                 }
-                c.news.add(0, "Signing Day: your class has ${plural(Recruiting.incoming(c).count { !it.transfer }, "recruit")} (No. ${Recruiting.classRank(c)} nationally); ${signed.size} signed today.")
+                c.news.add(0, "Signing Day: your class has ${plural(Recruiting.incoming(c).count { !it.transfer }, "recruit")} (No. ${Recruiting.classRank(c)} nationally); ${SigningDay.show(c, national = true)?.yourSignees ?: signed.size} signed today.")
                 Boosters.check(c, Boosters.Moment.SIGNING_DONE)
                 Fans.recruitPosts(c)
                 c.offseasonStep = OffseasonStep.SPRING

@@ -252,6 +252,8 @@ class RecruitingState(
     var extrasAdded: Boolean = false,
     /** Booster bonuses won after signing day, added to next cycle's pool ($K). */
     var bonusNextK: Int = 0,
+    /** This cycle's Signing Day shows (early period in December, National Signing Day in February). Added in save v45. */
+    val shows: MutableList<SigningShow> = mutableListOf(),
 )
 
 /**
@@ -1015,13 +1017,18 @@ object Recruiting {
 
     // ---------- signing ----------
 
-    /** Early signing period (December): committed recruits sign. */
+    /**
+     * Early signing period (first Wednesday of December): commits sign (a few flip on the day), recruits with a
+     * clear favorite announce live, the rest wait for February. Returns the user's new signees.
+     */
     fun earlySigning(c: Career): List<Prospect> {
         val st = state(c)
         if (st.earlySigningDone) return emptyList()
         st.earlySigningDone = true
-        val signed = st.prospects.filter { it.committedTo != null && !it.transfer && !it.signed }
-        signed.forEach { it.signed = true; it.signedEarly = true }
+        val before = st.prospects.filter { it.signed }.map { it.id }.toSet()
+        SigningDay.run(c, national = false)
+        val signed = st.prospects.filter { it.signed && it.id !in before && !it.transfer }
+        signed.forEach { it.signedEarly = true }
         return signed.filter { it.committedTo == c.userTeamId }.also { RecruitingTrail.recordSignees(c, it) }
     }
 
@@ -1085,26 +1092,16 @@ object Recruiting {
         else "${p.name} wants to finish his senior year at home. He'll arrive in the summer."
     }
 
-    /** National signing day (February): everyone left decides. Returns the user's new signees. */
+    /** National Signing Day (first Wednesday of February): everyone left decides. Returns the user's new signees. */
     fun signingDay(c: Career): List<Prospect> {
         val st = state(c)
         if (st.signingDayDone) return emptyList()
         st.signingDayDone = true
-        val earlyIds = st.prospects.filter { it.signed }.map { it.id }.toSet()
-        val rng = Random(c.worldSeed + c.season * 71L)
         if (st.staffHandlesRecruiting) staffWork(c, st)
-        for (p in st.prospects.filter { !it.signed && !it.transfer }) {
-            if (p.committedTo == null) {
-                val full = classRoom(c) <= 0
-                val pick = p.interest.entries.filter { it.key in p.offers && !(full && it.key == c.userTeamId) }.maxByOrNull { it.value + rng.nextInt(80) }?.key
-                p.committedTo = pick
-            }
-            if (p.committedTo != null) p.signed = true
-        }
-        syncDeals(c, st)
-        val before = st.prospects.filter { it.committedTo == c.userTeamId && it.signed && !it.transfer }
-        RecruitingTrail.recordSignees(c, before.filter { it.id !in earlyIds })
-        return before
+        val before = st.prospects.filter { it.signed }.map { it.id }.toSet()
+        SigningDay.run(c, national = true)
+        return st.prospects.filter { it.signed && it.id !in before && it.committedTo == c.userTeamId && !it.transfer }
+            .also { RecruitingTrail.recordSignees(c, it) }
     }
 
     // ---------- transfer portal (January window) ----------

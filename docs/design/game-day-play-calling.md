@@ -305,6 +305,21 @@ its own offense; neutral sites stay fair. When the visitors have the ball a loud
 and delays by more than half, but the line gets off the ball a step late (slightly worse
 blocking). Computer road teams use it when it gets loud. Your staff tells you when to use it.
 
+**Hard count** (`sim/HardCount.kt`, Dec 2026): the quarterback tries to draw the defense offside.
+- On a snap: tap Hard count above the play picker (one snap only; it replaces the silent count for
+  that snap). Adds about 3.5% defensive offside for an average QB at home, and the pass rush waits
+  on the ball (+1.5 protection). Own false starts go up slightly, more on the road.
+- As a bluff with no plan to snap: clock menu "Hard count + TO" (head coach, timeout left) and
+  "Hard count + delay", also on the head coach's 4th-down card with the odds shown. If nobody bites,
+  timeout (same spot) or delay of game on purpose (back 5). One bluff a down. About 10% of defenses
+  jump on 4th and 1 at home with an average QB; up to ~16% with an elite QB against a young front,
+  under 3% in a deafening road stadium. Own line flinches about 3% at home, ~9% when deafening.
+- Odds scale with QB awareness + decisions, the defensive front's awareness, crowd noise against
+  the offense, distance to go, and fall with every hard count used in the game.
+- Computer offenses use hard counts on ~5% of snaps (~30% on 3rd/4th and 2 or less), and bluff
+  before about a third of 4th-and-short punts (then delay) and a fifth of short field goals (then
+  timeout, only with 2+ timeouts and outside the last 2 minutes of a half).
+
 Sound and vibration follow the pulse: the crowd bed swells and rumbles, roars when it peaks, rain
 hisses and wind gusts; the phone gives a rolling buzz when a road crowd is deafening and a sharp
 double buzz on a false start.
@@ -424,5 +439,5 @@ Daniel picked this from the December 2026 ideas list. It follows the real 2026 c
 - **Close calls.** A few plays a game are bang-bang: a sideline catch, a runner down at the 1 or in the end zone, a spot right at the line to gain on 3rd or 4th down, fumble or down by contact, an interception or a trap. On those, the officials' ruling on the field can be wrong. The engine decides what really happened first; the dots always show the truth, and the text shows the ruling on the field.
 - **The booth.** The replay booth always checks touchdowns and turnovers ruled on the field, and stops the game for other close calls when it sees a likely mistake. A ruling is overturned only with clear video; otherwise it is upheld (2025 wording: "upheld" or "overturned").
 - **Challenges (head coach only).** Two per game; winning either of the first two earns a third. A challenge needs a timeout: a lost challenge costs it, a won challenge doesn't. It must come before the next snap and can't target a play the booth already reviewed. A CLOSE CALL card shows the ruling, a hint from the booth coaches (right more often than not) and Challenge / Watch replay / Let it go. Computer-run snaps wait about 8 seconds for the decision. As OC or DC, and in quick sims, the computer head coach decides.
-- **How it's built.** `sim/ReplayReview.kt` finds close calls and settles reviews on its own dice per snap, so reviews never shift the field dice. A user challenge is recorded as `GameAction.CHALLENGE` (n = the challenged snap) and the game is rebuilt from its inputs with the challenge settled on that snap (`GameSim.challenge`). Rules version 17.
+- **How it's built.** `sim/ReplayReview.kt` finds close calls and settles reviews on its own dice per snap, so reviews never shift the field dice. A user challenge is recorded as `GameAction.CHALLENGE` (n = the challenged snap) and the game is rebuilt from its inputs with the challenge settled on that snap (`GameSim.challenge`). Rules version 18.
 - **Tuning (Claude's call, not yet confirmed by Daniel).** About 2 reviews a game, about 40% overturned, about 0.25 computer challenges a game (`ReplayReviewTest`).

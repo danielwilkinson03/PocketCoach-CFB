@@ -155,6 +155,7 @@ fun App(vm: AppViewModel) {
         is Screen.PlayerDetail -> s.back
         is Screen.Prospect -> s.back
         Screen.Nil -> Screen.Hub(HubTab.RECRUIT)
+        Screen.Payroll -> Screen.Hub(HubTab.RECRUIT)
         is Screen.Pipelines -> s.back
         Screen.Staff -> if (vm.career?.phase == com.pocketcoach.engine.season.SeasonPhase.OFFSEASON) Screen.Offseason else Screen.Hub(HubTab.CAREER)
         is Screen.CoachingTree -> s.back
@@ -224,6 +225,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.PlayerDetail -> PlayerDetailScreen(vm, s.id, s.back)
         is Screen.Prospect -> com.pocketcoach.app.ui.ProspectScreen(vm, s.id, s.back)
         Screen.Nil -> com.pocketcoach.app.ui.NilScreen(vm)
+        Screen.Payroll -> com.pocketcoach.app.ui.PayrollScreen(vm)
         is Screen.Pipelines -> com.pocketcoach.app.ui.PipelinesScreen(vm, s.back)
         Screen.Staff -> com.pocketcoach.app.ui.StaffScreen(vm)
         is Screen.CoachingTree -> com.pocketcoach.app.ui.CoachingTreeScreen(vm, s.back)

@@ -72,6 +72,7 @@ class ReplayReviewTest {
         for (seed in 1L..80L) {
             var g = GameSim(setup(seed))
             var n = 0
+            var wonThisGame = 0
             while (!g.isOver && n++ < 1500) {
                 val offer = g.challengeOffer()
                 if (offer != null) {
@@ -86,7 +87,9 @@ class ReplayReviewTest {
                     if (GameEvent.OVERTURNED in last.events) {
                         wins++
                         assertEquals(tos, next.timeouts(me), "a won challenge keeps the timeout")
-                        assertEquals(ReplayReview.MAX_CHALLENGES - 1 - (ReplayReview.CHALLENGES - left), next.challengesLeft(me))
+                        // The first win earns the third challenge, so the count stays; a later win just uses one.
+                        assertEquals(if (wonThisGame == 0) left else left - 1, next.challengesLeft(me))
+                        wonThisGame++
                     } else {
                         losses++
                         assertTrue(next.timeouts(me) == tos - 1 || next.atHalftime, "a lost challenge costs a timeout")

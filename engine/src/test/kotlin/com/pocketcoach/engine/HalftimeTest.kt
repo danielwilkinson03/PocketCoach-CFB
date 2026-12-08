@@ -97,7 +97,7 @@ class HalftimeTest {
         val them = sim.team(setup.userSide.other())
         // The computer staff already made its adjustments as the half ended.
         assertTrue(sim.staffHalftime.containsKey(setup.userSide.other()))
-        sim.halftimeChanges(true, true, us.gamePlan, HalftimeChoices(HalftimeSpeech.FIX, FixTarget.PASS_DEFENSE, OffStyle.RUN_FIRST, DefStyle.PRESSURE))
+        sim.halftimeChanges(true, true, us.gamePlan, choices = HalftimeChoices(HalftimeSpeech.FIX, FixTarget.PASS_DEFENSE, OffStyle.RUN_FIRST, DefStyle.PRESSURE))
         assertEquals(OffStyle.RUN_FIRST, us.offStyle); assertEquals(DefStyle.PRESSURE, us.defStyle)
         assertEquals(FixTarget.PASS_DEFENSE, us.fix); assertEquals(0.0, us.liftOff)
         val theirOff = them.offStyle
@@ -120,7 +120,7 @@ class HalftimeTest {
         val staffDef = us.defStyle
         val staffLiftDef = us.liftDef
         assertEquals(setOf(com.pocketcoach.engine.model.Side.OFFENSE), sim.halftimeScope())
-        sim.halftimeChanges(true, false, us.gamePlan, HalftimeChoices(HalftimeSpeech.FIX, FixTarget.RUN_DEFENSE, OffStyle.AGGRESSIVE, DefStyle.PRESSURE))
+        sim.halftimeChanges(true, false, us.gamePlan, choices = HalftimeChoices(HalftimeSpeech.FIX, FixTarget.RUN_DEFENSE, OffStyle.AGGRESSIVE, DefStyle.PRESSURE))
         assertEquals(OffStyle.AGGRESSIVE, us.offStyle)
         assertEquals(staffDef, us.defStyle, "the DC's call stands")
         assertEquals(staffLiftDef, us.liftDef)
@@ -134,7 +134,7 @@ class HalftimeTest {
         val sim = GameSim(setup)
         playToHalftime(sim)
         val us = sim.team(setup.userSide)
-        sim.halftimeChanges(true, true, us.gamePlan, HalftimeChoices(HalftimeSpeech.CALM))
+        sim.halftimeChanges(true, true, us.gamePlan, choices = HalftimeChoices(HalftimeSpeech.CALM))
         val full = us.liftOff
         assertTrue(full > 0)
         while (sim.quarter < 4 && sim.pending() != Pending.Over) step(sim)

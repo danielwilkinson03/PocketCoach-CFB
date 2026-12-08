@@ -6,6 +6,7 @@ import com.pocketcoach.engine.model.PositionGroup
 import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.model.TeamInfo
 import com.pocketcoach.engine.sim.GamePlanPoint
+import com.pocketcoach.engine.sim.MatchupAdjustment
 import com.pocketcoach.engine.sim.PlayMode
 import kotlinx.serialization.Serializable
 
@@ -100,6 +101,10 @@ class WeekPrep(
     var lockerSet: Boolean = false,
     /** This week's practice has been run (growth and injury rolls happen once a week). New in save v12, defaults off. */
     var practiceApplied: Boolean = false,
+    /** MatchupAdjustment adjustments you picked for your side(s) of the ball. Only used once [matchupsSet]. New field, defaults empty. */
+    var matchups: MutableSet<MatchupAdjustment> = mutableSetOf(),
+    /** You chose the matchup adjustments yourself; until then the staff picks them at kickoff. Defaults off. */
+    var matchupsSet: Boolean = false,
     /** Play or sit questionable and doubtful players this week (missing = the trainers decide). New in save v22. */
     var injuryCalls: MutableMap<Int, com.pocketcoach.engine.model.InjuryCall> = mutableMapOf(),
     /** Film room answers this week, one per clip in [OpponentFilm.clips] order (-1 = skipped). New in save v33, defaults empty. */

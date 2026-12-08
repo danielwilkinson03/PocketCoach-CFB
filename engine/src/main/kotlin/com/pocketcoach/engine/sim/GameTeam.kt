@@ -69,7 +69,15 @@ class GameTeam(
     val film: FilmReads = FilmReads.NONE,
     /** How hard each position group rotates (see [RotationPlan]); missing groups use [Rotation.default]. */
     rotation: Map<Position, RotationPlan> = emptyMap(),
+    /**
+     * Matchup adjustments chosen before the game (shadow, spy, double-team). Null means the staff decides at kickoff
+     * ([MatchupAdjustment.staffPicks]). What is in force during the game is [liveMatchups].
+     */
+    var matchups: Set<MatchupAdjustment>? = null,
 ) {
+    /** The matchup adjustments in force right now: set at kickoff from [matchups], changed at halftime. */
+    var liveMatchups: Set<MatchupAdjustment> = emptySet()
+
     private val byId = players.associateBy { it.id }
 
     /** How the staff calls each side when the user isn't calling it. Can change at halftime. */
@@ -243,16 +251,18 @@ class GameTeam(
         subModes.clear()
         rotationNow.clear(); rotationNow.putAll(startRotation)
         energyNow.clear(); breather.clear(); snapCount.clear()
+        liveMatchups = emptySet()
         sidelined.clear(); sidelined.addAll(sidelinedAtStart)
     }
 
     /**
      * The same team as a separate object, for a what-if game (the call grader): a game changes its teams'
-     * [resting], depth, subs, rotation, energy, [gamePlan] and [chemistry], so a what-if must never share them with the live game.
+     * [resting], depth, subs, rotation, energy, [gamePlan], [matchups] and [chemistry], so a what-if must never share them with the live game.
      */
     fun copyForSim(film: FilmReads = this.film): GameTeam =
-        GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry, style, film, rotationNow.toMap()).also {
+        GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry, style, film, rotationNow.toMap(), matchups).also {
             it.resting = resting
+            it.liveMatchups = liveMatchups
             it.subModes.putAll(subModes)
             it.energyNow.putAll(energyNow)
             it.breather.addAll(breather)

@@ -782,8 +782,8 @@ fun GameScreen(vm: AppViewModel) {
         if (halftime && !paused && anim == null) {
             HalftimeOverlay(
                 sim, isHc,
-                onApply = { off, def, plan, choices ->
-                    sim.halftimeChanges(off, def, plan, choices)
+                onApply = { off, def, plan, matchups, choices ->
+                    sim.halftimeChanges(off, def, plan, matchups, choices)
                     vm.recordGame()
                 },
                 onDone = {
@@ -1162,9 +1162,15 @@ private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.Pla
 private fun HalftimeOverlay(
     sim: GameSim,
     isHc: Boolean,
-    onApply: (Boolean, Boolean, Set<GamePlanPoint>, HalftimeChoices) -> Unit,
+    onApply: (Boolean, Boolean, Set<GamePlanPoint>, Set<com.pocketcoach.engine.sim.MatchupAdjustment>, HalftimeChoices) -> Unit,
     onDone: () -> Unit,
 ) {
+    val matchups = remember { mutableStateListOf<com.pocketcoach.engine.sim.MatchupAdjustment>().apply { addAll(sim.team(sim.userSide).liveMatchups) } }
+    // The sides you run: both as head coach, otherwise the side you call.
+    val mySides = buildList {
+        if (isHc || sim.callsOffense) add(com.pocketcoach.engine.model.Side.OFFENSE)
+        if (isHc || sim.callsDefense) add(com.pocketcoach.engine.model.Side.DEFENSE)
+    }
     var off by remember { mutableStateOf(sim.callsOffense) }
     var def by remember { mutableStateOf(sim.callsDefense) }
     val plan = remember { mutableStateListOf<GamePlanPoint>().apply { addAll(sim.team(sim.userSide).gamePlan) } }
@@ -1243,9 +1249,22 @@ private fun HalftimeOverlay(
                 if (on) plan.remove(gp) else if (plan.size < 3) plan.add(gp)
             }
         }
+        if (mySides.isNotEmpty()) {
+            SectionLabel("MatchupAdjustment adjustments (up to ${com.pocketcoach.engine.sim.MatchupAdjustment.MAX_PER_SIDE} a side)")
+            val me = sim.team(sim.userSide)
+            mySides.forEach { side ->
+                com.pocketcoach.engine.sim.MatchupAdjustment.forSide(side).forEach { m ->
+                    val on = m in matchups
+                    val target = com.pocketcoach.engine.sim.MatchupAdjustment.target(m, me, them)
+                    SmallButton(m.label + (target?.let { "\n$it" } ?: ""), Modifier.fillMaxWidth().padding(vertical = 3.dp), selected = on) {
+                        if (on) matchups.remove(m) else if (matchups.count { it.side == side } < com.pocketcoach.engine.sim.MatchupAdjustment.MAX_PER_SIDE) matchups.add(m)
+                    }
+                }
+            }
+        }
         Gap(14.dp)
         BigButton("Start the second half", Modifier.fillMaxWidth(), gold = true) {
-            onApply(off, def, plan.toSet(), HalftimeChoices(speech, fix.takeIf { speech == HalftimeSpeech.FIX }, offStyle, defStyle))
+            onApply(off, def, plan.toSet(), matchups.toSet(), HalftimeChoices(speech, fix.takeIf { speech == HalftimeSpeech.FIX }, offStyle, defStyle))
             val said = sim.userSpeech
             if (said == null || speech == HalftimeSpeech.NONE) onDone() else result = said.text
         }

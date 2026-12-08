@@ -211,6 +211,7 @@ object SeasonEngine {
         val opp = opponentGameTeam(c, game.opponentOf(c.userTeamId))
         // Bulletin-board material from your press conference fires them up.
         if (Media.opponentFiredUp(c)) opp.chemistry = (opp.chemistry + 1).coerceAtMost(1)
+        me.matchups = WeekPlanner.gameMatchups(c, me, opp)
         // A feud with the other head coach: his team plays fired up, and yours does too if he won the last one.
         RivalCoaches.edge(c, game.opponentOf(c.userTeamId))?.let { e ->
             if (e.opponentFiredUp) opp.chemistry = (opp.chemistry + 1).coerceAtMost(1)

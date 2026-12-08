@@ -265,7 +265,14 @@ class GameSim(val setup: GameSetup) {
                     GameAction.DELAY -> g.delayOfGame()
                     GameAction.SIM -> g.simNext(a.flag)
                     GameAction.END -> g.simToEnd()
-                    GameAction.HALF -> g.halftimeChanges(a.flag, a.n == 1, Halftime.decodePlan(a.id), Halftime.decodeChoices(a.id))
+                    GameAction.HALF -> {
+                        // Old ids are "PLAN,..." then, after matchups, ",MATCHUPS,M,..."; after speeches ";speech;fix;off;def".
+                        val head = a.id.substringBefore(";")
+                        g.halftimeChanges(a.flag, a.n == 1, Halftime.decodePlan(a.id),
+                            // Halftimes recorded before matchup adjustments have no marker: matchups stay as they were.
+                            if (MATCHUP_MARK in head.split(",")) MatchupAdjustment.decode(head) else null,
+                            Halftime.decodeChoices(a.id))
+                    }
                     GameAction.MODE -> g.changeMode(PlayMode.entries[a.n])
                     GameAction.SILENT -> g.setSilentCount(a.flag)
                     GameAction.KICK -> g.decideKickoff(KickoffChoice.entries[a.n])
@@ -511,6 +518,11 @@ class GameSim(val setup: GameSetup) {
         // Teams can be reused (a replay builds the game again from the same setup): everyone starts in.
         setup.home.resetForNewGame()
         setup.away.resetForNewGame()
+        // MatchupAdjustment adjustments: the user's (or staff's) choices from the week, or the computer staff's picks.
+        for ((t, opp) in listOf(setup.home to setup.away, setup.away to setup.home)) {
+            t.liveMatchups = t.matchups?.let { MatchupAdjustment.capped(it) }
+                ?: (MatchupAdjustment.staffPicks(t, opp, Side.OFFENSE) + MatchupAdjustment.staffPicks(t, opp, Side.DEFENSE))
+        }
         // Coin toss: the away team receives first.
         kickingTeam = TeamSide.HOME
         openingReceiver = TeamSide.AWAY
@@ -1625,15 +1637,19 @@ class GameSim(val setup: GameSetup) {
     /**
      * Halftime: the head coach can change who calls offense/defense; everyone can adjust the game plan, give a
      * speech and set how the staff calls their side(s) in the second half ([halftimeScope]). [choices] null keeps
-     * the staff's halftime defaults (games recorded before speeches existed).
+     * the staff's halftime defaults (games recorded before speeches existed); [matchups] (when given) replaces the
+     * matchup adjustments for the second half.
      */
-    fun halftimeChanges(callOffense: Boolean, callDefense: Boolean, plan: Set<GamePlanPoint>, choices: HalftimeChoices? = null) {
+    fun halftimeChanges(callOffense: Boolean, callDefense: Boolean, plan: Set<GamePlanPoint>,
+                        matchups: Set<MatchupAdjustment>? = null, choices: HalftimeChoices? = null) {
         val plan3 = plan.take(3).toSet()
-        val id = if (choices == null) plan3.joinToString(",") { it.name } else Halftime.encode(plan3, choices)
+        val head = (plan3.map { it.name } + (if (matchups != null) listOf(MATCHUP_MARK) + matchups.map { it.name } else emptyList())).joinToString(",")
+        val id = if (choices == null) head else Halftime.encode(head, choices)
         actions += GameAction(GameAction.HALF, id, flag = callOffense, n = if (callDefense) 1 else 0)
         if (setup.userBigDecisions) { callsOffense = callOffense; callsDefense = callDefense }
         val me = team(setup.userSide)
         me.gamePlan = plan3
+        if (matchups != null) me.liveMatchups = MatchupAdjustment.capped(matchups)
         if (choices != null) {
             val scope = halftimeScope()
             if (Side.OFFENSE in scope) me.offStyle = choices.offStyle
@@ -3063,9 +3079,13 @@ class GameSim(val setup: GameSetup) {
          *    end fills the flexible spots, defenses sub base/nickel/dime/rush/goal line to match (or stay put
          *    against no-huddle), and the user's defense can pick its own package.
          * 20: player-by-player energy and position-group rotation replace the team-wide fatigue; no subs at hurry-up.
-         * 21: halftime locker room: speeches (calm, fiery, fix one thing) and second-half styles; computer staffs adjust at half.
+         * 21: matchup adjustments (shadow or double their best receiver, spy the quarterback, chip their best
+         *    pass rusher, feed your best receiver); computer staffs pick them too.
+         * 22: halftime locker room: speeches (calm, fiery, fix one thing) and second-half styles; computer staffs adjust at half.
          */
-        const val RULES_VERSION = 21
+        const val RULES_VERSION = 22
+        /** Marks a halftime input that carries matchup adjustments (see [halftimeChanges]). */
+        const val MATCHUP_MARK = "MATCHUPS"
 
         /** Chance per snap that someone gets hurt, before the kind of play (see [injuryOnPlay]). */
         const val BASE_INJURY_CHANCE = 0.015

@@ -160,8 +160,9 @@ object Halftime {
     }
 
     /** Pack the user's halftime choices into the [GameAction.HALF] id. */
-    fun encode(plan: Set<GamePlanPoint>, h: HalftimeChoices): String =
-        listOf(plan.joinToString(",") { it.name }, h.speech.name, h.fix?.name ?: "", h.offStyle.name, h.defStyle.name).joinToString(";")
+    /** [head] is the game plan part of the input ("PLAN,..." plus any matchup adjustments). */
+    fun encode(head: String, h: HalftimeChoices): String =
+        listOf(head, h.speech.name, h.fix?.name ?: "", h.offStyle.name, h.defStyle.name).joinToString(";")
 
     fun decodePlan(id: String): Set<GamePlanPoint> =
         id.substringBefore(";").split(",").filter { it.isNotBlank() }.mapNotNull { n -> GamePlanPoint.entries.firstOrNull { it.name == n } }.toSet()

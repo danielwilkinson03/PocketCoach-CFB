@@ -111,7 +111,7 @@ class SigningDayTest {
 
     @Test
     fun versionThirteenSaveLoadsWithNoShows() {
-        val text = javaClass.classLoader!!.getResource("saves/v13.json")!!.readText()
+        val text = javaClass.classLoader!!.getResource("saves/v13-signingday.json")!!.readText()
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertNull(SigningDay.show(c, national = false))

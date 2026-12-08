@@ -147,6 +147,32 @@ class FrontOfficeScreenshotTest {
         }
     }
 
+    @Test
+    fun coachProfile() {
+        // A finished season and part of the next, so every table has rows.
+        val c = SeasonEngine.newCareer(DataPackLoader.load(), CareerMode.PICK_ANY, "texas", Role.HC, Difficulty.NO_FIRING, 42)
+        fun play(stopAtWeek: Int) {
+            var guard = 0
+            while (c.phase != com.pocketcoach.engine.season.SeasonPhase.REVIEW && c.week < stopAtWeek && guard++ < 60) {
+                if (c.userGameThisWeek() == null) {
+                    if (c.phase == com.pocketcoach.engine.season.SeasonPhase.POSTSEASON && c.champion != null) break
+                    SeasonEngine.endWeek(c); continue
+                }
+                SeasonEngine.prepareForGame(c)
+                val sim = com.pocketcoach.engine.sim.GameSim(SeasonEngine.gameSetup(c, com.pocketcoach.engine.sim.PlayMode.QUICK_SIM, true, true))
+                sim.simToEnd()
+                SeasonEngine.finishUserGame(c, sim)
+            }
+        }
+        play(99)
+        SeasonEngine.reviewSeason(c)
+        SeasonEngine.runOffseason(c, null)
+        play(6)
+        com.pocketcoach.app.ui.ProfileTab.entries.forEach { t ->
+            paparazzi.snapshot(t.name.lowercase()) { Studio(c) { com.pocketcoach.app.ui.CoachProfileContent(c, t) {} } }
+        }
+    }
+
     /** The school theme on a navy-and-maize, a crimson-and-white and a pale-gold school. */
     @Test
     fun themedWeekHubs() {

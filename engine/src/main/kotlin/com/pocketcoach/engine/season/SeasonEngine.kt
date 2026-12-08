@@ -416,6 +416,7 @@ object SeasonEngine {
     fun applyResult(c: Career, g: ScheduledGame) {
         // The gate is counted before the standings change (the crowd came in on the record before the game).
         Tickets.recordGame(c, g)
+        if (g.involves(c.userTeamId)) CoachProfile.recordGame(c, g)
         val headlines = Rivalries.recordGame(c, g)
         if (headlines.isNotEmpty()) {
             if (g.involves(c.userTeamId)) headlines.forEach { c.news.add(0, it) } else c.legacy.pending += headlines

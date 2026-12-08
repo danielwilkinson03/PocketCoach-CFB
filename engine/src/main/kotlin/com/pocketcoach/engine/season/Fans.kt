@@ -171,6 +171,8 @@ object Fans {
         val rivalry = game.rivalry.isNotBlank()
         val title = game.label == "National Championship"
         val playoff = game.label.startsWith("Playoff")
+        val bowl = Postseason.isBowlGame(c, game)
+        val confTitle = Postseason.isConfTitleGame(c, game)
         val surprise = (if (ctx.won) 1.0 else 0.0) - winChance
         var delta = surprise * 22.0
         if (ctx.won) delta = delta.coerceAtLeast(2.0) else delta = delta.coerceAtMost(-3.0)
@@ -178,7 +180,7 @@ object Fans {
         if (rivalry) delta *= 1.5
         if (playoff) delta += if (ctx.won) 5 else 0
         // Losing in the playoff or a bowl to a good team ends a season; it isn't a scandal.
-        if (!ctx.won && (playoff || title || game.label.isNotBlank())) delta *= 0.5
+        if (!ctx.won && (playoff || title || bowl)) delta *= 0.5
         if (title && ctx.won) delta += 25
         val pressure = Goals.level(c).pressure
         val d = (delta * (if (delta < 0) pressure else 1.0)).roundToInt()
@@ -186,7 +188,8 @@ object Fans {
             title && ctx.won -> "Won the national championship"
             ctx.won && surprise >= 0.5 -> "Upset $oppText"
             ctx.won -> "Beat $oppText"
-            playoff || title || game.label.isNotBlank() -> "Lost to $oppText in the ${if (title) "title game" else if (playoff) "playoff" else "bowl"}"
+            playoff || title || bowl -> "Lost to $oppText in the ${if (title) "title game" else if (playoff) "playoff" else "bowl"}"
+            confTitle -> "Lost to $oppText in the ${game.label}"
             surprise <= -0.5 -> "Upset by $opp"
             else -> "Lost to $oppText"
         } + (if (rivalry && !title) " (${game.rivalry})" else "")
@@ -242,7 +245,7 @@ object Fans {
                 lines += by[Persona.DOOMER]!! to (listOf("Lost to $opp. LOST. TO. $opp. Unbelievable.", "I said this would happen and nobody listened. $score.").pick(r) to -1)
                 lines += by[Persona.BOOSTER]!! to ("That is not the standard at $school. Somebody needs to answer for that one." to -1)
                 lines += by[Persona.STATS]!! to ("We were ${(winChance * 100).roundToInt()}% to win that game. That one's going to sting." to -1)
-                lines += by[Persona.ALUM]!! to ((if (game.label.isBlank()) "Embarrassing. Selling my tickets for next week if anyone wants them." else "Embarrassing way to end the season.") to -1)
+                lines += by[Persona.ALUM]!! to ((if (!Postseason.isBowlOrPlayoffGame(c, game)) "Embarrassing. Selling my tickets for next week if anyone wants them." else "Embarrassing way to end the season.") to -1)
             }
             margin <= -21 -> {
                 lines += by[Persona.DOOMER]!! to (listOf("Turned it off at halftime. $score. Not a serious football team.", "$score. I have no words. Actually I have many words, none of them printable.").pick(r) to -1)

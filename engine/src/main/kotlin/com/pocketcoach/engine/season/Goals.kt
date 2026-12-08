@@ -41,7 +41,7 @@ object Goals {
 
     /** Projects the regular season from both teams' ratings, game by game (the matchup panel's numbers). */
     fun project(c: Career): Projection {
-        val games = c.schedule.filter { it.involves(c.userTeamId) && it.label.isEmpty() }
+        val games = c.schedule.filter { it.involves(c.userTeamId) && !Postseason.isPostseasonGame(c, it) }
         if (games.isEmpty()) return Projection(6.0, 4.0, 12, 25.0, 25.0)
         var w = 0.0; var cw = 0.0; var pf = 0.0; var pa = 0.0
         for (g in games) {
@@ -59,7 +59,7 @@ object Goals {
         val proj = project(c)
         c.expectedWins = proj.wins
         val maxWins = proj.games
-        val confGames = c.schedule.count { it.involves(c.userTeamId) && it.label.isEmpty() && it.conference }
+        val confGames = c.schedule.count { it.involves(c.userTeamId) && !Postseason.isPostseasonGame(c, it) && it.conference }
         val wins = (proj.wins + lvl.winPremium).roundToInt().coerceIn(2, maxWins)
         val projNote = "Preseason projection: %.1f wins".format(proj.wins)
         val list = mutableListOf(Goal("Win $wins games", GoalKind.WINS, wins, note = projNote))
@@ -93,7 +93,7 @@ object Goals {
     private fun rivalGoal(c: Career, lvl: JobLevel): Goal? {
         // Coordinators answer to the head coach, who cares about wins and the unit; the rivalry goal is the AD's.
         if (c.role != Role.HC) return null
-        val rivals = c.schedule.filter { it.involves(c.userTeamId) && it.label.isEmpty() && it.rivalry.isNotEmpty() }
+        val rivals = c.schedule.filter { it.involves(c.userTeamId) && !Postseason.isPostseasonGame(c, it) && it.rivalry.isNotEmpty() }
         val g = rivals.maxByOrNull { c.ts(it.opponentOf(c.userTeamId))?.prestige ?: 0 } ?: return null
         val opp = g.opponentOf(c.userTeamId)
         val chance = Analysis.winChance(c, g)

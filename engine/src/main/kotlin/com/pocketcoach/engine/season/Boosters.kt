@@ -51,7 +51,7 @@ object Boosters {
 
     /** This season's biggest rivalry game on the user's schedule (trophy games first). */
     fun rivalThisSeason(c: Career): String? {
-        val games = c.schedule.filter { it.involves(c.userTeamId) && it.label.isEmpty() }
+        val games = c.schedule.filter { it.involves(c.userTeamId) && !Postseason.isPostseasonGame(c, it) }
         val rivalGames = games.filter { g -> g.rivalry.isNotEmpty() || Rivalries.nameFor(g.homeId, g.awayId).isNotEmpty() }
         val pick = rivalGames.maxByOrNull { g -> if (Rivalries.series(c, g.homeId, g.awayId)?.trophy?.isNotEmpty() == true) 2 else 1 }
         return pick?.opponentOf(c.userTeamId)

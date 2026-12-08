@@ -96,6 +96,7 @@ object SeasonEngine {
         c.champion = null
         c.offers.clear()
         c.prep = WeekPrep()
+        WeekPlanner.newSeasonChemistry(c)
         c.goals = Goals.forSeason(c).toMutableList()
         c.staffRating = TeamFactory.coachRating(c.info(c.userTeamId).prestige, c.worldSeed + c.season)
         Staff.ensureStaff(c)
@@ -270,7 +271,9 @@ object SeasonEngine {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
         if (log.rules != GameSim.RULES_VERSION || log.teams != TEAM_RULES) { c.liveGame = null; return null }
-        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng, log.gameRules ?: com.pocketcoach.engine.sim.GameRules(), log.uniform, log.gate), log.actions) }.getOrNull()
+        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng, log.gameRules ?: com.pocketcoach.engine.sim.GameRules(), log.uniform, log.gate), log.actions) }
+            // A saved game that can't be rebuilt is dropped, so the week doesn't stay stuck on it.
+            .onFailure { c.liveGame = null }.getOrNull()
     }
 
     /** Copy the game's inputs into the save (call after each snap, before autosaving). */
@@ -300,6 +303,10 @@ object SeasonEngine {
 
     /** Record the user's finished game, simulate the rest of the week, and move on. */
     fun finishUserGame(c: Career, sim: GameSim, keyCalls: List<KeyCallGrade> = emptyList()) {
+        // Only a finished game between this week's two teams counts, and only once: a second call (a double tap)
+        // must not hand this result to next week's opponent.
+        val thisWeek = c.userGameThisWeek() ?: return
+        if (!sim.isOver || setOf(sim.setup.home.info.id, sim.setup.away.info.id) != setOf(thisWeek.homeId, thisWeek.awayId)) return
         c.liveGame = null
         // Rotation changes you made during the game carry into the next one (only for the groups you run).
         val mine = sim.team(sim.setup.userSide)
@@ -406,6 +413,7 @@ object SeasonEngine {
         // Suspensions count games, not weeks: a bye doesn't shorten one.
         if (c.schedule.any { it.week == c.week && it.involves(c.userTeamId) && it.played }) Discipline.gamePlayed(c)
         if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP) Discipline.weekly(c)
+        WeekPlanner.settleChemistry(c)
         Captains.weekly(c)
         if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP) {
             Recruiting.weekly(c)
@@ -545,6 +553,8 @@ object SeasonEngine {
 
     /** Grades the season: goals, hot seat, firing, job offers. */
     fun reviewSeason(c: Career) {
+        // Only once the season is over (the last game is played and the phase moved to the review).
+        if (c.phase != SeasonPhase.REVIEW) return
         if (c.history.any { it.season == c.season }) return
         c.phase = SeasonPhase.REVIEW
         Rivalries.closeSeason(c)
@@ -604,7 +614,8 @@ object SeasonEngine {
      * and the offseason calendar starts with the transfer portal's "keep your players" phase.
      */
     fun beginOffseason(c: Career, accept: JobOffer?, signExtension: Boolean = true) {
-        if (c.phase == SeasonPhase.OFFSEASON) return
+        // Only from the season review: mid-season (or a second call) it does nothing.
+        if (c.phase != SeasonPhase.REVIEW) return
         val rng = Random(c.worldSeed + c.season * 31L)
         // The NFL season ends, then scouts grade every senior and junior (your juniors decide by January 15).
         c.news.addAll(0, Pros.openOffseason(c).filter { it.contains("your", ignoreCase = true) || it.startsWith("Super Bowl") })

@@ -302,7 +302,9 @@ class Career(
     var mentorPicks: MutableMap<Int, Int> = mutableMapOf(),
     /** Fan reactions feed and fan mood meter (save version 29+). */
     var fans: FanState = FanState(),
-    /** Which uniform sets you wore in recent games (save version 30+). */
+    /** Non-conference games signed for future seasons, real and your own (save version 30+). */
+    var future: FutureState = FutureState(),
+    /** Which uniform sets you wore in recent games (save version 31+). */
     var uniforms: UniformState = UniformState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -317,7 +319,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 30
+        const val CURRENT_SAVE_VERSION = 31
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
@@ -350,7 +352,7 @@ class LiveGameLog(
      * ([com.pocketcoach.engine.season.SeasonEngine.TEAM_RULES]). Older games are set aside like a rules change. Old saves read as 1.
      */
     val teams: Int = 1,
-    /** Your uniform set for this game (index into the school's sets; -1 = the usual one). Save version 30+. */
+    /** Your uniform set for this game (index into the school's sets; -1 = the usual one). Save version 31+. */
     val uniform: Int = -1,
     /** The rulebook at kickoff, so a rule change can never alter a saved game's replay. Null in older saves: the real 2026 rules. */
     val gameRules: com.pocketcoach.engine.sim.GameRules? = null,

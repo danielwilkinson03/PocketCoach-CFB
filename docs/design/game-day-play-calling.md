@@ -421,7 +421,7 @@ Advice comes from the other coaches on your staff, like a real headset:
 Daniel asked for a full-game grade for the head coach and grades for the
 coordinators "just like the grades for players", plus a report card on key
 calls. After every career game (engine `season/GameGrades.kt`, saved in
-`Career.grades`, save version 30):
+`Career.grades`, save version 31):
 - **Every coach on both sidelines** gets a 0-100 grade on the film-grade
   scale (60s ordinary, 80+ very good, 90+ elite), with two or three reasons.
 - **Coordinators:** their unit against what both teams' talent projected

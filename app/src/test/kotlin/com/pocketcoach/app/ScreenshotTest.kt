@@ -336,33 +336,21 @@ class ScreenshotTest {
         }
     }
 
-    /** The post-game report card: coach grades and graded key calls, from a real game. */
+    /** Future non-conference schedules: a season with real locked games, a signed home-and-home and the deal list. */
     @Test
-    fun reportCard() {
+    fun futureScheduleScreen() {
         val pack = DataPackLoader.load()
-        val c = com.pocketcoach.engine.season.SeasonEngine.newCareer(pack, com.pocketcoach.engine.season.CareerMode.PICK_ANY, "kansas",
-            com.pocketcoach.engine.model.Role.HC, com.pocketcoach.engine.season.Difficulty.NORMAL, 21L)
-        while (c.userGameThisWeek() == null) com.pocketcoach.engine.season.SeasonEngine.endWeek(c)
-        com.pocketcoach.engine.season.SeasonEngine.prepareForGame(c)
-        val sim = GameSim(com.pocketcoach.engine.season.SeasonEngine.gameSetup(c, PlayMode.QUICK_SIM, true, true).copy(seed = 502L))
-        sim.simToEnd()
-        val calls = com.pocketcoach.engine.season.GameGrades.gradeKeyCalls(sim, sims = 12)
-        val report = com.pocketcoach.engine.season.GameGrades.preview(c, sim, calls)!!
+        val c = com.pocketcoach.engine.season.SeasonEngine.newCareer(pack, com.pocketcoach.engine.season.CareerMode.PICK_ANY, "mississippi-state",
+            com.pocketcoach.engine.model.Role.HC, com.pocketcoach.engine.season.Difficulty.NORMAL, 3L)
+        val season = c.season + 1
+        val kind = com.pocketcoach.engine.season.FutureKind.HOME_AND_HOME
+        com.pocketcoach.engine.season.FutureSchedule.candidates(c, kind, season).firstOrNull { it.second == null }?.let {
+            com.pocketcoach.engine.season.FutureSchedule.book(c, com.pocketcoach.engine.season.Proposal(kind, it.first, season))
+        }
         paparazzi.snapshot {
             PocketCoachTheme {
-                androidx.compose.runtime.CompositionLocalProvider(com.pocketcoach.app.ui.LocalStudio provides true) {
-                    Column(Modifier.fillMaxSize().background(com.pocketcoach.app.ui.Fo.Navy).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(14.dp)) {
-                        com.pocketcoach.app.ui.ReportCard(c, report, canReplay = { true })
-                    }
-                }
-            }
-        }
-        paparazzi.snapshot(name = "grading") {
-            PocketCoachTheme {
-                androidx.compose.runtime.CompositionLocalProvider(com.pocketcoach.app.ui.LocalStudio provides true) {
-                    Column(Modifier.fillMaxSize().background(com.pocketcoach.app.ui.Fo.Navy).padding(14.dp)) {
-                        com.pocketcoach.app.ui.ReportCard(c, report, progress = 3 to 8)
-                    }
+                Box(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    com.pocketcoach.app.ui.FutureScheduleContent(c, 0, onBack = {}, update = {}, startKind = com.pocketcoach.engine.season.FutureKind.BUY_GAME)
                 }
             }
         }
@@ -503,6 +491,38 @@ class ScreenshotTest {
         val item = com.pocketcoach.app.ui.replayItemOf(r, g, null, 1L)!!
         paparazzi.snapshot {
             PocketCoachTheme { com.pocketcoach.app.ui.ReplayViewer(item, starred = false, onStar = {}, onClose = {}, handleBack = false) }
+        }
+    }
+
+    /** The post-game report card: coach grades and graded key calls, from a real game. */
+    @Test
+    fun reportCard() {
+        val pack = DataPackLoader.load()
+        val c = com.pocketcoach.engine.season.SeasonEngine.newCareer(pack, com.pocketcoach.engine.season.CareerMode.PICK_ANY, "kansas",
+            com.pocketcoach.engine.model.Role.HC, com.pocketcoach.engine.season.Difficulty.NORMAL, 21L)
+        while (c.userGameThisWeek() == null) com.pocketcoach.engine.season.SeasonEngine.endWeek(c)
+        com.pocketcoach.engine.season.SeasonEngine.prepareForGame(c)
+        val sim = GameSim(com.pocketcoach.engine.season.SeasonEngine.gameSetup(c, PlayMode.QUICK_SIM, true, true).copy(seed = 502L))
+        sim.simToEnd()
+        val calls = com.pocketcoach.engine.season.GameGrades.gradeKeyCalls(sim, sims = 12)
+        val report = com.pocketcoach.engine.season.GameGrades.preview(c, sim, calls)!!
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                androidx.compose.runtime.CompositionLocalProvider(com.pocketcoach.app.ui.LocalStudio provides true) {
+                    Column(Modifier.fillMaxSize().background(com.pocketcoach.app.ui.Fo.Navy).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(14.dp)) {
+                        com.pocketcoach.app.ui.ReportCard(c, report, canReplay = { true })
+                    }
+                }
+            }
+        }
+        paparazzi.snapshot(name = "grading") {
+            PocketCoachTheme {
+                androidx.compose.runtime.CompositionLocalProvider(com.pocketcoach.app.ui.LocalStudio provides true) {
+                    Column(Modifier.fillMaxSize().background(com.pocketcoach.app.ui.Fo.Navy).padding(14.dp)) {
+                        com.pocketcoach.app.ui.ReportCard(c, report, progress = 3 to 8)
+                    }
+                }
+            }
         }
     }
 }

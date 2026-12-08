@@ -25,11 +25,11 @@ object ClinicLessons {
 
     private val lessons: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, hardCount, callSheet, gameSubs, gameRotation, weather, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, atTheLine, personnel, clockManagement, hardCount, callSheet, gameSubs, gameRotation, weather, replayChallenges, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, coachProfile, retirement,
         )
     }
 
@@ -632,6 +632,113 @@ object ClinicLessons {
                 "It's 3rd and 2 at midfield in the 1st quarter. Which box of the sheet does the game show?",
                 listOf("1st and 2nd down", "3rd and short", "Two-minute drill"), 1,
                 "3rd (or 4th) down with 1 to 3 yards to go is 3rd and short. The two-minute box only shows in the last two minutes of each half.",
+            ),
+        ),
+    )
+
+    private val personnel = ClinicLesson(
+        id = "personnel_packages", chapter = ClinicChapter.GAME_DAY, title = "Personnel packages",
+        summary = "Who you send on the field: four receivers, two tight ends, a fullback, and how the defense answers.",
+        pages = listOf(
+            ClinicPage(
+                "Reading the numbers",
+                listOf(
+                    "Coaches name a group of players with two digits: running backs first, then tight ends. Whoever is left of the five eligible players is a receiver.",
+                    "Every play you call comes with its personnel, so picking a play also picks who runs onto the field.",
+                ),
+                Table(listOf(
+                    "10" to "1 back, 4 receivers. Spread them out.",
+                    "11" to "1 back, 1 tight end, 3 receivers. The everyday package.",
+                    "12" to "1 back, 2 tight ends. Run or throw from the same look.",
+                    "21" to "Fullback and tailback. Downhill runs and play action.",
+                    "22" to "2 backs, 2 tight ends. Goal line and short yardage.",
+                )),
+            ),
+            ClinicPage(
+                "The defense subs to match",
+                listOf(
+                    "Defenses answer with their own groups: Base (3 linebackers) against tight ends and fullbacks, Nickel (a fifth DB) against 3 receivers, Dime (a sixth DB) against 4, Goal line (a fifth lineman) in tight, and a third-down rush package that puts the best pass rushers up front on passing downs.",
+                    "Win the matchup: four receivers against base personnel leaves a linebacker covering a receiver in space. Power runs and play action against dime run at smaller defenders.",
+                    "No-huddle: if you snap again right away with the same players (Hurry tempo), the defense has no time to sub and stays in what it had. The same works against you when you call defense.",
+                ),
+            ),
+            ClinicPage(
+                "Picking plays by personnel",
+                listOf(
+                    "At the top of the play picker, switch between By concept and By personnel. By personnel shows a button for each package; tap one to see every play you can call from it, then narrow it down by concept.",
+                    "On defense, By personnel lets you choose the package yourself (Base, Nickel, Dime, 3rd-down rush or Goal line) and shows only the defenses that work from it. By concept leaves the subs to your staff, who match the offense.",
+                    "Your depth chart decides who plays: the fourth receiver, the second and third tight ends, the nickel and dime backs, and your fifth lineman come from it. In the play editor you can pick the personnel for any play you draw.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "The offense comes out with 1 back, 1 tight end and 3 receivers. What personnel is that?",
+                listOf("10", "11", "21"), 1,
+                "Backs first, then tight ends: 1 back and 1 tight end is 11 personnel, and 3 receivers fill the rest.",
+            ),
+            ClinicQuestion(
+                "You're the DC and the offense sends out 22 personnel at the 2-yard line. Which package fits best?",
+                listOf("Dime", "Nickel", "Goal line"), 2,
+                "Two backs and two tight ends means they want to run it in. Goal line adds a fifth lineman. Dime would put small defenders against big blockers.",
+            ),
+            ClinicQuestion(
+                "You keep 10 personnel on the field and snap on Hurry tempo. What can the defense do?",
+                listOf("Sub to dime", "Nothing: no time to sub", "Call a timeout to sub for free"), 1,
+                "When the offense goes no-huddle with the same players, the defense has to stay with the players it has out there.",
+            ),
+        ),
+    )
+
+    private val replayChallenges = ClinicLesson(
+        id = "replay_challenges", chapter = ClinicChapter.GAME_DAY, title = "Replay review and challenges",
+        summary = "The booth checks close calls, and the head coach can throw the challenge flag.", forRole = "HC",
+        pages = listOf(
+            ClinicPage(
+                "The replay booth",
+                listOf(
+                    "Officials miss the odd bang-bang call: a catch on the sideline, a runner down at the 1, a fumble or down by contact, a spot right at the sticks.",
+                    "The dots always show what really happened. The words on screen are what the officials ruled on the field.",
+                    "Like real college football, the replay booth watches every play. It always checks touchdowns and turnovers ruled on the field, and stops the game for other close calls when it sees a likely mistake.",
+                    "A call is overturned only when the video clearly shows it was wrong. If the angles can't settle it, the ruling on the field is upheld.",
+                ),
+            ),
+            ClinicPage(
+                "Throwing the flag",
+                listOf(
+                    "When a close call goes against you and the booth doesn't stop the game, a CLOSE CALL card shows under the field. Your booth coaches say what they saw; they're usually right, not always.",
+                    "Tap Watch replay to study it (the clocks stop), then Challenge or Let it go. You have until the next snap.",
+                    "Only the head coach can challenge. As OC or DC, your head coach decides for you.",
+                ),
+                Table(listOf(
+                    "Challenges" to "Two a game. Win either of your first two and you earn a third (2026 rule).",
+                    "Cost" to "You need a timeout left. Lose the challenge and that timeout is gone; win it and you keep it.",
+                    "Not allowed" to "A play the booth already reviewed, penalties, kicks.",
+                )),
+            ),
+            ClinicPage(
+                "When to challenge",
+                listOf(
+                    "A late-game timeout can be worth more than a few yards. Save the flag for turnovers, touchdowns and 3rd or 4th down spots.",
+                    "On a call the booth coaches call a toss-up, think about how much the timeout matters before you risk it.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You challenge a catch and the call is overturned. What happens to your timeout?",
+                listOf("You lose it", "You keep it", "You lose a challenge and a timeout"), 1,
+                "A won challenge costs nothing. Only a lost challenge uses up the timeout.",
+            ),
+            ClinicQuestion(
+                "The replay angles can't show if the ball hit the ground. What is the ruling?",
+                listOf("Overturned", "The call on the field is upheld", "Replay the down"), 1,
+                "Overturning a call needs clear video evidence. Without it, the ruling on the field is upheld.",
+            ),
+            ClinicQuestion(
+                "You lost both of your challenges. Can you challenge a third time?",
+                listOf("Yes, if you have a timeout", "No"), 1,
+                "You only earn a third challenge by winning one of your first two.",
             ),
         ),
     )
@@ -2794,6 +2901,52 @@ object ClinicLessons {
                 "You beat the No. 4 team, and they finish the year unranked. How does your profile count it?",
                 listOf("As a win over an unranked team", "As a top-5 win", "It isn't counted"), 1,
                 "The profile uses each team's ranking going into the game.",
+            ),
+        ),
+    )
+
+    private val positionCoaches = ClinicLesson(
+        id = "position_coaches", chapter = ClinicChapter.PROGRAM, title = "Position coaches",
+        summary = "The QB coach, the O-line coach and the rest: who they help and who hires them.",
+        pages = listOf(
+            ClinicPage(
+                "Nine coaches, nine groups",
+                listOf(
+                    "Under the coordinators, every group has its own coach: quarterbacks, running backs, receivers, tight ends, offensive line, defensive line, linebackers, defensive backs, and a special teams coordinator for the kickers and punters.",
+                    "Each one has two ratings. Development speeds up how fast his players grow. Recruiting helps every call, visit and offer you make to prospects at his positions.",
+                ),
+            ),
+            ClinicPage(
+                "How much they matter",
+                listOf(
+                    "The edge is measured against the staff a school like yours usually has. A coach at that level is even; better is a plus, worse is a minus. The staff screen shows each coach's edge.",
+                    "It is a modest edge, like a good practice plan: at most about 15% faster in-season growth for his group, plus 1 extra point in the offseason for a coach well above the usual level, and up to 20% more recruiting interest at his positions.",
+                ),
+                Table(listOf(
+                    "Development" to "Growth for his group",
+                    "Recruiting" to "Interest from prospects at his positions",
+                    "Open spot" to "A graduate assistant fills in (weak)",
+                )),
+            ),
+            ClinicPage(
+                "Hiring and firing",
+                listOf(
+                    "The head coach hires all of them. As OC you run the offensive position coaches; as DC the defensive ones. The special teams coordinator answers to the head coach.",
+                    "Position coaches have their own budget. You can always hire someone cheaper than the coach he replaces. Fire a coach and a graduate assistant fills in until you hire someone or the next season starts.",
+                    "Good position coaches get hired away as coordinators after the season, more often after a winning year, and older ones retire. A fresh set of candidates shows up every offseason.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your WR coach has a high recruiting rating. Who does it help?",
+                listOf("Every recruit", "Receiver prospects", "Only transfers"), 1,
+                "A position coach recruits his own position. Your WR coach helps with receivers.",
+            ),
+            ClinicQuestion(
+                "As DC, which coach can you hire?",
+                listOf("The quarterbacks coach", "The linebackers coach", "The special teams coordinator"), 1,
+                "Coordinators run their own side's position coaches. The head coach picks the rest.",
             ),
         ),
     )

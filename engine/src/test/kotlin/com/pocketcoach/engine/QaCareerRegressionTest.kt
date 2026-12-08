@@ -296,7 +296,8 @@ class QaCareerRegressionTest {
                 val had = c.userGameThisWeek() != null
                 val n = c.news.size
                 playWeek(c)
-                if (!had) continue
+                // The last regular-season week rolls into the postseason break, which heals on its own schedule.
+                if (!had || c.phase != SeasonPhase.REGULAR) continue
                 for (line in c.news.take(c.news.size - n).filter { it.contains("hurt in the game:") }) {
                     val weeks = Regex("out about (\\d+) week").find(line)!!.groupValues[1].toInt()
                     val p = c.roster.first { it.name == line.substringBefore(" (") }

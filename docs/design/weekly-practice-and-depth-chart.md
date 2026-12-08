@@ -62,6 +62,19 @@ Goal: adds story and stakes without pulling focus from football. At most **one e
 - **Chemistry events**, shown in the Locker Room tile as a short card with 2 or 3 choices. Examples: a senior asks for more snaps; two receivers argue over targets; a team captain calls a players-only meeting after a loss; a freshman thinks about transferring. Each choice has a clear small effect.
 - Events are optional. Ignoring one lets staff pick a neutral answer.
 
+## Team captains and leaders
+Owner's call (December 2026): captains steady chemistry, with no big penalty and no luck involved.
+- Every player has a **Leadership** number (on his player page), from class year, redshirt, awareness, overall, weeks in a row as a starter, and a fixed "natural leader" trait.
+- **Preseason vote**: before every season the players vote 4 captains, 2 on offense and 2 on defense. The vote shares are shown in the Locker Room. Captains stay captains all season.
+- **Coach's pick**: once a season the coach may replace one captain with his own pick, for a small team chemistry cost (2 points).
+- **Steadiness** (Young / Solid / Strong) comes from the captains' average leadership. Steady captains:
+  - cut chemistry drops after a loss, unhappy stars or a rivalry loss by up to 2 points (never turn a drop into a gain);
+  - pull team chemistry below 50 back up by 1 or 2 points a week (never above 50);
+  - talk to the best unhappy teammate once a week so he plays without the upset penalty that week.
+- Captains call the players-only meeting event.
+- **Injuries never cost leadership**: a hurt captain still counts in full. Nothing about captains is random during the season.
+- Old saves hold their vote the first time they load (save version 26).
+
 ## Role limits
 - **Head coach:** controls all four tiles for the whole team.
 - **OC or DC:** controls practice focus, game plan and depth chart for their side of the ball only. The computer head coach sets practice intensity and handles the other side.

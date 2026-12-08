@@ -117,10 +117,26 @@ class WeekPrep(
 }
 
 @Serializable
-class ChemistryEvent(val title: String, val body: String, val choices: List<ChemistryChoice>, val playerId: Int? = null)
+class ChemistryEvent(
+    val title: String,
+    val body: String,
+    val choices: List<ChemistryChoice>,
+    val playerId: Int? = null,
+    /** Happens on the bowl trip (see [BowlSeason]). */
+    val bowlTrip: Boolean = false,
+)
 
 @Serializable
-class ChemistryChoice(val label: String, val effect: String, val teamChem: Int, val playerMorale: Int)
+class ChemistryChoice(
+    val label: String,
+    val effect: String,
+    val teamChem: Int,
+    val playerMorale: Int,
+    /** The player misses the bowl game. */
+    val suspend: Boolean = false,
+    /** Extra effect handled by [BowlSeason.afterEvent]. */
+    val tag: String = "",
+)
 
 @Serializable
 class Goal(
@@ -192,13 +208,15 @@ class Settings(
     var crowdVolume: Int = 80,
     var bandVolume: Int = 70,
     var sound: Boolean = true,
-    /** What stops "sim ahead" (save version 10+). */
+    /** What stops "sim ahead" (save version 48+). */
     var simStopInjury: Boolean = true,
     var simStopRecruit: Boolean = true,
     var simStopBigGame: Boolean = true,
     var simStopLocker: Boolean = true,
-    /** Sim ahead stops for a discipline or academic decision (save version 20+). */
+    /** Sim ahead stops for a discipline or academic decision (save version 48+). */
     var simStopDiscipline: Boolean = true,
+    /** Conference realignment over the years (save version 48+): realistic, real moves only, or off. */
+    var realignment: RealignMode = RealignMode.REALISTIC,
 )
 
 /** The whole saved game. Mutable; the app bumps a version counter after changes. */
@@ -212,7 +230,8 @@ class Career(
     var role: Role,
     val difficulty: Difficulty,
     /** Copy of the data pack's teams, so later data updates never break a save. */
-    val teamInfo: List<TeamInfo>,
+    /** Conference changes (realignment) update a school's entry here. */
+    var teamInfo: List<TeamInfo>,
     val conferences: List<String>,
     var teams: MutableList<TeamSeason>,
     var schedule: MutableList<ScheduledGame>,
@@ -243,51 +262,55 @@ class Career(
     var lastWeekSummary: MutableList<String> = mutableListOf(),
     /** Regular-season weeks (12 in saves from version 1; 13 with the real calendar and bye weeks). */
     var regularWeeks: Int = 12,
-    /** Recruiting, portal and NIL for the current cycle (save version 2+). */
+    /** Recruiting, portal and NIL for the current cycle (save version 48+). */
     var recruiting: RecruitingState? = null,
-    /** Recruiting pipelines, feeder high schools and the summer camp plan (save version 20+). Built on first use. */
+    /** Recruiting pipelines, feeder high schools and the summer camp plan (save version 48+). Built on first use. */
     var trail: TrailState = TrailState(),
     var offseasonStep: OffseasonStep = OffseasonStep.NONE,
-    /** Your coaching staff (save version 2+); empty in older saves until the next season starts. */
+    /** Your coaching staff (save version 48+); empty in older saves until the next season starts. */
     var staff: MutableList<Coach> = mutableListOf(),
     /** Coaches available to hire this offseason. */
     var coachPool: MutableList<Coach> = mutableListOf(),
+    /** Position coaches, one per practice group (save version 13+; filled in when an older save loads). */
+    var positionCoaches: MutableList<PositionCoach> = mutableListOf(),
+    /** Position coaches available to hire. */
+    var positionPool: MutableList<PositionCoach> = mutableListOf(),
     /** A game in progress: the setup seed and every call made so far, replayed on load. */
     var liveGame: LiveGameLog? = null,
-    /** Your personal call sheet: pinned plays per situation (save version 10+). */
+    /** Your personal call sheet: pinned plays per situation (save version 48+). */
     var callSheet: com.pocketcoach.engine.sim.CallSheet = com.pocketcoach.engine.sim.CallSheet(),
-    /** Practice plans you saved to reuse (save version 10+). */
+    /** Practice plans you saved to reuse (save version 48+). */
     var practicePlans: MutableList<PracticePlan> = mutableListOf(),
-    /** NFL draft board, draft history and the pro careers of former players (save version 7+). */
+    /** NFL draft board, draft history and the pro careers of former players (save version 48+). */
     var pros: ProState = ProState(),
-    /** Your school's facilities and facilities fund (save version 3+); built from the data pack when missing. */
+    /** Your school's facilities and facilities fund (save version 48+); built from the data pack when missing. */
     var facilities: FacilityState? = null,
-    /** News section: stories, last poll and the preview show's pick records (save version 4+). */
+    /** News section: stories, last poll and the preview show's pick records (save version 48+). */
     var desk: NewsDesk = NewsDesk(),
-    /** Your play-calling tendencies from recent games, which opponents study (save version 5+). */
+    /** Your play-calling tendencies from recent games, which opponents study (save version 48+). */
     var userFilm: com.pocketcoach.engine.sim.TendencyFilm? = null,
-    /** Press conferences and player storylines (save version 6+). */
+    /** Press conferences and player storylines (save version 48+). */
     var media: MediaState = MediaState(),
     /** Rivalry series, trophies, win streaks and program history (save version 8+; built from the data pack on first use). */
     var legacy: LegacyState = LegacyState(),
-    /** Plays drawn in the play editor (save version 10+). */
+    /** Plays drawn in the play editor (save version 48+). */
     var customPlays: com.pocketcoach.engine.sim.CustomPlaybook = com.pocketcoach.engine.sim.CustomPlaybook(),
-    /** Plays the user starred to keep (save version 11+), newest first. */
+    /** Plays the user starred to keep (save version 48+), newest first. */
     var savedHighlights: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
     /** The national Top 5 plays of the latest week, best first. */
     var topPlays: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
     var topPlaysLabel: String = "",
-    /** Awards, record books, Rings of Honor and the Hall of Fame (save version 12+). */
+    /** Awards, record books, Rings of Honor and the Hall of Fame (save version 48+). */
     var honors: HonorsState = HonorsState(),
     /** The rulebook games are played under, the rules committee's proposal and past changes. Older saves: the real 2026 rules. */
     var rulebook: Rulebook = Rulebook(),
     /** Your contract, career earnings and any extension on the table (save version 13+; built on first use). */
     var contracts: ContractState = ContractState(),
-    /** Homecoming, color-out and pregame-show picks for this season (save version 18+). */
+    /** Homecoming, color-out and pregame-show picks for this season (save version 48+). */
     var atmosphere: AtmosphereState = AtmosphereState(),
-    /** Every computer team's roster, signing class and head coach (save version 18+); built from the data pack when empty. */
+    /** Every computer team's roster, signing class and head coach (save version 48+); built from the data pack when empty. */
     var league: LeagueState = LeagueState(),
-    /** Weekly 0-100 film grades for your players (save version 18+); starts empty. */
+    /** Weekly 0-100 film grades for your players (save version 48+); starts empty. */
     var film: FilmRoom = FilmRoom(),
     /** The season you announced as your last (0 = none). Save version 19+. */
     var farewellSeason: Int = 0,
@@ -295,21 +318,21 @@ class Career(
     var farewellNotes: MutableList<String> = mutableListOf(),
     /** Set when you retire: the career is over and this save lives in the Retired section. */
     var retired: Yearbook? = null,
-    /** Your hate-week approach for this week's rivalry game (save version 20+). */
+    /** Your hate-week approach for this week's rivalry game (save version 48+). */
     var rivalryWeek: RivalryWeekState = RivalryWeekState(),
-    /** Your coaching tree: assistants who worked under you, their branches and your mentors (save version 21+). */
+    /** Your coaching tree: assistants who worked under you, their branches and your mentors (save version 48+). */
     var tree: CoachingTreeState = CoachingTreeState(),
-    /** Discipline cases, suspensions and academics (save version 25+). */
+    /** Discipline cases, suspensions and academics (save version 48+). */
     var discipline: DisciplineState = DisciplineState(),
-    /** Team captains voted in before each season (save version 26+); the vote is held on first use. */
+    /** Team captains voted in before each season (save version 48+); the vote is held on first use. */
     var captains: CaptainState = CaptainState(),
-    /** The playoff selection committee's weekly rankings this season (save version 27+). */
+    /** The playoff selection committee's weekly rankings this season (save version 48+). */
     var committee: CommitteeState = CommitteeState(),
-    /** Mentors you picked for freshmen: freshman id to veteran id (save version 28+). The staff pairs everyone else. */
+    /** Mentors you picked for freshmen: freshman id to veteran id (save version 48+). The staff pairs everyone else. */
     var mentorPicks: MutableMap<Int, Int> = mutableMapOf(),
-    /** Fan reactions feed and fan mood meter (save version 29+). */
+    /** Fan reactions feed and fan mood meter (save version 48+). */
     var fans: FanState = FanState(),
-    /** Non-conference games signed for future seasons, real and your own (save version 30+). */
+    /** Non-conference games signed for future seasons, real and your own (save version 48+). */
     var future: FutureState = FutureState(),
     /** Every game you've coached, for your coach profile (save version 31+; starts with the season in progress). */
     var coachLog: CoachLog = CoachLog(),
@@ -317,10 +340,28 @@ class Career(
     var coaches: CoachLeagueState = CoachLeagueState(),
     /** Revenue-share pay for your roster (save version 34+; built from the roster on first use). */
     var payroll: PayrollState = PayrollState(),
-    /** Post-game report cards: grades for both sidelines' coaches and your key calls (save version 35+). */
+    /** Post-game report cards: grades for both sidelines' coaches and your key calls (save version 48+). */
     var grades: GradeBook = GradeBook(),
-    /** Summer strength and conditioning plan per position group and last summer's results (save version 36+). */
+    /** Summer strength and conditioning plan per position group and last summer's results (save version 48+). */
     var summer: SummerState = SummerState(),
+    /** This offseason's spring game and its position battles (save version 48+); last spring's winners start next season. */
+    var spring: SpringGameState? = null,
+    /** How hard each position group rotates in your games (save version 48+); missing groups use the staff's default. */
+    var rotation: MutableMap<com.pocketcoach.engine.model.Position, com.pocketcoach.engine.sim.RotationPlan> = mutableMapOf(),
+    /** Which uniform sets you wore in recent games (save version 48+). */
+    var uniforms: UniformState = UniformState(),
+    /** Your school's athletic director and your relationship with them (save version 41+; created on first use). */
+    var ad: AdState? = null,
+    /** Ticket office: season tickets, price and each home game's crowd (save version 48+). */
+    var tickets: TicketState = TicketState(),
+    /** Yearbook pages for every season and the season's signature play so far (save version 48+). */
+    var yearbook: YearbookState = YearbookState(),
+    /** Offseason position changes (save version 48+), kept so this offseason's moves can be undone. */
+    var positionMoves: MutableList<PositionMove> = mutableListOf(),
+    /** Bowl season: opt-outs, bowl practices and the bowl trip (save version 48+). */
+    var bowl: BowlState? = null,
+    /** Conference realignment: moves announced, done and vetoed (save version 48+). */
+    var realignment: RealignmentState = RealignmentState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -334,7 +375,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 36
+        const val CURRENT_SAVE_VERSION = 48
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
@@ -367,6 +408,10 @@ class LiveGameLog(
      * ([com.pocketcoach.engine.season.SeasonEngine.TEAM_RULES]). Older games are set aside like a rules change. Old saves read as 1.
      */
     val teams: Int = 1,
+    /** Your uniform set for this game (index into the school's sets; -1 = the usual one). Save version 40+. */
+    val uniform: Int = -1,
     /** The rulebook at kickoff, so a rule change can never alter a saved game's replay. Null in older saves: the real 2026 rules. */
     val gameRules: com.pocketcoach.engine.sim.GameRules? = null,
+    /** Games started in save version 42+ size the crowd from ticket sales; older games replay with the old crowd. */
+    val gate: Boolean = false,
 )

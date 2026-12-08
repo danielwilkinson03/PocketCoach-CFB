@@ -101,6 +101,7 @@ object SeasonEngine {
         Contracts.state(c)
         Facilities.startOfSeason(c)
         FutureSchedule.settle(c)
+        RevenueShare.startSeason(c)?.let { c.news.add(0, it) }
         c.offseasonStep = OffseasonStep.NONE
         c.liveGame = null
         Recruiting.state(c).let { st -> st.hoursPerWeek = (if (c.role == Role.HC) 50 else 25) + Staff.recruitingHours(c); st.hoursLeft = st.hoursPerWeek }
@@ -691,8 +692,8 @@ object SeasonEngine {
                 .maxByOrNull { it.trueOverall + (it.interest[c.userTeamId] ?: 0) / 20 } ?: break
             val action = if (c.userTeamId !in target.offers) RecruitAction.OFFER else RecruitAction.CALL
             if (Recruiting.canAct(c, target, action) != null) break
-            val nil = if (action == RecruitAction.OFFER) Recruiting.staffNil(c, target) ?: break else null
-            Recruiting.act(c, target, action, nil)
+            val money = if (action == RecruitAction.OFFER) Recruiting.staffNil(c, target) ?: break else null
+            Recruiting.act(c, target, action, money?.second, revOfferK = money?.first)
         }
     }
 
@@ -768,6 +769,7 @@ object SeasonEngine {
         // Signed recruits and incoming transfers.
         val newcomers = Recruiting.incoming(c)
         val earlyIds = mutableSetOf<Int>()
+        val joinedPay = mutableMapOf<Int, Int>()
         for (p in newcomers) {
             val joined = p.player.copy(id = c.nextPlayerId++, devTraitRevealed = p.transfer)
             // January arrivals practice in the spring: early enrollees also get their first college winter of
@@ -777,6 +779,7 @@ object SeasonEngine {
             val extra = when { early -> EARLY_ENROLLEE_GROWTH + focusExtra; p.transfer -> focusExtra; else -> 0 }
             grown += if (extra > 0) boostGrowth(joined, joined, extra) else joined
             if (early) earlyIds += joined.id
+            joinedPay[joined.id] = p.userRev
         }
         // Walk-ons fill any position below the minimum.
         val prestige = c.userSeason.prestige
@@ -806,6 +809,7 @@ object SeasonEngine {
         if (cuts.isNotEmpty()) c.news.add(0, "Roster limit (${Recruiting.ROSTER_LIMIT}): ${cuts.size} player${if (cuts.size == 1) "" else "s"} released: " +
             cuts.take(4).joinToString { "${it.position.label} ${it.name} (${it.overall})" } + (if (cuts.size > 4) " and more." else "."))
         c.roster = grown.map { it.copy(morale = Morale.NEUTRAL, energy = 100, injuryWeeks = 0, injuryType = null, concussions = 0, knock = false, startStreak = 0) }.toMutableList()
+        RevenueShare.afterRosterTurnover(c, joinedPay)
         val recruits = newcomers.count { !it.transfer }
         val transfers = newcomers.count { it.transfer }
         c.news.add(0, "${plural(leaving.size, "player")} left (graduation, the NFL, the portal). ${plural(recruits, "recruit")}, ${plural(transfers, "transfer")} and ${plural(walkOns, "walk-on")} joined.")

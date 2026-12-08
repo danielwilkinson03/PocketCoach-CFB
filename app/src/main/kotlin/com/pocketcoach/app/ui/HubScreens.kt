@@ -212,6 +212,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
         InboxPanel(c, act)
         act.vm?.let { StorylinesCard(it, c) }
         NewsPanel(c, act)
+        FanPanel(c, act)
         HighlightsPanel(c, act)
         Panel("Season", trailing = "Hot seat ${hotSeatLabel(c.hotSeat)}", trailingColor = hotSeatColor(c.hotSeat)) {
             val level = Goals.level(c)
@@ -593,6 +594,7 @@ internal fun GonePage(title: String, line: String, onBack: () -> Unit) {
 @Composable
 fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
     val c = vm.career ?: return
+    @Suppress("UNUSED_VARIABLE") val v = vm.version
     val p = c.roster.firstOrNull { it.id == id } ?: run {
         GonePage("Player", "This player is no longer on the roster.") { vm.go(back) }
         return
@@ -653,6 +655,7 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
                     Text(it, style = FoType.small.copy(fontSize = 13.sp, color = Fo.Gold), modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp))
                 }
             }
+            MentorPanel(vm, c, p, back)
             Panel("Position skills") {
                 positionSkills(p).forEachIndexed { i, (k, v) -> RatingRow(k, v, first = i == 0) }
             }
@@ -712,6 +715,12 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Gap(6.dp)
             Text("Hot seat", style = FoType.small)
             Meter(c.hotSeat, color = if (c.hotSeat >= 70) Fo.Bad else if (c.hotSeat >= 45) Fo.Gold else Fo.Good)
+        }
+        PcCard(Modifier.fillMaxWidth().padding(top = 8.dp), onClick = { vm.go(Screen.Fans(Screen.Hub(HubTab.CAREER))) }) {
+            Text("Fan mood: ${com.pocketcoach.engine.season.Fans.moodLabel(c.fans.mood)} (${c.fans.mood})", style = FoType.bodyStrong)
+            Gap(4.dp)
+            Meter(c.fans.mood, color = fanMoodColor(c.fans.mood))
+            Text("Tap for the fan feed and what moved them.", style = FoType.small.copy(color = Fo.Muted))
         }
         SectionLabel("Contract")
         PcCard(Modifier.fillMaxWidth()) {
@@ -842,4 +851,61 @@ fun ToggleRow(label: String, value: Boolean, onChange: (Boolean) -> Unit) {
             colors = SwitchDefaults.colors(checkedThumbColor = Fo.NavyDark, checkedTrackColor = Fo.Gold),
         )
     }
+}
+
+/** A freshman's veteran mentor (and a choice of others on your side of the ball), or a veteran's freshmen. */
+@Composable
+private fun MentorPanel(vm: AppViewModel, c: Career, p: Player, back: Screen) {
+    val M = com.pocketcoach.engine.season.Mentoring
+    val here = Screen.PlayerDetail(p.id, back)
+    if (M.isMentee(p)) {
+        val pair = M.pairFor(c, p.id) ?: return
+        var picking by rememberSaveable(p.id) { mutableStateOf(false) }
+        val mine = M.canChoose(c, p)
+        val options = M.candidates(c.roster, p).sortedByDescending { M.quality(it, p) }
+        Panel(
+            "Mentor", trailing = if (mine && options.size > 1) (if (picking) "Done" else "Change") else null,
+            onTrailing = if (mine && options.size > 1) ({ picking = !picking }) else null,
+        ) {
+            val m = pair.mentor
+            if (m == null) {
+                Text("No junior or senior ${p.position.label} to learn from, so he develops a little slower this year.", style = FoType.small, modifier = Modifier.padding(12.dp))
+            } else {
+                PanelRow(
+                    "${m.year.label} ${m.name}", detail = "Overall ${m.overall} · ${if (pair.chosen) "your pick" else "staff pick"}",
+                    status = M.label(pair.quality), statusColor = fitColor(pair.quality), first = true,
+                ) { vm.go(Screen.PlayerDetail(m.id, here)) }
+            }
+            if (picking) {
+                options.filter { it.id != m?.id }.forEach { o ->
+                    val q = M.quality(o, p)
+                    PanelRow("Pair with ${o.year.label} ${o.name}", detail = "Overall ${o.overall} · mentoring ${M.menteesOf(c, o.id).size}", status = M.label(q), statusColor = fitColor(q)) {
+                        vm.update { M.choose(it, p.id, o.id) }; picking = false
+                    }
+                }
+                if (pair.chosen) PanelRow("Let the staff pick") { vm.update { M.choose(it, p.id, null) }; picking = false }
+            }
+            Hairline(Fo.LineSoft)
+            Text(
+                "Freshmen grow faster under a strong, smart, happy veteran at their position, in season and in the offseason.",
+                style = FoType.small, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            )
+        }
+    } else if (M.canMentor(p)) {
+        val kids = M.pairs(c).filter { it.mentor?.id == p.id }
+        if (kids.isEmpty()) return
+        Panel("Mentoring") {
+            kids.forEachIndexed { i, k ->
+                PanelRow("FR ${k.mentee.name}", detail = "Overall ${k.mentee.overall} · potential ${k.mentee.potential}", status = M.label(k.quality), statusColor = fitColor(k.quality), first = i == 0) {
+                    vm.go(Screen.PlayerDetail(k.mentee.id, here))
+                }
+            }
+        }
+    }
+}
+
+internal fun fitColor(q: Double): Color = when {
+    q >= 0.55 -> Fo.Good
+    q >= 0.35 -> Fo.Text2
+    else -> Fo.Gold
 }

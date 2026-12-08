@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, captains, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, tickets, media, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, tickets, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1946,6 +1946,42 @@ object ClinicLessons {
         ),
     )
 
+    private val fanPulse = ClinicLesson(
+        id = "fan_pulse", chapter = ClinicChapter.PROGRAM, title = "Fan pulse",
+        summary = "Your fans' mood, and what they're posting about you.",
+        pages = listOf(
+            ClinicPage(
+                "The mood meter",
+                listOf(
+                    "Your school's fans have a mood from 0 to 100, shown in Fan pulse on the Week screen. Tap it for the full fan feed.",
+                    "Fans judge results against what they expected: an upset win sends them over the moon, a loss as a big favorite stings, and rivalry games count half again as much. Bigger jobs have tougher fans.",
+                    "The poll, your podium quotes, coordinator hires and recruiting commitments move them too. Under the meter you can see exactly what moved it lately. Feelings cool off a little each week.",
+                ),
+                Table(listOf(
+                    "Upset a top team" to "Big jump",
+                    "Lose as a big favorite" to "Big drop",
+                    "5-star recruit commits" to "Small lift",
+                    "Blame the players at the podium" to "Fans like it (less heat on you)",
+                )),
+            ),
+            ClinicPage(
+                "Fans and your job",
+                listOf(
+                    "Very unhappy fans (below 35) add a little to your hot seat every week; below 25 they add a bit more. Thrilled fans (80 and up) take a little off. At season end their verdict nudges it once more.",
+                    "It's a small push, never the deciding vote: your goals and results still decide whether you keep the job.",
+                    "The feed itself is for fun: regular fans with their own personalities, rival fans after big games, and recruits announcing their commitments.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your team was 85% to win and lost. How do the fans react?",
+                listOf("Barely at all", "A big drop in mood", "They're happy you kept it close"), 1,
+                "Fans judge results against expectations, so losing a game you should win hurts the most.",
+            ),
+        ),
+    )
+
     private val discipline = ClinicLesson(
         id = "discipline_academics", chapter = ClinicChapter.WEEK, title = "Discipline and academics",
         summary = "Suspensions, grades and staying eligible.",
@@ -2074,6 +2110,46 @@ object ClinicLessons {
             ),
         ),
     )
+
+    private val mentors = ClinicLesson(
+        id = "freshman_mentors", chapter = ClinicChapter.WEEK, title = "Freshman mentors",
+        summary = "Veterans help freshmen at their position grow up faster.",
+        pages = listOf(
+            ClinicPage(
+                "How it works",
+                listOf(
+                    "Every freshman is paired with a junior or senior at his own position. A freshman quarterback learns from a veteran quarterback, a freshman corner from a veteran corner.",
+                    "The staff makes the pairs for you. The only thing you can do is swap a freshman to a different veteran: open the freshman's player page and tap Change under Mentor. As a coordinator you pair players on your side of the ball.",
+                    "See every pair in the Locker room. Pairs start over each year, when last year's freshmen become sophomores.",
+                ),
+                Table(listOf(
+                    "Great mentor" to "Strong, experienced (a senior), smart and happy. Grows a freshman a little faster.",
+                    "Poor mentor" to "Low rated, unhappy, or no better than the freshman. A bit slower than normal.",
+                    "No veteran" to "Nobody at his position to learn from. A bit slower than normal.",
+                )),
+            ),
+            ClinicPage(
+                "How much it matters",
+                listOf(
+                    "In season, a freshman's weekly growth runs from about 15% slower under a poor mentor to 20% faster under a great one. An average pairing is about normal.",
+                    "In the offseason, a freshman with a good mentor can add an extra point or two of overall, never past his potential.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Which veteran makes the best mentor for a freshman quarterback?",
+                listOf("An unhappy senior linebacker", "A happy, high-rated senior quarterback", "A junior quarterback rated lower than the freshman"), 1,
+                "Mentors work at the same position, and strong, smart, happy, experienced veterans help most.",
+            ),
+            ClinicQuestion(
+                "What do you have to do each week to keep mentoring working?",
+                listOf("Nothing: it happens on its own", "Schedule mentoring practices", "Pay the veterans NIL"), 0,
+                "The staff pairs everyone and mentoring runs on its own. You can only swap a freshman's mentor.",
+            ),
+        ),
+    )
+
 
     private val contracts = ClinicLesson(
         id = "contracts", chapter = ClinicChapter.PROGRAM, title = "Contracts and buyouts",

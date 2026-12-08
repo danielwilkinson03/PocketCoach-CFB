@@ -155,7 +155,7 @@ Short notes for features that landed without a build-status entry. Each has its 
 - Not built: a coach name or photo, farewell-tour effects on the game itself (crowd, gifts are news only).
 
 ## Guided first week (December 2026)
-- **First-week tour**: opening New career for the first time starts short tips that walk a new player through picking a job, the week screen, practice, game plan, depth chart, locker room, game day (pick Full game), the first offensive or defensive call and the first result, ending after the first game. One tip per screen, shown as a card over the bottom of the screen; "Got it" or "Skip tour". On game day the clocks stop while a tip is open. Never shown in exhibitions, scenarios or Historic Moments.
+- **First-week tour**: opening New career for the first time starts short tips that walk a new player through picking a job, the week screen, practice, game plan, depth chart, locker room, game day (pick Full game), the first offensive or defensive call and the first result, halftime, ending after the first game. Newer screens (opponent film room, injury report, call sheet, rivalry week) get their own tip the first time they are opened during the tour. One tip per screen, shown as a card over the bottom of the screen; "Got it" or "Skip tour". On game day the clocks stop while a tip is open. Never shown in exhibitions, scenarios or Historic Moments.
 - Replay it from the top of the Coach's clinic. Tips are plain data in `FirstWeekGuide`; progress is phone-wide (`GuideProgress`), so no save-format change. The clinic's Welcome lesson mentions it.
 
 ## Film grades (December 2026)

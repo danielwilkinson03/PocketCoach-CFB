@@ -36,6 +36,20 @@ class FirstWeekGuideTest {
     }
 
     @Test
+    fun newerScreensHaveTips() {
+        // Screens added after the first tour (QA December 2026): each has its own short tip.
+        val spots = tips.map { it.spot }.toSet()
+        listOf(GuideSpot.OPPONENT_FILM, GuideSpot.INJURY_REPORT, GuideSpot.CALL_SHEET, GuideSpot.RIVALRY_WEEK, GuideSpot.HALFTIME).forEach {
+            assertTrue(it in spots, "no tip for $it")
+        }
+        // Every spot the app can show has a tip, so no screen is mapped to nothing.
+        GuideSpot.entries.forEach { assertTrue(it in spots, "no tip for $it") }
+        // None of them waits on another tip, so visiting in any order works.
+        assertEquals("injury_report", FirstWeekGuide.tipFor(GuideSpot.INJURY_REPORT, emptySet())?.id)
+        assertEquals("halftime", FirstWeekGuide.tipFor(GuideSpot.HALFTIME, setOf("offense_call"))?.id)
+    }
+
+    @Test
     fun tipsComeInOrderAndOnlyOnce() {
         assertEquals("week_hub", FirstWeekGuide.tipFor(GuideSpot.WEEK_HUB, emptySet())?.id)
         // The "ready" tip waits until practice and the depth chart have been seen.

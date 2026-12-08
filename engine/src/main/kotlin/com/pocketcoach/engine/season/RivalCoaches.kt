@@ -480,7 +480,8 @@ object RivalCoaches {
         if (teamId == null || teamId == c.userTeamId) return null
         val prog = League.ensure(c).programs[teamId] ?: return null
         prog.coachName = co.name
-        prog.coach = co.calling.coerceIn(35, 92)
+        // A first-time head coach rates about like any new hire at a school this size; a sharp play caller a bit better.
+        prog.coach = (League.typicalCoach(c.ts(teamId)?.prestige ?: 30) + ((co.calling - 70) * 0.15).coerceIn(-3.0, 3.0)).roundToInt().coerceIn(35, 92)
         prog.coachYears = 0
         prog.hotSeat = 0
         ensure(c)

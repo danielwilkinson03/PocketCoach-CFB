@@ -36,7 +36,7 @@ Each tile shows a one-line status (for example "Plan set: Normal / Hard / Normal
 - Head coach: 3 clips of their offense and 3 of their defense. OC: 6 of their defense. DC: 6 of their offense.
 - One easy question per clip: name the formation (3 choices, never two look-alikes), the kind of play from its route art (4 choices, one per family: run, short pass, shot, screen), the coverage (4 choices), or count the deep safeties. After answering: what they ran, the tell, what beats it, and how often they call it in that situation.
 - Answers are final and the room closes at kickoff. Each right answer is a call your players recognize: +0.2 edge on snaps where the opponent uses it (game plan points are 0.3 to 0.6). Perfect film on every call is worth about 4 points of margin; a normal session about 1 to 2.
-- Saved as the week's answers (`WeekPrep.filmQuiz`, save version 26). Staff never watch film for you.
+- Saved as the week's answers (`WeekPrep.filmQuiz`, save version 27). Staff never watch film for you.
 ## Depth chart
 - A vertical list per position group, large rows dragged with the thumb.
 - Each row: name, class year, overall rating, energy, injury tag, morale face.
@@ -68,6 +68,19 @@ Goal: adds story and stakes without pulling focus from football. At most **one e
 - **Position group chemistry** (for example offensive line, secondary): grows when the same players start together week after week, so constant depth chart shuffling has a cost.
 - **Chemistry events**, shown in the Locker Room tile as a short card with 2 or 3 choices. Examples: a senior asks for more snaps; two receivers argue over targets; a team captain calls a players-only meeting after a loss; a freshman thinks about transferring. Each choice has a clear small effect.
 - Events are optional. Ignoring one lets staff pick a neutral answer.
+
+## Team captains and leaders
+Owner's call (December 2026): captains steady chemistry, with no big penalty and no luck involved.
+- Every player has a **Leadership** number (on his player page), from class year, redshirt, awareness, overall, weeks in a row as a starter, and a fixed "natural leader" trait.
+- **Preseason vote**: before every season the players vote 4 captains, 2 on offense and 2 on defense. The vote shares are shown in the Locker Room. Captains stay captains all season.
+- **Coach's pick**: once a season the coach may replace one captain with his own pick, for a small team chemistry cost (2 points).
+- **Steadiness** (Young / Solid / Strong) comes from the captains' average leadership. Steady captains:
+  - cut chemistry drops after a loss, unhappy stars or a rivalry loss by up to 2 points (never turn a drop into a gain);
+  - pull team chemistry below 50 back up by 1 or 2 points a week (never above 50);
+  - talk to the best unhappy teammate once a week so he plays without the upset penalty that week.
+- Captains call the players-only meeting event.
+- **Injuries never cost leadership**: a hurt captain still counts in full. Nothing about captains is random during the season.
+- Old saves hold their vote the first time they load (save version 26).
 
 ## Role limits
 - **Head coach:** controls all four tiles for the whole team.

@@ -612,6 +612,12 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
                     KeyValueRow("Status", p.outReason!!, Fo.Gold)
                 }
                 Hairline(Fo.LineSoft)
+                KeyValueRow(
+                    "Leadership",
+                    "${com.pocketcoach.engine.season.Captains.leadership(p)}" + if (com.pocketcoach.engine.season.Captains.isCaptain(c, p.id)) " · Team captain" else "",
+                    if (com.pocketcoach.engine.season.Captains.isCaptain(c, p.id)) Fo.Gold else Fo.Text,
+                )
+                Hairline(Fo.LineSoft)
                 KeyValueRow("Development", if (p.devTraitRevealed) p.devTrait.name.lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() } else "Not known yet")
                 com.pocketcoach.engine.season.Pros.projection(c, p)?.let {
                     Hairline(Fo.LineSoft)

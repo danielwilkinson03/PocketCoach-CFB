@@ -240,7 +240,7 @@ class Career(
     var regularWeeks: Int = 12,
     /** Recruiting, portal and NIL for the current cycle (save version 2+). */
     var recruiting: RecruitingState? = null,
-    /** Recruiting pipelines, feeder high schools and the summer camp plan (save version 18+). Built on first use. */
+    /** Recruiting pipelines, feeder high schools and the summer camp plan (save version 20+). Built on first use. */
     var trail: TrailState = TrailState(),
     var offseasonStep: OffseasonStep = OffseasonStep.NONE,
     /** Your coaching staff (save version 2+); empty in older saves until the next season starts. */
@@ -310,7 +310,9 @@ class Career(
     var coachLog: CoachLog = CoachLog(),
     /** Every computer school's head coach: personalities, careers and feuds with you (save version 32+; built on first use). */
     var coaches: CoachLeagueState = CoachLeagueState(),
-    /** Which uniform sets you wore in recent games (save version 34+). */
+    /** Revenue-share pay for your roster (save version 34+; built from the roster on first use). */
+    var payroll: PayrollState = PayrollState(),
+    /** Which uniform sets you wore in recent games (save version 35+). */
     var uniforms: UniformState = UniformState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -325,7 +327,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 34
+        const val CURRENT_SAVE_VERSION = 35
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
@@ -358,7 +360,7 @@ class LiveGameLog(
      * ([com.pocketcoach.engine.season.SeasonEngine.TEAM_RULES]). Older games are set aside like a rules change. Old saves read as 1.
      */
     val teams: Int = 1,
-    /** Your uniform set for this game (index into the school's sets; -1 = the usual one). Save version 34+. */
+    /** Your uniform set for this game (index into the school's sets; -1 = the usual one). Save version 35+. */
     val uniform: Int = -1,
     /** The rulebook at kickoff, so a rule change can never alter a saved game's replay. Null in older saves: the real 2026 rules. */
     val gameRules: com.pocketcoach.engine.sim.GameRules? = null,

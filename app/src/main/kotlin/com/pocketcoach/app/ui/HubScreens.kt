@@ -431,6 +431,13 @@ fun ScheduleTab(c: Career, act: HubActions) {
                 }
                 Hairline(Fo.LineSoft)
             }
+            if (com.pocketcoach.engine.season.FutureSchedule.available()) item {
+                PcCard(Modifier.fillMaxWidth().padding(16.dp), onClick = { act.go(Screen.FutureSchedule) }) {
+                    Text("Future schedules", style = FoType.bodyStrong)
+                    Text(futureScheduleLine(c) + if (c.role == com.pocketcoach.engine.model.Role.HC) ". Tap to sign non-conference games." else ". Tap to see what's coming.",
+                        style = FoType.small.copy(color = Fo.Muted))
+                }
+            }
         }
     }
 }
@@ -633,6 +640,10 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
             PlayerFilmPanel(c, p)
             Panel("Profile") {
                 KeyValueRow("Morale", moraleFace(p.morale), moraleColor(p.morale))
+                Hairline(Fo.LineSoft)
+                val personality = com.pocketcoach.engine.model.Personality.of(p)
+                KeyValueRow("Personality", personality.label)
+                Text(personality.blurb, style = FoType.small.copy(fontSize = 12.sp, color = Fo.Text2), modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 9.dp))
                 Hairline(Fo.LineSoft)
                 KeyValueRow("Eligibility", com.pocketcoach.engine.season.FifthYears.eligibilityText(c, p))
                 Hairline(Fo.LineSoft)

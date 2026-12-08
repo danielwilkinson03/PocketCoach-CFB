@@ -101,7 +101,10 @@ object SaveCodec {
         { it },
         // 28 -> 29: fan reactions feed and fan mood meter ("fans" starts at a neutral mood with an empty feed).
         { it },
-        // 29 -> 30: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
+        // 29 -> 30: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
+        // data pack are placed from the data pack each time the save is opened (not stored) (seasons after the one being played).
+        { it },
+        // 30 -> 31: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
         // used, following the computer programs' head coaches (Career.league), with his school's old 4th-down habits.
         { it },
     )

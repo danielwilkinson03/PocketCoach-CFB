@@ -104,7 +104,10 @@ object SaveCodec {
         // 29 -> 30: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
         // data pack are placed from the data pack each time the save is opened (not stored) (seasons after the one being played).
         { it },
-        // 30 -> 31: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
+        // 30 -> 31: coach profile game log ("coachLog"). The log
+        // starts empty and fills in the season in progress the first time it's used; older seasons keep their totals.
+        { it },
+        // 31 -> 32: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
         // RecruitingState.bonusNextK). All default to a neutral booster with this season's wish still open.
         { it },
     )

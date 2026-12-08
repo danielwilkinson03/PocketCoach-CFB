@@ -94,7 +94,10 @@ object SaveCodec {
         { it },
         // 25 -> 26: team captains ("captains"). Starts empty; the team holds its vote when the save loads.
         { it },
-        // 26 -> 27: Signing Day shows (RecruitingState.shows). Starts empty; a save past this year's early signing
+        // 26 -> 27: the playoff selection committee's weekly rankings ("committee" starts empty; a season in progress
+        // gets its first committee ranking at the next release week, and the playoff is picked from the final one).
+        { it },
+        // 27 -> 28: Signing Day shows (RecruitingState.shows). Starts empty; a save past this year's early signing
         // period simply has no December show to watch, and February's show is built when Signing Day comes.
         { it },
     )

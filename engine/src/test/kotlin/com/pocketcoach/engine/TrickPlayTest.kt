@@ -184,6 +184,7 @@ class TrickPlayTest {
                     }
                     is Pending.Pat -> g.decidePat(PatChoice.entries.random(rng))
                     is Pending.Kickoff -> { kickChoices++; g.decideKickoff(KickoffChoice.entries.random(rng)) }
+                    is Pending.PuntReturn, is Pending.KickReturn, is Pending.IceKicker -> g.simNext(false)
                     Pending.Auto -> g.simNext(withAnimation = false)
                     Pending.Over -> {}
                 }

@@ -29,6 +29,7 @@ class SimRealismTest {
         val sacksPerTeam: Double, val turnoversPerTeam: Double, val homeWins: Int,
         val maxPasserYds: Int, val maxPasserTd: Int, val topPasserYdsPerGame: Double, val topPasserTdPerGame: Double,
         val backupQbAttemptsPerBlowout: Double,
+        val over90: Int = 0,
     ) {
         override fun toString() = "pts %.1f-%.1f, median margin %d, max %d, comp%% %.1f/%.1f, ypp %.2f/%.2f, plays %.0f, sacks %.1f, TO %.2f, home wins %d/%d, top QB %.0f yds %.2f TD a game (max %d yds, %d TD), backup QB att per blowout %.1f"
             .format(homePts, awayPts, medianMargin, maxHomePts, homeComp, awayComp, homeYpp, awayYpp, playsPerGame, sacksPerTeam, turnoversPerTeam, homeWins, games,
@@ -37,7 +38,7 @@ class SimRealismTest {
 
     private fun run(homeId: String, awayId: String, n: Int, seed: Long = 77L): Summary {
         val margins = mutableListOf<Int>()
-        var hp = 0; var ap = 0; var maxHp = 0; var wins = 0
+        var hp = 0; var ap = 0; var maxHp = 0; var wins = 0; var over90 = 0
         var hc = 0; var ha = 0; var ac = 0; var aa = 0
         var hy = 0; var hpl = 0; var ay = 0; var apl = 0; var sacks = 0; var tos = 0
         var maxPy = 0; var maxPtd = 0; var topPy = 0; var topPtd = 0
@@ -50,7 +51,7 @@ class SimRealismTest {
             g.simToEnd()
             assertTrue(g.isOver, "game $i should finish")
             margins += g.homeScore - g.awayScore
-            hp += g.homeScore; ap += g.awayScore; maxHp = maxOf(maxHp, g.homeScore)
+            hp += g.homeScore; ap += g.awayScore; maxHp = maxOf(maxHp, g.homeScore); if (g.homeScore > 90) over90++
             if (g.homeScore > g.awayScore) wins++
             hy += g.homeStats.totalYds; hpl += g.homeStats.plays; ay += g.awayStats.totalYds; apl += g.awayStats.plays
             sacks += g.homeStats.sacks + g.awayStats.sacks; tos += g.homeStats.turnovers + g.awayStats.turnovers
@@ -76,6 +77,7 @@ class SimRealismTest {
             (hpl + apl).toDouble() / n, sacks / (2.0 * n), tos / (2.0 * n), wins,
             maxPy, maxPtd, topPy.toDouble() / n, topPtd.toDouble() / n,
             if (blowouts == 0) 0.0 else backupAtt.toDouble() / blowouts,
+            over90,
         ).also { println("$homeId vs $awayId: $it") }
     }
 

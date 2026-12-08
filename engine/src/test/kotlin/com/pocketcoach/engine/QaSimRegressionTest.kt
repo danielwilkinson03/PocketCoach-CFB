@@ -222,7 +222,8 @@ class QaSimRegressionTest {
             val g = quick(seed, GameStart(4, 330, 14, 24, TeamSide.HOME, 99, 1, 1, 3, 3))
             var steps = 0
             while (!g.isOver && steps++ < 30 && g.plays.none { it.kind == PlayKind.KICKOFF }) g.simNext(false)
-            if (g.plays.lastOrNull { it.kind == PlayKind.KICKOFF }?.text?.contains("nside", true) == true) early++
+            // Only count it if real time is still left (a stalled drive that scores at 0:40 should go onside).
+            if (g.clock > 180 && g.plays.lastOrNull { it.kind == PlayKind.KICKOFF }?.text?.contains("nside", true) == true) early++
             // Down 7 with 1:20 left: always onside.
             val h = quick(seed, GameStart(4, 85, 10, 24, TeamSide.HOME, 99, 1, 1, 3, 3))
             steps = 0
@@ -433,12 +434,13 @@ class QaSimRegressionTest {
         d.pending()
         assertEquals("My Zero", CallGrader.gradeDefense(d, CallGrader.snapshot(d), "cd_2", sims = 4).chosen.label)
 
-        // "Giant killer": every concept wins about as often (64-71% in 400 games each), so no call is risky.
+        // "Giant killer": no concept is clearly better here, so no call is risky. (100 what-if games each: with the
+        // screen's 40, one unlucky set of dice can still open a gap on any rules change.)
         val sim = Exhibition.start(pack, ExhibitionConfig(pack.teams[3].id, pack.teams[40].id, Venue.AWAY, scenarioId = "upset", seed = 5L))
         sim.pending()
         val snap = CallGrader.snapshot(sim)
         for (id in listOf("inside_zone", "slants", "mesh", "rb_screen", "pa_post")) {
-            val r = CallGrader.gradeOffense(sim, snap, id, false, Tempo.NORMAL)
+            val r = CallGrader.gradeOffense(sim, snap, id, false, Tempo.NORMAL, sims = 100)
             assertTrue(r.grade == CallGrader.Grade.GREAT || r.grade == CallGrader.Grade.GOOD, "$id: ${r.text}")
         }
         // A clearly worse call is still flagged (a screen on 2nd and goal from the 7, down 4 with 24 seconds left).

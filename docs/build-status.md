@@ -3,6 +3,8 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Special teams calls (December 2026)
+- As head coach you set the return before every punt and kickoff (return left, middle or right, fair catch, punt block on punts, hands team on kickoffs), pick a pooch or coffin-corner punt past midfield, and can ice the other team's kicker before a big kick. Computer coaches do all of these too. Blocked and muffed punts, roughing the kicker and return touchdowns can happen. Rules version 23 (half-finished games restart). Clinic lesson "Special teams calls".
 ## Conference realignment (December 2026)
 - **Real moves on time**: James Madison leaves the Sun Belt for the American in 2027 (agreed in real life, `datapack/realignment.json`).
 - **Leagues keep reshaping over long careers**: money-driven invites (league payout, school brand, program standing, recent winning, distance to the league's footprint), backfills from the level below, at most 3 made-up moves a year. Notre Dame and the service academies stay put.

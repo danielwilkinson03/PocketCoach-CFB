@@ -75,6 +75,7 @@ import com.pocketcoach.engine.sim.GameEvent
 import com.pocketcoach.engine.sim.GameSim
 import com.pocketcoach.engine.sim.HardCountThen
 import com.pocketcoach.engine.sim.KickoffChoice
+import com.pocketcoach.engine.sim.ReturnCall
 import com.pocketcoach.engine.sim.PatChoice
 import com.pocketcoach.engine.sim.Pending
 import com.pocketcoach.engine.sim.PlayAnim
@@ -701,6 +702,14 @@ fun GameScreen(vm: AppViewModel) {
                             }
                             BigButton("Punt", Modifier.weight(1f)) { fourth(FourthDownChoice.PUNT) }
                         }
+                        // Past midfield a full punt sails into the end zone: offer the pooch and the coffin corner.
+                        if (sim.ballOn >= 45) {
+                            Gap(8.dp)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                BigButton("Pooch punt", Modifier.weight(1f), sub = "High and short, pin them deep") { fourth(FourthDownChoice.POOCH_PUNT) }
+                                BigButton("Coffin corner", Modifier.weight(1f), sub = "Out of bounds inside the 10") { fourth(FourthDownChoice.COFFIN_CORNER) }
+                            }
+                        }
                         Gap(8.dp)
                         BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= GameSim.MAX_FIELD_GOAL, sub = "${p.fieldGoalDistance} yards · about ${(sim.fgProbability() * 100).toInt()}%") {
                             fourth(FourthDownChoice.FIELD_GOAL)
@@ -749,6 +758,28 @@ fun GameScreen(vm: AppViewModel) {
                         Gap(6.dp)
                         KickoffChoice.entries.forEach { k ->
                             BigButton(k.label, Modifier.fillMaxWidth().padding(bottom = 6.dp), sub = k.blurb) { doSnap { sim.decideKickoff(k) } }
+                        }
+                    }
+                    is Pending.PuntReturn -> {
+                        Text("PUNT RETURN", style = PcType.title.copy(color = Pc.Gold))
+                        AdviceLine("ST", p.advice)
+                        Gap(6.dp)
+                        ReturnButtons(ReturnCall.forPunt) { c -> doSnap { sim.decideReturn(c) } }
+                    }
+                    is Pending.KickReturn -> {
+                        Text("KICKOFF RETURN", style = PcType.title.copy(color = Pc.Gold))
+                        AdviceLine("ST", p.advice)
+                        Gap(6.dp)
+                        ReturnButtons(ReturnCall.forKickoff) { c -> doSnap { sim.decideReturn(c) } }
+                    }
+                    is Pending.IceKicker -> {
+                        Text("ICE THE KICKER?", style = PcType.title.copy(color = Pc.Gold))
+                        Text("${sim.offenseTeam.info.abbr} lines up a ${p.distance}-yard field goal · about ${(p.chance * 100).toInt()}%", style = PcType.small)
+                        AdviceLine("Staff", p.advice)
+                        Gap(6.dp)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            BigButton("Call timeout", Modifier.weight(1f), sub = "${sim.timeouts(sim.userSide)} left") { doSnap { sim.decideIce(true) } }
+                            BigButton("Let him kick", Modifier.weight(1f), sub = "Keep the timeout") { doSnap { sim.decideIce(false) } }
                         }
                     }
                     Pending.Auto, null -> {
@@ -1279,6 +1310,22 @@ private fun <T> StyleChips(options: List<T>, selected: T, label: (T) -> String, 
             row.forEach { o -> SmallButton(label(o), Modifier.weight(1f), selected = o == selected) { onPick(o) } }
             if (row.size == 1) Spacer(Modifier.weight(1f))
         }
+    }
+}
+
+/** Return calls: the three return sides in one row, then the other two choices. */
+@Composable
+internal fun ReturnButtons(calls: List<ReturnCall>, onCall: (ReturnCall) -> Unit) {
+    val sides = calls.filter { it.direction != null }
+    val rest = calls.filter { it.direction == null }
+    Text("SET THE RETURN", style = PcType.label)
+    Gap(4.dp)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        sides.forEach { c -> BigButton(c.direction!!.label.replaceFirstChar { it.uppercase() }, Modifier.weight(1f), sub = "Return") { onCall(c) } }
+    }
+    Gap(8.dp)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        rest.forEach { c -> BigButton(c.label, Modifier.weight(1f), sub = c.blurb.substringBefore(".")) { onCall(c) } }
     }
 }
 

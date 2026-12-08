@@ -133,6 +133,7 @@ class ExhibitionTest {
                 is Pending.FourthDown -> sim.decideFourth(com.pocketcoach.engine.sim.FourthDownChoice.PUNT)
                 is Pending.Pat -> sim.decidePat(com.pocketcoach.engine.sim.PatChoice.KICK)
                 is Pending.Kickoff -> sim.decideKickoff(com.pocketcoach.engine.sim.KickoffChoice.DEEP)
+                is Pending.PuntReturn, is Pending.KickReturn, is Pending.IceKicker -> sim.simNext(false)
                 Pending.Auto -> sim.simNext(false)
                 Pending.Over -> {}
             }

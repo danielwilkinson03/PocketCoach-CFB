@@ -92,6 +92,9 @@ class SpringGameTest {
                 is Pending.FourthDown -> sim.decideFourth(com.pocketcoach.engine.sim.FourthDownChoice.PUNT)
                 is Pending.Pat -> sim.decidePat(com.pocketcoach.engine.sim.PatChoice.KICK)
                 is Pending.Kickoff -> sim.decideKickoff(com.pocketcoach.engine.sim.KickoffChoice.DEEP)
+                is Pending.PuntReturn -> sim.decideReturn(com.pocketcoach.engine.sim.ReturnCall.RETURN_MIDDLE)
+                is Pending.KickReturn -> sim.decideReturn(com.pocketcoach.engine.sim.ReturnCall.RETURN_MIDDLE)
+                is Pending.IceKicker -> sim.decideIce(false)
                 Pending.Auto -> sim.simNext(false)
                 Pending.Over -> {}
             }

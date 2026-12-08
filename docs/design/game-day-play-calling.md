@@ -453,6 +453,32 @@ fake or onside kick as a special play.
   Onside kicks are recovered about 1 time in 8 when expected and about half the
   time as a surprise. Computer coaches onside kick when they have to, squib at
   the end of a half and very rarely try a surprise onside.
+- **Special teams calls (built, December 2026, Daniel approved "special teams
+  calls")**: all head coach calls (every kick in Full game, 4th quarter and
+  overtime in Key moments); computer coaches make the same calls.
+  - Return call against a punt: Return left / middle / right, Fair catch
+    (punt safe), or Punt block. Against a kickoff: Return left / middle /
+    right, Fair catch (ball at the 25, the real rule since 2023) or Hands team.
+  - Every school's punter and kicker favour a side (fixed per school, about
+    half their kicks), and the staff advice names it. Matching the side gives
+    about +4 yards and nearly twice the chance of a long return; the wrong side
+    about -4. The return man is the team's fastest starting WR, CB or RB.
+  - Punt block: about 4.5% blocks (vs about 0.4% normally; real FBS under 1%),
+    about 1 in 5 blocks scooped for a touchdown; 3% contact with the punter
+    (running into him 5 yards, roughing 15 and a first down); fakes beat it.
+    Punt safe (fair catch) makes fake punts fail far more often.
+  - Hands team: an onside kick is recovered about 1 time in 8 against it,
+    about half the time without it. A deep kick against it goes nowhere.
+  - Pooch punt (aimed at their 8) and coffin-corner punt (aimed out of bounds
+    at their 6), offered on the 4th-down card past midfield. Computer coaches
+    pooch most punts from the opponent's 42 or closer.
+  - Icing the kicker: when the other team lines up a kick to tie or win in
+    the last 2:00 (or any overtime kick) and you have a timeout, the screen
+    asks. Real studies find icing barely matters, so it takes 2.5 points off
+    the make rate. Computer coaches ice big kicks about half the time.
+  - Tuned to real FBS: about 4.3 punts a team a game, 37% returned, 0.7%
+    blocked, about 1% of returns for touchdowns, net about 37 yards, kickoff
+    returns to about the 27 (`SpecialTeamsTest`). Rules version 23.
 
 ## Trick plays (built, December 2026)
 Daniel approved "multiple fakes and trick plays, also in create-a-play".

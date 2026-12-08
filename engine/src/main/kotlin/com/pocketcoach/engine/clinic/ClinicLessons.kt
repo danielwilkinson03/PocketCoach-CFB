@@ -25,7 +25,7 @@ object ClinicLessons {
 
     private val lessons: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, hardCount, callSheet, gameSubs, weather, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
@@ -239,6 +239,8 @@ object ClinicLessons {
                     "Kneel" to "About 40 seconds off a running clock, clock keeps running",
                     "Take delay (−5)" to "Burn the whole play clock on purpose for 5 yards",
                     "Kick field goal" to "Head coach: any down, last 40 seconds of a half or overtime",
+                    "Hard count + TO" to "Head coach: try to draw them offside, timeout if nobody bites",
+                    "Hard count + delay" to "Try to draw them offside, take the delay if nobody bites",
                 )),
             ),
             ClinicPage(
@@ -314,6 +316,56 @@ object ClinicLessons {
                 "Up 6 with 4 minutes left, you call a quick out. What should the ball carrier do at the sideline?",
                 listOf("Get out of bounds", "Stay in bounds", "It doesn't matter"), 1,
                 "Ahead late, you want the clock running. Staying in bounds costs about a yard but keeps the clock moving.",
+            ),
+        ),
+    )
+
+    private val hardCount = ClinicLesson(
+        id = "hard_count", chapter = ClinicChapter.GAME_DAY, title = "The hard count",
+        summary = "Draw the defense offside: a hard count on a snap, or a 4th-down bluff with a timeout or a delay.",
+        pages = listOf(
+            ClinicPage(
+                "What it is",
+                listOf(
+                    "A hard count is the quarterback barking the snap count louder, or with a hitch, to get a defender to jump before the ball is snapped. If one does, it's 5 free yards: offside, encroachment or a neutral zone infraction.",
+                    "It works best with a smart, experienced quarterback, against a young or undisciplined defensive front, and at home. On the road the crowd drowns out the cadence, so the defense just watches the ball.",
+                    "Defenses catch on. Every hard count you use in a game makes the next one less likely to work.",
+                ),
+            ),
+            ClinicPage(
+                "On a play",
+                listOf(
+                    "Tap Hard count above the play picker, or at the line before you tap SNAP. It lasts for that one snap.",
+                    "The defense jumps a few times in a hundred, and even when it doesn't, the pass rush has to wait for the ball instead of timing the snap.",
+                    "The risk is your own line flinching: a false start. That's rare at home and real on the road. A hard count can't go with the silent count, so it replaces it for that snap.",
+                ),
+            ),
+            ClinicPage(
+                "The 4th-down bluff",
+                listOf(
+                    "On 4th and short, offenses line up as if going for it with no plan to snap. If the defense jumps and the 5 yards get the first down, the drive goes on.",
+                    "If nobody bites, you stop it before the play clock runs out. Hard count + TO uses a timeout (head coach only) and keeps your yards, so it's the one before a field goal. Hard count + delay takes the delay of game on purpose and backs you up 5 yards, which is a fine price before a punt.",
+                    "Real defenses rarely fall for it: about 1 time in 10 at home with an average quarterback, more with a great one, and hardly ever in a loud road stadium. The 4th-down card shows the odds. You get one bluff a down.",
+                    "Computer coaches use it too, before punts and field goals on 4th and short, and their quarterbacks use hard counts on snaps, mostly on 3rd and short.",
+                ),
+                Table(listOf(
+                    "Defense jumps" to "5 yards, first down if that's enough",
+                    "Nobody bites, + TO" to "Timeout used, same spot",
+                    "Nobody bites, + delay" to "Back 5 yards, play clock gone",
+                    "Your line flinches" to "False start, back 5 yards",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "4th and 1 at midfield and you plan to punt. Which bluff fits?",
+                listOf("Hard count + delay", "Hard count + TO", "Neither: just punt"), 0,
+                "Backing the punter up 5 yards barely hurts a punt from midfield, and you keep your timeout.",
+            ),
+            ClinicQuestion(
+                "Where does a hard count work worst?",
+                listOf("At home with a senior quarterback", "On the road in a deafening stadium", "Against a freshman defensive line"), 1,
+                "The defense can't hear the cadence over the crowd, so it just watches the ball. Your own line is more likely to flinch, too.",
             ),
         ),
     )

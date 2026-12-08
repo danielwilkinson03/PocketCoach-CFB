@@ -26,7 +26,18 @@ YEAR = re.compile(r"^\s*(?:'''|\*\*)?\s*(20[2-4]\d)\s*(?:'''|\*\*)?\s*$")
 LINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
 
 
+def cfb_link(m):
+    """{{cfb link|year=2027|team=Norfolk State Spartans|title=Norfolk State}} -> [[Norfolk State Spartans football|Norfolk State]]."""
+    f = dict(re.findall(r"\|\s*(\w+)\s*=\s*([^|}]*)", m.group(0)))
+    team = f.get("team", "").strip()
+    if not team:
+        return ""
+    target = team if team.endswith("football") else team + " football"
+    return f"[[{target}|{f.get('title', team).strip()}]]"
+
+
 def clean(s):
+    s = re.sub(r"(?i)\{\{\s*cfb link[^{}]*\}\}", cfb_link, s)
     s = re.sub(r"\{\{efn\|([^{}]*(?:\[\[[^\]]*\]\][^{}]*)*)\}\}", lambda m: " (" + m.group(1).replace("(", " ").replace(")", " ") + ")"
                if re.search(r"(?i)stadium|field|dome|neutral", m.group(1)) else "", s)
     s = re.sub(r"\{\{small\|([^{}]*)\}\}", r"\1", s)
@@ -96,7 +107,8 @@ def tables(text):
         rows, cur = [], []
         lines = body.split("\n")[1:]
         for ln in lines:
-            s = ln.strip()
+            # "<!-- 2027 -->| Temple": a comment in front of a cell line (UConn's table) hides the cell.
+            s = re.sub(r"^(?:\s*<!--.*?-->)+", "", ln).strip()
             if s.startswith("|-"):
                 if cur:
                     rows.append(cur)
@@ -109,9 +121,15 @@ def tables(text):
             if s.startswith("|+"):
                 continue
             if s.startswith("{{") and "Header" in s:
-                # {{CollegePrimaryHeader|team=X|2027|2028|...}}
-                years = re.findall(r"\|\s*(20[2-4]\d)\s*(?=[|}])", s)
-                cur.extend({"header": True, "attrs": "", "text": y} for y in years)
+                # {{CollegePrimaryHeader|team=X|Week|2027|2028|...}}: every unnamed parameter is a column
+                # ("Week" is a label column), named ones (team=, border=) are not. The header is a row of its own
+                # even when the first game row follows without a |- line (San Jose State's table).
+                if cur:
+                    rows.append(cur)
+                params = [x.strip() for x in s.strip("{} ").split("|")[1:]]
+                cur = [{"header": True, "attrs": "", "text": x} for x in params if "=" not in x]
+                rows.append(cur)
+                cur = []
                 continue
             if s.startswith("|") or s.startswith("!"):
                 cur.extend(split_cells(s))
@@ -134,6 +152,10 @@ def cell_games(text):
     text = re.sub(r"<small>|</small>", "", text)
     # "vs X<br/>(Stadium, City)": the place belongs to the game above it.
     text = re.sub(r"(<br\s*/?>|\n)\s*\(", " (", text)
+    # "Tulane<br />Aug. 26th" (Iowa State's table): a date on its own line belongs to the game above it. Left alone,
+    # "Aug. 26th" read as a home game against "th", and "Sep. 2nd" against "nd", which is Notre Dame's short name.
+    text = re.sub(r"(?i)(?:<br\s*/?>|\n)\s*((?:jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?)\s*(?=<br|\n|$)",
+                  r" (\1)", text)
     out = []
     for part in re.split(r"<br\s*/?>|\n", text):
         p = part.strip().strip("*").strip()
@@ -148,7 +170,7 @@ def cell_games(text):
         if dm:
             month, day = int(dm.group(1)), int(dm.group(2))
             p = p.replace(dm.group(0), "")
-        dp = re.search(r"(?i)\((jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:,?\s*20\d\d)?\)", p)
+        dp = re.search(r"(?i)\((jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*20\d\d)?\)", p)
         if dp:
             month, day = MONTHS[dp.group(1).lower()], int(dp.group(2))
             p = p.replace(dp.group(0), "")
@@ -251,6 +273,21 @@ def entry_games(text):
     return games
 
 
+# One FCS school, one name: the tables spell some schools several ways.
+FCS_ALIASES = {"HCU": "Houston Christian", "Houston Baptist": "Houston Christian", "UT-Martin": "UT Martin",
+               "Southeast Missouri": "Southeast Missouri State", "LIU": "Long Island"}
+
+
+def uncomment(text):
+    """A section with its HTML comments taken out. Editors hide old tables in comments, and a heading can sit inside
+    one (NC State's old 2025-2035 table): a section that closes a comment it never opened starts out hidden."""
+    first_close, first_open = text.find("-->"), text.find("<!--")
+    if first_close >= 0 and (first_open < 0 or first_close < first_open):
+        text = text[first_close + 3:]
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    return re.sub(r"<!--.*", "", text, flags=re.S)
+
+
 def parse_page(text):
     """[(season, kind, target, display, venue, city, month, day)] from one school's future-schedule sections."""
     games = entry_games(text)
@@ -337,7 +374,7 @@ def main():
                 if tl.startswith(f"{t['school']} ".lower()) and t["nickname"].lower() in tl:
                     return t["id"], ""
             name = re.sub(r"\s*\(FCS\)", "", display).replace("– ", "–").strip()
-            return "fcs", name
+            return "fcs", FCS_ALIASES.get(name, name)
         tid = by_name.get(display.lower())
         return (tid, "") if tid else (None, "")
 
@@ -346,7 +383,7 @@ def main():
     for tid, p in pages.items():
         if not p or tid not in conf:
             continue
-        text = "\n".join(s["text"] for s in p["sections"])
+        text = "\n".join(uncomment(s["text"]) for s in p["sections"])
         for (season, kind, target, display, venue, city, month, day) in parse_page(text):
             if season <= pack_season or season > pack_season + 15:
                 continue
@@ -360,12 +397,36 @@ def main():
                 if kind != "home":
                     continue  # FBS schools don't visit FCS schools in this game
                 key = (season, tid, "fcs:" + fcs_name)
-                found[key].append((tid, "fcs", False, "", "", date, fcs_name))
+                found[key].append((tid, "fcs", False, "", "", date, fcs_name, tid))
             else:
                 key = (season,) + tuple(sorted([tid, opp]))
                 home, away = (opp, tid) if kind == "away" else (tid, opp)
-                found[key].append((home, away, kind == "neutral", venue, city, date, ""))
+                found[key].append((home, away, kind == "neutral", venue, city, date, "", tid))
             per_team[tid] += 1
+
+    # Two games for one school on one date: one table is out of date (Georgia Tech's page dates its 2029 trip to
+    # Notre Dame on the day Notre Dame's own page has Clemson). The date that school's own table gives wins; the
+    # other game stays on the list without a date, and the schedule finds it a week.
+    def dated(seen):
+        return next((x for x in seen if x[5]), None)
+    by_day = defaultdict(list)
+    for key, seen in found.items():
+        d = dated(seen)
+        if d:
+            for t in {x for x in (seen[0][0], seen[0][1]) if x != "fcs"}:
+                by_day[(t, d[5])].append(key)
+    undated = 0
+    for (t, date), keys in sorted(by_day.items()):
+        if len(keys) < 2:
+            continue
+        own = [k for k in keys if any(x[5] == date and x[7] == t for x in found[k])]
+        keep = own[0] if own else sorted(keys)[0]
+        for k in keys:
+            if k != keep:
+                found[k] = [x[:5] + ("",) + x[6:] for x in found[k]]
+                undated += 1
+    if undated:
+        print(f"{undated} dates dropped where a school had two games on one day")
 
     games = []
     both = 0

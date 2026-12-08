@@ -110,7 +110,9 @@ object SaveCodec {
         // 31 -> 32: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
         // used, following the computer programs' head coaches (Career.league), with his school's old 4th-down habits.
         { it },
-        // 32 -> 33: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
+        // 32 -> 33: opponent film room (WeekPrep.filmQuiz, this week's quiz answers). Defaults to empty: no film studied.
+        { it },
+        // 33 -> 34: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
         // "summer" defaults to an empty plan (the strength staff's picks); a save sitting on draft night moves on to it.
         { it },
     )

@@ -102,6 +102,7 @@ object SeasonEngine {
         Facilities.startOfSeason(c)
         AthleticDirectors.seasonStart(c)
         FutureSchedule.settle(c)
+        Tickets.startOfSeason(c)
         RevenueShare.startSeason(c)?.let { c.news.add(0, it) }
         c.offseasonStep = OffseasonStep.NONE
         c.liveGame = null
@@ -196,7 +197,7 @@ object SeasonEngine {
     }
 
     /** Build the setup for this week's game for the user. */
-    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays, separateAnimRng: Boolean = true, rules: com.pocketcoach.engine.sim.GameRules = c.rulebook.rules, uniform: Int = -1): GameSetup {
+    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays, separateAnimRng: Boolean = true, rules: com.pocketcoach.engine.sim.GameRules = c.rulebook.rules, uniform: Int = -1, gate: Boolean = true): GameSetup {
         val game = c.userGameThisWeek() ?: error("No game this week")
         val userHome = game.homeId == c.userTeamId
         val me = userGameTeam(c, c.prep.gamePlan, OpponentFilm.reads(c))
@@ -226,7 +227,7 @@ object SeasonEngine {
             adviceQuality = if (c.settings.advice) Staff.adviceQuality(c) else 0,
             ocTrust = (35 + c.reputation / 2).coerceIn(30, 85),
             conditions = wx,
-            crowd = GameDay.crowd(c, game, wx),
+            crowd = GameDay.crowd(c, game, wx, gate = gate),
             scouting = scouting,
             userFilm = if (scouting) c.userFilm else null,
             customPlays = playbook,
@@ -252,7 +253,7 @@ object SeasonEngine {
         val game = c.userGameThisWeek()!!
         val mine = if (game.homeId == c.userTeamId) setup.uniforms!!.home else setup.uniforms!!.away
         UniformDay.recordWorn(c, game, mine)
-        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays, separateAnimRng = true, teams = TEAM_RULES, uniform = mine.index, gameRules = c.rulebook.rules)
+        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays, separateAnimRng = true, teams = TEAM_RULES, uniform = mine.index, gameRules = c.rulebook.rules, gate = true)
         return sim
     }
 
@@ -261,7 +262,7 @@ object SeasonEngine {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
         if (log.rules != GameSim.RULES_VERSION || log.teams != TEAM_RULES) { c.liveGame = null; return null }
-        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng, log.gameRules ?: com.pocketcoach.engine.sim.GameRules(), log.uniform), log.actions) }.getOrNull()
+        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng, log.gameRules ?: com.pocketcoach.engine.sim.GameRules(), log.uniform, log.gate), log.actions) }.getOrNull()
     }
 
     /** Copy the game's inputs into the save (call after each snap, before autosaving). */
@@ -439,6 +440,8 @@ object SeasonEngine {
     }
 
     fun applyResult(c: Career, g: ScheduledGame) {
+        // The gate is counted before the standings change (the crowd came in on the record before the game).
+        Tickets.recordGame(c, g)
         if (g.involves(c.userTeamId)) CoachProfile.recordGame(c, g)
         val headlines = Rivalries.recordGame(c, g)
         if (headlines.isNotEmpty()) {

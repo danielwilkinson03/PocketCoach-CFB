@@ -443,8 +443,9 @@ fun PreGameScreen(vm: AppViewModel) {
             Text("${c.userTeam.school} ${if (game.homeId == c.userTeamId) "vs" else "at"} ${opp.school}", style = FoType.bodyStrong, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             val wx = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.conditions(c, game) }
             val crowd = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
+            val gate = remember(c.season, c.week) { com.pocketcoach.engine.season.Tickets.forecast(c, game, wx) }
             Gap(6.dp)
-            ConditionsCard(wx, crowd, userHome = game.homeId == c.userTeamId, neutral = game.neutral)
+            ConditionsCard(wx, crowd, userHome = game.homeId == c.userTeamId, neutral = game.neutral, gate = gate)
             BigGameBanner(c, game, vm.version, null)
             RivalryBanner(c, c.userTeamId, opp.id, game.rivalry)
             CoachMatchupLine(c, opp.id) { vm.go(Screen.RivalCoach(it, Screen.PreGame)) }

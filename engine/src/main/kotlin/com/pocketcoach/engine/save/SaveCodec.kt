@@ -134,6 +134,9 @@ object SaveCodec {
         // 40 -> 41: the athletic director (Career.ad). Created from the school on first use, with no demand or
         // meeting until the next season starts.
         { it },
+        // 41 -> 42: ticket sales and attendance (Career.tickets). Season tickets are sold the first time the save is used;
+        // a game in progress keeps its old crowd (LiveGameLog.gate = false).
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

@@ -81,6 +81,7 @@ fun FacilitiesContent(c: Career, onBack: () -> Unit, update: ((Career) -> Unit) 
                     Text("As ${c.role.longLabel} you don't control the facilities budget. The athletic director and head coach decide upgrades each summer.", style = FoType.small)
                 }
             }
+            TicketOffice(c, update)
             SectionLabel("Your facilities")
             FacilityArea.entries.forEach { a -> AreaCard(update, c, a, hc) { msg = it } }
             Gap(6.dp)
@@ -122,4 +123,45 @@ private fun AreaCard(update: ((Career) -> Unit) -> Unit, c: Career, a: FacilityA
             }
         }
     }
+}
+
+/** Ticket office: stadium size, season tickets, price (head coach only) and every home crowd so far. */
+@Composable
+private fun TicketOffice(c: Career, update: ((Career) -> Unit) -> Unit) {
+    val t = com.pocketcoach.engine.season.Tickets.state(c)
+    val cap = com.pocketcoach.engine.season.Tickets.capacityFor(c, c.userTeamId)
+    SectionLabel("Ticket office")
+    PcCard(Modifier.fillMaxWidth()) {
+        KeyValue("Stadium holds", "%,d".format(cap))
+        KeyValue("Season tickets sold", "%,d".format(t.seasonTickets) + " (${t.seasonTickets * 100 / cap.coerceAtLeast(1)}%)")
+        KeyValue("Average ticket", "$" + com.pocketcoach.engine.season.Tickets.ticketPrice(c, c.userTeamId, t.price).toInt())
+        if (t.games.isNotEmpty()) {
+            KeyValue("Average crowd", "%,d".format(com.pocketcoach.engine.season.Tickets.averageAttendance(c)))
+            KeyValue("Ticket money this season", Recruiting.money(com.pocketcoach.engine.season.Tickets.seasonRevenueK(c)))
+            KeyValue("Into the facilities fund", Recruiting.money(com.pocketcoach.engine.season.Tickets.seasonToFundK(c)))
+        }
+        if (t.lastSeasonRevenueK > 0) KeyValue("Last season", "${"%,d".format(t.lastSeasonAverage)} a game · ${Recruiting.money(t.lastSeasonRevenueK)}")
+        Text("Winning, rivals, ranked visitors and night games fill seats. Rain, cold and weak opponents empty them. A full stadium is louder; empty seats quiet your crowd. ${(com.pocketcoach.engine.season.Tickets.FUND_SHARE * 100).toInt()}% of ticket money goes into the facilities fund.", style = FoType.small.copy(color = Fo.Muted))
+        Gap(8.dp)
+        Text("TICKET PRICES", style = FoType.label.copy(color = Fo.Gold))
+        val why = com.pocketcoach.engine.season.Tickets.canSetPrice(c)
+        if (why == null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                com.pocketcoach.engine.season.TicketPrice.entries.forEach { p ->
+                    SmallButton(p.label, Modifier.weight(1f), selected = t.price == p) { update { com.pocketcoach.engine.season.Tickets.setPrice(it, p) } }
+                }
+            }
+            Text(t.price.blurb + if (t.games.isEmpty()) ". Changing it before the first home game also changes season-ticket sales." else ".", style = FoType.small)
+        } else {
+            Text("${t.price.label}. $why.", style = FoType.small)
+        }
+        if (t.games.isNotEmpty()) {
+            Gap(8.dp)
+            Text("HOME CROWDS", style = FoType.label.copy(color = Fo.Gold))
+            t.games.forEach { g ->
+                KeyValue("Wk ${g.week} vs ${g.opponentName}", if (g.sellout) "Sellout ${"%,d".format(g.attendance)}" else "%,d".format(g.attendance) + " (${(g.fill * 100).toInt()}%)")
+            }
+        }
+    }
+    Gap(6.dp)
 }

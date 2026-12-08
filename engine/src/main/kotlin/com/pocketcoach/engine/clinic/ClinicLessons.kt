@@ -25,7 +25,7 @@ object ClinicLessons {
 
     private val lessons: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, atTheLine, personnel, clockManagement, hardCount, callSheet, gameSubs, weather, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, atTheLine, personnel, clockManagement, hardCount, callSheet, gameSubs, weather, replayChallenges, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
@@ -553,7 +553,6 @@ object ClinicLessons {
                 "Open My Playbook",
                 listOf(
                     "On the Team tab, tap MY PLAYBOOK, then NEW PLAY. Start from a formation (everyone blocks) or copy a playbook play and change it.",
-                    "Pick the personnel too: Doubles can be 3 receivers and a tight end (11), 4 receivers (10) or 2 tight ends (12). The spots stay where they are; who stands in them changes. Drawn defenses can be tied to a package (Base, Nickel, Dime...) or left to match the offense.",
                     "Your plays live in your save. On game day they sit under the ★ My plays tab and in their normal tab.",
                     "To name a play, tap its name at the top of the editor and build one from football words: a first word, an optional second word and a number (\"Trips Flood 3\", \"Storm Robber\"), or tap Random name. No typing needed; if another play already has that name, a number in brackets is added.",
                 ),
@@ -687,6 +686,59 @@ object ClinicLessons {
                 "You keep 10 personnel on the field and snap on Hurry tempo. What can the defense do?",
                 listOf("Sub to dime", "Nothing: no time to sub", "Call a timeout to sub for free"), 1,
                 "When the offense goes no-huddle with the same players, the defense has to stay with the players it has out there.",
+            ),
+        ),
+    )
+
+    private val replayChallenges = ClinicLesson(
+        id = "replay_challenges", chapter = ClinicChapter.GAME_DAY, title = "Replay review and challenges",
+        summary = "The booth checks close calls, and the head coach can throw the challenge flag.", forRole = "HC",
+        pages = listOf(
+            ClinicPage(
+                "The replay booth",
+                listOf(
+                    "Officials miss the odd bang-bang call: a catch on the sideline, a runner down at the 1, a fumble or down by contact, a spot right at the sticks.",
+                    "The dots always show what really happened. The words on screen are what the officials ruled on the field.",
+                    "Like real college football, the replay booth watches every play. It always checks touchdowns and turnovers ruled on the field, and stops the game for other close calls when it sees a likely mistake.",
+                    "A call is overturned only when the video clearly shows it was wrong. If the angles can't settle it, the ruling on the field is upheld.",
+                ),
+            ),
+            ClinicPage(
+                "Throwing the flag",
+                listOf(
+                    "When a close call goes against you and the booth doesn't stop the game, a CLOSE CALL card shows under the field. Your booth coaches say what they saw; they're usually right, not always.",
+                    "Tap Watch replay to study it (the clocks stop), then Challenge or Let it go. You have until the next snap.",
+                    "Only the head coach can challenge. As OC or DC, your head coach decides for you.",
+                ),
+                Table(listOf(
+                    "Challenges" to "Two a game. Win either of your first two and you earn a third (2026 rule).",
+                    "Cost" to "You need a timeout left. Lose the challenge and that timeout is gone; win it and you keep it.",
+                    "Not allowed" to "A play the booth already reviewed, penalties, kicks.",
+                )),
+            ),
+            ClinicPage(
+                "When to challenge",
+                listOf(
+                    "A late-game timeout can be worth more than a few yards. Save the flag for turnovers, touchdowns and 3rd or 4th down spots.",
+                    "On a call the booth coaches call a toss-up, think about how much the timeout matters before you risk it.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You challenge a catch and the call is overturned. What happens to your timeout?",
+                listOf("You lose it", "You keep it", "You lose a challenge and a timeout"), 1,
+                "A won challenge costs nothing. Only a lost challenge uses up the timeout.",
+            ),
+            ClinicQuestion(
+                "The replay angles can't show if the ball hit the ground. What is the ruling?",
+                listOf("Overturned", "The call on the field is upheld", "Replay the down"), 1,
+                "Overturning a call needs clear video evidence. Without it, the ruling on the field is upheld.",
+            ),
+            ClinicQuestion(
+                "You lost both of your challenges. Can you challenge a third time?",
+                listOf("Yes, if you have a timeout", "No"), 1,
+                "You only earn a third challenge by winning one of your first two.",
             ),
         ),
     )

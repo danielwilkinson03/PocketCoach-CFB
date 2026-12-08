@@ -51,6 +51,7 @@ The side you don't control is run by an AI coordinator with its own ratings and 
   - OC / DC: win total plus points scored / allowed per game against the projection (blue blood 2 points better, contender 1, solid 0.5).
 - A **hot seat meter** moves after each game by how surprising the result was (a loss as a big favorite hurts most, an upset win helps most), plus, for coordinators, their unit's points against the projection. Bigger jobs move it harder (blue blood 1.35x, rebuilding 0.8x).
 - At season end it moves with goals met and missed and with wins against the projection.
+- **Fan mood** (0-100, `season/Fans.kt`, Daniel's pick Dec 2026) reacts to results against expectations, rivalry games, the poll, podium quotes, hires and recruit commitments, and shows in a fan reactions feed. It feeds the hot seat only a little: +1 a week below 35, +2 below 25, -1 at 80+, and up to 3 at season end.
 - Missing most goals two years in a row puts you at real risk of being fired. A first season at a new job is a honeymoon (no firing) except on Ruthless, where a blue blood can still fire you. Normal gives a rebuilding job three years; Relaxed gives three years everywhere except blue bloods (two). If fired, you get offers from weaker programs.
 - **Difficulty setting** (decided): Relaxed / Normal / Ruthless / Firing off.
 
@@ -75,7 +76,7 @@ Built in `season/Contracts.kt` (save version 13, `Career.contracts`).
 - Career earnings show on the Career tab.
 
 ## Rival coaches and feuds
-Every computer school has a named head coach (season/RivalCoaches.kt, `Career.coaches`, save v24). A head coach from your coaching tree is the rival coach at his school. Claude's choices, not yet confirmed by Daniel:
+Every computer school has a named head coach (season/RivalCoaches.kt, `Career.coaches`, save v30). A head coach from your coaching tree is the rival coach at his school. Claude's choices, not yet confirmed by Daniel:
 - **Personalities** (Fiery, Showman, Old school, Professor, CEO, Grinder, Players' coach) set his 4th-down boldness, how often he runs trick plays and fakes, his temper (how fast feuds start and how slowly they cool) and whether he shows mercy. Each coach starts with his school's old fixed 4th-down habit, so schools play the same as before; the style moves with him when he changes jobs.
 - **Careers**: who coaches where (hiring, firing, skill) comes from the computer programs' carousel in `League` (PR 99); RivalCoaches follows it and keeps each coach's age, stops with records and how each ended, conference titles, playoff trips and national titles, so a coach hired away carries his personality and feud with him. Your coordinators hired away replace the head coach at a smaller school. Taking a job with a coach in it pushes him out (+30 feud).
 - **Feud meter** 0-100 with you: rises for late scores or 4th-down tries up 21+ in the 4th quarter (both ways), upsets, last-minute wins, big blowouts, rivalry wins and bulletin-board press quotes; scaled by his temper and 1.4x in rivalries. Calling off the dogs cools it; offseasons cool it (grudge holders slower). Levels: Friendly, Cool (20), Heated (40), Bitter feud (65).

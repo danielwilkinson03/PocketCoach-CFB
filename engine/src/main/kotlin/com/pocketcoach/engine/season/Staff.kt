@@ -164,6 +164,7 @@ object Staff {
         val cheaper = replacing != null && coach.salaryK <= replacing.salaryK
         if (payroll > budgetK(c) && !cheaper) return "Over the staff budget"
         replacing?.let { c.staff.remove(it); CoachingTree.leftStaff(c, it, "", it.role) }
+        Fans.onHire(c, coach, replacing)
         c.staff += coach
         c.coachPool.remove(coach)
         if (coach.treeId != 0) CoachingTree.rejoined(c, coach)
@@ -177,6 +178,7 @@ object Staff {
     fun fire(c: Career, coach: Coach) {
         if (c.role != Role.HC || coach.role == Role.HC) return
         c.staff.remove(coach)
+        Fans.onFire(c, coach)
         CoachingTree.leftStaff(c, coach, "", coach.role)
         c.news.add(0, endSentence("You fired ${coach.role.label} ${coach.name}"))
     }

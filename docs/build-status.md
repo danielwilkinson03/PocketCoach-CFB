@@ -3,6 +3,12 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Summer conditioning (December 2026)
+- **New offseason step after the NFL Draft**: Summer conditioning. Pick a focus for each position group (Balanced, Speed and agility, Strength and size, Endurance, Recovery and mobility) and a load (Standard or Push it). Head coaches set every group, OC the offense, DC the defense; the strength staff pick the rest (speed for RB/WR/DB, strength for OL/DL/TE, balanced elsewhere).
+- Real rating changes with tradeoffs: speed work costs a little strength and a few pounds, strength work adds pounds and costs a step, endurance raises stamina (less late-game fatigue), recovery raises durability (fewer injuries all season). Freshmen change most, seniors least, a better weight room a bit more. A fitting focus is worth about +1 overall; gains never pass a player's potential.
+- Push it makes changes about 50% bigger with a chance of summer injuries that carry into the season. The screen previews each group's average change; last summer's results are shown the next year. New clinic lesson "Summer conditioning". Save version 30.
+- Computer teams' yearly growth already includes a normal summer (it is tuned so the national picture stays realistic), so they don't run the extra summer plan. Your staff's default plan is worth a small edge (about half a point of overall at the positions it fits).
+
 ## Fan pulse (December 2026)
 - **Fan mood meter** (0 to 100, from "Calling for a change" to "Ecstatic") for the school you coach, on the Week screen and Career tab, with a week-by-week trend line and a "What moved them" list.
 - Fans judge each result against the pregame win chance (upset wins thrill, losses as a big favorite sting; rivalry games count 1.5x; bigger jobs have harsher fans; bowl and playoff losses count half). The poll (ranked, top 10, No. 1, dropping out), podium quotes, coordinator hires and firings, and recruiting commitments and flips move it too. The mood cools 6% of the way back to normal each week, and is harder to push further near the top or bottom.

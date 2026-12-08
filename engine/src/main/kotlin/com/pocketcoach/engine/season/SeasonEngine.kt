@@ -53,6 +53,7 @@ object SeasonEngine {
         startSeason(c)
         Pros.seedHistory(c, teamId)
         Rivalries.state(c)
+        Realignment.state(c)
         return c
     }
 
@@ -577,6 +578,8 @@ object SeasonEngine {
         Honors.coachRing(c)
         // Paid for the season; a deal that ran out is renewed or not (which can put you on the market).
         Contracts.closeSeason(c, grade)
+        c.news.addAll(0, Realignment.announce(c))
+        News.trimFeed(c)
         Scrapbook.writePage(c)
         // Every computer head coach's season goes on his record.
         RivalCoaches.reviewSeason(c)
@@ -789,7 +792,10 @@ object SeasonEngine {
         // The committee's proposal becomes a rule (unless you vetoed it).
         RulesCommittee.enact(c)
         c.season++
+        val moved = Realignment.applyDue(c)
         startSeason(c)
+        c.news.addAll(0, moved)
+        News.trimFeed(c)
     }
 
     /** Graduation, early NFL entries, portal departures, growth, then signees and transfers join. */

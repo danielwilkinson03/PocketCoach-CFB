@@ -25,6 +25,7 @@ enum class NewsCategory(val label: String) {
     PLAYERS("Players"),
     RECRUITING("Recruiting"),
     YOUR_TEAM("Your team"),
+    REALIGNMENT("Realignment"),
 }
 
 /** One article in the news section. */
@@ -267,6 +268,14 @@ object News {
         while (d.stories.size > MAX_STORIES) d.stories.removeAt(d.stories.lastIndex)
     }
 
+    /** A conference realignment story (invites, moves becoming official). */
+    fun realignment(c: Career, headline: String, body: String, teams: List<String>, big: Boolean = false) {
+        val d = c.desk
+        val label = if (c.phase == SeasonPhase.REVIEW || c.phase == SeasonPhase.OFFSEASON) "Offseason" else weekLabel(c, c.week)
+        d.stories.add(0, NewsStory(c.season, c.week, label, NewsCategory.REALIGNMENT, headline, body, teams, big))
+        d.unread++
+        while (d.stories.size > MAX_STORIES) d.stories.removeAt(d.stories.lastIndex)
+    }
     /** A coaching story: the carousel, a feud, a handshake. */
     fun coaching(c: Career, headline: String, body: String, teams: List<String>, big: Boolean = false) =
         post(c, c.week, NewsCategory.COACHING, headline, body, teams.filter { it != "fcs" }, big)

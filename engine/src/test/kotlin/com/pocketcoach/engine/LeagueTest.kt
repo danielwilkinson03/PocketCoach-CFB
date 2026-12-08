@@ -102,6 +102,7 @@ class LeagueTest {
         // with averages of 65.0-66.2), so the bar is set at 69 for any one season.
         // Personnel packages (defenses subbing to match) also nudge game results.
         // The playoff committee picks bowls and the playoff field, which nudges a weak team's recent finishes a little.
+        // Realignment also lifts a few small schools that join richer leagues (more NIL money).
         // The measured school (Kent State, one of the ten weakest) also gains about a point from freshman mentoring.
         // Signing-day flips and waits also shift who signs where by a few tenths.
         // Other seeds already reach 68+ on the same code, so a point of slack keeps the test about shape, not dice.

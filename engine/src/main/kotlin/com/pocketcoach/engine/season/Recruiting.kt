@@ -8,6 +8,7 @@ import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.model.Side
+import com.pocketcoach.engine.model.personality
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
@@ -215,7 +216,7 @@ class RecruitingState(
     var fifthYearsDecided: Boolean = false,
     /** Save v23: this cycle's junior college and international prospects have been added. */
     var extrasAdded: Boolean = false,
-    /** This cycle's Signing Day shows (early period in December, National Signing Day in February). Added in save v30. */
+    /** This cycle's Signing Day shows (early period in December, National Signing Day in February). Added in save v31. */
     val shows: MutableList<SigningShow> = mutableListOf(),
 )
 
@@ -1070,6 +1071,7 @@ object Recruiting {
             if (p.id !in starterIds && p.overall >= c.userTeam.overall - 12) chance += 14 // wants to play
             if (p.morale == com.pocketcoach.engine.model.Morale.UPSET) chance += 25
             if (refused) chance += 45
+            chance += p.personality.portalShift
             if (paid) chance = 2
             if (rng.nextInt(100) < chance) leaving += p
         }

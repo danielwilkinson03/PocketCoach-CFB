@@ -101,7 +101,10 @@ object SaveCodec {
         { it },
         // 28 -> 29: fan reactions feed and fan mood meter ("fans" starts at a neutral mood with an empty feed).
         { it },
-        // 29 -> 30: Signing Day shows (RecruitingState.shows). Starts empty; a save past this year's early signing
+        // 29 -> 30: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
+        // data pack are placed from the data pack each time the save is opened (not stored) (seasons after the one being played).
+        { it },
+        // 30 -> 31: Signing Day shows (RecruitingState.shows). Starts empty; a save past this year's early signing
         // period simply has no December show to watch, and February's show is built when Signing Day comes.
         { it },
     )

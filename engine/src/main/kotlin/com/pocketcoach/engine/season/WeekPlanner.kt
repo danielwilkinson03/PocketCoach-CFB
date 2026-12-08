@@ -160,7 +160,9 @@ object WeekPlanner {
     // ---------- depth chart ----------
 
     fun bestLineup(c: Career) {
-        val best = TeamFactory.bestDepth(c.roster)
+        val best = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
+        // Spring game battle winners keep the job they won.
+        SpringGame.honorBattles(c, best)
         for ((pos, ids) in best) {
             if (controlsPosition(c.role, pos) || !c.prep.depthSet) c.depth[pos] = ids.toMutableList()
         }

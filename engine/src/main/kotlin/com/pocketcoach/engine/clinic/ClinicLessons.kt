@@ -29,7 +29,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, coachProfile, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, coachProfile, retirement,
         )
     }
 
@@ -2372,6 +2372,39 @@ object ClinicLessons {
                 "You guaranteed a win, then lost. What happens?",
                 listOf("Nothing", "Your hot seat jumps and reputation drops", "The opponent gets a penalty"), 1,
                 "A broken promise heats up your seat and costs reputation. Keep it and you get the opposite.",
+            ),
+        ),
+    )
+
+    private val springGame = ClinicLesson(
+        id = "spring_game", chapter = ClinicChapter.PROGRAM, title = "The spring game",
+        summary = "Two squads from your own roster, and starting jobs on the line.",
+        pages = listOf(
+            ClinicPage(
+                "Your team against itself",
+                listOf(
+                    "In April your returning players, early enrollees and winter transfers split into two squads named for the school colors, like Crimson and White. Players out of eligibility are gone (fifth-year seniors stay), and the summer signees haven't arrived yet.",
+                    "You can call the plays for one squad (the same side you call in the fall), play key moments, watch the staff call it, or take a quick result. Skip it and the staff run it for you.",
+                ),
+            ),
+            ClinicPage(
+                "Position battles",
+                listOf(
+                    "When two players are close for the last starting spot at a position, they start for opposite squads. The job goes mostly to whoever plays better, with a little weight on what the staff saw all spring.",
+                    "Winners get a small confidence boost and start ahead of the player they beat next season, as long as they stay healthy and don't fall clearly behind.",
+                ),
+                Table(listOf(
+                    "QB" to "Passing yards, touchdowns, completions; interceptions hurt",
+                    "Runners and receivers" to "Yards, catches and touchdowns",
+                    "Defenders" to "Tackles, sacks and interceptions",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your backup quarterback outplays the starter in the spring game. What happens?",
+                listOf("Nothing, spring games don't count", "He likely wins the job and starts ahead of him", "Both lose playing time"), 1,
+                "The spring game settles close battles. The winner starts ahead of the player he beat.",
             ),
         ),
     )

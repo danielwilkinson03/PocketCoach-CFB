@@ -125,7 +125,9 @@ object SaveCodec {
         // 36 -> 37: position coaches (Career.positionCoaches, positionPool). Empty in old saves; [decode] hires a
         // staff that fits the budget, so the game keeps going with a typical staff.
         { it },
-        // 37 -> 38: in-game rotation by position group ("rotation" starts empty: every group uses the staff's default).
+        // 37 -> 38: the spring game ("spring" starts empty; it is set up when spring practice opens).
+        { it },
+        // 38 -> 39: in-game rotation by position group ("rotation" starts empty: every group uses the staff's default).
         { it },
     )
 

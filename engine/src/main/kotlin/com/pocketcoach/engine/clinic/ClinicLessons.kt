@@ -20,7 +20,10 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
  * quiz questions. Players who already finished the clinic see the new lesson tagged NEW.
  */
 object ClinicLessons {
-    val all: List<ClinicLesson> by lazy {
+    /** Every lesson in order. Player personalities sit right after the week's shortcuts. */
+    val all: List<ClinicLesson> by lazy { lessons.toMutableList().apply { add(indexOf(shortcuts) + 1, personalities) } }
+
+    private val lessons: List<ClinicLesson> by lazy {
         listOf(
             welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
             theBooth,
@@ -1135,7 +1138,7 @@ object ClinicLessons {
                 "Depth chart and locker room",
                 listOf(
                     "Drag players by the handle to set starters. Best lineup sorts by rating and moves players who are out to the bottom. A questionable starter keeps his spot: if he doesn't suit up, the next man plays.",
-                    "Starting the same group week after week builds chemistry. Benching a star or ignoring playing time hurts morale, and upset players may transfer.",
+                    "Starting the same group week after week builds chemistry. Benching a star or ignoring playing time hurts morale, and upset players may transfer. How much a player minds depends on his personality (see Player personalities).",
                     "The locker room has at most one situation a week, answered in one tap.",
                 ),
             ),
@@ -1317,6 +1320,42 @@ object ClinicLessons {
                 "You press \"Until I'm needed\" and next week is your rivalry game. What happens?",
                 listOf("The rivalry game is quick-simmed", "It stops before the rivalry game so you can play it", "It skips the rest of the season"), 1,
                 "With the big-game stop on, sim ahead stops before rivalry, ranked and postseason games.",
+            ),
+        ),
+    )
+
+    private val personalities = ClinicLesson(
+        id = "personalities", chapter = ClinicChapter.WEEK, title = "Player personalities",
+        summary = "Film junkies, hotheads, divas and leaders: who they are and how to handle them.",
+        pages = listOf(
+            ClinicPage(
+                "Every player has a personality",
+                listOf(
+                    "Tap any player to see his personality on his profile. It never changes. On the recruiting board you learn it once a prospect is scouted twice (transfers show it right away).",
+                    "Most players are Steady. The effects of the rest are small on purpose: they color your locker room, they don't decide games.",
+                ),
+            ),
+            ClinicPage(
+                "What each one does",
+                listOf(
+                    "Film junkie: grows about 15% faster in practice. Coaster: about 15% slower. Across a whole roster these even out, so no team gets a free boost.",
+                    "Team first: only upset about playing time if he is clearly better (10+ overall) than the starter, shrugs off criticism at the podium, and rarely enters the portal.",
+                    "Leader: a natural leader gets +10 leadership, so his teammates are much more likely to vote him a captain, and captains steady the locker room.",
+                    "Hothead: upset sooner when benched (3+ overall better than the starter), and if you criticize him in a press conference he fires back, costing a little team chemistry.",
+                    "Diva: upset if he sits behind anyone rated lower, praise in public pulls the room a little toward himself, and he is the most likely to hit the transfer portal.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your backup receiver is 2 overall better than the starter. Who is most likely to be upset about sitting?",
+                listOf("A team-first player", "A diva", "A steady player"), 1,
+                "A diva is upset by any benching behind a lower-rated starter. Steady players need a 5-point gap, team-first players 10.",
+            ),
+            ClinicQuestion(
+                "Which personality is most likely to be voted a captain?",
+                listOf("Leader", "Diva", "Coaster"), 0,
+                "Leaders get extra leadership, so teammates are much more likely to vote them captain.",
             ),
         ),
     )
@@ -2103,6 +2142,7 @@ object ClinicLessons {
                 listOf(
                     "In season, a freshman's weekly growth runs from about 15% slower under a poor mentor to 20% faster under a great one. An average pairing is about normal.",
                     "In the offseason, a freshman with a good mentor can add an extra point or two of overall, never past his potential.",
+                    "Personalities matter too: leaders and film junkies make the best mentors, divas and coasters the worst, and film-junkie or team-first freshmen learn the most.",
                 ),
             ),
         ),

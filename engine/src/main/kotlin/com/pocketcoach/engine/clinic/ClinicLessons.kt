@@ -29,7 +29,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, boosters, programsRiseAndFall, facilities, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, boosters, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1950,6 +1950,45 @@ object ClinicLessons {
                 "Which building matters most to recruits judging your facilities?",
                 listOf("Training room", "Football building", "Indoor practice facility"), 1,
                 "The football building weighs most in the facilities grade recruits see, and it makes official visits go better.",
+            ),
+        ),
+    )
+
+    private val nonConference = ClinicLesson(
+        id = "non-conference-scheduling", chapter = ClinicChapter.PROGRAM, title = "Scheduling non-conference games",
+        summary = "Build your schedule years ahead.", forRole = "HC",
+        pages = listOf(
+            ClinicPage(
+                "Who sets your schedule",
+                listOf(
+                    "Your conference sets its league games, and a few rivals outside the league meet every year (Florida and Florida State, Army and Navy). The rest of your games are non-conference dates your school signs years ahead.",
+                    "Games already signed in real life are on the calendar with a lock and can't be changed. Open them from the Schedule tab: Future schedules.",
+                    "Any open date left when a season starts is filled by the athletic director, often with a team you'd rather not play.",
+                ),
+            ),
+            ClinicPage(
+                "Four kinds of deals",
+                listOf(
+                    "Home-and-home: one game at each school in back-to-back seasons. A school more than ${com.pocketcoach.engine.season.FutureSchedule.HOME_AND_HOME_GAP} prestige points above you won't make the return trip.",
+                    "Buy game: a smaller school or an FCS team visits you once and you pay a guarantee. They must be at least ${com.pocketcoach.engine.season.FutureSchedule.BUY_GAP} points below you.",
+                    "Guarantee game: you visit a much bigger school once and they pay you. Good money for a smaller program.",
+                    "Neutral-site game: a showcase at a big stadium, usually opening weekend. Both schools need to be big names and close in prestige.",
+                ),
+            ),
+            ClinicPage(
+                "Money and strength of schedule",
+                listOf(
+                    "Home games bring gate money into the facilities fund when the season starts; buy games cost the guarantee; neutral-site games pay both schools.",
+                    "Tough games help your strength of schedule for the polls and the playoff committee, but every loss counts. Your boss's win goal also looks at who you play.",
+                    "You can back out of a game two or more seasons away by paying a buyout from the facilities fund. Next season's games are set.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A much bigger school wants you to visit once and won't come back. What kind of game is that?",
+                listOf("Home-and-home", "Guarantee game", "Neutral-site game"), 1,
+                "They pay you a guarantee to come to their stadium. It's money for your fund and a big stage, but a tough road game.",
             ),
         ),
     )

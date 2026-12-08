@@ -168,7 +168,7 @@ object ClinicDrills {
         GameTeam(base.info, base.players, TeamFactory.bestDepth(base.players), base.offenseCoach, coach, emptySet(), emptySet())
     }
 
-    private fun callName(c: DefCall) = when (c) {
+    fun callName(c: DefCall) = when (c) {
         DefCall.BASE_ZONE -> "Base zone (one high)"
         DefCall.TWO_DEEP -> "Two-deep shell"
         DefCall.MAN_PRESS -> "Man press"

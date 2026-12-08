@@ -31,7 +31,7 @@ import com.pocketcoach.engine.season.WeekPlanner
  * who is out and the head trainer's estimate, and the other team's report.
  */
 @Composable
-fun InjuryReportScreen(vm: AppViewModel) {
+fun InjuryReportScreen(vm: AppViewModel, screen: Screen.InjuryReport = Screen.InjuryReport()) {
     val c = vm.career ?: return
     @Suppress("UNUSED_VARIABLE") val v = vm.version
     val game = c.userGameThisWeek()
@@ -40,7 +40,7 @@ fun InjuryReportScreen(vm: AppViewModel) {
     val out = mine.filter { it.injuryStatus == InjuryStatus.OUT }
     val probable = mine.filter { it.injuryStatus == InjuryStatus.PROBABLE }
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader("Injury report", onBack = { vm.go(Screen.Hub()) }, subtitle = "Week ${c.week}")
+        ScreenHeader("Injury report", onBack = { vm.go(screen.back) }, subtitle = "Week ${c.week}")
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
             Text(
                 "Every team lists players as probable, questionable, doubtful or out before each game. Questionable and doubtful players can play hurt: " +
@@ -56,7 +56,7 @@ fun InjuryReportScreen(vm: AppViewModel) {
             if (out.isNotEmpty()) Panel("Out") {
                 out.forEachIndexed { i, p ->
                     if (i > 0) Hairline(Fo.LineSoft)
-                    ReportRow(p, Injuries.tag(c, p), Injuries.trainerLine(c, p)) { vm.go(Screen.PlayerDetail(p.id, Screen.InjuryReport)) }
+                    ReportRow(p, Injuries.tag(c, p), Injuries.trainerLine(c, p)) { vm.go(Screen.PlayerDetail(p.id, screen)) }
                 }
             }
             if (probable.isNotEmpty()) {
@@ -64,7 +64,7 @@ fun InjuryReportScreen(vm: AppViewModel) {
                 Panel("Probable") {
                     probable.forEachIndexed { i, p ->
                         if (i > 0) Hairline(Fo.LineSoft)
-                        ReportRow(p, "Probable", Injuries.trainerLine(c, p)) { vm.go(Screen.PlayerDetail(p.id, Screen.InjuryReport)) }
+                        ReportRow(p, "Probable", Injuries.trainerLine(c, p)) { vm.go(Screen.PlayerDetail(p.id, screen)) }
                     }
                 }
             }

@@ -507,6 +507,71 @@ class ScreenshotTest {
         }
     }
 
+    /** A game where the user is head coach of the away team: calls both sides and every big decision. */
+    private fun headCoachGame(): GameSim {
+        val pack = DataPackLoader.load()
+        val home = TeamFactory.aiTeam(pack.teams.first { it.id == "alabama" }, 1L, 2026, idBase = 100_000)
+        val away = TeamFactory.aiTeam(pack.teams.first { it.id == "tennessee" }, 1L, 2026, idBase = 200_000)
+        return GameSim(GameSetup(home, away, TeamSide.AWAY, true, true, true, PlayMode.FULL, 11L))
+    }
+
+    /** Sim until [stop] holds (the computer plays every snap meanwhile). */
+    private fun GameSim.simUntil(stop: GameSim.() -> Boolean): GameSim {
+        var guard = 0
+        while (!stop() && !isOver && guard++ < 3000) simNext(false)
+        check(stop()) { "the game never reached the situation to draw" }
+        return this
+    }
+
+    /** The head coach's 4th-down panel past midfield: punt kinds, field goal, delay, hard count and fakes. */
+    @Test
+    fun fourthDownPanel() {
+        val g = headCoachGame().simUntil { pending() is Pending.FourthDown && possession == userSide && ballOn >= 45 }
+        val p = g.pending() as Pending.FourthDown
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    ScoreBar(g, g.clock, 25, onPause = {})
+                    Column(Modifier.padding(10.dp)) {
+                        com.pocketcoach.app.ui.FourthDownPanel(g, p, onChoice = {}, onDelay = {}, onHardCount = {})
+                    }
+                }
+            }
+        }
+    }
+
+    /** The clock row (spike, timeout, kneel...) and the ball carrier's sideline plan, late in the 2nd quarter. */
+    @Test
+    fun clockTools() {
+        val g = headCoachGame().simUntil { pending() is Pending.OffenseCall && quarter == 2 && clock <= 120 }
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    ScoreBar(g, g.clock, 30, onPause = {})
+                    Column(Modifier.padding(10.dp)) {
+                        com.pocketcoach.app.ui.ClockTools(
+                            g, hc = true, sideline = com.pocketcoach.engine.sim.Sideline.GET_OUT, onSideline = {},
+                            onKneel = {}, onSpike = {}, onFakeSpike = {}, onTimeout = {},
+                            onTimeoutAtThree = {}, onBleed = {}, onDelay = {}, onHardCount = {},
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    /** The halftime locker room for a head coach: first-half numbers, speech, second-half styles. */
+    @Test
+    fun halftimePanel() {
+        val g = headCoachGame().simUntil { atHalftime }
+        val form = com.pocketcoach.app.ui.HalftimeForm(g)
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                com.pocketcoach.app.ui.HalftimeOverlay(g, isHc = true, form = form, onApply = { _, _, _, _, _ -> }, onDone = {})
+            }
+        }
+    }
+
     /** A game well into the 2nd quarter, every snap recorded. */
     private fun midGame(): GameSim {
         val g = newGame()

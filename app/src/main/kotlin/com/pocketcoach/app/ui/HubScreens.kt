@@ -287,7 +287,7 @@ private fun PrepPanel(c: Career, act: HubActions) {
             else if (outCount == 0) "Everyone is healthy" else "$outCount out this week",
             status = if (open.isNotEmpty()) "Needs you" else "View",
             statusColor = if (open.isNotEmpty()) Fo.Gold else Fo.Text2,
-        ) { act.go(Screen.InjuryReport) }
+        ) { act.go(Screen.InjuryReport()) }
         PanelRow(
             "Locker room", c.event?.title ?: "Chemistry ${WeekPlanner.chemistryLabel(c.chemistry).lowercase()}",
             status = when { c.event != null -> "Needs you"; else -> "Done" },
@@ -366,7 +366,7 @@ private fun todoTarget(t: com.pocketcoach.engine.season.TodoTarget): Screen = wh
     com.pocketcoach.engine.season.TodoTarget.GAME_PLAN -> Screen.GamePlan
     com.pocketcoach.engine.season.TodoTarget.DEPTH_CHART -> Screen.DepthChart
     com.pocketcoach.engine.season.TodoTarget.LOCKER_ROOM -> Screen.LockerRoom
-    com.pocketcoach.engine.season.TodoTarget.INJURY_REPORT -> Screen.InjuryReport
+    com.pocketcoach.engine.season.TodoTarget.INJURY_REPORT -> Screen.InjuryReport()
     com.pocketcoach.engine.season.TodoTarget.OPPONENT_FILM -> Screen.OpponentFilm
 }
 
@@ -376,7 +376,7 @@ private fun InboxPanel(c: Career, act: HubActions) {
     val rst = com.pocketcoach.engine.season.Recruiting.state(c)
     val items = buildList {
         c.roster.filter { it.injured }.sortedByDescending { it.overall }.take(2).forEach {
-            add(Triple("Head trainer", "${it.name} (${it.position.label}): ${com.pocketcoach.engine.season.Injuries.tag(c, it).lowercase()}, ${com.pocketcoach.engine.season.Injuries.typeLabel(it).lowercase()}", Screen.InjuryReport))
+            add(Triple("Head trainer", "${it.name} (${it.position.label}): ${com.pocketcoach.engine.season.Injuries.tag(c, it).lowercase()}, ${com.pocketcoach.engine.season.Injuries.typeLabel(it).lowercase()}", Screen.InjuryReport()))
         }
         c.event?.let { add(Triple("Locker room", it.title, Screen.LockerRoom)) }
         c.discipline.case?.let { add(Triple("Director of operations", "${it.title}. Your call.", Screen.LockerRoom)) }

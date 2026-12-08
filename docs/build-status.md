@@ -3,10 +3,31 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Career yearbook and scrapbook (December 2026)
+- **Yearbook page every season**, written at the season review: headline and one-line story, record, conference record, final ranking, season grade, points per game, every result (ranked opponents, bowls, playoff rounds, rivalries), the 3 best wins, up to 5 team stars with stat lines and honors (award winners and All-Americans first, so linemen and kickers show up), team awards and coaching awards, rivalry trophies won or kept, and school or national records set.
+- **Signature play**: the biggest play your team made in a game played snap by snap (bowls, playoffs, rivalries and wins count extra), kept with its dots so it can be watched again with slow motion, and starred into your highlights.
+- **Career scrapbook** (Career tab > Yearbook & scrapbook): a cover with career record, national and conference titles, playoff trips, bowl record, trophies, award winners coached and every school's logo; career firsts (first win, ranked and top-5 wins, bowl win, 10-win season, trophy, conference title, playoff trip, national title, Heisman winner); and every page, newest first. The review screen links to the new page.
+- New coach's clinic lesson "Your yearbook and scrapbook". Save format version 43 (older saves load; seasons already played get a shorter page from the season history, awards and trophy case).
+- Simplified: quick-simmed games keep no dots, so a fully simmed season has no signature play.
+
+## Real team uniforms (December 2026)
+- Every FBS school has its real uniform sets (helmet and stripe, jersey, numbers, pants), hand-kept in `datapack/uniforms.json` as colors only: the usual home and road looks plus real alternates (blackouts, throwbacks, tribute sets like BC's Red Bandana, WVU's Coal Rush, Tennessee's Smokey Grey).
+- **Pick your look** on the Game day screen (and in exhibitions). The home team picks first (NCAA rule): on the road, your sets that clash with the home jerseys are off limits; at home the visitors change to fit you. LSU wears white at home. Computer teams break out alternates now and then, more for night, rivalry and big games, and dress for their Blackout.
+- **On the field** every dot wears its uniform: jersey fill, helmet-color ring and stripe, real number color. Instant replays too.
+- **Recruits** get a small interest bump (mostly on your board) from a fresh alternate worn at home.
+- New coach's clinic lesson "Uniforms". Save version 40 (older saves load with no uniform history).
+- Simplified: uniform sets were compiled by hand from public photos of the 2025 sets; smaller schools are approximate. Saved highlights and Historic Moments use each school's usual sets. Sim-ahead games wear the usual sets.
+
+## Spring game (December 2026)
+- **Playable spring game** on the Spring practice step: the returning roster (no one out of eligibility, early NFL entries or departing transfers) plus early enrollees and winter transfers splits into two squads named for the school colors (Team Crimson vs Team White). Call the plays for one squad (your usual side), play key moments, watch the staff call it, or quick sim. Skipping it lets the staff run it.
+- **Position battles**: up to 4 close races for the last starting spot (QB first, then the closest of RB, WR, TE, DL, LB, CB, S, within 5 overall). The two players start for opposite squads; the winner is decided mostly by his spring game stats, a little by overall, a little by luck. Winners get +1 overall and start ahead of the player they beat next season (the staff's lineup honors it while both are healthy and the winner isn't 3+ points worse).
+- Spring game MVPs and battle results make the news. A spring game left halfway resumes where it was. It doesn't count toward stats, records, film or highlights.
+- New coach's clinic lesson "The spring game". Save format version 38 (old saves load with no spring game yet).
+
 ## Summer conditioning (December 2026)
 - **New offseason step after the NFL Draft**: Summer conditioning. Pick a focus for each position group (Balanced, Speed and agility, Strength and size, Endurance, Recovery and mobility) and a load (Standard or Push it). Head coaches set every group, OC the offense, DC the defense; the strength staff pick the rest (speed for RB/WR/DB, strength for OL/DL/TE, balanced elsewhere).
 - Real rating changes with tradeoffs: speed work costs a little strength and a few pounds, strength work adds pounds and costs a step, endurance raises stamina (less late-game fatigue), recovery raises durability (fewer injuries all season). Freshmen change most, seniors least, a better weight room a bit more. A fitting focus is worth about +1 overall; gains never pass a player's potential.
-- Push it makes changes about 50% bigger with a chance of summer injuries that carry into the season. The screen previews each group's average change; last summer's results are shown the next year. New clinic lesson "Summer conditioning". Save version 36.
+- Push it makes changes about 50% bigger with a chance of summer injuries that carry into the season. The screen previews each group's average change; last summer's results are shown the next year. New clinic lesson "Summer conditioning". Save version 40.
 - Computer teams' yearly growth already includes a normal summer (it is tuned so the national picture stays realistic), so they don't run the extra summer plan. Your staff's default plan is worth a small edge (about half a point of overall at the positions it fits).
 
 ## Film room (December 2026)
@@ -87,7 +108,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Rivalry week (December 2026)
 - **Countdown** on the Week screen all season: days to your next rivalry game, opening a rivalry page with the series (first meeting, streaks, biggest win, your record as a coach) and the **past meetings**: the last ten real games of each series before 2026 (ESPN, `fetch_rivalry_games.py`), then every game you play.
 - **Hate week** (the week of the game): a news story, a rivalry segment on Saturday Countdown with the recent results, and the press conference after your last game always asks about the rival (series streak, trophy). Storylines are built from the real series, last year's score, rankings, the conference race and your players from the rival's state.
-- **Your approach** (pick once, locked at kickoff): Embrace the hate (+1 game-day fire for your team; bigger hot-seat swing either way), Business as usual (no edge; a loss stings less), Bring back the legends (+4 chemistry now, recruits warm up). Save version 20.
+- **Your approach** (pick once, locked at kickoff): Embrace the hate (+1 game-day fire for your team; bigger hot-seat swing either way), Business as usual (no edge; a loss stings less), Bring back the legends (+4 chemistry now, recruits warm up). Save version 40.
 - New coach's clinic lesson "Rivalry week: the countdown and hate week".
 
 ## Coach contracts and buyouts (December 2026)
@@ -102,6 +123,12 @@ Update this file whenever a feature lands or a stub is replaced.
 - Open dates left when a season starts are filled by the athletic director. Each school keeps its real number of non-conference games and its conference weeks.
 - Save format version 30 (older saves get the real signed games the first time they're opened). New clinic lesson "Scheduling non-conference games".
 - Simplified: real games without a date go in the first week both schools are free; computer schools don't sign new games of their own (their open dates are filled each season).
+
+## Athletic director (December 2026)
+- Every school has an athletic director with a personality (six styles, plus their own patience and spending). Career tab > Athletic director; also on the season review and offseason screens, and on the week's to-do list when the AD wants to meet.
+- The AD sets the staff budget and facilities donations, meets you three times a season (preseason, week 7, after the season), makes one demand a season, can save your job once or fire you on low trust, can leave and be replaced, and can be overruled by the university president once per job. Job offers show the hiring school's AD. Details in docs/design/season-and-career.md.
+- New coach's clinic lesson "Your athletic director". Save format version 41 (older saves get their school's AD the first time they load; no demand until the next season).
+- Simplified: coordinators only see the AD's profile (their boss is the head coach).
 
 ## Realism tuning (December 2026)
 - Simulated games now match real FBS 2024 averages per team: points, plays, run/pass mix, yards per play, 3rd and 4th downs, punts, field goals, extra points, penalties (more kinds, NCAA yardage), sacks, turnovers and red zone. Sacks count as rushes in box scores. Score-only box scores for other games match too. Checked by `SimRealismTest`. Rules version 9 (half-finished games restart).
@@ -189,7 +216,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 ## NFL draft and pro careers (December 2026)
 - **Juniors weighing the NFL** on the first offseason screen: projected round and board rank, "Ask him to stay" or "His decision" (deadline January 15). The NFL season's Super Bowl and your alumni's honors are shown there too.
 - **Draft night** after spring practice: 257 picks revealed one by one (Next pick, Next of yours, End of round, Skip to the end), team-colored "on the clock" card, your players highlighted with a vibration, then your class and undrafted signings.
-- **Signing Day show** (save v38): the early signing period (first Wednesday of December, title game week) and National Signing Day (first Wednesday of February) play out as a live show like draft night. Commits sign in the morning, top uncommitted recruits announce live with their finalists' hats on the table (sometimes a surprise pick), commits whose interest has slipped can flip on the day, and recruits without a clear favorite wait for February. A class ranking ticker crawls along the top, with your rank and how far it moved. Next, Next of yours, Skip to the end; your signees vibrate. The December show opens from the News panel on the week screen and the Recruit tab; February's show is the Signing Day step of the offseason, after a last push.
+- **Signing Day show** (save v45): the early signing period (first Wednesday of December, title game week) and National Signing Day (first Wednesday of February) play out as a live show like draft night. Commits sign in the morning, top uncommitted recruits announce live with their finalists' hats on the table (sometimes a surprise pick), commits whose interest has slipped can flip on the day, and recruits without a clear favorite wait for February. A class ranking ticker crawls along the top, with your rank and how far it moved. Next, Next of yours, Skip to the end; your signees vibrate. The December show opens from the News panel on the week screen and the Recruit tab; February's show is the Signing Day step of the offseason, after a last push.
 - **Your players in the NFL** (Career tab): active and retired alumni, coached-by-you filter, draft history (your schools or first round), Super Bowl champions, and a career page per player with season-by-season stats and honors.
 - **Alumni coming home**: retired pros in the coordinator hiring pool and as NIL donors.
 - **NFL pipeline** recruiting motive, and draft projections on the player screen.
@@ -216,6 +243,9 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Film room**: endless drills. Read the defense (real looks and disguise rates), Disguise school (half the looks are fakes; spot the late tell) and Read the offense (for DCs: run or pass from the formation). Best streaks are saved.
 - Open it from the title screen, the Career tab, or the new-coach tip on the Week screen. Progress is kept outside save slots.
 - New features add their own lesson in `ClinicLessons.kt` (rule in CLAUDE.md); finished players see them tagged NEW.
+
+## Ticket sales and attendance (December 2026)
+- Real stadium sizes, season tickets, walk-up crowds by record, opponent, rivalry, kickoff and weather; expected crowd on the week hub and game-day card; fuller stadiums are louder; 15% of ticket money goes into the facilities fund; ticket price choice for head coaches in the Ticket office (Facilities screen); non-conference home games you signed yourself pay their gate share up front instead. Save format version 42.
 
 ## Facility upgrades (December 2026)
 - **Facilities screen** (Career tab, and in the offseason for head coaches): weight room, training room, indoor practice facility, football building and stadium, each 1-5 stars with a condition meter. Grade and national rank, facilities fund, yearly donations, a once-a-year donor campaign, upgrade and renovate buttons, "let the athletic director decide".
@@ -244,7 +274,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Team-branded fields**: home team's colors and name in the end zones, its logo at midfield, college hash marks, and the famous colored turf at Boise State and Coastal Carolina.
 - **Multiple save files**: 5 slots on the title screen. The 0.1 save moves into slot 1 automatically.
 - **Recruiting**: weekly hours, a 420-prospect national pool with hidden ratings until scouted, 2-3 motives per recruit with your school's grade on each, calls, scouting, offers, official visits (better on home game weekends), commitments and flips, rival schools recruiting, summer commitments, early signing period (title game week) and National Signing Day. Each class also has about 30 junior college transfers (ready now, their JUCO seasons count toward the five), 8 Australian punters and 10 other international prospects (raw, wider scouting ranges), with JUCO and International filters (save version 25). Staff use any hours you leave (can be turned off). OC/DC recruit their side with fewer hours and need head coach approval for offers.
-- **NIL**: yearly NIL pool from the school's budget, multi-year deals, rival bids, boosters to pitch, raise requests from your own breakout players, "let staff set NIL" with a per-player limit.
+- **NIL**: yearly NIL pool from the school's budget, multi-year deals, rival bids, boosters to pitch (they stay year to year, and their yearly wishes are judged: bonus money and a cooler seat when met, smaller gifts, hot-seat heat and walk-outs when missed), raise requests from your own breakout players, "let staff set NIL" with a per-player limit.
 - **Transfer portal**: one January window (keep phase for raise requests, then 3 portal days), your unhappy or buried players may enter, 70 national transfers with visible ratings.
 - **Offseason calendar**: coaching carousel, keep your players, transfer portal, Signing Day, spring practice (pick a development focus, see position battles, spring game), then the new season. Signees and transfers join the roster; preferred walk-ons fill thin spots; 105-man limit.
 - **Coaching staff**: OC, DC (and HC when you're a coordinator) with play calling, recruiting and development ratings, schemes and salaries. As head coach you hire coordinators from a pool within a budget; good coordinators get hired away after big seasons. Staff ratings drive computer play calling, advice quality, extra recruiting hours and player growth.
@@ -256,7 +286,6 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Drag-and-drop depth chart**: hold the handle and drag.
 
 ### Simplified or not built yet
-- Booster wishes are shown but not yet checked or rewarded.
 - Recruit visits don't pick a specific game weekend; a visit during a home game week counts as a game-day visit.
 - Computer teams' recruiting classes only affect class rankings; their rosters follow their team rating each year.
 - Sound is synthesized (no recorded crowd or real fight songs).
@@ -272,7 +301,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Depth chart**: reorder with up/down arrows, Best lineup button, injury and fatigue warnings. OC/DC only edit their side.
 - **Locker room**: team chemistry meter, position-group chemistry, at most one event per week with 2-3 one-tap choices, morale faces. Player personalities (Steady, Film junkie, Coaster, Team first, Leader, Hothead, Diva) shown on profiles and scouted recruits, with small effects on practice growth, benching, press answers, chemistry and the transfer portal.
 - **Discipline and academics** (`season/Discipline.kt`, save v25): team-rule cases, arrests, conference fight suspensions and rare NCAA betting suspensions; GPAs, study hall, week-7 midterms and tutoring, fall grades (bowl eligibility and the 9-hour rule) and the NCAA's progress-toward-degree check each summer. Suspended or ineligible players don't dress; suspensions count games. Shown in the Locker room, on player pages and in the roster; sim ahead can stop for these decisions.
-- **Game day**: Full game / Key moments / Quick sim. HC chooses to call offense, defense, both or neither. Broadcast score bar, real-time game clock and play clock (delay of game when it hits zero), 8 offense concept buttons with optional aim and tempo, "More" picks a formation, 6-7 defense calls. The field shows the defense's real pre-snap look (safeties, box count, press, blitz walk-ups, corner shading) with disguises; as DC you read the offense's formation. Every play is simulated player by player and shown as moving dots that are the real result. Staff advice in your ear. HC makes 4th-down and two-point decisions and calls timeouts. Pause hides the field and menus. College overtime rules. Scores and stats match real college football (tested over hundreds of sims); starters rest in blowouts. Mid-game depth chart changes and a "Sub in backups" button from the pause menu (this game only).
+- **Game day**: Full game / Key moments / Quick sim. HC chooses to call offense, defense, both or neither. Broadcast score bar, real-time game clock and play clock (delay of game when it hits zero), 8 offense concept buttons with optional aim and tempo, "More" picks a formation, 6-7 defense calls. The field shows the defense's real pre-snap look (safeties, box count, press, blitz walk-ups, corner shading) with disguises; as DC you read the offense's formation. Every play is simulated player by player and shown as moving dots that are the real result. Staff advice in your ear. HC makes 4th-down and two-point decisions and calls timeouts. Pause hides the field and menus. College overtime rules. Scores and stats match real college football (tested over hundreds of sims); starters rest in blowouts. Mid-game depth chart changes and a "Sub in backups" button from the pause menu (this game only). Live energy bars by position group and a rotation setting for each group (Ride starters / Light / Normal / Heavy); hurry-up tempo stops substitutions, so it wears out a defense.
 - **Season**: 12-game schedule (non-conference first, then conference), other games simulated each week, weekly Top 25, conference standings, conference title games, 12-team playoff with straight seeding, bowls.
 - **Season review and offseason**: goals graded, hot seat, firing by difficulty, a season grade that moves your reputation toward your recent resume (shown as before → after), job offers (stay or move, coordinators can get HC offers), graduation, early departures, player growth, staff-signed freshman class, prestige drifting toward results and brand (`season/Reputation.kt`), next season.
 - **Saves**: autosave after every change; save format version 1 with a migration framework and a test that loads a version 1 save.

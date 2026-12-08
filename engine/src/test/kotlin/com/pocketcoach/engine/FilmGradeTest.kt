@@ -83,7 +83,7 @@ class FilmGradeTest {
 
     @Test
     fun careerGamesAreGradedSavedAndFlagDepthChartCalls() {
-        val c = SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, "oregon", Role.HC, Difficulty.NO_FIRING, 11)
+        val c = SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, "oregon", Role.HC, Difficulty.NO_FIRING, 12)  // seed picked so the starting QB stays healthy long enough to grade a trend
         var played = 0
         var guard = 0
         while (played < 5 && guard++ < 20) {

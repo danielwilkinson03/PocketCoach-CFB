@@ -48,6 +48,9 @@ import com.pocketcoach.engine.season.CampPlan
 import androidx.compose.foundation.horizontalScroll
 import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.Staff
+import com.pocketcoach.engine.season.SpringBattle
+import com.pocketcoach.engine.season.SpringGame
+import com.pocketcoach.engine.sim.PlayMode
 import com.pocketcoach.engine.season.SummerFocus
 import com.pocketcoach.engine.season.SummerLoad
 import com.pocketcoach.engine.data.RosterGen
@@ -114,6 +117,8 @@ fun CarouselScreen(vm: AppViewModel) {
                         Column(Modifier.weight(1f)) {
                             Text("${o.role.longLabel}, ${t.school}", style = FoType.bodyStrong)
                             Text(o.pitch, style = FoType.small)
+                            val offerAd = com.pocketcoach.engine.season.AthleticDirectors.forSchool(c, o.teamId, c.season)
+                            Text("AD: ${offerAd.name} (${offerAd.style.label.lowercase()})", style = FoType.small.copy(color = Fo.Text2))
                             Text("${t.conference} · team rating ${c.ts(o.teamId)?.rating ?: t.overall}", style = FoType.small.copy(color = Fo.Muted))
                         }
                     }
@@ -221,6 +226,8 @@ private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewM
             BigButton("Coaching staff", Modifier.fillMaxWidth(), sub = staffLine(c)) { vm.go(Screen.Staff) }
             Gap(6.dp)
             BigButton("Facilities", Modifier.fillMaxWidth(), sub = facilitiesLine(c)) { vm.go(Screen.Facilities) }
+            Gap(6.dp)
+            BigButton("Athletic director", Modifier.fillMaxWidth(), sub = adLine(c) + if (c.ad?.meeting != null) " · wants to meet" else "") { vm.go(Screen.AthleticDirector) }
             Gap(6.dp)
             BigButton("Future schedules", Modifier.fillMaxWidth(), sub = futureScheduleLine(c)) { vm.go(Screen.FutureSchedule) }
         }
@@ -332,20 +339,44 @@ private fun androidx.compose.foundation.layout.ColumnScope.SigningStep(vm: AppVi
 @Composable
 private fun androidx.compose.foundation.layout.ColumnScope.SpringStep(vm: AppViewModel, c: com.pocketcoach.engine.season.Career) {
     var focus by rememberSaveable { mutableStateOf(Focus.FUNDAMENTALS) }
+    val spring = SpringGame.state(c)
+    var squad by rememberSaveable { mutableIntStateOf(spring.userSquad) }
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
         c.news.take(2).forEach { Text("• $it", style = FoType.small.copy(color = Fo.Gold)) }
         SectionLabel("Spring practice focus")
         Text("Players in the focus groups grow extra this offseason (Fundamentals: a little for everyone).", style = FoType.small)
         Gap(6.dp)
         Focus.entries.forEach { f -> SmallButton(f.label, Modifier.fillMaxWidth().padding(vertical = 3.dp), selected = focus == f) { focus = f } }
-        SectionLabel("Position battles to watch")
-        PcCard(Modifier.fillMaxWidth()) {
-            listOf(Position.QB, Position.RB, Position.WR, Position.CB).forEach { pos ->
-                val top = c.roster.filter { it.position == pos && it.year != com.pocketcoach.engine.model.ClassYear.SR && it.id !in Recruiting.state(c).departing }
-                    .sortedByDescending { it.overall }.take(RosterGen.startersAt(pos) + 1)
-                if (top.size >= 2) KeyValue(pos.label, top.joinToString(" vs ") { "${it.lastName} ${it.overall}" })
+        SectionLabel("Spring game: Team ${spring.nameA} vs Team ${spring.nameB}")
+        if (spring.played) {
+            PcCard(Modifier.fillMaxWidth()) {
+                val a = "Team ${spring.nameA}"; val b = "Team ${spring.nameB}"
+                Text(if (spring.scoreA >= spring.scoreB) "$a ${spring.scoreA}, $b ${spring.scoreB}" else "$b ${spring.scoreB}, $a ${spring.scoreA}", style = FoType.bodyStrong)
+                if (spring.staffRan) Text("Your staff ran it.", style = FoType.small.copy(color = Fo.Muted))
+                spring.standouts.forEach { Text(it, style = FoType.small) }
             }
-            Text("Summer signees join after spring; set the depth chart in week 1.", style = FoType.small.copy(color = Fo.Muted))
+            Gap(6.dp)
+            SpringBattlesCard(c, spring.battles, decided = true)
+        } else {
+            Text("The returning players and early enrollees split into two squads. The players in each position battle start for opposite squads, and the job goes to whoever plays better.", style = FoType.small)
+            Gap(6.dp)
+            SpringBattlesCard(c, spring.battles, decided = false)
+            Gap(6.dp)
+            Text("Coach which squad?", style = FoType.small)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                SmallButton("Team ${spring.nameA}", Modifier.weight(1f), selected = squad == 0) { squad = 0 }
+                SmallButton("Team ${spring.nameB}", Modifier.weight(1f), selected = squad == 1) { squad = 1 }
+            }
+            Gap(6.dp)
+            val chair = when (c.role) { Role.OC -> "the offense"; Role.DC -> "the defense"; Role.HC -> "your usual side" }
+            BigButton("Call the plays", Modifier.fillMaxWidth(), sub = "Full game. You call $chair for your squad.") { vm.startSpringGame(PlayMode.FULL, watch = false, squad = squad) }
+            Gap(6.dp)
+            BigButton("Key moments", Modifier.fillMaxWidth(), sub = "The sim plays routine drives; you take over when it matters.") { vm.startSpringGame(PlayMode.KEY_MOMENTS, watch = false, squad = squad) }
+            Gap(6.dp)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                BigButton("Watch it", Modifier.weight(1f), sub = "Staff call both sides") { vm.startSpringGame(PlayMode.FULL, watch = true, squad = squad) }
+                BigButton("Quick sim", Modifier.weight(1f), sub = "Final and box score") { vm.startSpringGame(PlayMode.QUICK_SIM, watch = true, squad = squad) }
+            }
         }
         val early = Recruiting.earlyEnrollees(c).sortedByDescending { it.stars * 100 + it.trueOverall }
         SectionLabel("Early enrollees on campus (${early.size})")
@@ -363,8 +394,37 @@ private fun androidx.compose.foundation.layout.ColumnScope.SpringStep(vm: AppVie
         SummerCampPicker(vm, c)
         SectionLabel("Retirement")
         RetirementCard(vm, c)
+        SectionLabel("Next")
+        Text("Summer signees join after spring; set the depth chart in week 1. Battle winners start ahead of the player they beat.", style = FoType.small.copy(color = Fo.Muted))
     }
-    Box(Modifier.padding(14.dp)) { BigButton("Spring game, then NFL Draft night", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext(focus) } }
+    Box(Modifier.padding(14.dp)) {
+        BigButton(if (spring.played) "End spring, then NFL Draft night" else "Let the staff run the spring game, then NFL Draft night", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext(focus) }
+    }
+}
+
+/** The spring position battles: who is in each, and (once played) who won and why. */
+@Composable
+fun SpringBattlesCard(c: com.pocketcoach.engine.season.Career, battles: List<SpringBattle>, decided: Boolean) {
+    val byId = c.roster.associateBy { it.id }
+    val s = c.spring
+    PcCard(Modifier.fillMaxWidth()) {
+        Text("Position battles", style = FoType.bodyStrong)
+        if (battles.isEmpty()) Text("No close battles this spring: every starting job is clear.", style = FoType.small)
+        battles.forEach { b ->
+            val inc = byId[b.incumbentId] ?: return@forEach
+            val ch = byId[b.challengerId] ?: return@forEach
+            Gap(4.dp)
+            if (decided && b.winnerId != null) {
+                val w = if (b.winnerId == inc.id) inc else ch
+                val l = if (w == inc) ch else inc
+                val verb = if (w == ch) "wins the job over" else "holds off"
+                Text("${b.position.label}: ${w.name} $verb ${l.lastName}", style = FoType.small.copy(color = Fo.Good))
+                if (b.note.isNotEmpty()) Text(b.note, style = FoType.small.copy(color = Fo.Muted))
+            } else {
+                Text("${b.position.label}: ${inc.lastName} (${inc.overall}, ${s?.nameA ?: "A"}) vs ${ch.lastName} (${ch.overall}, ${s?.nameB ?: "B"})", style = FoType.small)
+            }
+        }
+    }
 }
 
 /** Signing Day results across the country: the top classes and where the recruits you chased signed. */

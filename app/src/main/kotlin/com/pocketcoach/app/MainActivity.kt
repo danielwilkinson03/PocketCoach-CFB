@@ -173,6 +173,7 @@ fun App(vm: AppViewModel) {
         is Screen.ClinicLesson -> s.back
         is Screen.ClinicDrill -> s.back
         Screen.Facilities -> vm.career?.let { com.pocketcoach.app.ui.facilitiesBack(it) }
+        Screen.AthleticDirector -> vm.career?.let { com.pocketcoach.app.ui.adBack(it) }
         Screen.FutureSchedule -> vm.career?.let { com.pocketcoach.app.ui.futureScheduleBack(it) }
         Screen.Rulebook -> vm.career?.let { com.pocketcoach.app.ui.rulebookBack(it) }
         is Screen.News -> s.back
@@ -188,6 +189,8 @@ fun App(vm: AppViewModel) {
         Screen.CoachProfile -> Screen.Hub(HubTab.CAREER)
         Screen.Playbook -> Screen.Hub(HubTab.TEAM)
         is Screen.Honors -> Screen.Hub(HubTab.CAREER)
+        is Screen.Scrapbook -> s.back
+        is Screen.YearbookPage -> s.back
         Screen.Grades -> Screen.Hub(HubTab.CAREER)
         is Screen.AppIcon -> s.back
         is Screen.HomeWidget -> s.back
@@ -246,6 +249,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.ClinicLesson -> com.pocketcoach.app.ui.ClinicLessonScreen(vm, s.id, s.back)
         is Screen.ClinicDrill -> com.pocketcoach.app.ui.ClinicDrillScreen(vm, s.kind, s.back)
         Screen.Facilities -> com.pocketcoach.app.ui.FacilitiesScreen(vm)
+        Screen.AthleticDirector -> com.pocketcoach.app.ui.AthleticDirectorScreen(vm)
         Screen.FutureSchedule -> com.pocketcoach.app.ui.FutureScheduleScreen(vm)
         Screen.Rulebook -> com.pocketcoach.app.ui.RulebookScreen(vm)
         is Screen.News -> com.pocketcoach.app.ui.NewsScreen(vm, s.back)
@@ -268,5 +272,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.MySounds -> com.pocketcoach.app.ui.MySoundsScreen(vm, s.back)
         is Screen.FilmRoom -> com.pocketcoach.app.ui.FilmRoomScreen(vm, s.back)
         is Screen.Yearbook -> com.pocketcoach.app.ui.YearbookScreen(vm, s.id, s.fresh)
+        is Screen.Scrapbook -> com.pocketcoach.app.ui.ScrapbookScreen(vm, s.back)
+        is Screen.YearbookPage -> com.pocketcoach.app.ui.YearbookPageScreen(vm, s.season, s.back)
     }
 }

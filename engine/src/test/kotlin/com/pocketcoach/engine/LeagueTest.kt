@@ -98,6 +98,7 @@ class LeagueTest {
         val bottom = r.seasons.map { s -> s.rating.values.sorted().take(10).average() }
         assertTrue(top5.all { it in 86.0..94.5 }, "the best teams stay elite but don't run away: $top5")
         // Five seasons to play five keeps more experienced players on weak rosters, so the floor sits a point higher.
+        // Personnel packages (defenses subbing to match) also nudge game results.
         // The playoff committee picks bowls and the playoff field, which nudges a weak team's recent finishes a little.
         // The measured school (Kent State, one of the ten weakest) also gains about a point from freshman mentoring.
         // Signing-day flips and waits also shift who signs where by a few tenths.

@@ -39,6 +39,7 @@ import com.pocketcoach.app.HubTab
 import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Role
+import com.pocketcoach.engine.season.Boosters
 import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.Prospect
 import com.pocketcoach.engine.season.RecruitAction
@@ -423,12 +424,30 @@ fun NilScreen(vm: AppViewModel) {
                 }
             }
             SectionLabel("Boosters (pitch one: 5 hours)")
+            Text("Each booster on board names one wish a season. Meet it for a bonus and a bigger gift; miss it and he gives less, calls the athletic director, and may pull his money.", style = FoType.small)
+            Gap(4.dp)
             msg?.let { Text(it, style = FoType.bodyStrong.copy(color = Fo.Gold)) }
             st.boosters.forEach { b ->
                 PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = b.pitched) {
                     Text("${b.name}, ${b.business}", style = FoType.bodyStrong)
-                    Text("Could give ${Recruiting.money(b.yearlyK)} a year. Wants you to: ${b.wish.label.lowercase()}.", style = FoType.small)
-                    if (!b.pitched) { Gap(4.dp); SmallButton("Make the pitch", Modifier.fillMaxWidth()) { vm.update { msg = Recruiting.pitchBooster(it, b) } } }
+                    val wish = Boosters.wishText(c, b)
+                    val status = when (b.wishResult) { true -> "Done"; false -> "Missed"; null -> "Open" }
+                    Text("This year's wish: $wish. $status.", style = FoType.small)
+                    KeyValue("Mood", Boosters.moodText(b.mood))
+                    when {
+                        b.pitched -> {
+                            KeyValue("Gives", "${Recruiting.money(b.yearlyK)} a year" + if (b.yearsGiving > 0) " (${b.yearsGiving + 1} seasons)" else "")
+                            if (b.wishResult == null) Text("Meet it: ${Recruiting.money(Boosters.bonusK(b))} bonus and he gives more. Miss it: he gives less and your seat gets warmer.", style = FoType.small)
+                        }
+                        b.walkedAway -> {
+                            Text("Pulled his money after a missed wish. Win him back for ${Recruiting.pitchHours(b)} hours (${Recruiting.money(b.yearlyK)} a year).", style = FoType.small)
+                            Gap(4.dp); SmallButton("Win him back", Modifier.fillMaxWidth()) { vm.update { msg = Recruiting.pitchBooster(it, b) } }
+                        }
+                        else -> {
+                            Text("Could give ${Recruiting.money(b.yearlyK)} a year.", style = FoType.small)
+                            Gap(4.dp); SmallButton("Make the pitch", Modifier.fillMaxWidth()) { vm.update { msg = Recruiting.pitchBooster(it, b) } }
+                        }
+                    }
                 }
             }
             SectionLabel("Deals on the books")

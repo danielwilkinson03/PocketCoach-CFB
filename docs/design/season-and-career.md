@@ -19,7 +19,7 @@ Status: **AGREED** (Daniel, Dec 5 2026). Details not listed under Decisions were
 7. **Playoff and bowls.**
 8. Season review (grades, goals met, awards), then back to step 1.
 
-Offseason depth (decided): **full calendar from the start**. Every phase above is its own screen with real choices: carousel (offers, hiring), portal (pursue and keep players), Signing Day (final recruiting battles), and spring practice (position battles, player growth focus, spring game).
+Offseason depth (decided): **full calendar from the start**. Every phase above is its own screen with real choices: carousel (offers, hiring), portal (pursue and keep players), Signing Day (final recruiting battles), and spring practice (position battles, player growth focus, spring game). The spring game is playable: the returning roster splits into two squads named for the school colors, the players in each close position battle start for opposite squads, and the better performer wins the job for next season.
 
 ## The weekly loop (in season)
 1. **Week hub**: opponent preview, injuries, news, current ranking.
@@ -55,6 +55,19 @@ The side you don't control is run by an AI coordinator with its own ratings and 
 - **Fan mood** (0-100, `season/Fans.kt`, Daniel's pick Dec 2026) reacts to results against expectations, rivalry games, the poll, podium quotes, hires and recruit commitments, and shows in a fan reactions feed. It feeds the hot seat only a little: +1 a week below 35, +2 below 25, -1 at 80+, and up to 3 at season end.
 - Missing most goals two years in a row puts you at real risk of being fired. A first season at a new job is a honeymoon (no firing) except on Ruthless, where a blue blood can still fire you. Normal gives a rebuilding job three years; Relaxed gives three years everywhere except blue bloods (two). If fired, you get offers from weaker programs.
 - **Difficulty setting** (decided): Relaxed / Normal / Ruthless / Firing off.
+
+## Athletic director
+Approved December 2026 (Daniel's pick from the second idea list). Every school has an AD with a personality (`season/AthleticDirector.kt`). Names are generated, not real people.
+- **Six styles**: Win-now, Program builder, Budget hawk, Fundraiser, Spotlight seeker, Old school. Each AD also has their own patience and spending (1-99) around the style.
+- **Money**: spending sets the coordinators' staff budget (about 0.88x to 1.13x) and yearly facilities donations; builders and fundraisers put more into buildings, budget hawks less.
+- **Pressure**: an impatient AD makes bad results heat the hot seat faster (up to ~1.3x), a patient one slower. Good news is never shrunk.
+- **Trust (0-100)**: moves with goals met and missed, the demand, meeting answers and results this AD cares about (rivalry games for fundraisers, ranked wins for spotlight seekers).
+- **Meetings** (head coach only; a coordinator's boss is the head coach): preseason (the demand, then ask for 10% more budget, offer 5% savings or keep it), midseason check-in at week 7 (ask for facilities money when winning; ask for patience, take the blame or point to injuries when losing), and an end-of-season review (ask for more next year or commit to the AD's priorities). Skipping changes nothing.
+- **One demand a season** by style: beat the rival, finish ranked (top 10/15/25 by job size), win a postseason game, sign a class better than the current projection, keep team chemistry up, keep coordinator pay under 90% of budget. Agree and deliver: trust +10, hot seat -6; agree and miss: trust -10, hot seat up. Pushing back costs 6 trust and needs trust 35+.
+- **Job security**: trust 75+ saves a coach the goals would have fired, once per AD (never on Ruthless). Trust 10 or less with a hot seat of 70+ gets a coach fired even when goals alone wouldn't (not in a first season, never on Firing off). Trust under 25 means no contract extension while the deal still runs.
+- **AD turnover**: each offseason an AD may retire (64+), leave for a bigger job after a big year, or be let go after a bad one (about 5-30%). A new AD starts at trust 50, but if your hot seat is 60+ it rises 8 (a new boss often wants their own coach).
+- **Go to the president**: after the season, once per job, a head coach with reputation 60+ and AD trust 40 or less can ask the president to replace the AD. The odds rise with reputation and the last season's grade (10-85%). Win: new AD, hot seat -10. Lose: hot seat +20, trust 5.
+- Job offers show the hiring school's AD and style.
 
 ## Moving up and moving schools
 - **Reputation** (0-100, `season/Reputation.kt`) is what the country thinks of you now, not a running total. Each season gets a grade (0-100): job size (prestige), wins over what the program should win, record, conference title, playoff and playoff wins, national title, final ranking, goals; coordinators get ~85% of the credit. Only a national title earns above 94. Reputation moves 40% of the way up (50% down) toward the last four grades weighted 4-3-2-1, plus a legacy bonus for titles. A solid coach settles where the resume says; the 90s need titles. In-season bumps (press conferences, storylines) shrink above 50 and vanish at 90+.
@@ -114,6 +127,15 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - **Homecoming**: one mid-season home game per school, usually a conference game against the weakest visitor.
 - **Effects**: home crowd starting energy +6 (show), +6 (color-out), +4 (homecoming), plus night and stadium upgrades as before (cap 95). Official visits in a home week: +10% show, +6% color-out, +4% prime time, +2% homecoming. Win on the show's stage: hot seat -2, chemistry +2. Homecoming win: alumni give 3% of yearly income (at least $25K) to the facilities fund; loss: hot seat +1. Color-out win: chemistry +1.
 - Saved in `Career.atmosphere` (save version 14). Changing these rules alters a game's crowd, so `SeasonEngine.TEAM_RULES` went to 3 (an unfinished game from older builds restarts from kickoff).
+
+## Ticket sales and attendance
+
+Approved December 2026 (`season/Tickets.kt`). Every stadium is its real size (the data pack's biggest crowd at that venue).
+- Season tickets are sold when the season starts: program brand, last season's record, your reputation, stadium facility level and the ticket price. They are the floor for every home crowd.
+- Each home game sells walk-up tickets: brand, how the team is doing (after two games), home and visitor rankings, rivalry games, the visitor's brand, night kickoffs, late-season games and weather (rain, downpour, snow, bitter cold, extreme heat). Weak or FCS opponents draw fewer fans. Neutral sites and bowls draw on both fan bases.
+- The crowd changes stadium pulse: a sellout adds a little noise, a stadium under 85% full gets quieter (about 4 points of pulse per 10% empty). Games in progress from before this feature keep their old crowd (`LiveGameLog.gate`).
+- Money: attendance x the average ticket price (about $22 + 0.7 x brand, 60% of that outside the Power 4). The athletic department puts 15% of each home gate into the facilities fund, with a news line after the game.
+- Price: Fan friendly (0.8x price, fuller stadium), Standard, Premium (1.25x price, emptier). Only the head coach sets it (Ticket office on the Facilities screen); coordinators get the AD's standard price. Changing it before the first home game also changes season-ticket sales. Locked during a game in progress.
 
 ## Conferences, rankings, postseason
 - Conferences and schedules come from the data folder (real 2026 alignments now, swappable for fictional data if licensing requires).

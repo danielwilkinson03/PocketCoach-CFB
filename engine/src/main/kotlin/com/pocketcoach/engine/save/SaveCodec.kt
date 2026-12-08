@@ -104,7 +104,13 @@ object SaveCodec {
         // 29 -> 30: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
         // data pack are placed from the data pack each time the save is opened (not stored) (seasons after the one being played).
         { it },
-        // 30 -> 31: conference realignment ("realignment" starts empty, the setting defaults to Realistic). Real
+        // 30 -> 31: coach profile game log ("coachLog"). The log
+        // starts empty and fills in the season in progress the first time it's used; older seasons keep their totals.
+        { it },
+        // 31 -> 32: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
+        // used, following the computer programs' head coaches (Career.league), with his school's old 4th-down habits.
+        { it },
+        // 32 -> 33: conference realignment ("realignment" starts empty, the setting defaults to Realistic). Real
         // announced moves are added the first time the save is used; nothing changes until the next season starts.
         { it },
     )

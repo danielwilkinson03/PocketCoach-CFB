@@ -142,6 +142,8 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
         const val SUBS = 19
         /** Let the play clock run to :03, then timeout; take a delay of game on purpose; fake spike. */
         const val LATE_TO = 20; const val BURN_DELAY = 21; const val FAKE_SPIKE = 22
+        /** Hard count on the user's next snap ([flag] on/off); a hard count bluff, then [n] = [HardCountThen]. */
+        const val HARD_COUNT = 70; const val HARD_COUNT_THEN = 71
         /** The user's side lines up in its called play ([id], [flag] = flipped, [n] = tempo), before any changes at the line. */
         const val LINEUP = 30
         /** Hot routes or defensive changes made at the line, just before the snap ([id] = [PreSnap.encodeOffense] / [PreSnap.encodeDefense]). */
@@ -232,6 +234,8 @@ class GameSim(val setup: GameSetup) {
                     GameAction.LATE_TO -> g.timeoutAtThree()
                     GameAction.BURN_DELAY -> g.takeDelay()
                     GameAction.FAKE_SPIKE -> g.submitFakeSpike(a.elapsed)
+                    GameAction.HARD_COUNT -> g.setHardCount(a.flag)
+                    GameAction.HARD_COUNT_THEN -> g.hardCountThen(HardCountThen.entries[a.n])
                     GameAction.LINEUP -> g.lineUp(a.id, a.flag, Tempo.entries[a.n])
                     GameAction.PRESNAP -> if (a.id.startsWith("O|")) g.adjustOffense(PreSnap.decodeOffense(a.id)) else g.adjustDefense(PreSnap.decodeDefense(a.id))
                 }
@@ -375,6 +379,12 @@ class GameSim(val setup: GameSetup) {
     fun clearWeatherNews() = weatherNews.clear()
     /** The user's offense snaps on a silent count (matters on the road). */
     var silentCount = false; private set
+    /** The quarterback uses a hard count on the user's next snap (then it switches off by itself). */
+    var hardCountNext = false; private set
+    /** Hard counts each offense has used this game: defenses catch on. */
+    private val hardCountsUsed = mutableMapOf<TeamSide, Int>()
+    /** [plays] size right after the last hard count bluff (one a down). */
+    internal var hardCountKey = -1; private set
     /** Penalties the crowd caused, by team (false starts and delays). */
     var homeCrowdPenalties = 0; private set
     var awayCrowdPenalties = 0; private set
@@ -686,6 +696,12 @@ class GameSim(val setup: GameSetup) {
     fun setSilentCount(on: Boolean) {
         actions += GameAction(GameAction.SILENT, flag = on)
         silentCount = on
+    }
+
+    /** Hard count on your next snap (see [HardCount]). It switches off after that snap. */
+    fun setHardCount(on: Boolean) {
+        actions += GameAction(GameAction.HARD_COUNT, flag = on)
+        hardCountNext = on
     }
 
     /** Field goal chance from [dist] yards right now: kicker, wind direction, cold, rain, altitude and crowd. */
@@ -1241,6 +1257,110 @@ class GameSim(val setup: GameSetup) {
         return if (out.text.startsWith("Fake spike")) out else out.copy(text = "$lead ${out.text}")
     }
 
+    // ---------- hard count ----------
+
+    /** Where the user can run a hard count bluff: their offense's play call or the head coach's 4th-down card, once a down. */
+    private fun userBluffSpot(): Boolean {
+        if (phase != Phase.SCRIMMAGE || twoPointTry || !userOnOffense || plays.size == hardCountKey) return false
+        val a = awaiting
+        return a is Pending.OffenseCall || (a is Pending.FourthDown && !a.suggestOnly)
+    }
+
+    /** Hard count, then timeout if nobody jumps: head coach only, with a timeout left. */
+    val canHardCountTimeout get() = userBluffSpot() && setup.userBigDecisions && timeouts(possession) > 0
+
+    /** Hard count, then take the delay of game if nobody jumps (5 yards back: room for the punter). */
+    val canHardCountDelay get() = userBluffSpot()
+
+    /** The chance the defense jumps at a hard count bluff right now (for the screen). */
+    fun hardCountOdds(): Double = HardCount.bluffJump(offenseTeam.qb, defenseTeam, crowdNoise(), hardCountsUsed[possession] ?: 0, distance)
+
+    /**
+     * Line up as if going for it and try to draw the defense offside with a hard count, with no plan to snap. If
+     * nobody bites, call timeout or take the delay of game. Afterwards the down is decided again (4th-down card or
+     * play call). Ignored (nothing recorded) when it isn't allowed now.
+     */
+    fun hardCountThen(then: HardCountThen): SnapOutcome {
+        val ok = if (then == HardCountThen.TIMEOUT) canHardCountTimeout else canHardCountDelay
+        if (!ok) return ignoredInput()
+        awaiting = null
+        actions += GameAction(GameAction.HARD_COUNT_THEN, n = then.ordinal)
+        return hardCountBluff(then, user = true)
+    }
+
+    private fun hardCountBluff(then: HardCountThen, user: Boolean): SnapOutcome {
+        if (drive == null) openDrive()
+        clearPrepared()
+        val side = possession
+        val abbr = offenseTeam.info.abbr
+        val wasRunning = clockRunning
+        val noise = crowdNoise()
+        val used = hardCountsUsed[side] ?: 0
+        hardCountsUsed[side] = used + 1
+        // The quarterback barks until the play clock is nearly out.
+        val bark = playClockSeconds - 3
+        runOffPreSnap(bark)
+        expiredBeforeSnap()?.let { return it }
+        val jump = HardCount.bluffJump(offenseTeam.qb, defenseTeam, noise, used, distance)
+        val flinch = HardCount.flinch(offenseTeam, noise, bluff = true)
+        val roll = trickRng.nextDouble()
+        val downBefore = down
+        if (roll >= jump + flinch) {
+            val lead = HardCount.nobodyBites(abbr)
+            val out = if (then == HardCountThen.TIMEOUT && timeouts(side) > 0) {
+                timeoutInner(side, lead)
+                SnapOutcome("$lead Timeout, $abbr.", null, setOf(GameEvent.TIMEOUT), ballOn, side, user)
+            } else {
+                delayPenalty(deliberate = true, lead = lead, preRun = 3, wasRunning = wasRunning)
+            }
+            hardCountKey = plays.size
+            return out
+        }
+        val b = snapshot()
+        val before = ballOn
+        val events = mutableSetOf(GameEvent.PENALTY)
+        var text: String
+        val flinched = roll >= jump
+        if (!flinched) {
+            ballOn = halfTheDistance(5)
+            val gained = ballOn - before
+            stats(side.other()).let { it.penalties++; it.penaltyYds += gained }
+            text = "$abbr goes to the hard count and the defense jumps! ${HardCount.jumpText(trickRng.nextInt(3))}, 5 yards."
+            if (gained >= distance) { newFirstDown(events); text += " First down." } else distance -= gained
+            clockRunning = false
+        } else {
+            ballOn = halfTheDistance(-5)
+            distance += before - ballOn
+            stats(side).let { it.penalties++; it.penaltyYds += before - ballOn }
+            text = "$abbr goes to the hard count, but its own line flinches. False start, 5 yards."
+            events += GameEvent.FALSE_START
+            clockRunning = false
+            if (wasRunning) tenSecondRunoff()?.let { text += " $it" }
+            if (noise >= 0.4) { if (side == TeamSide.HOME) homeCrowdPenalties++ else awayCrowdPenalties++ }
+        }
+        if (pulse.react(events, side, downBefore, flinched, quarter, homeScore, awayScore)) events += GameEvent.CROWD_SURGE
+        log += text
+        record(b, PlayKind.PENALTY, text, events, user = user)
+        hardCountKey = plays.size
+        val end = endOfPeriodIfNeeded(null)
+        if (end != null) clearPrepared()
+        return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), before, side, user)
+    }
+
+    /**
+     * Does the offense use a hard count on this snap? The user's flag for their own offense (used up by the snap);
+     * otherwise the computer's choice. Never on a silent count's loud road snaps or a fake spike.
+     */
+    private fun snapHardCount(): Boolean {
+        if (playNote != null) return false
+        if (possession == setup.userSide && callsOffense && mode != PlayMode.QUICK_SIM) {
+            val on = hardCountNext
+            hardCountNext = false
+            return on
+        }
+        return AiCoach.wantsHardCount(this, trickRng)
+    }
+
     /** The ball carrier's sideline plan for this snap: the user's own call, else what a smart player does. */
     private var userSideline = Sideline.AUTO
     private fun sidelineNow(): Sideline =
@@ -1424,11 +1544,12 @@ class GameSim(val setup: GameSetup) {
         return timeoutInner(side)
     }
 
-    private fun timeoutInner(side: TeamSide): Boolean {
+    private fun timeoutInner(side: TeamSide, lead: String? = null): Boolean {
         if (side == TeamSide.HOME) homeTimeouts-- else awayTimeouts--
         clockRunning = false
-        log += "Timeout, ${team(side).info.abbr}."
-        record(snapshot(false), PlayKind.TIMEOUT, "Timeout, ${team(side).info.abbr}.", setOf(GameEvent.TIMEOUT))
+        val t = listOfNotNull(lead, "Timeout, ${team(side).info.abbr}.").joinToString(" ")
+        log += t
+        record(snapshot(false), PlayKind.TIMEOUT, t, setOf(GameEvent.TIMEOUT))
         return true
     }
 
@@ -1480,10 +1601,9 @@ class GameSim(val setup: GameSetup) {
      * 10-second runoff (if it doesn't, the clock starts on the snap); before it, the clock starts again when the
      * ball is ready, except from punt formation on 4th down, where it starts on the snap.
      */
-    private fun delayPenalty(deliberate: Boolean): SnapOutcome {
-        val wasRunning = clockRunning
+    private fun delayPenalty(deliberate: Boolean, lead: String? = null, preRun: Int = playClockSeconds, wasRunning: Boolean = clockRunning): SnapOutcome {
         val puntFormation = down == 4
-        runOffPreSnap(playClockSeconds)
+        runOffPreSnap(preRun)
         expiredBeforeSnap()?.let { return it }
         val running = wasRunning && clockRunning
         val b = snapshot()
@@ -1492,7 +1612,8 @@ class GameSim(val setup: GameSetup) {
         ballOn = if (ballOn - 5 < 1) max(1, ballOn / 2) else ballOn - 5
         distance += before - ballOn
         clockRunning = false
-        var t = if (deliberate) "${offenseTeam.info.abbr} takes a delay of game on purpose to burn the play clock. 5 yards." else "Delay of game, 5 yards."
+        var t = if (lead != null) "$lead Delay of game on purpose, 5 yards."
+            else if (deliberate) "${offenseTeam.info.abbr} takes a delay of game on purpose to burn the play clock. 5 yards." else "Delay of game, 5 yards."
         stats(possession).let { it.penalties++; it.penaltyYds += before - ballOn }
         if (running) {
             if (inTwoMinute()) tenSecondRunoff()?.let { t += " $it" }
@@ -1614,6 +1735,8 @@ class GameSim(val setup: GameSetup) {
                     if (choice != FourthDownChoice.GO && AiCoach.wantsFake(this, choice, fakesRun[possession] ?: 0, trickRng)) {
                         return fakeKick(punt = choice == FourthDownChoice.PUNT)
                     }
+                    // 4th and short: line up, try to draw them offside, then kick if nobody bites.
+                    if (plays.size != hardCountKey) AiCoach.hardCountBluff(this, choice, trickRng)?.let { return hardCountBluff(it, user = false) }
                     if (choice == FourthDownChoice.PUNT) {
                         // Ahead late: take a delay on purpose first, to burn the play clock and give the punter room.
                         if (plays.size != delayKey && AiCoach.delayBeforePunt(this)) return delayPenalty(deliberate = true)
@@ -1709,7 +1832,9 @@ class GameSim(val setup: GameSetup) {
             val back = margin < 17 || q < 3
             // The user's own sub calls win over the staff's rule; then the staff's change isn't announced.
             val announce = t.subs(Side.OFFENSE) == SubMode.AUTO && t.subs(Side.DEFENSE) == SubMode.AUTO
-            if (!t.resting && pull && (lead > 0 || margin >= 28)) {
+            // A coach in a bitter feud keeps his starters in and keeps scoring (until it's truly silly).
+            val noMercy = t.style.noMercy && side != setup.userSide && lead > 0 && margin < 45
+            if (!t.resting && pull && (lead > 0 || margin >= 28) && !noMercy) {
                 t.resting = true
                 if (announce) log += "${t.info.abbr} sends in the backups."
             } else if (t.resting && back) {
@@ -1731,6 +1856,15 @@ class GameSim(val setup: GameSetup) {
         val clockBefore = clock
         val wasRunning = clockRunning
         var ctx = context(off, def, makeAnim)
+        if (snapHardCount()) {
+            val used = hardCountsUsed[possession] ?: 0
+            hardCountsUsed[possession] = used + 1
+            ctx = ctx.copy(
+                hardCount = true, silentCount = false,
+                hardCountJump = HardCount.snapJump(offenseTeam.qb, defenseTeam, ctx.hostileCrowd, used),
+                hardCountFlinch = HardCount.flinch(offenseTeam, ctx.hostileCrowd, bluff = false),
+            )
+        }
         if (user && setup.scouting) {
             val onOffense = possession == setup.userSide
             ctx = ctx.copy(familiarity = if (onOffense)
@@ -2612,8 +2746,10 @@ class GameSim(val setup: GameSetup) {
          *    overtime must be followed by a two-point try (it used to allow a kick).
          * 14: the weather can change during a game.
          * 15: players get hurt during games (when [GameSetup.injuries] is on), and opponents bring their injury report.
+         * 16: lining up before the snap: audibles, hot routes and defensive checks at the line.
+         * 17: the quarterback's hard count (on a snap, and the bluff before a timeout or delay); computer offenses use it.
          */
-        const val RULES_VERSION = 16
+        const val RULES_VERSION = 17
 
         /** Chance per snap that someone gets hurt, before the kind of play (see [injuryOnPlay]). */
         const val BASE_INJURY_CHANCE = 0.015

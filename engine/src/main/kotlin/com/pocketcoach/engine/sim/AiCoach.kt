@@ -254,8 +254,9 @@ object AiCoach {
      * Every school's coach has his own fixed style; better play callers trust their offense a little more.
      */
     fun aggressiveness(team: GameTeam): Double {
-        val style = ((team.info.id.hashCode() ushr 3) % 1000) / 1000.0 - 0.5 // -0.5..0.5, fixed per school
-        return style * 0.5 + (team.offenseCoach - 60) / 100.0 * 0.25
+        // The head coach's own habit (see RivalCoaches), or the school's fixed style when he has none.
+        val style = team.style.boldness ?: ((((team.info.id.hashCode() ushr 3) % 1000) / 1000.0 - 0.5) * 0.5)
+        return style + (team.offenseCoach - 60) / 100.0 * 0.25
     }
 
     /** Where the other team should start after our punt from [ballOn]: about 36 yards net, pinned inside the 20 from near midfield. */
@@ -359,6 +360,7 @@ object AiCoach {
         var p = 0.011 + (team.offenseCoach - 60) / 4000.0
         if (twoPoint) p = 0.12
         if (g.quarter >= 3 && diff <= -9) p += 0.012
+        if (!twoPoint && !desperation) p *= team.style.trickiness
         if (desperation) p = 0.35
         if (!twoPoint && (g.down == 4 || g.ballOn < 15)) p *= 0.3
         if (roll >= p) return null
@@ -396,7 +398,7 @@ object AiCoach {
             choice == FourthDownChoice.FIELD_GOAL && g.distance <= 4 && g.ballOn >= 70 -> 0.015
             else -> 0.0
         }
-        p *= 0.6 + g.offenseTeam.offenseCoach / 100.0
+        p *= (0.6 + g.offenseTeam.offenseCoach / 100.0) * g.offenseTeam.style.trickiness
         if (g.quarter == 4 && diff < 0 && g.clock < 480) p *= 3.0
         repeat(seen) { p *= 0.4 }
         return roll < p
@@ -554,6 +556,33 @@ object AiCoach {
             twoMin && (diff <= 0 || (g.quarter == 2 && drivingForPoints(g))) -> Sideline.GET_OUT
             g.quarter == 4 && diff > 0 && g.clock <= 300 -> Sideline.STAY_IN
             else -> Sideline.AUTO
+        }
+    }
+
+    /**
+     * Does a computer offense use a hard count on this snap? Now and then on any down, more on 3rd or 4th and short,
+     * and more with a smart quarterback. Never when it's loud enough that the road offense has gone to a silent count.
+     */
+    fun wantsHardCount(g: GameSim, rng: Random): Boolean {
+        if (g.crowdNoise() >= 0.45) return false
+        val base = if (g.down >= 3 && g.distance <= 2) 0.3 else 0.05
+        return rng.nextDouble() < base * HardCount.qbFactor(g.offenseTeam.qb)
+    }
+
+    /**
+     * 4th and short, and the computer head coach plans to kick: sometimes line up first and try to draw the defense
+     * offside with a hard count. Before a punt it takes the delay if nobody bites (backing up 5 yards hardly hurts a
+     * punt); before a field goal it uses a timeout instead, when it has timeouts to spare.
+     */
+    fun hardCountBluff(g: GameSim, choice: FourthDownChoice, rng: Random): HardCountThen? {
+        if (g.down != 4 || g.distance > 2 || g.overtime > 0 || g.crowdNoise() >= 0.45) return null
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        val lateHalf = (g.quarter == 2 || g.quarter == 4) && g.clock <= 120
+        return when (choice) {
+            FourthDownChoice.PUNT -> if (g.ballOn in 30..65 && !(g.quarter == 4 && diff < 0) && rng.nextDouble() < 0.35) HardCountThen.DELAY else null
+            FourthDownChoice.FIELD_GOAL -> if (!lateHalf && g.aiOwnsTimeouts(g.possession) && g.timeouts(g.possession) >= 2 &&
+                g.fgDistance() <= 45 && rng.nextDouble() < 0.2) HardCountThen.TIMEOUT else null
+            else -> null
         }
     }
 

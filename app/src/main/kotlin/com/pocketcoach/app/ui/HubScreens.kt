@@ -136,6 +136,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
         act.vm?.let { SimReportCard(it) }
         act.vm?.let { if (!it.guide.active) ClinicTipCard(it, Screen.Hub()) }
         act.vm?.let { PressCard(it, c) }
+        HandshakeCard(c)
         act.vm?.let { CommitteeCard(it, c) }
         if (game != null) {
             val oppId = game.opponentOf(c.userTeamId)
@@ -153,6 +154,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                         (if (game.neutral) " · neutral site" else if (home) " · home" else " · away")
                     Text(where, style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     RivalryBanner(c, c.userTeamId, oppId, "")
+                    CoachMatchupLine(c, oppId) { act.go(Screen.RivalCoach(it, Screen.Hub())) }
                 }
                 val cols = arrayOf("" to 1f, "Rec" to 0.32f, "AP" to 0.26f, "Ovr" to 0.28f, "Off" to 0.28f, "Def" to 0.28f)
                 TableHeader(*cols, end = setOf(1, 2, 3, 4, 5), hPad = 12.dp)
@@ -726,6 +728,15 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Text("Hot seat", style = FoType.small)
             Meter(c.hotSeat, color = if (c.hotSeat >= 70) Fo.Bad else if (c.hotSeat >= 45) Fo.Gold else Fo.Good)
         }
+        Gap(8.dp)
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.CoachProfile) }) {
+            val total = com.pocketcoach.engine.season.CoachProfile.overall(c)
+            val (natl, conf, _) = com.pocketcoach.engine.season.CoachProfile.titles(c)
+            Text("Coach profile: ${total.record} career", style = FoType.bodyStrong)
+            Text("Record by season, school, role and opponent; bowls, playoffs and ranked wins; awards; players you sent to the NFL." +
+                (if (natl + conf > 0) " $natl national, $conf conference title${if (conf == 1) "" else "s"}." else ""),
+                style = FoType.small.copy(color = Fo.Muted))
+        }
         PcCard(Modifier.fillMaxWidth().padding(top = 8.dp), onClick = { vm.go(Screen.Fans(Screen.Hub(HubTab.CAREER))) }) {
             Text("Fan mood: ${com.pocketcoach.engine.season.Fans.moodLabel(c.fans.mood)} (${c.fans.mood})", style = FoType.bodyStrong)
             Gap(4.dp)
@@ -774,6 +785,12 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             KeyValue("Your league", c.userTeam.conference)
             KeyValue("Moves announced", "$coming")
             Text("Tap for realignment: coming moves (veto any of them), every league's lineup and the setting.", style = FoType.small.copy(color = Fo.Muted))
+        }
+        SectionLabel("Rival coaches")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.RivalCoaches) }) {
+            val top = com.pocketcoach.engine.season.RivalCoaches.feuds(c).firstOrNull()
+            Text(if (top != null && top.heat >= 20) "${com.pocketcoach.engine.season.RivalCoaches.heatLabel(top.heat)}: ${top.name}" else "Every head coach in the country", style = FoType.bodyStrong)
+            Text("Tap for your feuds, your conference's coaches and the coaching carousel.", style = FoType.small.copy(color = Fo.Muted))
         }
         SectionLabel("Rulebook")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Rulebook) }) {

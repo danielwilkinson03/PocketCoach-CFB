@@ -307,7 +307,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Coaching staff**: OC, DC (and HC when you're a coordinator) with play calling, recruiting and development ratings, schemes and salaries. As head coach you hire coordinators from a pool within a budget; good coordinators get hired away after big seasons. Staff ratings drive computer play calling, advice quality, extra recruiting hours and player growth.
 - **Coaching tree**: coordinators who coached for you join your tree when they leave; their careers keep going (head coaching jobs, records, titles, firings, retirements) and branch into new head coaches from their staffs. Career tab > Coaching tree shows the whole tree with resumes; as head coach you can hire tree coaches back after the season at about 10% under market.
 - **Mid-game saves**: closing the app in the middle of a game loses nothing; it resumes on the same snap.
-- **Halftime**: head coach can change who calls offense/defense for the second half; everyone can adjust the game plan.
+- **Halftime**: head coach can change who calls offense/defense for the second half; everyone can adjust the game plan, give a locker-room speech (calm, fiery, or fix one thing; coordinators talk to their own side) and set second-half offense/defense styles for the staff's calls. Computer coaches give speeches and adjust their styles too.
 - **OC 4th-down suggestion**: as OC you suggest go/punt/kick; the head coach agrees or overrules (listens more as your reputation grows).
 - **Crowd and band sound**: synthesized on the phone. The home crowd roars for home-team big plays and groans for the visitors', gets louder on third downs and late in close games; the band plays original riffs after scores and at halftime, plus drum cadences. Volume sliders and an on/off switch.
 - **Drag-and-drop depth chart**: hold the handle and drag.
@@ -341,7 +341,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - Depth chart uses arrows instead of drag-and-drop.
 - Aim is set before tapping the play (one tap calls it) rather than after.
 - A game in progress is not saved if the app is closed mid-game (the week can be replayed).
-- HC can't switch who calls plays at halftime yet. OC can't suggest on 4th down yet.
+- OC can't suggest on 4th down yet. Play styles are set at halftime only (not before kickoff).
 - Playoff size setting (4 / 24 teams) not built; 12-team format only.
 - Team data is a hand-built 2026 placeholder (names, conferences, colors approximated). Refresh from CollegeFootballData.com before release.
 - Coaching staff hiring (HC hires OC/DC) is not built; staff rating is set from program prestige.

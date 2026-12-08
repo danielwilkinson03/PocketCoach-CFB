@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.widthIn
 import com.pocketcoach.app.AppPrefs
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -58,10 +59,16 @@ import androidx.compose.ui.unit.sp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.data.DataPackLoader
+import com.pocketcoach.engine.model.Side
 import com.pocketcoach.engine.model.TeamInfo
 import com.pocketcoach.engine.model.Uniform
 import com.pocketcoach.engine.sim.FourthDownChoice
 import com.pocketcoach.engine.sim.GamePlanPoint
+import com.pocketcoach.engine.sim.DefStyle
+import com.pocketcoach.engine.sim.FixTarget
+import com.pocketcoach.engine.sim.HalftimeChoices
+import com.pocketcoach.engine.sim.HalftimeSpeech
+import com.pocketcoach.engine.sim.OffStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import com.pocketcoach.engine.sim.GameEvent
@@ -773,12 +780,17 @@ fun GameScreen(vm: AppViewModel) {
             }
         }
         if (halftime && !paused && anim == null) {
-            HalftimeOverlay(sim, isHc) { off, def, plan, matchups ->
-                sim.halftimeChanges(off, def, plan, matchups)
-                vm.recordGame()
-                halftime = false
-                refreshPending()
-            }
+            HalftimeOverlay(
+                sim, isHc,
+                onApply = { off, def, plan, matchups, choices ->
+                    sim.halftimeChanges(off, def, plan, matchups, choices)
+                    vm.recordGame()
+                },
+                onDone = {
+                    halftime = false
+                    refreshPending()
+                },
+            )
         }
         if (paused) {
             PauseOverlay(
@@ -1147,7 +1159,12 @@ private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.Pla
 }
 
 @Composable
-private fun HalftimeOverlay(sim: GameSim, isHc: Boolean, onDone: (Boolean, Boolean, Set<GamePlanPoint>, Set<com.pocketcoach.engine.sim.MatchupAdjustment>) -> Unit) {
+private fun HalftimeOverlay(
+    sim: GameSim,
+    isHc: Boolean,
+    onApply: (Boolean, Boolean, Set<GamePlanPoint>, Set<com.pocketcoach.engine.sim.MatchupAdjustment>, HalftimeChoices) -> Unit,
+    onDone: () -> Unit,
+) {
     val matchups = remember { mutableStateListOf<com.pocketcoach.engine.sim.MatchupAdjustment>().apply { addAll(sim.team(sim.userSide).liveMatchups) } }
     // The sides you run: both as head coach, otherwise the side you call.
     val mySides = buildList {
@@ -1157,7 +1174,15 @@ private fun HalftimeOverlay(sim: GameSim, isHc: Boolean, onDone: (Boolean, Boole
     var off by remember { mutableStateOf(sim.callsOffense) }
     var def by remember { mutableStateOf(sim.callsDefense) }
     val plan = remember { mutableStateListOf<GamePlanPoint>().apply { addAll(sim.team(sim.userSide).gamePlan) } }
-    val us = sim.team(sim.userSide).info
+    val me = sim.team(sim.userSide)
+    val scope = remember { sim.halftimeScope() }
+    var speech by remember { mutableStateOf(HalftimeSpeech.NONE) }
+    var fix by remember { mutableStateOf<FixTarget?>(null) }
+    // The staff's halftime suggestions come preselected.
+    var offStyle by remember { mutableStateOf(me.offStyle) }
+    var defStyle by remember { mutableStateOf(me.defStyle) }
+    var result by remember { mutableStateOf<String?>(null) }
+    val us = me.info
     val them = sim.team(sim.userSide.other())
     val stUs = sim.stats(sim.userSide)
     val stThem = sim.stats(sim.userSide.other())
@@ -1168,7 +1193,17 @@ private fun HalftimeOverlay(sim: GameSim, isHc: Boolean, onDone: (Boolean, Boole
         Text("${us.abbr} ${sim.score(sim.userSide)} · ${them.info.abbr} ${sim.score(sim.userSide.other())}", style = PcType.title)
         Gap(6.dp)
         KeyValue("Total yards", "${stUs.totalYds} - ${stThem.totalYds}")
+        KeyValue("Rushing / passing", "${stUs.rushYds} / ${stUs.passYds}  ·  ${stThem.rushYds} / ${stThem.passYds}")
         KeyValue("Turnovers", "${stUs.turnovers} - ${stThem.turnovers}")
+        KeyValue("Locker room", when { me.chemistry > 0 -> "Close-knit"; me.chemistry < 0 -> "Fractured"; else -> "Steady" })
+        val r = result
+        if (r != null) {
+            SectionLabel("Locker room")
+            Text(r, style = PcType.body)
+            Gap(16.dp)
+            BigButton("Take the field", Modifier.fillMaxWidth(), gold = true, onClick = onDone)
+            return@Column
+        }
         if (sim.setup.scouting) {
             Gap(10.dp)
             SelfScoutCard(remember { com.pocketcoach.engine.sim.SelfScout.report(sim) })
@@ -1180,6 +1215,31 @@ private fun HalftimeOverlay(sim: GameSim, isHc: Boolean, onDone: (Boolean, Boole
                 SmallButton(if (def) "You call defense" else "DC calls defense", Modifier.weight(1f), selected = def) { def = !def }
             }
         }
+        SectionLabel(if (scope.size == 2) "Halftime speech" else if (Side.OFFENSE in scope) "Talk to the offense" else "Talk to the defense")
+        HalftimeSpeech.entries.forEach { sp ->
+            SmallButton(sp.label, Modifier.fillMaxWidth().padding(vertical = 3.dp), selected = speech == sp) {
+                speech = sp
+                if (sp == HalftimeSpeech.FIX && fix == null) fix = FixTarget.entries.first { it.side in scope }
+            }
+        }
+        Text(speech.blurb, style = PcType.small)
+        if (speech == HalftimeSpeech.FIX) {
+            Gap(6.dp)
+            FixTarget.entries.filter { it.side in scope }.forEach { t ->
+                SmallButton(t.label, Modifier.fillMaxWidth().padding(vertical = 3.dp), selected = fix == t) { fix = t }
+            }
+        }
+        if (Side.OFFENSE in scope) {
+            SectionLabel("Second-half offense style")
+            StyleChips(OffStyle.entries, offStyle, { it.label }) { offStyle = it }
+            Text(offStyle.blurb, style = PcType.small)
+        }
+        if (Side.DEFENSE in scope) {
+            SectionLabel("Second-half defense style")
+            StyleChips(DefStyle.entries, defStyle, { it.label }) { defStyle = it }
+            Text(defStyle.blurb, style = PcType.small)
+        }
+        Text("Styles steer your staff's calls whenever you aren't calling that side (and on quiet snaps in Key moments).", style = PcType.small)
         SectionLabel("Adjustments (up to 3)")
         Text("What did you see in the first half? Adjust the game plan.", style = PcType.small)
         Gap(6.dp)
@@ -1203,7 +1263,22 @@ private fun HalftimeOverlay(sim: GameSim, isHc: Boolean, onDone: (Boolean, Boole
             }
         }
         Gap(14.dp)
-        BigButton("Start the second half", Modifier.fillMaxWidth(), gold = true) { onDone(off, def, plan.toSet(), matchups.toSet()) }
+        BigButton("Start the second half", Modifier.fillMaxWidth(), gold = true) {
+            onApply(off, def, plan.toSet(), matchups.toSet(), HalftimeChoices(speech, fix.takeIf { speech == HalftimeSpeech.FIX }, offStyle, defStyle))
+            val said = sim.userSpeech
+            if (said == null || speech == HalftimeSpeech.NONE) onDone() else result = said.text
+        }
+    }
+}
+
+/** A wrapping two-per-row grid of choices, one selected. */
+@Composable
+private fun <T> StyleChips(options: List<T>, selected: T, label: (T) -> String, onPick: (T) -> Unit) {
+    options.chunked(2).forEach { row ->
+        Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            row.forEach { o -> SmallButton(label(o), Modifier.weight(1f), selected = o == selected) { onPick(o) } }
+            if (row.size == 1) Spacer(Modifier.weight(1f))
+        }
     }
 }
 

@@ -329,4 +329,25 @@ class QaFinalCareerRegressionTest {
         assertEquals(before, view.sumOf { it.overall }, "the roster you left is not grown through the season again")
         assertFalse(c.userTeamId == "georgia")
     }
+
+    /** QA follow-up (Dec 2026): only the head coach may replace a player-voted captain; an OC or DC can't. */
+    @Test
+    fun onlyHeadCoachMayReplaceCaptain() {
+        for (role in listOf(Role.OC, Role.DC)) {
+            val c = SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, "tulane", role, Difficulty.NORMAL, 7)
+            val before = com.pocketcoach.engine.season.Captains.captainIds(c)
+            val out = before.first()
+            val pick = com.pocketcoach.engine.season.Captains.coachPickOptions(c, out).first()
+            val chem = c.chemistry
+            assertFalse(com.pocketcoach.engine.season.Captains.canPickCaptain(role))
+            assertFalse(com.pocketcoach.engine.season.Captains.coachPick(c, out, pick.id), "$role replaced a captain")
+            assertEquals(before, com.pocketcoach.engine.season.Captains.captainIds(c))
+            assertEquals(chem, c.chemistry)
+            assertFalse(c.captains.coachPickUsed)
+        }
+        val hc = SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, "tulane", Role.HC, Difficulty.NORMAL, 7)
+        val out = com.pocketcoach.engine.season.Captains.captainIds(hc).first()
+        val pick = com.pocketcoach.engine.season.Captains.coachPickOptions(hc, out).first()
+        assertTrue(com.pocketcoach.engine.season.Captains.coachPick(hc, out, pick.id))
+    }
 }

@@ -640,6 +640,7 @@ private fun InjuryLine(vm: AppViewModel, c: Career, oppId: String) {
 private fun CaptainsSection(vm: AppViewModel, c: Career) {
     val caps = com.pocketcoach.engine.season.Captains.captains(c)
     val st = c.captains
+    val canPick = com.pocketcoach.engine.season.Captains.canPickCaptain(c.role)
     var replacing by rememberSaveable { mutableStateOf<Int?>(null) }
     SectionLabel("Team captains")
     PcCard(Modifier.fillMaxWidth()) {
@@ -648,7 +649,8 @@ private fun CaptainsSection(vm: AppViewModel, c: Career) {
         Gap(6.dp)
         Text(
             "Your players voted these captains before the season. Steady captains soften chemistry drops after losses, " +
-                "lift low chemistry a little each week, and calm one unhappy teammate a week. A hurt captain still leads.",
+                "lift low chemistry a little each week, and calm one unhappy teammate a week. A hurt captain still leads." +
+                    if (!canPick) " Only the head coach can replace a captain." else "",
             style = FoType.small,
         )
     }
@@ -666,11 +668,11 @@ private fun CaptainsSection(vm: AppViewModel, c: Career) {
                 (if (pct != null) "$pct% of the team vote" else "Your pick") + if (p.injured) " · injured, still leading" else "",
                 style = FoType.small, modifier = Modifier.weight(1f),
             )
-            if (!st.coachPickUsed) SmallButton(if (replacing == p.id) "Cancel" else "Replace", selected = replacing == p.id) {
+            if (canPick && !st.coachPickUsed) SmallButton(if (replacing == p.id) "Cancel" else "Replace", selected = replacing == p.id) {
                 replacing = if (replacing == p.id) null else p.id
             }
         }
-        if (replacing == p.id) {
+        if (canPick && replacing == p.id) {
             PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), highlight = true) {
                 Text("Name your own captain instead of ${p.shortName}", style = FoType.bodyStrong)
                 Text(

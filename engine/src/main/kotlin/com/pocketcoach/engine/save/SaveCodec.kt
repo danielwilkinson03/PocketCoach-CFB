@@ -112,7 +112,10 @@ object SaveCodec {
         { it },
         // 32 -> 33: opponent film room (WeekPrep.filmQuiz, this week's quiz answers). Defaults to empty: no film studied.
         { it },
-        // 33 -> 34: offseason position changes and two-way players (Player.learning, movedFrom, twoWay and
+        // 33 -> 34: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
+        // the school's budget across the roster the first time the save is used.
+        { it },
+        // 34 -> 35: offseason position changes and two-way players (Player.learning, movedFrom, twoWay and
         // Career.positionMoves). All default to "never moved", so nothing in the old JSON needs changing.
         { it },
     )

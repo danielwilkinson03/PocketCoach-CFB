@@ -7,7 +7,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Offseason position changes**: a Position changes button on every offseason step (until spring practice ends) and on player cards. Moves follow real football (corner to safety, safety to linebacker, receiver to corner, tight end to the line, and so on), each a natural move, good fit or big change. The preview shows day-one and fully learned overall, new potential, and where he'd land on the depth chart. Undo until spring ends.
 - **Learning curve**: moved players learn most of the new spot in spring practice (more with a matching spring focus) and the rest in the first weeks of the season. Winning a starting job makes a player happy; losing one makes him upset and likelier to transfer.
 - **Two-way players** (head coach only, one per roster, stars and rare athletes only): on both depth charts, wear down faster, get hurt more often.
-- New coach's clinic lesson "Position changes and two-way players". Save format version 34 (older saves load with nobody moved).
+- New coach's clinic lesson "Position changes and two-way players". Save format version 35 (older saves load with nobody moved).
 - Simplified: computer-run teams don't move players; a two-way player's second position grows at half speed and gets no in-season growth.
 
 ## Film room (December 2026)

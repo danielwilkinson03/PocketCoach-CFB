@@ -413,4 +413,5 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - Schedules: even schedules after conference moves, real games dated on the stadium's local day, the same future schedule whether or not the app was restarted.
 - Careers: nothing from your old school follows you to a new job; a coordinator's head coach can retire or be fired; staff age.
 - App: read-aloud voice works on Android 15, timeout available once lined up, halftime survives a pause, quicker saves, slow steps run behind the Simulating screen.
-- Still open: the red-zone touchdown rate runs high (about 72% against a real 62%); the injury report always returns to the week hub; long careers grow the save by about 90 KB a season.
+- Still open: the red-zone touchdown rate runs high (about 72% against a real 62%); the injury report always returns to the week hub.
+- Save size (save version 49): career history (season awards, followed players, record books, pro careers, old drafts, rivalry series) is written gzipped, finished careers kept only for a record book mark are dropped (the book keeps the mark), and old stat-leader lists that were never shown go. A long career's save now grows about 13 KB a season instead of about 90 KB, and starts about a quarter smaller.

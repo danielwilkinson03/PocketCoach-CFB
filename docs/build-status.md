@@ -8,8 +8,16 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Pick your look** on the Game day screen (and in exhibitions). The home team picks first (NCAA rule): on the road, your sets that clash with the home jerseys are off limits; at home the visitors change to fit you. LSU wears white at home. Computer teams break out alternates now and then, more for night, rivalry and big games, and dress for their Blackout.
 - **On the field** every dot wears its uniform: jersey fill, helmet-color ring and stripe, real number color. Instant replays too.
 - **Recruits** get a small interest bump (mostly on your board) from a fresh alternate worn at home.
-- New coach's clinic lesson "Uniforms". Save version 29 (older saves load with no uniform history).
+- New coach's clinic lesson "Uniforms". Save version 30 (older saves load with no uniform history).
 - Simplified: uniform sets were compiled by hand from public photos of the 2025 sets; smaller schools are approximate. Saved highlights and Historic Moments use each school's usual sets. Sim-ahead games wear the usual sets.
+
+## Fan pulse (December 2026)
+- **Fan mood meter** (0 to 100, from "Calling for a change" to "Ecstatic") for the school you coach, on the Week screen and Career tab, with a week-by-week trend line and a "What moved them" list.
+- Fans judge each result against the pregame win chance (upset wins thrill, losses as a big favorite sting; rivalry games count 1.5x; bigger jobs have harsher fans; bowl and playoff losses count half). The poll (ranked, top 10, No. 1, dropping out), podium quotes, coordinator hires and firings, and recruiting commitments and flips move it too. The mood cools 6% of the way back to normal each week, and is harder to push further near the top or bottom.
+- **Hot seat**: below 35 adds +1 a week, below 25 adds +2, 80 and up takes 1 off; at season end the fans' verdict moves it up to 3 more. Small on purpose: it never decides a job on its own.
+- **Fan feed**: posts from each school's eight fictional regulars (the die-hard, the student, the alum, the doomer, the optimist, the stats nerd, the booster, the old-timer), rival fans after rivalry games and upsets, an insider account for hires, and recruits announcing commitments and transfers. Filters: All, Fans, Recruits, Rivals.
+- A new job starts a new fan base. New coach's clinic lesson "Fan pulse". Save format version 29 (older saves start with neutral fans and an empty feed).
+- Not built: fan mood doesn't change crowd size or noise yet (a natural fit for ticket sales and attendance).
 
 
 ## Playoff committee rankings (December 2026)
@@ -69,7 +77,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Rivalry week (December 2026)
 - **Countdown** on the Week screen all season: days to your next rivalry game, opening a rivalry page with the series (first meeting, streaks, biggest win, your record as a coach) and the **past meetings**: the last ten real games of each series before 2026 (ESPN, `fetch_rivalry_games.py`), then every game you play.
 - **Hate week** (the week of the game): a news story, a rivalry segment on Saturday Countdown with the recent results, and the press conference after your last game always asks about the rival (series streak, trophy). Storylines are built from the real series, last year's score, rankings, the conference race and your players from the rival's state.
-- **Your approach** (pick once, locked at kickoff): Embrace the hate (+1 game-day fire for your team; bigger hot-seat swing either way), Business as usual (no edge; a loss stings less), Bring back the legends (+4 chemistry now, recruits warm up). Save version 29.
+- **Your approach** (pick once, locked at kickoff): Embrace the hate (+1 game-day fire for your team; bigger hot-seat swing either way), Business as usual (no edge; a loss stings less), Bring back the legends (+4 chemistry now, recruits warm up). Save version 30.
 - New coach's clinic lesson "Rivalry week: the countdown and hate week".
 
 ## Coach contracts and buyouts (December 2026)
@@ -240,7 +248,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Practice**: Light / Normal / Hard / Rest per position group per day (Mon-Thu), focus of the week, rest individual players, energy preview. As OC/DC the head coach sets intensity (role limit).
 - **Game plan**: scouting report built from the opponent's real tendencies; pick up to 3 points for small in-game bonuses.
 - **Depth chart**: reorder with up/down arrows, Best lineup button, injury and fatigue warnings. OC/DC only edit their side.
-- **Locker room**: team chemistry meter, position-group chemistry, at most one event per week with 2-3 one-tap choices, morale faces.
+- **Locker room**: team chemistry meter, position-group chemistry, at most one event per week with 2-3 one-tap choices, morale faces. Player personalities (Steady, Film junkie, Coaster, Team first, Leader, Hothead, Diva) shown on profiles and scouted recruits, with small effects on practice growth, benching, press answers, chemistry and the transfer portal.
 - **Discipline and academics** (`season/Discipline.kt`, save v25): team-rule cases, arrests, conference fight suspensions and rare NCAA betting suspensions; GPAs, study hall, week-7 midterms and tutoring, fall grades (bowl eligibility and the 9-hour rule) and the NCAA's progress-toward-degree check each summer. Suspended or ineligible players don't dress; suspensions count games. Shown in the Locker room, on player pages and in the roster; sim ahead can stop for these decisions.
 - **Game day**: Full game / Key moments / Quick sim. HC chooses to call offense, defense, both or neither. Broadcast score bar, real-time game clock and play clock (delay of game when it hits zero), 8 offense concept buttons with optional aim and tempo, "More" picks a formation, 6-7 defense calls. The field shows the defense's real pre-snap look (safeties, box count, press, blitz walk-ups, corner shading) with disguises; as DC you read the offense's formation. Every play is simulated player by player and shown as moving dots that are the real result. Staff advice in your ear. HC makes 4th-down and two-point decisions and calls timeouts. Pause hides the field and menus. College overtime rules. Scores and stats match real college football (tested over hundreds of sims); starters rest in blowouts. Mid-game depth chart changes and a "Sub in backups" button from the pause menu (this game only).
 - **Season**: 12-game schedule (non-conference first, then conference), other games simulated each week, weekly Top 25, conference standings, conference title games, 12-team playoff with straight seeding, bowls.

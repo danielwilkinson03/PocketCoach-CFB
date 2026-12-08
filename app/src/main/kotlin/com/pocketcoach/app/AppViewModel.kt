@@ -69,6 +69,7 @@ sealed interface Screen {
     data object Rulebook : Screen
     data class News(val back: Screen = Hub()) : Screen
     data class PreviewShow(val back: Screen = Hub()) : Screen
+    data class Fans(val back: Screen = Hub()) : Screen
     /** The playoff selection committee's rankings and reveal. */
     data class Committee(val back: Screen = Hub()) : Screen
     data object Press : Screen

@@ -20,13 +20,16 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
  * quiz questions. Players who already finished the clinic see the new lesson tagged NEW.
  */
 object ClinicLessons {
-    val all: List<ClinicLesson> by lazy {
+    /** Every lesson in order. Player personalities sit right after the week's shortcuts. */
+    val all: List<ClinicLesson> by lazy { lessons.toMutableList().apply { add(indexOf(shortcuts) + 1, personalities) } }
+
+    private val lessons: List<ClinicLesson> by lazy {
         listOf(
             welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1135,7 +1138,7 @@ object ClinicLessons {
                 "Depth chart and locker room",
                 listOf(
                     "Drag players by the handle to set starters. Best lineup sorts by rating and moves players who are out to the bottom. A questionable starter keeps his spot: if he doesn't suit up, the next man plays.",
-                    "Starting the same group week after week builds chemistry. Benching a star or ignoring playing time hurts morale, and upset players may transfer.",
+                    "Starting the same group week after week builds chemistry. Benching a star or ignoring playing time hurts morale, and upset players may transfer. How much a player minds depends on his personality (see Player personalities).",
                     "The locker room has at most one situation a week, answered in one tap.",
                 ),
             ),
@@ -1317,6 +1320,42 @@ object ClinicLessons {
                 "You press \"Until I'm needed\" and next week is your rivalry game. What happens?",
                 listOf("The rivalry game is quick-simmed", "It stops before the rivalry game so you can play it", "It skips the rest of the season"), 1,
                 "With the big-game stop on, sim ahead stops before rivalry, ranked and postseason games.",
+            ),
+        ),
+    )
+
+    private val personalities = ClinicLesson(
+        id = "personalities", chapter = ClinicChapter.WEEK, title = "Player personalities",
+        summary = "Film junkies, hotheads, divas and leaders: who they are and how to handle them.",
+        pages = listOf(
+            ClinicPage(
+                "Every player has a personality",
+                listOf(
+                    "Tap any player to see his personality on his profile. It never changes. On the recruiting board you learn it once a prospect is scouted twice (transfers show it right away).",
+                    "Most players are Steady. The effects of the rest are small on purpose: they color your locker room, they don't decide games.",
+                ),
+            ),
+            ClinicPage(
+                "What each one does",
+                listOf(
+                    "Film junkie: grows about 15% faster in practice. Coaster: about 15% slower. Across a whole roster these even out, so no team gets a free boost.",
+                    "Team first: only upset about playing time if he is clearly better (10+ overall) than the starter, shrugs off criticism at the podium, and rarely enters the portal.",
+                    "Leader: a natural leader gets +10 leadership, so his teammates are much more likely to vote him a captain, and captains steady the locker room.",
+                    "Hothead: upset sooner when benched (3+ overall better than the starter), and if you criticize him in a press conference he fires back, costing a little team chemistry.",
+                    "Diva: upset if he sits behind anyone rated lower, praise in public pulls the room a little toward himself, and he is the most likely to hit the transfer portal.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your backup receiver is 2 overall better than the starter. Who is most likely to be upset about sitting?",
+                listOf("A team-first player", "A diva", "A steady player"), 1,
+                "A diva is upset by any benching behind a lower-rated starter. Steady players need a 5-point gap, team-first players 10.",
+            ),
+            ClinicQuestion(
+                "Which personality is most likely to be voted a captain?",
+                listOf("Leader", "Diva", "Coaster"), 0,
+                "Leaders get extra leadership, so teammates are much more likely to vote them captain.",
             ),
         ),
     )
@@ -1958,6 +1997,42 @@ object ClinicLessons {
         ),
     )
 
+    private val fanPulse = ClinicLesson(
+        id = "fan_pulse", chapter = ClinicChapter.PROGRAM, title = "Fan pulse",
+        summary = "Your fans' mood, and what they're posting about you.",
+        pages = listOf(
+            ClinicPage(
+                "The mood meter",
+                listOf(
+                    "Your school's fans have a mood from 0 to 100, shown in Fan pulse on the Week screen. Tap it for the full fan feed.",
+                    "Fans judge results against what they expected: an upset win sends them over the moon, a loss as a big favorite stings, and rivalry games count half again as much. Bigger jobs have tougher fans.",
+                    "The poll, your podium quotes, coordinator hires and recruiting commitments move them too. Under the meter you can see exactly what moved it lately. Feelings cool off a little each week.",
+                ),
+                Table(listOf(
+                    "Upset a top team" to "Big jump",
+                    "Lose as a big favorite" to "Big drop",
+                    "5-star recruit commits" to "Small lift",
+                    "Blame the players at the podium" to "Fans like it (less heat on you)",
+                )),
+            ),
+            ClinicPage(
+                "Fans and your job",
+                listOf(
+                    "Very unhappy fans (below 35) add a little to your hot seat every week; below 25 they add a bit more. Thrilled fans (80 and up) take a little off. At season end their verdict nudges it once more.",
+                    "It's a small push, never the deciding vote: your goals and results still decide whether you keep the job.",
+                    "The feed itself is for fun: regular fans with their own personalities, rival fans after big games, and recruits announcing their commitments.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your team was 85% to win and lost. How do the fans react?",
+                listOf("Barely at all", "A big drop in mood", "They're happy you kept it close"), 1,
+                "Fans judge results against expectations, so losing a game you should win hurts the most.",
+            ),
+        ),
+    )
+
     private val discipline = ClinicLesson(
         id = "discipline_academics", chapter = ClinicChapter.WEEK, title = "Discipline and academics",
         summary = "Suspensions, grades and staying eligible.",
@@ -2109,6 +2184,7 @@ object ClinicLessons {
                 listOf(
                     "In season, a freshman's weekly growth runs from about 15% slower under a poor mentor to 20% faster under a great one. An average pairing is about normal.",
                     "In the offseason, a freshman with a good mentor can add an extra point or two of overall, never past his potential.",
+                    "Personalities matter too: leaders and film junkies make the best mentors, divas and coasters the worst, and film-junkie or team-first freshmen learn the most.",
                 ),
             ),
         ),

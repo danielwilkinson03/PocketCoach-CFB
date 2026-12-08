@@ -211,6 +211,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
         InboxPanel(c, act)
         act.vm?.let { StorylinesCard(it, c) }
         NewsPanel(c, act)
+        FanPanel(c, act)
         HighlightsPanel(c, act)
         Panel("Season", trailing = "Hot seat ${hotSeatLabel(c.hotSeat)}", trailingColor = hotSeatColor(c.hotSeat)) {
             val level = Goals.level(c)
@@ -631,6 +632,10 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
             Panel("Profile") {
                 KeyValueRow("Morale", moraleFace(p.morale), moraleColor(p.morale))
                 Hairline(Fo.LineSoft)
+                val personality = com.pocketcoach.engine.model.Personality.of(p)
+                KeyValueRow("Personality", personality.label)
+                Text(personality.blurb, style = FoType.small.copy(fontSize = 12.sp, color = Fo.Text2), modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 9.dp))
+                Hairline(Fo.LineSoft)
                 KeyValueRow("Eligibility", com.pocketcoach.engine.season.FifthYears.eligibilityText(c, p))
                 Hairline(Fo.LineSoft)
                 val gpa = p.gpa
@@ -713,6 +718,12 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Gap(6.dp)
             Text("Hot seat", style = FoType.small)
             Meter(c.hotSeat, color = if (c.hotSeat >= 70) Fo.Bad else if (c.hotSeat >= 45) Fo.Gold else Fo.Good)
+        }
+        PcCard(Modifier.fillMaxWidth().padding(top = 8.dp), onClick = { vm.go(Screen.Fans(Screen.Hub(HubTab.CAREER))) }) {
+            Text("Fan mood: ${com.pocketcoach.engine.season.Fans.moodLabel(c.fans.mood)} (${c.fans.mood})", style = FoType.bodyStrong)
+            Gap(4.dp)
+            Meter(c.fans.mood, color = fanMoodColor(c.fans.mood))
+            Text("Tap for the fan feed and what moved them.", style = FoType.small.copy(color = Fo.Muted))
         }
         SectionLabel("Contract")
         PcCard(Modifier.fillMaxWidth()) {

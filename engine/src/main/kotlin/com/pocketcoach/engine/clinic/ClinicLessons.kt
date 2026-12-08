@@ -295,7 +295,7 @@ object ClinicLessons {
             ClinicPage(
                 "College clock rules",
                 listOf(
-                    "The clock stops at 2:00 of each half for the two-minute timeout.",
+                    "The clock stops at 2:00 of each half for the two-minute timeout, even when a kick or a play that stopped the clock anyway runs across it. After a kickoff the clock starts on the snap, not on the return.",
                     "Before that, a first down doesn't stop the clock. In the last two minutes, the clock stops to move the chains and starts again when the ball is ready, with a 25-second play clock. That's why teams spike after a first down.",
                     "Incompletions stop the clock until the next snap. Running out of bounds does too in the last two minutes; earlier, the clock starts again when the ball is ready.",
                     "10-second runoff: if the offense jumps early or runs out the play clock with the clock running after the two-minute timeout, 10 seconds come off the clock (unless the defense is behind late, when it has the clock start on the snap instead). A computer offense may burn a timeout to save the time.",
@@ -1198,7 +1198,7 @@ object ClinicLessons {
                 "4th down",
                 listOf(
                     "Go for it, punt or kick. Your staff gives advice, but it's your call.",
-                    "Kicks work like real college kicking: almost automatic inside 30 yards, about 85% from the 30s, about two in three from the 40s, and a coin flip past 50. A strong, accurate kicker adds a few yards of range, and wind, cold and rain take some away. Extra points go in about 98% of the time.",
+                    "Kicks work like real college kicking: almost automatic inside 30 yards, about 85% from the 30s, about two in three from the 40s, and a coin flip past 50. A strong, accurate kicker adds a few yards of range, and wind, cold and rain take some away. Extra points go in about 98% of the time. A missed field goal gives the other team the ball at the line of scrimmage, or at their own 20 if the kick was snapped inside it.",
                     "Short yardage near midfield is often worth going for, especially when you're behind late. Computer coaches go for it about twice a game, like real ones: 4th and short past midfield, and 4th and a few in the no-man's-land between punting and field goal range.",
                 ),
             ),
@@ -1267,6 +1267,7 @@ object ClinicLessons {
                 listOf(
                     "When the other team lines up a kick to tie or win late in the 4th quarter, or any overtime kick, you're asked if you want to ice the kicker: a timeout right before the snap.",
                     "In real football icing barely works. Studies find it takes a couple of points off the make rate at most, and it costs you the timeout. Computer coaches ice your kicker in big moments too.",
+                    "If they line up the kick before 4th down on the last play of a half, your timeout comes once the kick team is set, and they kick right after it.",
                 ),
             ),
         ),

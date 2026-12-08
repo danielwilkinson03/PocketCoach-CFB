@@ -260,7 +260,8 @@ class GameTeam(
      * [resting], depth, subs, rotation, energy, [gamePlan], [matchups] and [chemistry], so a what-if must never share them with the live game.
      */
     fun copyForSim(film: FilmReads = this.film): GameTeam =
-        GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry, style, film, rotationNow.toMap(), matchups).also {
+        // The matchups in force now (halftime changes included): a new game starts from [matchups], so hand it those.
+        GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry, style, film, rotationNow.toMap(), liveMatchups).also {
             it.resting = resting
             it.liveMatchups = liveMatchups
             it.subModes.putAll(subModes)

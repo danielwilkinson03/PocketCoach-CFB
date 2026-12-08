@@ -4,8 +4,16 @@ What the current test build includes, what is simplified or stubbed, and what co
 Update this file whenever a feature lands or a stub is replaced.
 
 ## Film room (December 2026)
-- **Opponent film room** before every game (Week screen and Game plan): 6 clips of the opponent's favorite calls by down and distance, each with one easy question (formation, kind of play, coverage, deep safeties) and a short lesson after. Right answers give a small edge in the game when they use those calls. New clinic lesson "The film room". Save format version 29 (older saves load with no film studied).
+- **Opponent film room** before every game (Week screen and Game plan): 6 clips of the opponent's favorite calls by down and distance, each with one easy question (formation, kind of play, coverage, deep safeties) and a short lesson after. Right answers give a small edge in the game when they use those calls. New clinic lesson "The film room". Save format version 30 (older saves load with no film studied).
 - Simplified: clips show a still pre-snap picture and the play art, not an animated replay; computer opponents don't watch film on you (they already learn your tendencies during games).
+
+## Fan pulse (December 2026)
+- **Fan mood meter** (0 to 100, from "Calling for a change" to "Ecstatic") for the school you coach, on the Week screen and Career tab, with a week-by-week trend line and a "What moved them" list.
+- Fans judge each result against the pregame win chance (upset wins thrill, losses as a big favorite sting; rivalry games count 1.5x; bigger jobs have harsher fans; bowl and playoff losses count half). The poll (ranked, top 10, No. 1, dropping out), podium quotes, coordinator hires and firings, and recruiting commitments and flips move it too. The mood cools 6% of the way back to normal each week, and is harder to push further near the top or bottom.
+- **Hot seat**: below 35 adds +1 a week, below 25 adds +2, 80 and up takes 1 off; at season end the fans' verdict moves it up to 3 more. Small on purpose: it never decides a job on its own.
+- **Fan feed**: posts from each school's eight fictional regulars (the die-hard, the student, the alum, the doomer, the optimist, the stats nerd, the booster, the old-timer), rival fans after rivalry games and upsets, an insider account for hires, and recruits announcing commitments and transfers. Filters: All, Fans, Recruits, Rivals.
+- A new job starts a new fan base. New coach's clinic lesson "Fan pulse". Save format version 29 (older saves start with neutral fans and an empty feed).
+- Not built: fan mood doesn't change crowd size or noise yet (a natural fit for ticket sales and attendance).
 
 ## Playoff committee rankings (December 2026)
 - **Weekly CFP rankings**: the selection committee's own top 25, separate from the poll, comes out the Tuesday after each of the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then the final ranking on Selection Sunday (Dec 6) picks the 12-team field under the real 2026 bid rules, sets the seeds and orders the bowls.

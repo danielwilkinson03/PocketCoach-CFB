@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1958,6 +1958,42 @@ object ClinicLessons {
                 "You guaranteed a win, then lost. What happens?",
                 listOf("Nothing", "Your hot seat jumps and reputation drops", "The opponent gets a penalty"), 1,
                 "A broken promise heats up your seat and costs reputation. Keep it and you get the opposite.",
+            ),
+        ),
+    )
+
+    private val fanPulse = ClinicLesson(
+        id = "fan_pulse", chapter = ClinicChapter.PROGRAM, title = "Fan pulse",
+        summary = "Your fans' mood, and what they're posting about you.",
+        pages = listOf(
+            ClinicPage(
+                "The mood meter",
+                listOf(
+                    "Your school's fans have a mood from 0 to 100, shown in Fan pulse on the Week screen. Tap it for the full fan feed.",
+                    "Fans judge results against what they expected: an upset win sends them over the moon, a loss as a big favorite stings, and rivalry games count half again as much. Bigger jobs have tougher fans.",
+                    "The poll, your podium quotes, coordinator hires and recruiting commitments move them too. Under the meter you can see exactly what moved it lately. Feelings cool off a little each week.",
+                ),
+                Table(listOf(
+                    "Upset a top team" to "Big jump",
+                    "Lose as a big favorite" to "Big drop",
+                    "5-star recruit commits" to "Small lift",
+                    "Blame the players at the podium" to "Fans like it (less heat on you)",
+                )),
+            ),
+            ClinicPage(
+                "Fans and your job",
+                listOf(
+                    "Very unhappy fans (below 35) add a little to your hot seat every week; below 25 they add a bit more. Thrilled fans (80 and up) take a little off. At season end their verdict nudges it once more.",
+                    "It's a small push, never the deciding vote: your goals and results still decide whether you keep the job.",
+                    "The feed itself is for fun: regular fans with their own personalities, rival fans after big games, and recruits announcing their commitments.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your team was 85% to win and lost. How do the fans react?",
+                listOf("Barely at all", "A big drop in mood", "They're happy you kept it close"), 1,
+                "Fans judge results against expectations, so losing a game you should win hurts the most.",
             ),
         ),
     )

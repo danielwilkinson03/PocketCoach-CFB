@@ -189,12 +189,36 @@ class ScreenshotTest {
     }
 
     @Test
+    fun personnelPicker() {
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
+                    OffensePicker(nearGoal = false, byPersonnel = true) { _, _, _ -> }
+                    OffensePicker(nearGoal = false, startConcept = "P:TEN", answer = { _, _ -> com.pocketcoach.engine.sim.DefPackage.DIME }) { _, _, _ -> }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun defensePackagePicker() {
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
+                    DefensePicker(goalLine = false, byPersonnel = true, match = com.pocketcoach.engine.sim.DefPackage.NICKEL) { _, _ -> }
+                    DefensePicker(goalLine = false, startCategory = "P:DIME", match = com.pocketcoach.engine.sim.DefPackage.NICKEL) { _, _ -> }
+                }
+            }
+        }
+    }
+
+    @Test
     fun defenseCallPanel() {
         paparazzi.snapshot {
             PocketCoachTheme {
                 Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
-                    DefensePicker(goalLine = false) {}
-                    DefensePicker(goalLine = false, startCategory = "BLITZ") {}
+                    DefensePicker(goalLine = false) { _, _ -> }
+                    DefensePicker(goalLine = false, startCategory = "BLITZ") { _, _ -> }
                     ArtLegend(false)
                 }
             }
@@ -348,6 +372,20 @@ class ScreenshotTest {
             PocketCoachTheme {
                 Box(Modifier.fillMaxSize().background(Pc.Navy)) {
                     com.pocketcoach.app.ui.FacilitiesContent(c, onBack = {}, update = {})
+                }
+            }
+        }
+    }
+
+    @Test
+    fun athleticDirectorScreen() {
+        val pack = DataPackLoader.load()
+        val c = com.pocketcoach.engine.season.SeasonEngine.newCareer(pack, com.pocketcoach.engine.season.CareerMode.PICK_ANY, "kansas-state",
+            com.pocketcoach.engine.model.Role.HC, com.pocketcoach.engine.season.Difficulty.NORMAL, 3L)
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Box(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    com.pocketcoach.app.ui.AthleticDirectorContent(c, onBack = {}, update = {})
                 }
             }
         }

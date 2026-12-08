@@ -30,6 +30,7 @@ Each tile shows a one-line status (for example "Plan set: Normal / Hard / Normal
 - A short scouting report on the opponent in plain sentences (for example "Blitzes often on 3rd down", "Weak against the run").
 - The player picks **2 or 3** points to prepare for. Each gives a small bonus on matching plays in the game.
 - More practice time on the game plan means a bigger bonus but less development.
+- **Matchup adjustments** (Daniel, December 2026: part of scouting). The report lists key players on film (their top target, their quarterback's legs, their best pass rusher, your top target) and what their staff will likely do against you. Pick up to 2 adjustments per side you run: shadow their best receiver with your top corner, double him with a safety over the top, spy the quarterback, slide and chip their best pass rusher, feed your best receiver. Each has a cost (other corners on other receivers; less deep help and run support; one fewer rusher or zone defender; the back and tight end release late; the defense expects it). If you don't pick, your staff does, only against players worth it. Computer staffs pick by the same rules. Changeable at halftime.
 
 
 ## Film room (December 2026)

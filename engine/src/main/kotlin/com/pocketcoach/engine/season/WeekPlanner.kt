@@ -13,6 +13,8 @@ import com.pocketcoach.engine.model.Side
 import com.pocketcoach.engine.sim.DefTendency
 import com.pocketcoach.engine.sim.GamePlanPoint
 import com.pocketcoach.engine.sim.GameSim
+import com.pocketcoach.engine.sim.GameTeam
+import com.pocketcoach.engine.sim.MatchupAdjustment
 import com.pocketcoach.engine.sim.OffTendency
 import com.pocketcoach.engine.sim.TeamFactory
 import kotlin.math.max
@@ -70,7 +72,8 @@ object WeekPlanner {
             val rested = p.id in c.prep.rested
             var hurtNow: Player? = null
             val practice = Development.practiceFactor(days, Development.focusCovers(c.prep.focus, p.position.group), rested)
-            val r = Development.growWeek(p, practice * (mentoring[p.id] ?: 1.0), growth, rng).ratings
+            // A player new to his position keeps learning it in practice (and on game day, even when rested).
+            val grown = PositionChanges.learn(Development.growWeek(p, practice * (mentoring[p.id] ?: 1.0), growth * PositionCoaches.developmentFactor(c, p.position.group), rng), if (rested) PositionChanges.WEEK_LEARN / 2 else PositionChanges.WEEK_LEARN)
             if (!rested) {
                 val injuryRisk = days.sumOf { it.injury } * (110 - p.ratings.injury) / 60.0 * injuryFactor
                 if (rng.nextDouble() < injuryRisk) {
@@ -78,7 +81,7 @@ object WeekPlanner {
                     injured += Injuries.newsLine(hurtNow, "in practice")
                 }
             }
-            (hurtNow ?: p).copy(ratings = r, energy = projectedEnergy(c, p))
+            (hurtNow ?: p).copy(ratings = grown.ratings, learning = grown.learning, energy = projectedEnergy(c, p))
         }.toMutableList()
         if (injured.isNotEmpty()) {
             c.news.addAll(0, injured)
@@ -152,15 +155,111 @@ object WeekPlanner {
     const val MAX_PLAN_POINTS = 3
 
     fun staffGamePlan(c: Career) {
-        val picks = scoutingReport(c).map { it.point }.distinct().take(MAX_PLAN_POINTS)
+        val picks = scoutingReport(c).map { it.point }.distinct().take(BowlSeason.maxPlanPoints(c))
         c.prep.gamePlan = picks.ifEmpty { planOptions(c.role).take(2) }.toMutableSet()
+        c.prep.planSet = true
+    }
+
+    // ---------- matchup adjustments ----------
+
+    /** Sides of the ball whose matchups this role sets (the staff sets the other side's). */
+    fun matchupSides(role: Role): List<Side> = when (role) {
+        Role.OC -> listOf(Side.OFFENSE)
+        Role.DC -> listOf(Side.DEFENSE)
+        Role.HC -> listOf(Side.OFFENSE, Side.DEFENSE)
+    }
+
+    /** Both teams as they stand for this week's game (null in a week with no game). */
+    fun matchupTeams(c: Career): Pair<GameTeam, GameTeam>? {
+        val game = c.userGameThisWeek() ?: return null
+        return SeasonEngine.userGameTeam(c, emptySet()) to SeasonEngine.opponentGameTeam(c, game.opponentOf(c.userTeamId))
+    }
+
+    /** A key player on film: who he is, what stands out, and the matchup adjustment it suggests. */
+    data class KeyPlayer(val title: String, val text: String, val suggests: MatchupAdjustment?)
+
+    /**
+     * The scouting report's key players: the opponent's stars your side has to plan for, and (as a warning) the
+     * adjustments their staff will likely make against yours.
+     */
+    fun keyPlayers(c: Career, me: GameTeam, opp: GameTeam): List<KeyPlayer> {
+        val out = mutableListOf<KeyPlayer>()
+        val sides = matchupSides(c.role)
+        if (Side.DEFENSE in sides) {
+            MatchupAdjustment.topReceiver(opp)?.let { r ->
+                val corner = MatchupAdjustment.shadowCorner(me)
+                val pick = when {
+                    corner != null && corner.ratings.manCoverage >= r.overall - 6 -> MatchupAdjustment.SHADOW_TOP_RECEIVER
+                    r.overall >= 80 -> MatchupAdjustment.DOUBLE_TOP_RECEIVER
+                    else -> null
+                }
+                out += KeyPlayer("Their top target", "${r.name}, ${r.position.label} ${r.overall} (speed ${r.ratings.speed}, routes ${r.ratings.routeRunning})" +
+                    (corner?.let { ". Your best cover corner: ${it.shortName}, man coverage ${it.ratings.manCoverage}." } ?: "."), pick)
+            }
+            val qb = opp.qb
+            val threat = MatchupAdjustment.qbThreat(qb)
+            out += KeyPlayer("Their quarterback", "${qb.name}, QB ${qb.overall}, speed ${qb.ratings.speed}. " +
+                when {
+                    threat >= 80 -> "A real threat to run: he hurts you when the pocket breaks down."
+                    threat >= 70 -> "Can pick up yards with his legs if you let him."
+                    else -> "A pocket passer: a spy would be wasted on him."
+                }, if (threat >= 70) MatchupAdjustment.SPY_QB else null)
+        }
+        if (Side.OFFENSE in sides) {
+            MatchupAdjustment.topRusher(opp)?.let { r ->
+                out += KeyPlayer("Their best pass rusher", "${r.name}, ${r.position.label} ${r.overall}, pass rush ${r.ratings.passRush}.",
+                    if (r.ratings.passRush >= 78) MatchupAdjustment.DOUBLE_TOP_RUSHER else null)
+            }
+            MatchupAdjustment.topReceiver(me)?.let { r ->
+                out += KeyPlayer("Your top target", "${r.name}, ${r.position.label} ${r.overall}.", if (r.overall >= 84) MatchupAdjustment.FEED_TOP_RECEIVER else null)
+            }
+        }
+        // What their staff will likely do against you (only for the side you run).
+        val theirs = sides.flatMap { side -> MatchupAdjustment.staffPicks(opp, me, if (side == Side.OFFENSE) Side.DEFENSE else Side.OFFENSE) }
+        if (theirs.isNotEmpty()) {
+            out += KeyPlayer("Expect from them", theirs.joinToString(" ") { m -> expectLine(m, opp, me) }, null)
+        }
+        return out
+    }
+
+    private fun expectLine(m: MatchupAdjustment, them: GameTeam, us: GameTeam): String = when (m) {
+        MatchupAdjustment.SHADOW_TOP_RECEIVER -> "${MatchupAdjustment.shadowCorner(them)?.shortName ?: "Their top corner"} will shadow ${MatchupAdjustment.topReceiver(us)?.shortName ?: "your best receiver"}."
+        MatchupAdjustment.DOUBLE_TOP_RECEIVER -> "A safety will roll over ${MatchupAdjustment.topReceiver(us)?.shortName ?: "your best receiver"}: look elsewhere deep."
+        MatchupAdjustment.SPY_QB -> "A linebacker will spy ${us.qb.shortName}."
+        MatchupAdjustment.DOUBLE_TOP_RUSHER -> "They'll slide and chip ${MatchupAdjustment.topRusher(us)?.shortName ?: "your best rusher"}: someone else gets one-on-ones."
+        MatchupAdjustment.FEED_TOP_RECEIVER -> "They'll force the ball to ${MatchupAdjustment.topReceiver(them)?.shortName ?: "their best receiver"}."
+    }
+
+    /** The staff's picks for the sides this role runs (what happens if you don't choose). */
+    fun staffMatchups(c: Career, me: GameTeam, opp: GameTeam): Set<MatchupAdjustment> =
+        matchupSides(c.role).flatMap { MatchupAdjustment.staffPicks(me, opp, it) }.toSet()
+
+    /** What will be in force at kickoff: your picks (or your staff's) for your side(s), the staff's for the rest. */
+    fun gameMatchups(c: Career, me: GameTeam, opp: GameTeam): Set<MatchupAdjustment> {
+        val sides = matchupSides(c.role)
+        val mine = if (c.prep.matchupsSet) c.prep.matchups.filter { it.side in sides } else staffMatchups(c, me, opp).toList()
+        val rest = Side.entries.filter { it != Side.SPECIAL && it !in sides }.flatMap { MatchupAdjustment.staffPicks(me, opp, it) }
+        return MatchupAdjustment.capped(mine + rest)
+    }
+
+    /** Turn one adjustment on or off (at most [MatchupAdjustment.MAX_PER_SIDE] a side). The first change starts from the staff's picks. */
+    fun toggleMatchup(c: Career, m: MatchupAdjustment, staff: Set<MatchupAdjustment>) {
+        if (m.side !in matchupSides(c.role)) return
+        if (!c.prep.matchupsSet) {
+            c.prep.matchups = staff.toMutableSet()
+            c.prep.matchupsSet = true
+        }
+        if (m in c.prep.matchups) c.prep.matchups.remove(m)
+        else if (c.prep.matchups.count { it.side == m.side } < MatchupAdjustment.MAX_PER_SIDE) c.prep.matchups.add(m)
         c.prep.planSet = true
     }
 
     // ---------- depth chart ----------
 
     fun bestLineup(c: Career) {
-        val best = TeamFactory.bestDepth(c.roster)
+        val best = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
+        // Spring game battle winners keep the job they won.
+        SpringGame.honorBattles(c, best)
         for ((pos, ids) in best) {
             if (controlsPosition(c.role, pos) || !c.prep.depthSet) c.depth[pos] = ids.toMutableList()
         }
@@ -192,7 +291,7 @@ object WeekPlanner {
         val ids = c.depth[pos] ?: emptyList()
         val byId = c.roster.associateBy { it.id }
         val listed = ids.mapNotNull { byId[it] }
-        return listed + c.roster.filter { it.position == pos && it.id !in ids }
+        return listed + c.roster.filter { it.plays(pos) && it.id !in ids }
     }
 
     fun warnings(c: Career): List<String> {
@@ -233,9 +332,12 @@ object WeekPlanner {
         val injuryFactor = Facilities.gameInjuryFactor(c)
         c.roster = c.roster.map { p ->
             val starter = p.id in starterIds
-            var energy = if (starter) max(40, p.energy - 30) else max(60, p.energy - 8)
+            // A two-way player who starts on both sides plays twice the snaps: more wear, more injury risk.
+            val bothWays = starter && p.twoWay != null && ordered(c, p.twoWay).filter { !it.injured }.take(RosterGen.startersAt(p.twoWay)).any { it.id == p.id } &&
+                ordered(c, p.position).filter { !it.injured }.take(RosterGen.startersAt(p.position)).any { it.id == p.id }
+            var energy = if (bothWays) max(35, p.energy - 42) else if (starter) max(40, p.energy - 30) else max(60, p.energy - 8)
             var injury = p.injuryWeeks
-            if (!fieldInjuries && starter && injury == 0 && rng.nextDouble() < 0.018 * (110 - p.ratings.injury) / 50.0 * injuryFactor) {
+            if (!fieldInjuries && starter && injury == 0 && rng.nextDouble() < 0.018 * (if (bothWays) 1.5 else 1.0) * (110 - p.ratings.injury) / 50.0 * injuryFactor) {
                 injury = 1 + rng.nextInt(4)
                 hurt += p.id
                 injuries += "${p.name} (${p.position.label}) injured in the game, out $injury week${if (injury > 1) "s" else ""}."
@@ -339,9 +441,10 @@ object WeekPlanner {
                 )
             }.toMutableList()
         }
-        c.news.add(0, "Locker room: ${e.title}. You chose: ${choice.label}.")
+        c.news.add(0, "${if (e.bowlTrip) "Bowl trip" else "Locker room"}: ${e.title}. You chose: ${choice.label}.")
         c.event = null
         c.prep.lockerSet = true
+        BowlSeason.afterEvent(c, e, choice)
     }
 
     fun chemistryLabel(v: Int) = when {

@@ -67,7 +67,17 @@ class GameTeam(
     val style: CoachStyle = CoachStyle.DEFAULT,
     /** What the players studied in the film room this week (see [FilmReads]). */
     val film: FilmReads = FilmReads.NONE,
+    /** How hard each position group rotates (see [RotationPlan]); missing groups use [Rotation.default]. */
+    rotation: Map<Position, RotationPlan> = emptyMap(),
+    /**
+     * Matchup adjustments chosen before the game (shadow, spy, double-team). Null means the staff decides at kickoff
+     * ([MatchupAdjustment.staffPicks]). What is in force during the game is [liveMatchups].
+     */
+    var matchups: Set<MatchupAdjustment>? = null,
 ) {
+    /** The matchup adjustments in force right now: set at kickoff from [matchups], changed at halftime. */
+    var liveMatchups: Set<MatchupAdjustment> = emptySet()
+
     private val byId = players.associateBy { it.id }
 
     /** Starters are resting (a blowout, the automatic rule): the next men up on the depth chart play instead. Kickers stay. */
@@ -92,6 +102,86 @@ class GameTeam(
     private val subModes: MutableMap<Side, SubMode> = mutableMapOf()
 
     fun subs(side: Side): SubMode = subModes[side] ?: SubMode.AUTO
+
+    /** The rotation each group starts this game with (kept so a what-if copy and a replay start the same way). */
+    private val startRotation: Map<Position, RotationPlan> = rotation.toMap()
+    private val rotationNow: MutableMap<Position, RotationPlan> = rotation.toMutableMap()
+
+    /** In-game energy, 0..100, by player id (everyone starts the game at 100). */
+    private val energyNow: MutableMap<Int, Double> = mutableMapOf()
+
+    /** Players catching their breath on the sideline (they go back in once rested). */
+    private val breather: MutableSet<Int> = mutableSetOf()
+
+    /** Snaps each player has played this game. */
+    private val snapCount: MutableMap<Int, Int> = mutableMapOf()
+
+    fun rotation(pos: Position): RotationPlan = rotationNow[pos] ?: Rotation.default(pos)
+
+    fun setRotation(pos: Position, plan: RotationPlan) { rotationNow[pos] = plan }
+
+    /** The rotation of every group as it stands (for carrying your settings into the next game). */
+    fun rotationPlans(): Map<Position, RotationPlan> = Rotation.groups.associateWith { rotation(it) }
+
+    fun energy(id: Int): Double = energyNow[id] ?: 100.0
+
+    fun snaps(id: Int): Int = snapCount[id] ?: 0
+
+    /** Catching his breath on the sideline right now. */
+    fun onBreather(id: Int): Boolean = id in breather
+
+    /** How well this player plays right now: his week's freshness and this game's energy. */
+    fun freshness(p: Player): Double = (0.82 + 0.18 * p.energy / 100.0) * Rotation.performance(energy(p.id))
+
+    /** Average energy of who is on the field at [pos] right now (the live energy bar). */
+    fun groupEnergy(pos: Position): Int {
+        val on = starters(pos, com.pocketcoach.engine.data.RosterGen.startersAt(pos))
+        return if (on.isEmpty()) 100 else on.map { energy(it.id) }.average().toInt()
+    }
+
+    /**
+     * A substitution chance before the snap: tired players on the field come out, rested ones go back in.
+     * With [allowed] false (the offense went hurry-up) nobody moves and everybody stays out there.
+     */
+    fun rotateBeforeSnap(allowed: Boolean) {
+        if (!allowed) return
+        for (pos in Rotation.groups) {
+            val plan = rotation(pos)
+            breather.removeAll { id -> byId[id]?.position == pos && energy(id) >= plan.backAt }
+            val n = com.pocketcoach.engine.data.RosterGen.startersAt(pos)
+            val bench = depthOrder(pos).count { !it.injured && it.id !in sidelined } - n
+            if (bench <= 0 || restingNow(pos.side)) continue
+            for (p in starters(pos, n)) if (energy(p.id) < plan.subAt) breather += p.id
+        }
+    }
+
+    /** Time between snaps: [onField] catch their breath in the huddle, everyone else on the sideline. */
+    fun recoverBeforeSnap(onField: Set<Int>, tempo: Tempo) {
+        val huddle = Rotation.huddleRecovery(tempo)
+        for (p in players) {
+            val e = energy(p.id)
+            if (e >= 100.0) continue
+            energyNow[p.id] = minOf(100.0, e + if (p.id in onField) huddle else Rotation.SIDELINE_RECOVERY)
+        }
+    }
+
+    /** The snap itself: everyone in [onField] pays for it. */
+    fun playedSnap(onField: List<Player>, playSeconds: Int, carrierId: Int?, weather: Double) {
+        for (p in onField) {
+            energyNow[p.id] = maxOf(0.0, energy(p.id) - Rotation.drain(p, playSeconds, p.id == carrierId, weather))
+            snapCount[p.id] = snaps(p.id) + 1
+        }
+    }
+
+    /** A break in play (timeout, quarter break): everyone gets [amount] back. */
+    fun rest(amount: Double) {
+        for (id in energyNow.keys.toList()) energyNow[id] = minOf(100.0, energy(id) + amount)
+    }
+
+    /** Halftime: most of the missing energy comes back. */
+    fun halftime() {
+        for (id in energyNow.keys.toList()) energyNow[id] = energy(id) + (100.0 - energy(id)) * Rotation.HALFTIME_SHARE
+    }
 
     fun setSubs(side: Side, mode: SubMode) {
         if (mode == SubMode.AUTO) subModes.remove(side) else subModes[side] = mode
@@ -122,17 +212,24 @@ class GameTeam(
         resting = false
         gameDepth.clear(); gameDepth.putAll(depth)
         subModes.clear()
+        rotationNow.clear(); rotationNow.putAll(startRotation)
+        energyNow.clear(); breather.clear(); snapCount.clear()
+        liveMatchups = emptySet()
         sidelined.clear(); sidelined.addAll(sidelinedAtStart)
     }
 
     /**
      * The same team as a separate object, for a what-if game (the call grader): a game changes its teams'
-     * [resting], depth, subs, [gamePlan] and [chemistry], so a what-if must never share them with the live game.
+     * [resting], depth, subs, rotation, energy, [gamePlan], [matchups] and [chemistry], so a what-if must never share them with the live game.
      */
     fun copyForSim(film: FilmReads = this.film): GameTeam =
-        GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry, style, film).also {
+        GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry, style, film, rotationNow.toMap(), matchups).also {
             it.resting = resting
+            it.liveMatchups = liveMatchups
             it.subModes.putAll(subModes)
+            it.energyNow.putAll(energyNow)
+            it.breather.addAll(breather)
+            it.snapCount.putAll(snapCount)
             it.sidelinedAtStart.addAll(sidelined)
             it.sidelined.addAll(sidelined)
             it.injuryFactor = injuryFactor
@@ -141,7 +238,7 @@ class GameTeam(
     /** Everyone at [pos] in this game's order: the depth chart first, then anyone it leaves out. */
     fun depthOrder(pos: Position): List<Player> {
         val listed = gameDepth[pos] ?: emptyList()
-        return listed.mapNotNull { byId[it] } + players.filter { it.position == pos && it.id !in listed }
+        return listed.mapNotNull { byId[it] } + players.filter { it.plays(pos) && it.id !in listed }
     }
 
     /** The starters on this game's depth chart, as listed: healthy players in order, ignoring any resting. */
@@ -154,6 +251,12 @@ class GameTeam(
         val healthy = ordered.filter { !it.injured && it.id !in sidelined && !it.suspended && !it.academicHold }
         val pick = if (rest && pos != Position.K && pos != Position.P && healthy.size > n) {
             (healthy.drop(n) + healthy.take(n).reversed()).take(n)
+        } else if (breather.isNotEmpty() && healthy.any { it.id in breather }) {
+            // Rotation: the next fresh man on the depth chart spells a tired starter and takes his spot
+            // (the left tackle's sub plays left tackle). With nobody fresh left, the starter stays in.
+            val starters = healthy.take(n)
+            val subs = healthy.drop(n).filter { it.id !in breather }.toMutableList()
+            starters.map { s -> if (s.id !in breather) s else subs.removeFirstOrNull() ?: s }
         } else healthy.take(n)
         // Pad with anyone (hurt today, then injured) so a lineup is always full.
         return if (pick.size >= n) pick else pick + ordered.filter { it !in pick }.sortedBy { it.injured }.take(n - pick.size)
@@ -175,7 +278,7 @@ class GameTeam(
     val punter get() = starter(Position.P)
 
     val offenseRating: Int
-        get() = ((qb.overall * 3 + rb.overall + wrs.sumOf { it.overall } + tes.first().overall + ol.sumOf { it.overall }) / 13.0).toInt()
+        get() = ((qb.overallAt(Position.QB) * 3 + rb.overallAt(Position.RB) + wrs.sumOf { it.overallAt(Position.WR) } + tes.first().overallAt(Position.TE) + ol.sumOf { it.overallAt(Position.OL) }) / 13.0).toInt()
     val defenseRating: Int
-        get() = ((dl.sumOf { it.overall } + lbs.sumOf { it.overall } + cbs.take(2).sumOf { it.overall } + safeties.sumOf { it.overall }) / 11.0).toInt()
+        get() = ((dl.sumOf { it.overallAt(Position.DL) } + lbs.sumOf { it.overallAt(Position.LB) } + cbs.take(2).sumOf { it.overallAt(Position.CB) } + safeties.sumOf { it.overallAt(Position.S) }) / 11.0).toInt()
 }

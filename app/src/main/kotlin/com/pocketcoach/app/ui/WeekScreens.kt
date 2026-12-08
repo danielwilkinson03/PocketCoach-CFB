@@ -174,7 +174,7 @@ fun GamePlanScreen(vm: AppViewModel) {
                     Text("Watch their favorite calls and name what you see. Every call you spot is a small edge on game day.", style = FoType.small)
                 }
             }
-            SectionLabel("Prepare for up to ${WeekPlanner.MAX_PLAN_POINTS}")
+            SectionLabel("Prepare for up to ${com.pocketcoach.engine.season.BowlSeason.maxPlanPoints(c)}")
             Text("Each point gives a small boost when your call matches what you prepared.", style = FoType.small)
             Gap(6.dp)
             WeekPlanner.planOptions(c.role).forEach { point ->
@@ -184,7 +184,7 @@ fun GamePlanScreen(vm: AppViewModel) {
                     vm.haptics.tick()
                     vm.update { cc ->
                         if (on) cc.prep.gamePlan.remove(point)
-                        else if (cc.prep.gamePlan.size < WeekPlanner.MAX_PLAN_POINTS) cc.prep.gamePlan.add(point)
+                        else if (cc.prep.gamePlan.size < com.pocketcoach.engine.season.BowlSeason.maxPlanPoints(cc)) cc.prep.gamePlan.add(point)
                         cc.prep.planSet = true
                     }
                 }) {
@@ -194,11 +194,51 @@ fun GamePlanScreen(vm: AppViewModel) {
                     }
                 }
             }
+            MatchupSection(vm, c)
         }
         Box(Modifier.padding(14.dp)) {
             BigButton("Done", Modifier.fillMaxWidth(), gold = true) { vm.update { it.prep.planSet = true }; vm.go(Screen.Hub()) }
         }
     }
+}
+
+/** Key players on film and the matchup adjustments aimed at them (shadow, double, spy, chip, feed). */
+@Composable
+private fun MatchupSection(vm: AppViewModel, c: com.pocketcoach.engine.season.Career) {
+    val teams = remember(c.week, c.season) { WeekPlanner.matchupTeams(c) } ?: return
+    val (me, opp) = teams
+    val keys = remember(teams) { WeekPlanner.keyPlayers(c, me, opp) }
+    val staff = remember(teams) { WeekPlanner.staffMatchups(c, me, opp) }
+    val chosen = if (c.prep.matchupsSet) c.prep.matchups else staff
+    SectionLabel("Key players on film")
+    PcCard(Modifier.fillMaxWidth()) {
+        keys.forEach { k ->
+            Text(k.title.uppercase(), style = FoType.label.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp))
+            Text(k.text, style = FoType.body, modifier = Modifier.padding(bottom = 2.dp))
+        }
+    }
+    WeekPlanner.matchupSides(c.role).forEach { side ->
+        SectionLabel("MatchupAdjustment adjustments: ${if (side == com.pocketcoach.engine.model.Side.OFFENSE) "offense" else "defense"} (up to ${com.pocketcoach.engine.sim.MatchupAdjustment.MAX_PER_SIDE})")
+        com.pocketcoach.engine.sim.MatchupAdjustment.forSide(side).forEach { m ->
+            val on = m in chosen
+            val suggested = keys.any { it.suggests == m }
+            val target = com.pocketcoach.engine.sim.MatchupAdjustment.target(m, me, opp)
+            PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = on, onClick = {
+                vm.haptics.tick()
+                vm.update { cc -> WeekPlanner.toggleMatchup(cc, m, staff) }
+            }) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(m.label, style = FoType.bodyStrong, modifier = Modifier.weight(1f))
+                    if (suggested) Text("SCOUTED", style = FoType.label.copy(color = Fo.Gold))
+                }
+                if (target != null) Text(target, style = FoType.small)
+                Text("Cost: ${m.cost}", style = FoType.small.copy(color = Fo.Muted))
+            }
+        }
+    }
+    Gap(4.dp)
+    Text(if (c.prep.matchupsSet) "You set these. You can change them again at halftime."
+        else "Your staff's picks are shown. Tap one to take over.", style = FoType.small.copy(color = Fo.Muted))
 }
 
 @Composable
@@ -258,18 +298,18 @@ fun DepthChartContent(c: Career, act: HubActions, initial: Position? = null) {
             val slot = if (hurt != null) list.indexOf(hurt) else starters - 1
             if (cands.size >= 2) {
                 Panel(if (hurt != null) "Replace ${shortName(hurt.name)} (injured)" else if (starters == 1) "Starter vs backups" else "Last starting spot vs backups", Modifier.padding(horizontal = 16.dp)) {
-                    val skills = positionSkills(cands.first()).map { it.first }
+                    val skills = positionSkills(cands.first().copy(position = pos)).map { it.first }
                     CompareGrid(
-                        columns = cands.map { p -> Triple(shortName(p.name), "${p.classLabel} · ${if (p.injured) com.pocketcoach.engine.season.Injuries.tag(c, p) else "en ${WeekPlanner.projectedEnergy(c, p)}"}", p.overall) },
-                        rows = skills.map { k -> k to cands.map { p -> positionSkills(p).firstOrNull { it.first == k }?.second } } +
+                        columns = cands.map { p -> Triple(shortName(p.name), "${p.classLabel} · ${if (p.injured) com.pocketcoach.engine.season.Injuries.tag(c, p) else "en ${WeekPlanner.projectedEnergy(c, p)}"}", p.overallAt(pos)) },
+                        rows = skills.map { k -> k to cands.map { p -> positionSkills(p.copy(position = pos)).firstOrNull { it.first == k }?.second } } +
                             listOf("Energy" to cands.map { p -> if (p.injured) 0 else WeekPlanner.projectedEnergy(c, p) }) +
                             // Season film grade, when the staff have graded him.
                             (if (cands.any { com.pocketcoach.engine.season.FilmGrades.summary(c, it.id) != null })
                                 listOf("Film grade" to cands.map { p -> com.pocketcoach.engine.season.FilmGrades.summary(c, p.id)?.season }) else emptyList()),
                         picked = 0,
                     )
-                    val best = cands.drop(1).filter { !it.injured }.maxByOrNull { it.overall }
-                    if (best != null && (cands[0].injured || best.overall > cands[0].overall)) {
+                    val best = cands.drop(1).filter { !it.injured }.maxByOrNull { it.overallAt(pos) }
+                    if (best != null && (cands[0].injured || best.overallAt(pos) > cands[0].overallAt(pos))) {
                         Box(Modifier.padding(12.dp)) {
                             BigButton("Start ${shortName(best.name)}", Modifier.fillMaxWidth(), gold = true) {
                                 act.update {
@@ -349,7 +389,7 @@ private fun DragList(c: Career, act: HubActions, pos: Position, list: List<com.p
                 }
             }
             Box(Modifier.weight(1f)) {
-                PlayerRow(p, c, trailing = { GradeText(com.pocketcoach.engine.season.FilmGrades.summary(c, p.id)?.season, Modifier.weight(0.6f)) }) {
+                PlayerRow(p, c, at = pos, trailing = { GradeText(com.pocketcoach.engine.season.FilmGrades.summary(c, p.id)?.season, Modifier.weight(0.6f)) }) {
                     act.go(Screen.PlayerDetail(p.id, Screen.DepthChart))
                 }
             }
@@ -426,6 +466,11 @@ fun PreGameScreen(vm: AppViewModel) {
     var mode by rememberSaveable { mutableStateOf(c.settings.defaultMode) }
     var callOff by rememberSaveable { mutableStateOf(c.settings.hcCallsOffense) }
     var callDef by rememberSaveable { mutableStateOf(c.settings.hcCallsDefense) }
+    val uniformOptions = remember(c.season, c.week) { com.pocketcoach.engine.season.UniformDay.options(c, game) }
+    val homeLook = remember(c.season, c.week) { com.pocketcoach.engine.season.UniformDay.homeOpponentPick(c, game) }
+    var uniform by rememberSaveable(c.season, c.week) {
+        mutableStateOf(com.pocketcoach.engine.season.UniformDay.defaultPick(c, game).index)
+    }
     Column(Modifier.fillMaxSize()) {
         ScreenHeader("Game day", onBack = { vm.go(Screen.Hub()) })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
@@ -438,12 +483,29 @@ fun PreGameScreen(vm: AppViewModel) {
             Text("${c.userTeam.school} ${if (game.homeId == c.userTeamId) "vs" else "at"} ${opp.school}", style = FoType.bodyStrong, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             val wx = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.conditions(c, game) }
             val crowd = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
+            val gate = remember(c.season, c.week) { com.pocketcoach.engine.season.Tickets.forecast(c, game, wx) }
             Gap(6.dp)
-            ConditionsCard(wx, crowd, userHome = game.homeId == c.userTeamId, neutral = game.neutral)
+            ConditionsCard(wx, crowd, userHome = game.homeId == c.userTeamId, neutral = game.neutral, gate = gate)
             BigGameBanner(c, game, vm.version, null)
             RivalryBanner(c, c.userTeamId, opp.id, game.rivalry)
             CoachMatchupLine(c, opp.id) { vm.go(Screen.RivalCoach(it, Screen.PreGame)) }
             FeudEdgeCard(c, opp.id)
+            SectionLabel("Uniforms")
+            if (homeLook != null) {
+                UniformLine(opp.school, homeLook)
+                Text("The home team picks first. Sets too close to their jerseys are off limits.", style = FoType.small)
+            } else {
+                Text("You're the home team, so you pick first. ${opp.school} will wear whatever contrasts with you.", style = FoType.small)
+                val colorOut = remember(c.season, c.week) { com.pocketcoach.engine.season.Atmosphere.forGame(c, game).colorOut }
+                if (colorOut.isNotBlank()) Text("It's your $colorOut: the fans are all wearing one color today.", style = FoType.small.copy(color = Fo.Gold))
+            }
+            Gap(6.dp)
+            UniformPicker(uniformOptions, uniform) { uniform = it; vm.haptics.tick() }
+            uniformOptions.getOrNull(uniform)?.uniform?.let { u ->
+                Gap(4.dp)
+                UniformLine(c.userTeam.school, u)
+                if (u.alternate && homeLook == null) Text("Recruits on campus love a fresh alternate.", style = FoType.small.copy(color = Fo.Gold))
+            }
             InjuryLine(vm, c, opp.id)
             SectionLabel("How much do you want to play?")
             PlayMode.entries.forEach { m ->
@@ -479,7 +541,7 @@ fun PreGameScreen(vm: AppViewModel) {
             }
         }
         Box(Modifier.padding(14.dp)) {
-            BigButton("Kick off", Modifier.fillMaxWidth(), gold = true) { vm.startGame(mode, callOff, callDef) }
+            BigButton("Kick off", Modifier.fillMaxWidth(), gold = true) { vm.startGame(mode, callOff, callDef, uniform) }
         }
     }
 }

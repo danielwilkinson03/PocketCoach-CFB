@@ -54,15 +54,26 @@ internal fun pulseColor(level: PulseLevel): Color = when (level) {
 private fun kickoffText(wx: GameConditions) =
     if (wx.kickoffLocal.isNotBlank()) "${wx.kickoff.label} · ${wx.kickoffLocal} local" else wx.kickoff.label
 
+/** "Expected crowd 97,250 of 105,708 (92%)" or "Sellout: 105,708". */
+internal fun gateText(g: com.pocketcoach.engine.season.GateForecast, short: Boolean): String {
+    val n = "%,d".format(g.attendance)
+    return when {
+        g.sellout -> if (short) "Sellout ($n)" else "Expected crowd: sellout, $n"
+        short -> "Crowd ~$n"
+        else -> "Expected crowd: $n of ${"%,d".format(g.capacity)} (${(g.fill * 100).toInt()}% full)"
+    }
+}
+
 /** One-line forecast for the week hub's opponent card. */
 @Composable
-internal fun ForecastLine(wx: GameConditions, crowd: CrowdSetup, userHome: Boolean, neutral: Boolean) {
+internal fun ForecastLine(wx: GameConditions, crowd: CrowdSetup, userHome: Boolean, neutral: Boolean, gate: com.pocketcoach.engine.season.GateForecast? = null) {
     val level = PulseLevel.of(crowd.base.toDouble())
     Text(
         listOfNotNull(
             kickoffText(wx),
             wx.summary(),
             if (neutral) "Neutral site" else if (userHome) "Home crowd: ${level.label}" else "Road crowd: ${level.label}",
+            gate?.let { gateText(it, short = true) },
         ).joinToString(" · "),
         style = FoType.small.copy(color = Fo.Text2),
         maxLines = 2,
@@ -72,7 +83,7 @@ internal fun ForecastLine(wx: GameConditions, crowd: CrowdSetup, userHome: Boole
 
 /** Pre-game card: kickoff, weather and what it does, and what the crowd will be like. */
 @Composable
-internal fun ConditionsCard(wx: GameConditions, crowd: CrowdSetup, userHome: Boolean, neutral: Boolean) {
+internal fun ConditionsCard(wx: GameConditions, crowd: CrowdSetup, userHome: Boolean, neutral: Boolean, gate: com.pocketcoach.engine.season.GateForecast? = null) {
     PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Text("GAME-DAY CONDITIONS", style = FoType.label.copy(color = Fo.Gold))
         Text(kickoffText(wx), style = FoType.bodyStrong)
@@ -86,6 +97,7 @@ internal fun ConditionsCard(wx: GameConditions, crowd: CrowdSetup, userHome: Boo
             HGap(10.dp)
             Meter(crowd.base, Modifier.weight(1f), color = pulseColor(level))
         }
+        gate?.let { Text(gateText(it, short = false), style = FoType.bodyStrong) }
         if (crowd.reasons.isNotEmpty() && !neutral) Text(crowd.reasons.joinToString(" · "), style = FoType.small)
         Text(
             when {

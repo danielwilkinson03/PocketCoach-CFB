@@ -121,7 +121,8 @@ object Facilities {
         val wins = c.history.lastOrNull { it.teamId == c.userTeamId }?.wins ?: 6
         val winFactor = (1.0 + (wins - 6) * 0.05).coerceIn(0.7, 1.4)
         val stadium = areas.firstOrNull { it.area == FacilityArea.STADIUM }?.level ?: 2
-        return ((nil * 1000 * 1.0 + 2500) * winFactor * (0.92 + stadium * 0.04)).roundToInt()
+        val ad = if (c.ad?.teamId == c.userTeamId) AthleticDirectors.facilitiesFactor(c) else 1.0
+        return ((nil * 1000 * 1.0 + 2500) * winFactor * (0.92 + stadium * 0.04) * ad).roundToInt()
     }
 
     fun upgradeCostK(c: Career, a: FacilityArea): Int {

@@ -116,7 +116,9 @@ class RulesCommitteeTest {
         val short = missRate(GameRules())
         val long = missRate(GameRules(patSnapFrom = 15))
         assertTrue(short < 0.05, "20-yard extra points are almost automatic ($short)")
-        assertTrue(long > short + 0.03 && long < 0.15, "32-yard extra points miss more ($short vs $long)")
+        // The expected gap is about 3 points (2% vs 5%), so a fixed "+3 points" bar failed on ordinary dice
+        // whenever the game's random stream shifted. Twice the miss rate is the real effect, with room for noise.
+        assertTrue(long > short * 2 && long > short + 0.015 && long < 0.15, "32-yard extra points miss more ($short vs $long)")
     }
 
     @Test

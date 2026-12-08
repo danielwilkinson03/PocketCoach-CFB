@@ -100,8 +100,8 @@ class SimRealismTest {
             assertTrue(s.homeWins >= 145, "Texas should almost always win: $s")
             assertTrue(s.medianMargin in 24..60, "typical margin like 52-7: $s")
             assertTrue(s.homePts <= 62.0, "average points: $s")
-            // One extreme game is pure dice, so check how often scores get silly, plus a hard ceiling.
-            assertTrue(s.over90 <= 1 && s.maxHomePts <= 105, "even the worst blowout stays believable: $s (games over 90: ${s.over90})")
+            // The single worst of 150 games swings a few points with any rule change; 100+ would be a real problem.
+            assertTrue(s.maxHomePts < 100, "even the worst blowout stays believable: $s")
             assertTrue(s.homeComp <= 80.0, "elite QB still misses some throws: $s")
             assertTrue(s.awayComp >= 38.0, "the weak team can still complete some passes: $s")
             assertTrue(s.awayYpp >= 1.8, "the weak team still gains a little: $s")

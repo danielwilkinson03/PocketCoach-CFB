@@ -147,8 +147,11 @@ class RivalCoachesTest {
             playSeason(c)
             SeasonEngine.runOffseason(c, null)
             assertOneCoachPerSchool(c)
-            // Every school's coach is the computer program's coach.
-            for (t in c.teams) if (t.id != c.userTeamId) assertEquals(c.league.programs[t.id]!!.coachName, RivalCoaches.coachAt(c, t.id)!!.name)
+            // Every school's coach is the computer program's coach, or a head coach from your coaching tree there.
+            for (t in c.teams) if (t.id != c.userTeamId) {
+                val expected = com.pocketcoach.engine.season.CoachingTree.coachAt(c, t.id, Role.HC)?.name ?: c.league.programs[t.id]!!.coachName
+                assertEquals(expected, RivalCoaches.coachAt(c, t.id)!!.name)
+            }
             moves += c.coaches.carousel.size
         }
         assertTrue(moves > 10, "carousel moves $moves")

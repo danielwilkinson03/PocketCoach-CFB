@@ -39,7 +39,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Matchup adjustments (December 2026)
 - **Game plan screen**: "Key players on film" names their top target, their quarterback's running threat, their best pass rusher and your own top target, plus what their staff will likely do against you. Below it, up to 2 matchup adjustments per side you run: shadow their best receiver (your best cover corner travels with him), double him (safety over the top), spy the quarterback, slide and chip their best pass rusher, feed your best receiver. Each shows the player it targets and its cost. Untouched, your staff picks; computer staffs pick by the same rules.
 - **In the game**: decided player by player (the shadow corner lines up over him, a spy stops rushing or leaves his zone, a chipped rusher loses about 9 pass rush). Measured over 40 games: doubling a star receiver cuts his yards about a third, a spy cuts scramble yards about 60%, chipping cuts the top rusher's sacks about half (the staff only chips a 90+ pass rusher on its own).
-- **Halftime**: change your matchup adjustments for the second half. New coach's clinic lesson "Matchup adjustments". Sim rules version 18 (half-finished games restart). Save format unchanged (new week-prep fields default to "staff decides").
+- **Halftime**: change your matchup adjustments for the second half. New coach's clinic lesson "Matchup adjustments". Sim rules version 19 (half-finished games restart). Save format unchanged (new week-prep fields default to "staff decides").
 
 ## Home screen widget (December 2026)
 - **Android home screen widget** (4 x 2, resizable). When placed, pick the career save it follows (a slot, or "Last played"), up to five lines in tap order, and the look (black and metallic gold, or the career school's colors). Change it later from the widget's pencil (Android 12+). Tap it to open the game.
@@ -147,6 +147,9 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - Player cards show honors and career totals. Defensive stats (tackles, sacks, interceptions) are now tracked in games. New coach's clinic lesson: "Awards, records and legacy".
 - Save format version 12 (version 11 saves load and keep playing).
 - Simplified: computer-vs-computer games get box scores built from the final score, not snap by snap. School record books start empty at the start of a career (real school record books aren't in the free data); real national records held by a school's player are shown in its book.
+
+## Replay review and coach challenges (December 2026)
+- Close calls (sideline catches, goal-line and first-down spots, fumbles, interceptions) can be ruled wrong on the field. The replay booth checks scoring plays and turnovers and stops the game for some other close calls. The head coach gets two challenges a game (a third after winning one); a lost challenge costs a timeout. A CLOSE CALL card under the field offers Challenge, Watch replay and Let it go. Coach's clinic lesson "Replay review and challenges".
 
 ## Instant replay, highlights and live box score (December 2026)
 - **Instant replay**: every play's dots are recorded; REPLAY on the field shows the last play, and any play in the play-by-play can be watched again with slow motion and a scrubber. Clocks stop during a replay.

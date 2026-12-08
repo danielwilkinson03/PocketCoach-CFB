@@ -29,7 +29,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, specialTeams, otherSideline, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
         )
     }
 
@@ -1749,6 +1749,54 @@ object ClinicLessons {
                 "A 5-star you recruited signs with your rival. What happens?",
                 listOf("He disappears from the game", "He joins your rival's roster next season", "He enters the NFL draft"), 1,
                 "Every school's signees join its roster, so you'll see him across the field.",
+            ),
+        ),
+    )
+
+    private val revenueSharing = ClinicLesson(
+        id = "revenue_sharing", chapter = ClinicChapter.PROGRAM, title = "Revenue sharing",
+        summary = "Paying your players from the school's own budget.",
+        pages = listOf(
+            ClinicPage(
+                "The school pays players now",
+                listOf(
+                    "Since July 2025 schools can pay their athletes directly. Each school's yearly pool is capped (about \$20.5 million in 2025-26, up 4% a year), and most give about 75% of it to football.",
+                    "Big power-conference programs spend close to the cap. Smaller schools spend what they can afford, sometimes a fifth of it. Service academies don't pay their players at all.",
+                    "Open Recruiting, then Pay, to see your budget and how it's split across your roster.",
+                ),
+                Table(listOf(
+                    "Budget" to "Football's share of the pool this season.",
+                    "Fair share" to "What a player would earn here if the money were split by value.",
+                    "Underpaid" to "Paid well under his fair share. Unhappy, and more likely to transfer.",
+                )),
+            ),
+            ClinicPage(
+                "Splitting the money",
+                listOf(
+                    "Use the + and - buttons to pay a player more or less, or tap Staff split to divide it fairly. You can't spend past the budget.",
+                    "Cutting a player's pay hurts his morale. Paying a star a lot leaves less for depth and for next year's recruits.",
+                    "Pay carries over: what returning players earn next season, plus what you promise recruits and transfers, must fit under next season's budget.",
+                ),
+            ),
+            ClinicPage(
+                "Offers: school pay plus NIL",
+                listOf(
+                    "Every offer now has two parts: school pay (revenue share) and booster NIL. Recruits and transfers compare the total with what rivals offer.",
+                    "Booster deals go through the NIL Go clearinghouse, which only clears pay inside a fair range for the player. If your NIL is too high, put the rest in school pay.",
+                    "Rich schools bid more. When you can't match the money, win with playing time, winning and relationships.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your star cornerback is paid far below his fair share. What happens?",
+                listOf("Nothing, pay doesn't matter", "He's more likely to enter the transfer portal", "He gets better faster"), 1,
+                "Underpaid stars are unhappy and more likely to leave in the portal window.",
+            ),
+            ClinicQuestion(
+                "NIL Go won't clear your booster offer. What can you do?",
+                listOf("Move the extra money into school pay", "Nothing, the recruit is gone", "Offer him more booster NIL"), 0,
+                "School pay isn't checked by NIL Go, as long as it fits under your budget.",
             ),
         ),
     )

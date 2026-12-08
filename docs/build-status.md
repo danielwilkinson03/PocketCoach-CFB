@@ -3,6 +3,15 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Fan pulse (December 2026)
+- **Fan mood meter** (0 to 100, from "Calling for a change" to "Ecstatic") for the school you coach, on the Week screen and Career tab, with a week-by-week trend line and a "What moved them" list.
+- Fans judge each result against the pregame win chance (upset wins thrill, losses as a big favorite sting; rivalry games count 1.5x; bigger jobs have harsher fans; bowl and playoff losses count half). The poll (ranked, top 10, No. 1, dropping out), podium quotes, coordinator hires and firings, and recruiting commitments and flips move it too. The mood cools 6% of the way back to normal each week, and is harder to push further near the top or bottom.
+- **Hot seat**: below 35 adds +1 a week, below 25 adds +2, 80 and up takes 1 off; at season end the fans' verdict moves it up to 3 more. Small on purpose: it never decides a job on its own.
+- **Fan feed**: posts from each school's eight fictional regulars (the die-hard, the student, the alum, the doomer, the optimist, the stats nerd, the booster, the old-timer), rival fans after rivalry games and upsets, an insider account for hires, and recruits announcing commitments and transfers. Filters: All, Fans, Recruits, Rivals.
+- A new job starts a new fan base. New coach's clinic lesson "Fan pulse". Save format version 29 (older saves start with neutral fans and an empty feed).
+- Not built: fan mood doesn't change crowd size or noise yet (a natural fit for ticket sales and attendance).
+
+
 ## Playoff committee rankings (December 2026)
 - **Weekly CFP rankings**: the selection committee's own top 25, separate from the poll, comes out the Tuesday after each of the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then the final ranking on Selection Sunday (Dec 6) picks the 12-team field under the real 2026 bid rules, sets the seeds and orders the bowls.
 - **The reveal**: a home-screen card when a new ranking is out opens a 25-to-1 reveal (tap by tap or Show all), every team with a short reason (best wins, worst loss, head-to-head, schedule strength), the chair's comments, the bracket "if the season ended today" and the first four out. Every release this season stays on the Rankings tab under Playoff (CFP). The news section and the preview show's playoff picture use it.
@@ -71,7 +80,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Athletic director (December 2026)
 - Every school has an athletic director with a personality (six styles, plus their own patience and spending). Career tab > Athletic director; also on the season review and offseason screens, and on the week's to-do list when the AD wants to meet.
 - The AD sets the staff budget and facilities donations, meets you three times a season (preseason, week 7, after the season), makes one demand a season, can save your job once or fire you on low trust, can leave and be replaced, and can be overruled by the university president once per job. Job offers show the hiring school's AD. Details in docs/design/season-and-career.md.
-- New coach's clinic lesson "Your athletic director". Save format version 29 (older saves get their school's AD the first time they load; no demand until the next season).
+- New coach's clinic lesson "Your athletic director". Save format version 30 (older saves get their school's AD the first time they load; no demand until the next season).
 - Simplified: coordinators only see the AD's profile (their boss is the head coach).
 
 ## Realism tuning (December 2026)

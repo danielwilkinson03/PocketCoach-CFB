@@ -44,6 +44,8 @@ import com.pocketcoach.engine.season.Prospect
 import com.pocketcoach.engine.season.RecruitAction
 import com.pocketcoach.engine.season.RecruitOrigin
 import com.pocketcoach.engine.season.Recruiting
+import com.pocketcoach.engine.season.PayStatus
+import com.pocketcoach.engine.season.RevenueShare
 import com.pocketcoach.engine.season.RecruitingTrail
 
 /** One prospect as a table row: position, name, stars and hometown, your interest, the leader, status. */
@@ -121,7 +123,7 @@ fun RecruitTab(vm: AppViewModel, c: Career) {
                 "Class rank" to "No. ${Recruiting.classRank(c)}",
                 "Commits" to "${commits.size}",
                 "Hours left" to "${st.hoursLeft}/${st.hoursPerWeek}",
-                "NIL left" to Recruiting.money(Recruiting.nilLeftK(c)),
+                "Money left" to Recruiting.money((Recruiting.nilLeftK(c) + RevenueShare.nextRoomK(c)).coerceAtLeast(0)),
             ).forEachIndexed { i, (k, value) ->
                 if (i > 0) Box(Modifier.width(1.dp).height(52.dp).background(Fo.Line))
                 Column(Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 8.dp)) {
@@ -137,8 +139,8 @@ fun RecruitTab(vm: AppViewModel, c: Career) {
             Text(period.rules, style = FoType.small)
         }
         Hairline()
-        SubTabs(listOf(0 to "My board (${st.board.size})", 1 to "Find prospects", 3 to "Pipelines", 2 to "NIL"), if (showBoard) 0 else 1) {
-            when (it) { 0 -> showBoard = true; 1 -> showBoard = false; 3 -> vm.go(Screen.Pipelines(Screen.Hub(HubTab.RECRUIT))); else -> vm.go(Screen.Nil) }
+        SubTabs(listOf(0 to "My board (${st.board.size})", 1 to "Find prospects", 3 to "Pipelines", 4 to "Pay", 2 to "NIL"), if (showBoard) 0 else 1) {
+            when (it) { 0 -> showBoard = true; 1 -> showBoard = false; 3 -> vm.go(Screen.Pipelines(Screen.Hub(HubTab.RECRUIT))); 4 -> vm.go(Screen.Payroll); else -> vm.go(Screen.Nil) }
         }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             MiniChip("All", pos == null, Modifier) { pos = null }
@@ -180,7 +182,9 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
     }
     var result by remember { mutableStateOf<String?>(null) }
     var pickVisit by remember(p.id) { mutableStateOf(false) }
-    var nilK by remember(p.id) { mutableIntStateOf(if (p.userNil > 0) p.userNil else Recruiting.suggestedNil(p)) }
+    val start = remember(p.id) { if (p.userTotal > 0) p.userRev to p.userNil else Recruiting.suggestedSplit(c, p, Recruiting.suggestedNil(p)) }
+    var nilK by remember(p.id) { mutableIntStateOf(start.second) }
+    var revK by remember(p.id) { mutableIntStateOf(start.first) }
     val accent = LocalAccent.current
     val sub = if (p.transfer) "${p.position.label} · transfer from ${c.info(p.fromTeam).school} · ${p.player.classLabel}"
     else "${p.position.label} · ${p.player.height / 12}'${p.player.height % 12}\" ${p.player.weight} · " + when {
@@ -194,7 +198,7 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(1.dp)) {
                 listOf(
                     "Stars" to "${p.stars}", "Overall" to Recruiting.rangeText(p),
-                    "Potential" to (if (p.potentialKnown()) "${p.player.potential}" else "?"), "NIL ask" to Recruiting.money(p.nilAsk),
+                    "Potential" to (if (p.potentialKnown()) "${p.player.potential}" else "?"), "Asks / yr" to Recruiting.money(p.nilAsk),
                 ).forEachIndexed { i, (k, value) ->
                     Column(Modifier.weight(1f).background(Fo.Card).padding(horizontal = 10.dp, vertical = 8.dp)) {
                         Text(k.uppercase(), style = FoType.label.copy(fontSize = 10.sp))
@@ -311,7 +315,10 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
                                 val why = Recruiting.canAct(c, p, a)
                                 SmallButton("${a.label} · ${RecruitingTrail.hoursFor(c, a)}h", Modifier.weight(1f), enabled = why == null) {
                                     if (a == RecruitAction.VISIT && RecruitingTrail.visitGames(c).isNotEmpty()) pickVisit = true
-                                    else vm.update { result = Recruiting.act(it, p, a, if (a == RecruitAction.OFFER || a == RecruitAction.RAISE_NIL) nilK else null) }
+                                    else {
+                                        val money = a == RecruitAction.OFFER || a == RecruitAction.RAISE_NIL
+                                        vm.update { result = Recruiting.act(it, p, a, if (money) nilK else null, revOfferK = if (money) revK else null) }
+                                    }
                                     vm.haptics.tick()
                                 }
                             }
@@ -345,14 +352,18 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
                         }
                     }
                     Gap(10.dp)
-                    Text("NIL FOR AN OFFER OR RAISE", style = FoType.label)
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
-                        SmallButton("−", Modifier.width(52.dp)) { nilK = (nilK - step(nilK)).coerceAtLeast(0) }
-                        Text("${Recruiting.money(nilK)} / yr", style = FoType.data.copy(fontSize = 18.sp), modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-                        SmallButton("+", Modifier.width(52.dp)) { nilK += step(nilK) }
-                    }
-                    if (p.topRivalNil > 0) Text("Best rival offer about ${Recruiting.money(p.topRivalNil)} / yr.", style = FoType.small, modifier = Modifier.padding(top = 6.dp))
-                    Text("High school deals run 3 years, JUCO deals until his eligibility ends, transfers 1 year. They count against your NIL pool.", style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp))
+                    Text("MONEY FOR AN OFFER OR RAISE", style = FoType.label)
+                    if (RevenueShare.pays(c.userTeam)) MoneyStepper("School pay", revK) { revK = it }
+                    MoneyStepper("Booster NIL", nilK) { nilK = it }
+                    val total = revK + nilK
+                    Text("Total ${Recruiting.money(total)} / yr. He asks about ${Recruiting.money(p.nilAsk)}" +
+                        (if (p.topRivalNil > 0) "; best rival offer about ${Recruiting.money(p.topRivalNil)}." else "."),
+                        style = FoType.small.copy(color = if (total >= maxOf(p.nilAsk, p.topRivalNil)) Fo.Good else Fo.Text), modifier = Modifier.padding(top = 6.dp))
+                    val nilGo = RevenueShare.nilGoLimitK(c, p)
+                    Text("NIL Go clears booster deals for him up to ${Recruiting.money(nilGo)} / yr." +
+                        (if (RevenueShare.pays(c.userTeam)) " School pay room next season: ${Recruiting.money(RevenueShare.nextRoomK(c).coerceAtLeast(0))}." else " ${RevenueShare.rules.notPayingReason}"),
+                        style = FoType.small.copy(color = if (nilK > nilGo) Fo.Bad else Fo.Text2), modifier = Modifier.padding(top = 2.dp))
+                    Text("School pay stays with him every year he's here. Booster deals run 3 years for high schoolers, until his eligibility ends for JUCO players, 1 year for transfers.", style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp))
                     if (inBoard) { Gap(10.dp); SmallButton("Remove from board", Modifier.fillMaxWidth()) { vm.update { Recruiting.removeFromBoard(it, p) } } }
                 }
             }
@@ -361,6 +372,16 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
 }
 
 private fun step(k: Int) = when { k >= 1000 -> 100; k >= 200 -> 25; else -> 10 }
+
+@Composable
+private fun MoneyStepper(label: String, value: Int, onChange: (Int) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
+        Text(label, style = FoType.small.copy(color = Fo.Text), modifier = Modifier.width(92.dp))
+        SmallButton("−", Modifier.width(52.dp)) { onChange((value - step(value)).coerceAtLeast(0)) }
+        Text("${Recruiting.money(value)} / yr", style = FoType.data.copy(fontSize = 17.sp), modifier = Modifier.weight(1f), textAlign = TextAlign.Center, maxLines = 1)
+        SmallButton("+", Modifier.width(52.dp)) { onChange(value + step(value)) }
+    }
+}
 
 fun letter(g: Int) = when {
     g >= 93 -> "A+"; g >= 85 -> "A"; g >= 78 -> "B+"; g >= 70 -> "B"; g >= 62 -> "C+"; g >= 54 -> "C"; g >= 45 -> "D"; else -> "F"
@@ -376,6 +397,8 @@ fun NilScreen(vm: AppViewModel) {
     Column(Modifier.fillMaxSize()) {
         ScreenHeader("NIL", onBack = { vm.go(Screen.Hub(HubTab.RECRUIT)) })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
+            Text("Booster NIL comes on top of the school's own pay (revenue sharing). Every deal goes through the NIL Go clearinghouse, which only clears pay in a fair range for the player.", style = FoType.small)
+            Gap(6.dp)
             PcCard(Modifier.fillMaxWidth()) {
                 KeyValue("This year's pool for new deals", Recruiting.money(st.nilPoolK))
                 KeyValue("Boosters on board", Recruiting.money(st.boosters.filter { it.pitched }.sumOf { it.yearlyK }))
@@ -406,6 +429,98 @@ fun NilScreen(vm: AppViewModel) {
                 if (st.deals.isEmpty()) Text("None yet.", style = FoType.small)
                 st.deals.sortedByDescending { it.perYearK }.forEach { d ->
                     KeyValue(d.playerName, "${Recruiting.money(d.perYearK)} × ${d.years} yr from ${d.startSeason}")
+                }
+            }
+        }
+    }
+}
+
+/** Revenue sharing: the school's player budget this season and how it's split across the roster. */
+@Composable
+fun PayrollScreen(vm: AppViewModel) {
+    val c = vm.career ?: return
+    @Suppress("UNUSED_VARIABLE") val v = vm.version
+    val ps = RevenueShare.state(c)
+    var msg by remember { mutableStateOf<String?>(null) }
+    var filter by rememberSaveable { mutableIntStateOf(0) }
+    val canEdit = c.role == Role.HC
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader("Player pay", onBack = { vm.go(Screen.Hub(HubTab.RECRUIT)) }, subtitle = "Revenue sharing · ${c.season}-${(c.season + 1) % 100}")
+        if (!RevenueShare.pays(c.userTeam)) {
+            Text(RevenueShare.rules.notPayingReason + " Recruits here weigh booster NIL, playing time and the academy experience.", style = FoType.small, modifier = Modifier.padding(16.dp))
+            return@Column
+        }
+        val budget = RevenueShare.budgetK(c)
+        val spent = RevenueShare.spentK(c)
+        Row(Modifier.fillMaxWidth()) {
+            listOf(
+                "Budget" to Recruiting.money(budget),
+                "Paid out" to Recruiting.money(spent),
+                "Room" to Recruiting.money((budget - spent).coerceAtLeast(0)),
+                "Next year" to Recruiting.money(RevenueShare.nextRoomK(c).coerceAtLeast(0)),
+            ).forEachIndexed { i, (k, value) ->
+                if (i > 0) Box(Modifier.width(1.dp).height(52.dp).background(Fo.Line))
+                Column(Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 8.dp)) {
+                    Text(k.uppercase(), style = FoType.label.copy(fontSize = 10.sp), maxLines = 1)
+                    Text(value, style = FoType.data.copy(fontSize = 15.sp), maxLines = 1)
+                }
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(4.dp).background(Fo.Line)) {
+            Box(Modifier.fillMaxWidth((spent.toFloat() / budget.coerceAtLeast(1)).coerceIn(0f, 1f)).fillMaxHeight().background(LocalAccent.current))
+        }
+        val rows = remember(v, filter) {
+            c.roster.filter { p ->
+                when (filter) {
+                    1 -> RevenueShare.status(c, p) == PayStatus.UNDERPAID
+                    2 -> p.year != com.pocketcoach.engine.model.ClassYear.SR
+                    else -> true
+                }
+            }.sortedByDescending { RevenueShare.payOf(c, it.id) * 10 + it.overall }
+        }
+        LazyColumn(Modifier.weight(1f)) {
+            item {
+                Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+                    Text("The national cap is ${Recruiting.money(RevenueShare.capK(c.season))} this year (up 4% a year); ${c.userTeam.school} gives football ${Recruiting.money(budget)}. " +
+                        "Underpaid stars are more likely to transfer. Pay carries into next season, and what's left next year is what you can offer recruits.", style = FoType.small)
+                    if (!canEdit) Text("As ${c.role.label} you can see the pay, but the head coach sets it.", style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp))
+                    msg?.let { Text(it, style = FoType.bodyStrong.copy(color = Fo.Gold), modifier = Modifier.padding(top = 6.dp)) }
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 8.dp)) {
+                        MiniChip("Everyone", filter == 0, Modifier) { filter = 0 }
+                        MiniChip("Underpaid", filter == 1, Modifier) { filter = 1 }
+                        MiniChip("Returning", filter == 2, Modifier) { filter = 2 }
+                    }
+                    if (canEdit) {
+                        Gap(8.dp)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            SmallButton("Staff split", Modifier.weight(1f)) { vm.update { RevenueShare.staffSplit(it); msg = "Staff split the budget by value." } }
+                            SmallButton("Pay the underpaid", Modifier.weight(1f)) { vm.update { val g = RevenueShare.topUp(it); msg = if (g > 0) "Gave ${Recruiting.money(g)} to underpaid players." else "No room left to give." } }
+                        }
+                        ToggleRow("Staff give out leftover money each season", ps.staffTopUp) { on -> vm.update { RevenueShare.state(it).staffTopUp = on } }
+                    }
+                }
+            }
+            item { TableHeader("Player" to 3f, "Fair" to 1f, "Pay" to 1.2f, end = setOf(1, 2)) }
+            items(rows, key = { it.id }) { p ->
+                val pay = RevenueShare.payOf(c, p.id)
+                val status = RevenueShare.status(c, p)
+                Hairline(Fo.LineSoft)
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(3f)) {
+                            Text("${p.position.label} ${p.name}", style = FoType.small.copy(color = Fo.Text, fontSize = 14.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text("${p.overall} OVR · ${p.year.label} · ${status.label}", style = FoType.small.copy(fontSize = 11.sp, color = when (status) {
+                                PayStatus.UNDERPAID -> Fo.Bad; PayStatus.OVERPAID -> Fo.Gold; else -> Fo.Muted
+                            }))
+                        }
+                        Text(Recruiting.money(RevenueShare.fairK(c, p)), style = FoType.data.copy(fontSize = 13.sp, color = Fo.Text2), modifier = Modifier.weight(1f), textAlign = TextAlign.End)
+                        Text(Recruiting.money(pay), style = FoType.data.copy(fontSize = 15.sp), modifier = Modifier.weight(1.2f), textAlign = TextAlign.End)
+                    }
+                    if (canEdit) Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 4.dp)) {
+                        SmallButton("−", Modifier.weight(1f), enabled = pay > 0) { vm.update { msg = RevenueShare.setPay(it, p.id, (pay - step(pay)).coerceAtLeast(0)) } }
+                        SmallButton("Fair", Modifier.weight(1f)) { vm.update { msg = RevenueShare.setPay(it, p.id, RevenueShare.fairK(it, p)) } }
+                        SmallButton("+", Modifier.weight(1f)) { vm.update { msg = RevenueShare.setPay(it, p.id, pay + step(pay)) } }
+                    }
                 }
             }
         }

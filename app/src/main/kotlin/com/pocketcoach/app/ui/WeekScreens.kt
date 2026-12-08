@@ -174,7 +174,7 @@ fun GamePlanScreen(vm: AppViewModel) {
                     Text("Watch their favorite calls and name what you see. Every call you spot is a small edge on game day.", style = FoType.small)
                 }
             }
-            SectionLabel("Prepare for up to ${WeekPlanner.MAX_PLAN_POINTS}")
+            SectionLabel("Prepare for up to ${com.pocketcoach.engine.season.BowlSeason.maxPlanPoints(c)}")
             Text("Each point gives a small boost when your call matches what you prepared.", style = FoType.small)
             Gap(6.dp)
             WeekPlanner.planOptions(c.role).forEach { point ->
@@ -184,7 +184,7 @@ fun GamePlanScreen(vm: AppViewModel) {
                     vm.haptics.tick()
                     vm.update { cc ->
                         if (on) cc.prep.gamePlan.remove(point)
-                        else if (cc.prep.gamePlan.size < WeekPlanner.MAX_PLAN_POINTS) cc.prep.gamePlan.add(point)
+                        else if (cc.prep.gamePlan.size < com.pocketcoach.engine.season.BowlSeason.maxPlanPoints(cc)) cc.prep.gamePlan.add(point)
                         cc.prep.planSet = true
                     }
                 }) {

@@ -30,7 +30,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, positionChanges, signingDay, boosters, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, positionChanges, signingDay, boosters, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, bowlSeason, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
         )
     }
 
@@ -3141,6 +3141,40 @@ object ClinicLessons {
                 "Who from your tree can show up in your hiring pool?",
                 listOf("Only current head coaches", "Coaches in your tree who aren't head coaches right now", "Anyone in the country"), 1,
                 "Head coaches won't leave their programs to be your coordinator, but your other former assistants might.",
+            ),
+        ),
+    )
+
+    private val bowlSeason = ClinicLesson(
+        id = "bowl_season", chapter = ClinicChapter.PROGRAM, title = "Bowl season",
+        summary = "Opt-outs, bowl practices and the bowl trip.",
+        pages = listOf(
+            ClinicPage(
+                "Opt-outs",
+                listOf(
+                    "Once the bowls are set, your seniors and juniors with NFL grades decide whether to play. Like real life, most projected first-rounders skip a non-playoff bowl, about half of day-two picks do, and almost nobody sits out the playoff.",
+                    "Each one is listed on the Week tab under Bowl prep, with where he's leaning. You get one pitch per player: a talk about the team, or (head coaches only) draft insurance paid from your NIL money. The odds are shown before you try.",
+                    "Anyone you don't talk to makes up his own mind at kickoff. A junior who opts out has declared for the draft. Other teams have opt-outs too, so check who your opponent is missing.",
+                ),
+            ),
+            ClinicPage(
+                "Bowl practices",
+                listOf(
+                    "Every postseason team gets extra December practices. Choose how to use them: develop the young players (big growth for freshmen and sophomores, but only 2 game-plan keys), balanced, or game-plan the opponent (fresh legs and 4 keys, little growth).",
+                ),
+            ),
+            ClinicPage(
+                "The bowl trip",
+                listOf(
+                    "Bowls and neutral-site playoff games mean a trip. Curfew, team outings and media-day trash talk show up in the locker room. A loose curfew lifts the mood but someone may miss it, and sending him home means he misses the game.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Who is hardest to talk into playing a non-playoff bowl?",
+                listOf("A projected first-rounder", "A projected 6th-rounder", "A sophomore"), 0,
+                "First-round talents have the most to lose from an injury, so most sit out. Late-round players usually play to help their stock.",
             ),
         ),
     )

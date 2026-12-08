@@ -149,6 +149,9 @@ object SaveCodec {
         // 45 -> 46: offseason position changes and two-way players (Player.learning, movedFrom, twoWay and
         // Career.positionMoves). All default to "never moved", so nothing in the old JSON needs changing.
         { it },
+        // 46 -> 47: bowl season (opt-outs, bowl practices, bowl trip). "bowl" starts empty and is set up on the next
+        // selection day; a save made during bowl week plays that bowl as before (nobody opts out).
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

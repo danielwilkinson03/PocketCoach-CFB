@@ -128,8 +128,9 @@ object SeasonEngine {
     fun userGameTeam(c: Career, plan: Set<com.pocketcoach.engine.sim.GamePlanPoint>, film: com.pocketcoach.engine.sim.FilmReads = com.pocketcoach.engine.sim.FilmReads.NONE): GameTeam {
         val info = c.userTeam
         val seed = TeamFactory.teamSeed(c.worldSeed, info.id, c.season)
-        // Suspended and academically ineligible players don't dress.
-        val roster = Injuries.gameDayRoster(c).filter { !it.suspended && !it.academicHold }.map { p ->
+        // Suspended and academically ineligible players don't dress, nor do bowl opt-outs.
+        val out = BowlSeason.unavailable(c)
+        val roster = Injuries.gameDayRoster(c).filter { !it.suspended && !it.academicHold && it.id !in out }.map { p ->
             // Upset players play slightly worse; it shows up as lower energy.
             if (p.morale == Morale.UPSET) p.copy(energy = max(40, p.energy - 8)) else p
         }
@@ -183,7 +184,12 @@ object SeasonEngine {
     /** A computer team as it stands this week, in-season development included. */
     fun computerTeam(c: Career, id: String): GameTeam {
         if (c.ts(id) == null) return TeamFactory.aiTeam(c.info(id), c.worldSeed, c.season)
-        return League.gameTeam(c, id, Development.weeksFor(c, id))
+        val gt = League.gameTeam(c, id, Development.weeksFor(c, id))
+        // Players sitting out the bowl (opted out for the draft) aren't in the lineup.
+        val out = BowlSeason.cpuUnavailable(c, id)
+        if (out.isEmpty()) return gt
+        val players = gt.players.filter { it.id !in out }
+        return GameTeam(gt.info, players, TeamFactory.bestDepth(players), gt.offenseCoach, gt.defenseCoach, gt.defTendencies, gt.offTendencies, gt.gamePlan, gt.chemistry)
     }
 
     /** Re-rate computer teams after their in-season growth (used for the scores of games you don't play, and rankings). */
@@ -287,6 +293,7 @@ object SeasonEngine {
             WeekPlanner.applyPractice(c)
             c.prep.practiceApplied = true
         }
+        BowlSeason.beforeKickoff(c)
     }
 
     /** Record the user's finished game, simulate the rest of the week, and move on. */
@@ -429,6 +436,7 @@ object SeasonEngine {
                 Discipline.fallGrades(c)
                 c.phase = SeasonPhase.POSTSEASON
                 Postseason.selectPlayoffAndBowls(c)
+                BowlSeason.open(c)
                 Honors.announceAwards(c)
                 if (c.userGameThisWeek() == null) Postseason.simRestOfPostseason(c)
             }
@@ -438,6 +446,7 @@ object SeasonEngine {
             }
         }
         Atmosphere.announce(c)
+        BowlSeason.weekStart(c)
         return true
     }
 

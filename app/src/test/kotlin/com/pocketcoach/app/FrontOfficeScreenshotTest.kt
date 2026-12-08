@@ -44,6 +44,7 @@ import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.WeekPlanner
 import com.pocketcoach.engine.season.CoachingTree
 import com.pocketcoach.engine.season.Staff
+import com.pocketcoach.app.ui.BowlPrepContent
 import org.junit.Rule
 import org.junit.Test
 
@@ -104,6 +105,22 @@ class FrontOfficeScreenshotTest {
     fun weekHub() {
         val c = career()
         paparazzi.snapshot { Studio(c) { HubShell(c, HubTab.WEEK, act, 0) { WeekTab(c, act, 0) } } }
+    }
+
+    /** Bowl week: two draft prospects deciding, one sitting out, practice plan not picked yet. */
+    @Test
+    fun bowlPrep() {
+        val c = career()
+        val prospects = c.roster.filter { it.year == com.pocketcoach.engine.model.ClassYear.SR || it.year == com.pocketcoach.engine.model.ClassYear.JR }
+            .sortedByDescending { it.overall }.take(3)
+        val st = com.pocketcoach.engine.season.BowlState(c.season, "Citrus Bowl", false)
+        prospects.forEachIndexed { i, p ->
+            st.cases += com.pocketcoach.engine.season.OptOutCase(p.id, p.name, p.position, p.year, i + 1, listOf(78, 45, 20)[i],
+                status = if (i == 2) com.pocketcoach.engine.season.OptOutStatus.OPTED_OUT else com.pocketcoach.engine.season.OptOutStatus.CONSIDERING)
+        }
+        c.userGameThisWeek()?.let { g -> st.cpuNotes[g.opponentOf(c.userTeamId)] = mutableListOf("WR Sample Player (projected 1st round)") }
+        c.bowl = st
+        paparazzi.snapshot { Studio(c) { BowlPrepContent(c, act) } }
     }
 
     /** Summer conditioning, with the offensive line pushed on strength work. */

@@ -199,6 +199,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                 BigGameBanner(c, game, act.vm?.version ?: 0, act.vm?.let { vm -> { block: (Career) -> Unit -> vm.update(block) } })
             }
             RivalryCountdownCard(c, version, act)
+            BowlPrepPanel(c, act)
             PrepPanel(c, act)
             act.vm?.let { SimAheadButtons(it, c) }
         } else {

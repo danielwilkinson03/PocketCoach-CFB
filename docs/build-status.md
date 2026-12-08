@@ -7,8 +7,16 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Offseason position changes**: a Position changes button on every offseason step (until spring practice ends) and on player cards. Moves follow real football (corner to safety, safety to linebacker, receiver to corner, tight end to the line, and so on), each a natural move, good fit or big change. The preview shows day-one and fully learned overall, new potential, and where he'd land on the depth chart. Undo until spring ends.
 - **Learning curve**: moved players learn most of the new spot in spring practice (more with a matching spring focus) and the rest in the first weeks of the season. Winning a starting job makes a player happy; losing one makes him upset and likelier to transfer.
 - **Two-way players** (head coach only, one per roster, stars and rare athletes only): on both depth charts, wear down faster, get hurt more often.
-- New coach's clinic lesson "Position changes and two-way players". Save format version 29 (older saves load with nobody moved).
+- New coach's clinic lesson "Position changes and two-way players". Save format version 30 (older saves load with nobody moved).
 - Simplified: computer-run teams don't move players; a two-way player's second position grows at half speed and gets no in-season growth.
+
+## Fan pulse (December 2026)
+- **Fan mood meter** (0 to 100, from "Calling for a change" to "Ecstatic") for the school you coach, on the Week screen and Career tab, with a week-by-week trend line and a "What moved them" list.
+- Fans judge each result against the pregame win chance (upset wins thrill, losses as a big favorite sting; rivalry games count 1.5x; bigger jobs have harsher fans; bowl and playoff losses count half). The poll (ranked, top 10, No. 1, dropping out), podium quotes, coordinator hires and firings, and recruiting commitments and flips move it too. The mood cools 6% of the way back to normal each week, and is harder to push further near the top or bottom.
+- **Hot seat**: below 35 adds +1 a week, below 25 adds +2, 80 and up takes 1 off; at season end the fans' verdict moves it up to 3 more. Small on purpose: it never decides a job on its own.
+- **Fan feed**: posts from each school's eight fictional regulars (the die-hard, the student, the alum, the doomer, the optimist, the stats nerd, the booster, the old-timer), rival fans after rivalry games and upsets, an insider account for hires, and recruits announcing commitments and transfers. Filters: All, Fans, Recruits, Rivals.
+- A new job starts a new fan base. New coach's clinic lesson "Fan pulse". Save format version 29 (older saves start with neutral fans and an empty feed).
+- Not built: fan mood doesn't change crowd size or noise yet (a natural fit for ticket sales and attendance).
 
 
 ## Playoff committee rankings (December 2026)

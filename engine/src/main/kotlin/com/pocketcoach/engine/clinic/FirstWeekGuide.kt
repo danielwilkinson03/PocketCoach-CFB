@@ -44,7 +44,7 @@ object FirstWeekGuide {
         GuideTip(
             "week_hub", GuideSpot.WEEK_HUB, "This is your week",
             listOf(
-                "Every week you prepare here, then play the game. The Preparation panel lists four jobs: practice, game plan, depth chart and locker room.",
+                "Every week you prepare here, then play the game. The Preparation panel lists the week's jobs; four of them count toward being ready: practice, game plan, depth chart and locker room.",
                 "Let's do two of them together. Tap Practice first.",
                 "Short on time? \"Staff do the rest\" handles anything you skip.",
             ),

@@ -124,13 +124,17 @@ fun ScreenHeader(title: String, onBack: (() -> Unit)?, subtitle: String? = null,
     FoTopBar(title = title, subtitle = subtitle, onBack = onBack, right = right?.let { r -> { r() } })
 }
 
+/** The conference team pickers open on: the one with the best average team rating in the data pack. */
+fun topConference(pack: com.pocketcoach.engine.model.DataPack): String =
+    pack.teams.groupBy { it.conference }.maxByOrNull { (_, ts) -> ts.sumOf { it.overall }.toDouble() / ts.size }?.key ?: ""
+
 @Composable
 fun NewCareerScreen(vm: AppViewModel) {
     var mode by rememberSaveable { mutableStateOf(CareerMode.PICK_ANY) }
     var difficulty by rememberSaveable { mutableStateOf(Difficulty.NORMAL) }
     var role by rememberSaveable { mutableStateOf(Role.OC) }
     var teamId by rememberSaveable { mutableStateOf<String?>(null) }
-    var conf by rememberSaveable { mutableStateOf("SEC") }
+    var conf by rememberSaveable { mutableStateOf(topConference(vm.pack)) }
     var careerPick by rememberSaveable { mutableStateOf(-1) }
     val seed = remember { System.currentTimeMillis() }
     val careerOptions = remember { SeasonEngine.careerStartOptions(vm.pack, seed) }

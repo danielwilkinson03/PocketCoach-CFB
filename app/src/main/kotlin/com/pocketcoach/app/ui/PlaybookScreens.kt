@@ -843,12 +843,12 @@ private fun LeaveDialog(onLeave: () -> Unit, onStay: () -> Unit) {
 @Composable
 fun PlayEditorScreen(vm: AppViewModel, offense: Boolean) {
     if (offense) {
-        val d = vm.draftOffense ?: run { vm.go(Screen.Playbook); return }
+        val d = vm.draftOffense ?: run { androidx.compose.runtime.LaunchedEffect(Unit) { vm.go(Screen.Playbook) }; return }
         val taken = vm.career?.let { PlayNames.takenOffense(it.customPlays, d.id) } ?: emptyList()
         OffenseEditor(d, onSave = { p -> vm.update { it.customPlays = it.customPlays.save(p) }; vm.draftOffense = null; vm.go(Screen.Playbook) },
             onCancel = { vm.draftOffense = null; vm.go(Screen.Playbook) }, takenNames = taken)
     } else {
-        val d = vm.draftDefense ?: run { vm.go(Screen.Playbook); return }
+        val d = vm.draftDefense ?: run { androidx.compose.runtime.LaunchedEffect(Unit) { vm.go(Screen.Playbook) }; return }
         val taken = vm.career?.let { PlayNames.takenDefense(it.customPlays, d.id) } ?: emptyList()
         DefenseEditor(d, onSave = { p -> vm.update { it.customPlays = it.customPlays.save(p) }; vm.draftDefense = null; vm.go(Screen.Playbook) },
             onCancel = { vm.draftDefense = null; vm.go(Screen.Playbook) }, takenNames = taken)

@@ -218,7 +218,7 @@ private fun MatchupSection(vm: AppViewModel, c: com.pocketcoach.engine.season.Ca
         }
     }
     WeekPlanner.matchupSides(c.role).forEach { side ->
-        SectionLabel("MatchupAdjustment adjustments: ${if (side == com.pocketcoach.engine.model.Side.OFFENSE) "offense" else "defense"} (up to ${com.pocketcoach.engine.sim.MatchupAdjustment.MAX_PER_SIDE})")
+        SectionLabel("Matchup adjustments: ${if (side == com.pocketcoach.engine.model.Side.OFFENSE) "offense" else "defense"} (up to ${com.pocketcoach.engine.sim.MatchupAdjustment.MAX_PER_SIDE})")
         com.pocketcoach.engine.sim.MatchupAdjustment.forSide(side).forEach { m ->
             val on = m in chosen
             val suggested = keys.any { it.suggests == m }
@@ -480,7 +480,7 @@ fun PreGameScreen(vm: AppViewModel) {
                 TeamBadge(opp, 56.dp)
             }
             Gap(6.dp)
-            Text("${c.userTeam.school} ${if (game.homeId == c.userTeamId) "vs" else "at"} ${opp.school}", style = FoType.bodyStrong, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            Text("${c.userTeam.school} ${if (game.homeId == c.userTeamId) "vs" else "at"} ${gameTeamName(c, game)}", style = FoType.bodyStrong, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             val wx = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.conditions(c, game) }
             val crowd = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
             val gate = remember(c.season, c.week) { com.pocketcoach.engine.season.Tickets.forecast(c, game, wx) }
@@ -492,10 +492,10 @@ fun PreGameScreen(vm: AppViewModel) {
             FeudEdgeCard(c, opp.id)
             SectionLabel("Uniforms")
             if (homeLook != null) {
-                UniformLine(opp.school, homeLook)
+                UniformLine(gameTeamName(c, game), homeLook)
                 Text("The home team picks first. Sets too close to their jerseys are off limits.", style = FoType.small)
             } else {
-                Text("You're the home team, so you pick first. ${opp.school} will wear whatever contrasts with you.", style = FoType.small)
+                Text("You're the home team, so you pick first. ${gameTeamName(c, game)} will wear whatever contrasts with you.", style = FoType.small)
                 val colorOut = remember(c.season, c.week) { com.pocketcoach.engine.season.Atmosphere.forGame(c, game).colorOut }
                 if (colorOut.isNotBlank()) Text("It's your $colorOut: the fans are all wearing one color today.", style = FoType.small.copy(color = Fo.Gold))
             }

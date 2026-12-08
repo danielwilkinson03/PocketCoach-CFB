@@ -1519,7 +1519,8 @@ object ClinicLessons {
                 listOf(
                     "Before every season your players vote for 4 captains: 2 on offense and 2 on defense. You'll see the vote in the Locker room.",
                     "Players vote for leaders they respect: upperclassmen, long-time starters, smart (high awareness) players and natural leaders. Each player's Leadership number is on his player page.",
-                    "Once a season you may replace one captain with your own pick. It costs a little team chemistry, because some players wanted their vote to stand.",
+                    "As head coach, once a season you may replace one captain with your own pick. It costs a little team chemistry, because some players wanted their vote to stand.",
+                    "As OC or DC you can't change captains: the head coach owns that call, like in real college programs.",
                 ),
             ),
             ClinicPage(

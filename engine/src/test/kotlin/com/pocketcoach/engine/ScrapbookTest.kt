@@ -126,7 +126,7 @@ class ScrapbookTest {
         assertEquals(Scrapbook.page(c, c.season)!!.awards, page.awards)
 
         // The real version 12 save fixture loads and writes a full page at its next season review.
-        val text = javaClass.classLoader!!.getResource("saves/v30-before-roster-ageing.json")!!.readText()
+        val text = javaClass.classLoader!!.getResource("saves/v12-before-roster-ageing.json")!!.readText()
         val f = SaveCodec.decode(text)
         assertTrue(Scrapbook.pages(f).isEmpty())
         playSeason(f)

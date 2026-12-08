@@ -183,7 +183,9 @@ fun GameScreen(vm: AppViewModel) {
     /** Plays the user has called since this screen opened (the first-week tour's "read the result" tip waits for one). */
     var userSnaps by remember { mutableIntStateOf(0) }
     // The first-week tour's tip for the call waiting, if any. Clocks stop while it is open.
-    val guideSpot: com.pocketcoach.engine.clinic.GuideSpot? = if (paused || replayRec != null || reviewing || halftime || anim != null) null else {
+    val guideSpot: com.pocketcoach.engine.clinic.GuideSpot? = if (paused || replayRec != null || reviewing || anim != null) null
+    else if (halftime) com.pocketcoach.engine.clinic.GuideSpot.HALFTIME.takeIf { halftimeForm != null && guideTipAt(vm, it) != null }
+    else {
         val call = when (pending) {
             is Pending.OffenseCall -> com.pocketcoach.engine.clinic.GuideSpot.OFFENSE_CALL
             is Pending.DefenseCall -> com.pocketcoach.engine.clinic.GuideSpot.DEFENSE_CALL
@@ -695,56 +697,12 @@ fun GameScreen(vm: AppViewModel) {
                             callDef(def.id, pkg)
                         }
                     }
-                    is Pending.FourthDown -> {
-                        Text(if (p.suggestOnly) "4TH DOWN: YOUR SUGGESTION" else "4TH DOWN DECISION", style = PcType.title.copy(color = Pc.Gold))
-                        AdviceLine(if (p.suggestOnly) "HC" else "Staff", p.advice)
-                        Gap(6.dp)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            // Same path as the kicks: the score is read before the play, so the crowd and buzz react to it.
-                            BigButton("Go for it", Modifier.weight(1f)) { fourth(FourthDownChoice.GO) }
-                            BigButton("Punt", Modifier.weight(1f)) { fourth(FourthDownChoice.PUNT) }
-                        }
-                        // Past midfield a full punt sails into the end zone: offer the pooch and the coffin corner.
-                        if (sim.ballOn >= 45) {
-                            Gap(8.dp)
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                BigButton("Pooch punt", Modifier.weight(1f), sub = "High and short, pin them deep") { fourth(FourthDownChoice.POOCH_PUNT) }
-                                BigButton("Coffin corner", Modifier.weight(1f), sub = "Out of bounds inside the 10") { fourth(FourthDownChoice.COFFIN_CORNER) }
-                            }
-                        }
-                        Gap(8.dp)
-                        BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= GameSim.MAX_FIELD_GOAL, sub = "${p.fieldGoalDistance} yards · about ${(sim.fgProbability() * 100).toInt()}%") {
-                            fourth(FourthDownChoice.FIELD_GOAL)
-                        }
-                        if (sim.canTakeDelay && !p.suggestOnly) {
-                            Gap(8.dp)
-                            BigButton("Take a delay first", Modifier.fillMaxWidth(), sub = "Burns the play clock and backs you up 5 yards: room for the punter. Then you decide again.") {
-                                doSnap { sim.takeDelay() }
-                            }
-                        }
-                        if (!p.suggestOnly && (sim.canHardCountTimeout || sim.canHardCountDelay)) {
-                            Gap(8.dp)
-                            Text("TRY TO DRAW THEM OFFSIDE (ABOUT ${(sim.hardCountOdds() * 100).roundToInt().coerceAtLeast(1)}% THEY JUMP)", style = PcType.label)
-                            Gap(4.dp)
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                if (sim.canHardCountTimeout) BigButton("Hard count, then timeout", Modifier.weight(1f), sub = "Keeps the yards if they don't bite") {
-                                    doSnap { sim.hardCountThen(HardCountThen.TIMEOUT) }
-                                }
-                                if (sim.canHardCountDelay) BigButton("Hard count, then delay", Modifier.weight(1f), sub = "Back 5 yards if they don't bite") {
-                                    doSnap { sim.hardCountThen(HardCountThen.DELAY) }
-                                }
-                            }
-                        }
-                        Gap(8.dp)
-                        Text("OR FAKE IT", style = PcType.label)
-                        Gap(4.dp)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            BigButton("Fake punt", Modifier.weight(1f), sub = "Run or pass") { fourth(FourthDownChoice.FAKE_PUNT) }
-                            BigButton("Fake field goal", Modifier.weight(1f), enabled = p.fieldGoalDistance <= 55, sub = "Holder runs or throws") {
-                                fourth(FourthDownChoice.FAKE_FIELD_GOAL)
-                            }
-                        }
-                    }
+                    is Pending.FourthDown -> FourthDownPanel(
+                        sim, p,
+                        onChoice = { fourth(it) },
+                        onDelay = { doSnap { sim.takeDelay() } },
+                        onHardCount = { then -> doSnap { sim.hardCountThen(then) } },
+                    )
                     is Pending.Pat -> {
                         Text("AFTER THE TOUCHDOWN", style = PcType.title.copy(color = Pc.Gold))
                         AdviceLine("Staff", p.advice)
@@ -879,7 +837,7 @@ private fun ChallengeCard(o: com.pocketcoach.engine.sim.ChallengeOffer, onChalle
  * huddle, snap at :03) is the tempo row in the picker. The early field goal button sits just above.
  */
 @Composable
-private fun ClockTools(
+internal fun ClockTools(
     sim: GameSim, hc: Boolean, sideline: Sideline, onSideline: (Sideline) -> Unit,
     onKneel: () -> Unit, onSpike: () -> Unit, onFakeSpike: () -> Unit, onTimeout: () -> Unit,
     onTimeoutAtThree: () -> Unit, onBleed: () -> Unit, onDelay: () -> Unit, onHardCount: (HardCountThen) -> Unit,
@@ -904,6 +862,68 @@ private fun ClockTools(
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("BALL CARRIER", style = PcType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 2.dp))
         Sideline.entries.forEach { s -> MiniChip(s.label, sideline == s, Modifier.weight(1f)) { onSideline(s) } }
+    }
+}
+
+/**
+ * The 4th-down decision: go, punt (pooch and coffin corner past midfield), field goal, a delay first, a hard count,
+ * or a fake. Its own composable so the build server can draw it (see ScreenshotTest).
+ */
+@Composable
+internal fun FourthDownPanel(
+    sim: GameSim,
+    p: Pending.FourthDown,
+    onChoice: (FourthDownChoice) -> Unit,
+    onDelay: () -> Unit,
+    onHardCount: (HardCountThen) -> Unit,
+) {
+    Text(if (p.suggestOnly) "4TH DOWN: YOUR SUGGESTION" else "4TH DOWN DECISION", style = PcType.title.copy(color = Pc.Gold))
+    AdviceLine(if (p.suggestOnly) "HC" else "Staff", p.advice)
+    Gap(6.dp)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Same path as the kicks: the score is read before the play, so the crowd and buzz react to it.
+        BigButton("Go for it", Modifier.weight(1f)) { onChoice(FourthDownChoice.GO) }
+        BigButton("Punt", Modifier.weight(1f)) { onChoice(FourthDownChoice.PUNT) }
+    }
+    // Past midfield a full punt sails into the end zone: offer the pooch and the coffin corner.
+    if (sim.ballOn >= 45) {
+        Gap(8.dp)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            BigButton("Pooch punt", Modifier.weight(1f), sub = "High and short, pin them deep") { onChoice(FourthDownChoice.POOCH_PUNT) }
+            BigButton("Coffin corner", Modifier.weight(1f), sub = "Out of bounds inside the 10") { onChoice(FourthDownChoice.COFFIN_CORNER) }
+        }
+    }
+    Gap(8.dp)
+    BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= GameSim.MAX_FIELD_GOAL, sub = "${p.fieldGoalDistance} yards · about ${(sim.fgProbability() * 100).toInt()}%") {
+        onChoice(FourthDownChoice.FIELD_GOAL)
+    }
+    if (sim.canTakeDelay && !p.suggestOnly) {
+        Gap(8.dp)
+        BigButton("Take a delay first", Modifier.fillMaxWidth(), sub = "Burns the play clock and backs you up 5 yards: room for the punter. Then you decide again.") {
+            onDelay()
+        }
+    }
+    if (!p.suggestOnly && (sim.canHardCountTimeout || sim.canHardCountDelay)) {
+        Gap(8.dp)
+        Text("TRY TO DRAW THEM OFFSIDE (ABOUT ${(sim.hardCountOdds() * 100).roundToInt().coerceAtLeast(1)}% THEY JUMP)", style = PcType.label)
+        Gap(4.dp)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (sim.canHardCountTimeout) BigButton("Hard count, then timeout", Modifier.weight(1f), sub = "Keeps the yards if they don't bite") {
+                onHardCount(HardCountThen.TIMEOUT)
+            }
+            if (sim.canHardCountDelay) BigButton("Hard count, then delay", Modifier.weight(1f), sub = "Back 5 yards if they don't bite") {
+                onHardCount(HardCountThen.DELAY)
+            }
+        }
+    }
+    Gap(8.dp)
+    Text("OR FAKE IT", style = PcType.label)
+    Gap(4.dp)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        BigButton("Fake punt", Modifier.weight(1f), sub = "Run or pass") { onChoice(FourthDownChoice.FAKE_PUNT) }
+        BigButton("Fake field goal", Modifier.weight(1f), enabled = p.fieldGoalDistance <= 55, sub = "Holder runs or throws") {
+            onChoice(FourthDownChoice.FAKE_FIELD_GOAL)
+        }
     }
 }
 
@@ -1213,7 +1233,7 @@ internal class HalftimeForm(sim: GameSim) {
 }
 
 @Composable
-private fun HalftimeOverlay(
+internal fun HalftimeOverlay(
     sim: GameSim,
     isHc: Boolean,
     form: HalftimeForm,

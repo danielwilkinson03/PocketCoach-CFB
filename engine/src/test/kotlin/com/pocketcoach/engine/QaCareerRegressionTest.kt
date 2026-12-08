@@ -233,7 +233,7 @@ class QaCareerRegressionTest {
         playSeason(c)
         SeasonEngine.beginOffseason(c, null)
         val st = Recruiting.state(c)
-        val r = com.pocketcoach.engine.season.RaiseRequest(c.roster.first().id, Recruiting.nilLeftK(c) + 50)
+        val r = com.pocketcoach.engine.season.RaiseRequest(c.roster.first().id, maxOf(Recruiting.nilLeftK(c), com.pocketcoach.engine.season.RevenueShare.nextRoomK(c)) + 50)
         st.raises += r
         assertNotNull(Recruiting.answerRaise(c, r, true))
         assertNull(r.answer, "an unaffordable raise isn't paid")

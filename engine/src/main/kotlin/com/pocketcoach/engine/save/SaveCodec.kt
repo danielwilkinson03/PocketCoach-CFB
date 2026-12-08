@@ -112,7 +112,10 @@ object SaveCodec {
         { it },
         // 32 -> 33: opponent film room (WeekPrep.filmQuiz, this week's quiz answers). Defaults to empty: no film studied.
         { it },
-        // 33 -> 34: ticket sales and attendance (Career.tickets). Season tickets are sold the first time the save is used;
+        // 33 -> 34: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
+        // the school's budget across the roster the first time the save is used.
+        { it },
+        // 34 -> 35: ticket sales and attendance (Career.tickets). Season tickets are sold the first time the save is used;
         // a game in progress keeps its old crowd (LiveGameLog.gate = false).
         { it },
     )

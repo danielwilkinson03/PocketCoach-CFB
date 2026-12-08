@@ -4,7 +4,7 @@ What the current test build includes, what is simplified or stubbed, and what co
 Update this file whenever a feature lands or a stub is replaced.
 
 ## Film room (December 2026)
-- **Opponent film room** before every game (Week screen and Game plan): 6 clips of the opponent's favorite calls by down and distance, each with one easy question (formation, kind of play, coverage, deep safeties) and a short lesson after. Right answers give a small edge in the game when they use those calls. New clinic lesson "The film room". Save format version 28 (older saves load with no film studied).
+- **Opponent film room** before every game (Week screen and Game plan): 6 clips of the opponent's favorite calls by down and distance, each with one easy question (formation, kind of play, coverage, deep safeties) and a short lesson after. Right answers give a small edge in the game when they use those calls. New clinic lesson "The film room". Save format version 29 (older saves load with no film studied).
 - Simplified: clips show a still pre-snap picture and the play art, not an animated replay; computer opponents don't watch film on you (they already learn your tendencies during games).
 
 ## Playoff committee rankings (December 2026)

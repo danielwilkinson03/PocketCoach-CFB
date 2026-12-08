@@ -22,6 +22,7 @@ Each tile shows a one-line status (for example "Plan set: Normal / Hard / Normal
 - Harder days: faster development, more fatigue, higher injury risk. Resting: full recovery, development from game reps only, and a small rust penalty if a starter misses the whole week.
 - In-season development is small and even-handed (`season/Development.kt`): a typical player gains about +1 to +2 overall over a season (freshmen and fast developers more, seniors less); most growth still happens in the offseason. Every computer team grows by the same rules with the staff's default week, so opponents improve during the year too. The user's practice plan is a modest edge, at most about 40% faster than the staff default.
 - A team **energy bar** and per-group energy bars preview game-day energy for the chosen plan.
+- **Freshman mentors** (`season/Mentoring.kt`): every freshman is paired with a junior or senior at his position. The staff makes the pairs (best mentor first, at most 2 freshmen each); the user's only action is swapping a freshman's mentor (player page, or see all pairs in the Locker Room). Mentor quality comes from the veteran's overall, class, awareness and mood (plus personalities through `Mentoring.personalityFactor`). In season it scales a freshman's weekly growth from 0.85x (poor) to 1.2x (great), 0.9x with no veteran; an average pairing is about 1.0x, so computer teams (which keep the baseline) stay balanced. In the offseason a good mentor can add +1 or +2 overall. Pairs reset each year.
 - The player also picks a **focus** for the week (for example passing game, run defense) which gets a modest extra share of the development gains (Fundamentals spreads them evenly).
 - Energy recovers between weeks; bye weeks recover more.
 
@@ -36,7 +37,7 @@ Each tile shows a one-line status (for example "Plan set: Normal / Hard / Normal
 - Head coach: 3 clips of their offense and 3 of their defense. OC: 6 of their defense. DC: 6 of their offense.
 - One easy question per clip: name the formation (3 choices, never two look-alikes), the kind of play from its route art (4 choices, one per family: run, short pass, shot, screen), the coverage (4 choices), or count the deep safeties. After answering: what they ran, the tell, what beats it, and how often they call it in that situation.
 - Answers are final and the room closes at kickoff. Each right answer is a call your players recognize: +0.2 edge on snaps where the opponent uses it (game plan points are 0.3 to 0.6). Perfect film on every call is worth about 4 points of margin; a normal session about 1 to 2.
-- Saved as the week's answers (`WeekPrep.filmQuiz`, save version 28). Staff never watch film for you.
+- Saved as the week's answers (`WeekPrep.filmQuiz`, save version 29). Staff never watch film for you.
 ## Depth chart
 - A vertical list per position group, large rows dragged with the thumb.
 - Each row: name, class year, overall rating, energy, injury tag, morale face.

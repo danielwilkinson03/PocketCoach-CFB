@@ -196,6 +196,10 @@ fun OffseasonScreen(vm: AppViewModel) {
                 MiniChip((if (done) "✓ " else "") + (if (s == OffseasonStep.DRAFT) "Draft" else s.label.substringBefore(" ")), now, Modifier.weight(1f)) {}
             }
         }
+        if (com.pocketcoach.engine.season.PositionChanges.windowOpen(c)) {
+            val n = c.positionMoves.count { it.season == c.season }
+            SmallButton("Position changes" + if (n > 0) " ($n this offseason)" else "", Modifier.fillMaxWidth().padding(horizontal = 10.dp)) { vm.go(Screen.Positions()) }
+        }
         when (c.offseasonStep) {
             OffseasonStep.PORTAL_KEEP -> KeepStep(vm, c)
             OffseasonStep.PORTAL -> PortalStep(vm, c)

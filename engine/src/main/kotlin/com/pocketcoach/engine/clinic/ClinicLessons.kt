@@ -30,7 +30,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, signingDay, boosters, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, positionChanges, signingDay, boosters, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
         )
     }
 
@@ -2386,6 +2386,54 @@ object ClinicLessons {
                 "What does Push it add?",
                 listOf("Bigger changes with a chance of summer injuries", "Bigger changes with no downside", "Nothing for freshmen"), 0,
                 "Pushing makes changes about 50% bigger, but some players get hurt and miss early-season games.",
+            ),
+        ),
+    )
+
+    private val positionChanges = ClinicLesson(
+        id = "position_changes", chapter = ClinicChapter.PROGRAM, title = "Position changes and two-way players",
+        summary = "Move players to a new spot in the offseason, and the rare star who plays both ways.",
+        pages = listOf(
+            ClinicPage(
+                "Moving a player",
+                listOf(
+                    "In the offseason (from Keep your players through spring practice), open Position changes and tap a player to see where he could move.",
+                    "Moves follow real football: a safety can bulk up into a linebacker, a corner can slide to safety, a big receiver can become a tight end, a tight end can kick inside to the line.",
+                    "He keeps his body (speed, strength, size). His new techniques start from his football talent, minus a gap for how different the spot is.",
+                ),
+                Table(listOf(
+                    "Natural move" to "Corner to safety, kicker to punter. Learned in spring.",
+                    "Good fit" to "Safety to linebacker, receiver to corner. A couple of weeks into the season.",
+                    "Big change" to "Running back to linebacker. About five or six weeks.",
+                )),
+            ),
+            ClinicPage(
+                "The learning curve",
+                listOf(
+                    "A moved player starts below what he will become. Spring practice teaches most of the new spot (more if your spring focus covers his new group), and every practice week in the season teaches the rest.",
+                    "His potential moves with him: a slow quarterback makes a poor receiver, a fast one can become a good one.",
+                    "Players care about playing time. A backup who wins a starting job at his new spot is happy and less likely to transfer. A starter moved to a backup role is upset and may enter the portal.",
+                    "You can undo a move until spring practice ends. As OC or DC you can only move players within your side of the ball.",
+                ),
+            ),
+            ClinicPage(
+                "Two-way players",
+                listOf(
+                    "A few real stars have played both offense and defense, but it's rare. Only the head coach can make a player go both ways, only one per roster, and only a true star and rare athlete qualifies.",
+                    "He appears on both depth charts. Starting on both sides means about twice the snaps, so he comes back from games more tired and gets hurt more often. His second position grows at half speed.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "When can you move a player to a new position?",
+                listOf("Any week of the season", "In the offseason, until spring practice ends", "Only on Signing Day"), 1,
+                "Position changes happen in the offseason so the player has spring practice to learn the new spot.",
+            ),
+            ClinicQuestion(
+                "Your best backup safety would start at linebacker. What happens if you move him?",
+                listOf("He's happy to start and less likely to transfer", "He refuses to move", "He gets worse forever"), 0,
+                "Winning a starting job keeps a player happy. He starts a little below his best and learns the spot in spring.",
             ),
         ),
     )

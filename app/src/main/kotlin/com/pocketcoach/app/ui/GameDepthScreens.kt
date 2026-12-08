@@ -205,7 +205,7 @@ internal fun GameDepthOverlay(sim: GameSim, startSide: Side? = null, onChanged: 
                             )
                             if (pos in Rotation.groups) PlayerEnergy(us, p)
                         }
-                        Text("${p.overall}", style = PcType.title, textAlign = TextAlign.End, modifier = Modifier.padding(start = 8.dp))
+                        Text("${p.overallAt(pos)}", style = PcType.title, textAlign = TextAlign.End, modifier = Modifier.padding(start = 8.dp))
                     }
                 }
             }

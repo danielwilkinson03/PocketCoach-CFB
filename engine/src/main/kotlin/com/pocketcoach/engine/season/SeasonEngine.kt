@@ -754,6 +754,8 @@ object SeasonEngine {
     /** Spring game, roster turnover and growth, then the NFL Draft (late April). */
     fun finishSpring(c: Career, springFocus: Focus) {
         val rng = Random(c.worldSeed + c.season * 37L)
+        // Players who changed positions learn most of the new spot in spring ball.
+        PositionChanges.springLearning(c, springFocus).take(4).forEach { c.news.add(0, it) }
         // The spring game settles the position battles (the staff run it if you didn't).
         SpringGame.simByStaff(c)
         SpringGame.applyBoosts(c)
@@ -771,6 +773,8 @@ object SeasonEngine {
         // Every computer roster turns over: its signing class and transfers join, its departures leave.
         League.advance(c)
         Pros.finishDraft(c)
+        // Last offseason's position changes can no longer be undone.
+        c.positionMoves.clear()
         // New season, new roster: last year's film still counts, but less.
         c.userFilm = c.userFilm?.faded(0.5)
         // The committee's proposal becomes a rule (unless you vetoed it).
@@ -800,7 +804,8 @@ object SeasonEngine {
         val mentored = Mentoring.offseasonBonus(c, Random(c.worldSeed + c.season * 53L + 7))
         val grown = staying.map {
             val extra = (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev + (mentored[it.id] ?: 0) + PositionCoaches.offseasonBonus(c, it.position.group)
-            val g = grow(it, rng); if (extra > 0) boostGrowth(g, it, extra) else g
+            val g = grow(it, rng)
+            PositionChanges.shareGrowth(it, if (extra > 0) boostGrowth(g, it, extra) else g)
         }.toMutableList()
         // Signed recruits and incoming transfers.
         val newcomers = Recruiting.incoming(c)

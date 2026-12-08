@@ -258,18 +258,18 @@ fun DepthChartContent(c: Career, act: HubActions, initial: Position? = null) {
             val slot = if (hurt != null) list.indexOf(hurt) else starters - 1
             if (cands.size >= 2) {
                 Panel(if (hurt != null) "Replace ${shortName(hurt.name)} (injured)" else if (starters == 1) "Starter vs backups" else "Last starting spot vs backups", Modifier.padding(horizontal = 16.dp)) {
-                    val skills = positionSkills(cands.first()).map { it.first }
+                    val skills = positionSkills(cands.first().copy(position = pos)).map { it.first }
                     CompareGrid(
-                        columns = cands.map { p -> Triple(shortName(p.name), "${p.classLabel} · ${if (p.injured) com.pocketcoach.engine.season.Injuries.tag(c, p) else "en ${WeekPlanner.projectedEnergy(c, p)}"}", p.overall) },
-                        rows = skills.map { k -> k to cands.map { p -> positionSkills(p).firstOrNull { it.first == k }?.second } } +
+                        columns = cands.map { p -> Triple(shortName(p.name), "${p.classLabel} · ${if (p.injured) com.pocketcoach.engine.season.Injuries.tag(c, p) else "en ${WeekPlanner.projectedEnergy(c, p)}"}", p.overallAt(pos)) },
+                        rows = skills.map { k -> k to cands.map { p -> positionSkills(p.copy(position = pos)).firstOrNull { it.first == k }?.second } } +
                             listOf("Energy" to cands.map { p -> if (p.injured) 0 else WeekPlanner.projectedEnergy(c, p) }) +
                             // Season film grade, when the staff have graded him.
                             (if (cands.any { com.pocketcoach.engine.season.FilmGrades.summary(c, it.id) != null })
                                 listOf("Film grade" to cands.map { p -> com.pocketcoach.engine.season.FilmGrades.summary(c, p.id)?.season }) else emptyList()),
                         picked = 0,
                     )
-                    val best = cands.drop(1).filter { !it.injured }.maxByOrNull { it.overall }
-                    if (best != null && (cands[0].injured || best.overall > cands[0].overall)) {
+                    val best = cands.drop(1).filter { !it.injured }.maxByOrNull { it.overallAt(pos) }
+                    if (best != null && (cands[0].injured || best.overallAt(pos) > cands[0].overallAt(pos))) {
                         Box(Modifier.padding(12.dp)) {
                             BigButton("Start ${shortName(best.name)}", Modifier.fillMaxWidth(), gold = true) {
                                 act.update {
@@ -349,7 +349,7 @@ private fun DragList(c: Career, act: HubActions, pos: Position, list: List<com.p
                 }
             }
             Box(Modifier.weight(1f)) {
-                PlayerRow(p, c, trailing = { GradeText(com.pocketcoach.engine.season.FilmGrades.summary(c, p.id)?.season, Modifier.weight(0.6f)) }) {
+                PlayerRow(p, c, at = pos, trailing = { GradeText(com.pocketcoach.engine.season.FilmGrades.summary(c, p.id)?.season, Modifier.weight(0.6f)) }) {
                     act.go(Screen.PlayerDetail(p.id, Screen.DepthChart))
                 }
             }

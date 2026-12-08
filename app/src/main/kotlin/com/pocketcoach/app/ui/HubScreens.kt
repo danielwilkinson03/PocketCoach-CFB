@@ -572,8 +572,8 @@ private fun TeamTab(vm: AppViewModel, c: Career) {
         LazyColumn(Modifier.fillMaxSize()) {
             val positions = Position.entries.filter { it.group == group }
             positions.forEach { pos ->
-                items(WeekPlanner.ordered(c, pos), key = { it.id }) { p ->
-                    PlayerRow(p, c) { vm.go(Screen.PlayerDetail(p.id, Screen.Hub(HubTab.TEAM))) }
+                items(WeekPlanner.ordered(c, pos), key = { "${pos.name}-${it.id}" }) { p ->
+                    PlayerRow(p, c, at = pos) { vm.go(Screen.PlayerDetail(p.id, Screen.Hub(HubTab.TEAM))) }
                 }
             }
         }
@@ -585,26 +585,35 @@ fun PlayerTableHeader() = TableHeader("Pos" to 0.5f, "Player" to 3f, "Morale" to
 
 /** One player as a table row: position, name, class and energy, morale, overall. */
 @Composable
-fun PlayerRow(p: Player, c: Career, trailing: (@Composable RowScope.() -> Unit)? = null, onClick: (() -> Unit)? = null) {
+fun PlayerRow(p: Player, c: Career, trailing: (@Composable RowScope.() -> Unit)? = null, at: Position? = null, onClick: (() -> Unit)? = null) {
     val energy = WeekPlanner.projectedEnergy(c, p)
+    val slot = at ?: p.position
     Row(
         Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val out = p.outReason
-        Text(p.position.label, style = FoType.label.copy(fontSize = 12.sp, color = if (out != null) Fo.Gold else Fo.Muted), modifier = Modifier.weight(0.5f))
+        Text(slot.label, style = FoType.label.copy(fontSize = 12.sp, color = if (out != null) Fo.Gold else Fo.Muted), modifier = Modifier.weight(0.5f))
         Column(Modifier.weight(3f)) {
             Text(p.name, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row {
-                Text("${p.classLabel} · ", style = FoType.small)
+                Text("${p.classLabel}${positionNote(p, slot)} · ", style = FoType.small)
                 Text(if (p.injured || p.knock) com.pocketcoach.engine.season.Injuries.tag(c, p) else out ?: "Energy $energy", style = FoType.small.copy(color = if (out != null) Fo.Gold else energyColor(energy)), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         Text(moraleFace(p.morale), style = FoType.small.copy(color = moraleColor(p.morale)), modifier = Modifier.weight(1f), textAlign = TextAlign.End)
-        Text("${p.overall}", style = FoType.data.copy(fontSize = 15.sp), modifier = Modifier.weight(0.6f), textAlign = TextAlign.End)
+        Text("${p.overallAt(slot)}", style = FoType.data.copy(fontSize = 15.sp), modifier = Modifier.weight(0.6f), textAlign = TextAlign.End)
         trailing?.invoke(this)
     }
     Hairline(Fo.LineSoft)
+}
+
+/** Short tag for a two-way player listed at his second spot, or a player still learning a new one. */
+fun positionNote(p: Player, slot: Position): String = when {
+    slot != p.position -> " · 2-way (${p.position.label})"
+    p.twoWay != null -> " · 2-way (${p.twoWay?.label})"
+    p.learning > 0 -> " · new at ${p.position.label}"
+    else -> ""
 }
 
 /** A page for a player who is no longer there (left the roster, signed elsewhere): header, back button and one line. */
@@ -684,9 +693,15 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
                     Text(it, style = FoType.small.copy(fontSize = 13.sp, color = Fo.Gold), modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp))
                 }
             }
+            PositionPanel(vm, c, p)
             MentorPanel(vm, c, p, back)
             Panel("Position skills") {
                 positionSkills(p).forEachIndexed { i, (k, v) -> RatingRow(k, v, first = i == 0) }
+            }
+            p.twoWay?.let { second ->
+                Panel("${second.label} skills (two-way)") {
+                    positionSkills(p.copy(position = second)).forEachIndexed { i, (k, v) -> RatingRow(k, v, first = i == 0) }
+                }
             }
             Panel("Physical") {
                 listOf("Speed" to r.speed, "Acceleration" to r.acceleration, "Strength" to r.strength, "Agility" to r.agility,

@@ -146,6 +146,9 @@ object SaveCodec {
         // 44 -> 45: Signing Day shows (RecruitingState.shows). Starts empty; a save past this year's early signing
         // period simply has no December show to watch, and February's show is built when Signing Day comes.
         { it },
+        // 45 -> 46: offseason position changes and two-way players (Player.learning, movedFrom, twoWay and
+        // Career.positionMoves). All default to "never moved", so nothing in the old JSON needs changing.
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

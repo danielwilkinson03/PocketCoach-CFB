@@ -273,7 +273,9 @@ class PlayResolver(
     /** Zone landmarks for the real call, mirrored to the offense's strong side. */
     private fun zonesFor(ctx: PlayContext, off: List<Slot>): Map<String, Pt> {
         val str = strength(off)
-        return ctx.defPlay.zones.mapValues { (_, z) -> Pt(z.at.x * str, z.at.y) }
+        // Deep zones can't sit past the end line: in the red zone the whole coverage squeezes into the end zone.
+        val back = endLine(ctx) - 1.5f
+        return ctx.defPlay.zones.mapValues { (_, z) -> Pt(z.at.x * str, min(z.at.y, back)) }
     }
 
     /** Man assignments for the real call: defender key -> receiver key. */
@@ -492,6 +494,15 @@ class PlayResolver(
         return DefPackage.mismatchEdge(play.personnel, packageFor(ctx), isPass, play.concept == OffConcept.PLAY_ACTION || play.playAction)
     }
 
+    /** Yards from the line of scrimmage to the back of the end zone. */
+    private fun endLine(ctx: PlayContext) = (110 - ctx.ballOn).toFloat()
+
+    /**
+     * How short the field is, 0 outside the opponent's 20 up to 1 at the goal line: with no room behind them,
+     * defenders sit on every route and the box fills with bodies, so throws get contested and runs get stuffed.
+     */
+    private fun shortField(ctx: PlayContext) = ((20.0 - (100 - ctx.ballOn)) / 20.0).coerceIn(0.0, 1.0)
+
     private fun clampYards(ctx: PlayContext, y: Int): Int = y.coerceIn(-ctx.ballOn, 100 - ctx.ballOn)
 
     private fun clampX(x: Float) = x.coerceIn(-25.8f, 25.8f)
@@ -568,8 +579,8 @@ class PlayResolver(
         }
         // A safety rolled over their best receiver is one fewer man against the run.
         val doubleCost = if (MatchupAdjustment.DOUBLE_TOP_RECEIVER in ctx.defense.liveMatchups) 0.35 else 0.0
-        val mean = if (shortYardage) 1.9 + 0.5 * trench + 0.3 * edge
-        else 4.8 + 1.1 * (edge + shadeBonus) + 0.85 * trench + 0.6 * skillGap + doubleCost
+        val mean = (if (shortYardage) 1.9 + 0.5 * trench + 0.3 * edge
+        else 4.8 + 1.1 * (edge + shadeBonus) + 0.85 * trench + 0.6 * skillGap + doubleCost) - RZ_RUN * shortField(ctx)
         var yards = (mean + gauss() * (if (shortYardage) 1.4 else spread)).roundToInt()
         val tflP = (if (rd.scheme == RunScheme.OUTSIDE) 0.08 else 0.055) - 0.02 * trench - 0.02 * edge
         if (!shortYardage && chance(tflP)) yards = -rng.nextInt(1, 4)
@@ -890,7 +901,7 @@ class PlayResolver(
             val recv = r.slot.player
             val rr = recv.ratings
             val rm = ctx.offense.freshness(recv)
-            val spot = r.at((if (quickHot(r)) min(tLook, HOT_TIME.toFloat()) else tLook) + 0.5f)
+            val spot = r.at((if (quickHot(r)) min(tLook, HOT_TIME.toFloat()) else tLook) + 0.5f).let { Pt(it.x, min(it.y, endLine(ctx) - 1f)) }
             val manDef = man.entries.firstOrNull { it.value == r.slot.key }?.key?.let { k -> def.first { it.key == k } }
             val zoneDef = if (!dp.man || manDef == null) zones.entries.filter { it.key !in dp.rushers && !(spyFromCoverage && it.key == spy?.key) }
                 .minByOrNull { it.value.dist(spot) }?.let { e -> def.first { it.key == e.key } } else null
@@ -1046,7 +1057,8 @@ class PlayResolver(
         val trickP = if (tr == null) 0.0 else if (tr.sniffed) -0.08 else 0.06 * (tr.bite - 0.3)
         // Defenders who've seen this exact play all day jump the route.
         val jump = ctx.familiarity.coerceAtLeast(0.0)
-        val pComplete = (baseP + 0.05 + soft(pick.open * 0.05, 0.06) + accEdge + handsEdge - ctx.conditions.catchPenalty(ctx.offenseIsAway) + trickP - jump * 0.07)
+        val pComplete = (baseP + 0.075 + soft(pick.open * 0.05, 0.06) + accEdge + handsEdge - ctx.conditions.catchPenalty(ctx.offenseIsAway) + trickP - jump * 0.07 -
+            RZ_COMP * shortField(ctx))
             .coerceIn(0.05, 0.88)
         val cover = pick.cover
         val pInt = ((0.016 + (if (depth >= 15) 0.02 else 0.0)) * (1.0 - pick.open * 0.22).coerceAtLeast(0.2) *
@@ -1675,5 +1687,12 @@ class PlayResolver(
         const val SACK_MAX = 0.30
         /** Seconds before a quick hot route is thrown. */
         const val HOT_TIME = 1.7
+        /**
+         * The short field near the goal line (see [shortField]), at its fullest: a run's average gain drops this many
+         * yards and a throw's completion chance this much. Set so about 62% of red zone trips end in a touchdown and
+         * 84% score, like real FBS (2024: 62.1% and 83.9%); before, the sim scored touchdowns on about 70%.
+         */
+        const val RZ_RUN = 2.0
+        const val RZ_COMP = 0.24
     }
 }

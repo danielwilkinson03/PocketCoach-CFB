@@ -73,7 +73,8 @@ class AiDecisionTest {
         assertTrue(c.per(c.punts) in 3.0..6.0, "punts: $c")
         assertTrue(c.per(c.fourthTries) in 1.1..2.8, "fourth-down tries: $c")
         assertTrue(c.per(c.fgs) in 1.1..2.5, "field goal tries: $c")
-        assertTrue(c.per(c.twoPt) in 0.05..0.6, "two-point tries: $c")
+        // Fewer red zone touchdowns since the December 2026 tuning means a few fewer chances to go for two (about 0.05).
+        assertTrue(c.per(c.twoPt) in 0.03..0.6, "two-point tries: $c")
     }
 
     private fun fourth(q: Int, clock: Int, us: Int, them: Int, ballOn: Int, dist: Int, ourTimeouts: Int = 3): FourthDownChoice =

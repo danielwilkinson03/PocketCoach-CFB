@@ -1013,6 +1013,13 @@ object ClinicLessons {
                     "Matching what you prepared in the weekly game plan adds a small bonus on top.",
                 ),
             ),
+            ClinicPage(
+                "The red zone",
+                listOf(
+                    "Inside the 20 the field shrinks. Deep zones can't drop past the end line, so every defender sits closer to every route, windows get tight and throws get contested. Near the goal line the box fills up and runs get stuffed.",
+                    "Expect it to get harder the closer you get: real FBS offenses score a touchdown on about 6 of every 10 trips inside the 20 and kick a field goal on most of the rest. Take the points when 4th and goal is long.",
+                ),
+            ),
         ),
         quiz = listOf(
             ClinicQuestion(
@@ -1024,6 +1031,11 @@ object ClinicLessons {
                 "Prevent defense late in the half. Worst call?",
                 listOf("Deep shot", "Quick pass", "Inside run"), 0,
                 "Prevent puts everyone deep. Take the short stuff; deep shots run into a crowd.",
+            ),
+            ClinicQuestion(
+                "4th and goal from the 9 in the first quarter. Usual smart call?",
+                listOf("Go for it", "Kick the field goal", "Fake the kick"), 1,
+                "The red zone squeezes the field, so 9 yards on one snap is a long shot. Take the three points early.",
             ),
         ),
     )
@@ -2070,6 +2082,7 @@ object ClinicLessons {
                 listOf(
                     "A school recruits on its prestige, how good the team is now, its brand, how it has finished lately, its head coach and its NIL money.",
                     "Winning brings better classes, which bring more winning. That's how dynasties form.",
+                    "Elite programs have blue-chip backups waiting, so when their stars leave early for the NFL the next man up is nearly as good. A small school's backups are a big step down.",
                     "Programs fall too: great coaches retire or get hired away, a bad hire gets fired after a few rough years, and a slipping team recruits worse until it turns things around.",
                     "Watch the national top classes after Signing Day to see who is loading up for the years ahead.",
                 ),

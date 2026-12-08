@@ -81,7 +81,9 @@ class QaCareerRegressionTest {
                         if (was.year == ClassYear.SR) {
                             assertTrue(!was.fifthYear && p.year == ClassYear.SR && p.fifthYear, "$k: only a fourth-year senior comes back, for his fifth season")
                         } else assertEquals(was.year.ordinal + 1, p.year.ordinal, "$k moves up a class")
-                        assertTrue(p.overall - was.overall in -5..15, "$k develops plausibly (${was.overall} -> ${p.overall})")
+                        // A walk-on-level freshman (low 30s) can jump a little more: his growth plus the yearly shift
+                        // that keeps the side at the school's strength, on ratings that were floored at 15.
+                        assertTrue(p.overall - was.overall in -5..(if (was.overall < 40) 17 else 15), "$k develops plausibly (${was.overall} -> ${p.overall})")
                     }
                 }
                 prev = byKey

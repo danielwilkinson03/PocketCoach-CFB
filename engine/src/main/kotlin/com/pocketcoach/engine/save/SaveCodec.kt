@@ -99,6 +99,8 @@ object SaveCodec {
         { it },
         // 27 -> 28: veteran mentors for freshmen. "mentorPicks" starts empty, so the staff pairs every freshman.
         { it },
+        // 28 -> 29: fan reactions feed and fan mood meter ("fans" starts at a neutral mood with an empty feed).
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

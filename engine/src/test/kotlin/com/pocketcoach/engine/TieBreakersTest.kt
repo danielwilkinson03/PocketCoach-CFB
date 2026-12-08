@@ -139,10 +139,11 @@ class TieBreakersTest {
             }
             val g6 = field.filter { c.info(it.id).conference !in Postseason.POWER4 && c.info(it.id).conference != "Independent" }
             assertTrue(g6.isNotEmpty(), "a Group of Six team is in")
-            val nd = c.ts("notre-dame")!!
-            if (nd.rank in 1..12) assertTrue("notre-dame" in c.playoffSeeds, "Notre Dame in the top 12 gets a bid")
+            // The selection committee's final ranking (not the poll) picks and seeds the field.
+            fun cfp(id: String) = com.pocketcoach.engine.season.Committee.rankOf(c, id)!!.let { if (it == 0) 999 else it }
+            if (cfp("notre-dame") <= 12) assertTrue("notre-dame" in c.playoffSeeds, "Notre Dame in the top 12 gets a bid")
             // Straight seeding by ranking.
-            val ranks = field.map { if (it.rank == 0) 999 else it.rank }
+            val ranks = field.map { cfp(it.id) }
             assertEquals(ranks.sorted(), ranks)
         }
     }

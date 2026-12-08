@@ -3,6 +3,12 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Playoff committee rankings (December 2026)
+- **Weekly CFP rankings**: the selection committee's own top 25, separate from the poll, comes out the Tuesday after each of the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then the final ranking on Selection Sunday (Dec 6) picks the 12-team field under the real 2026 bid rules, sets the seeds and orders the bowls.
+- **The reveal**: a home-screen card when a new ranking is out opens a 25-to-1 reveal (tap by tap or Show all), every team with a short reason (best wins, worst loss, head-to-head, schedule strength), the chair's comments, the bracket "if the season ended today" and the first four out. Every release this season stays on the Rankings tab under Playoff (CFP). The news section and the preview show's playoff picture use it.
+- Conference tiebreaker steps that use the playoff ranking use the committee's ranking once it is out. New coach's clinic lesson "The playoff selection committee". Save format version 27 (older saves start getting rankings at the next release week).
+- Simplified: the committee's "other factors" (injuries to key players) are not modeled; the eye test uses team strength.
+
 ## Home screen widget (December 2026)
 - **Android home screen widget** (4 x 2, resizable). When placed, pick the career save it follows (a slot, or "Last played"), up to five lines in tap order, and the look (black and metallic gold, or the career school's colors). Change it later from the widget's pencil (Android 12+). Tap it to open the game.
 - Lines: season record and ranking, next game (with rivalry name and date), last result, conference record and place, career record, trophy case, job security, top player, recruiting class, today's Daily Moment and whether it's played, the daily streak (with best), Historic Moments won, scenarios beaten.
@@ -67,7 +73,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Real signed games are locked**: about 1,260 real future non-conference games (2027-2040) from every school's Wikipedia future-schedule table (as of December 2026) are on the calendar and can't be changed. Most come from both schools' tables; a few odd table layouts are missed.
 - **Sign your own games** as head coach: home-and-home series, buy games (FBS or FCS), guarantee games at a bigger school, and neutral-site classics at the real neutral-site stadiums. Schools say yes or no for realistic reasons (prestige gap, open dates). Home games bring gate money into the facilities fund when the season starts; buy games cost a guarantee. Backing out of a game two or more seasons away costs a buyout.
 - Open dates left when a season starts are filled by the athletic director. Each school keeps its real number of non-conference games and its conference weeks.
-- Save format version 27 (older saves get the real signed games the first time they're opened). New clinic lesson "Scheduling non-conference games".
+- Save format version 28 (older saves get the real signed games the first time they're opened). New clinic lesson "Scheduling non-conference games".
 - Simplified: real games without a date go in the first week both schools are free; computer schools don't sign new games of their own (their open dates are filled each season).
 
 ## Realism tuning (December 2026)

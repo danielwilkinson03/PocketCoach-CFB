@@ -97,8 +97,7 @@ class LeagueTest {
         val bottom = r.seasons.map { s -> s.rating.values.sorted().take(10).average() }
         assertTrue(top5.all { it in 86.0..94.5 }, "the best teams stay elite but don't run away: $top5")
         // Five seasons to play five keeps more experienced players on weak rosters, so the floor sits a point higher.
-        // Junior college transfers (ready-now players weak programs lean on) lift it about another half point: on
-        // main in Dec 2026 seeds 5-7 reach 67.5-68.4 by year eight, so the ceiling is 69.
+        // The playoff committee picks bowls and the playoff field, which nudges a weak team's recent finishes a little.
         assertTrue(bottom.all { it in 58.0..69.0 }, "the bottom stays the bottom: $bottom")
         assertTrue(r.top25Overlap in 11.0..18.5, "about 14 of each final top 25 repeat (real: about 14): ${r.top25Overlap}")
         assertTrue(r.seasons.flatMap { it.classTop.take(3) }.toSet().size >= 4, "different schools land top classes")

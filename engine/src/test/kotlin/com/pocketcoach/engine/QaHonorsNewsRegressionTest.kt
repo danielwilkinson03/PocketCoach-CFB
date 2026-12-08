@@ -194,7 +194,9 @@ class QaHonorsNewsRegressionTest {
             }
             for (l in st.legacies) if (l.lastSeason - l.firstSeason > 4) r.problem("career longer than 5 seasons: ${l.key}")
             for (e in st.ring.filter { it.inducted == season && it.teamId == c.userTeamId && it.pos != "HC" }) {
-                if (c.roster.any { it.name == e.name && it.year != ClassYear.SR }) r.problem("Ring of Honor for ${e.name}, still on your roster")
+                // Matched by player key: a new recruit can share a name with an alum (two Owen Sanders).
+                val alum = st.legacies.filter { it.teamId == e.teamId && it.name == e.name && it.ringOfHonor }.map { it.key }.toSet()
+                if (c.roster.any { PlayerKeys.of(c.userTeamId, it) in alum && it.year != ClassYear.SR }) r.problem("Ring of Honor for ${e.name}, still on your roster")
             }
             r.ringPerSeason += st.ring.count { it.inducted == season && it.pos != "HC" }
             for (h in st.hall) {

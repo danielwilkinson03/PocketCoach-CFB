@@ -25,6 +25,7 @@ import com.pocketcoach.engine.season.MoveStatus
 import com.pocketcoach.engine.season.RealignMode
 import com.pocketcoach.engine.season.RealignMove
 import com.pocketcoach.engine.season.Realignment
+import com.pocketcoach.engine.season.TieBreakers
 
 /** Conference realignment: coming moves (with a veto), past moves, every league's lineup and the setting. */
 @Composable
@@ -82,9 +83,7 @@ fun ConferencesContent(c: Career, onBack: () -> Unit, update: ((Career) -> Unit)
     }
 }
 
-private fun short(l: String) = when (l) {
-    "Mountain West" -> "MWC"; "Conference USA" -> "CUSA"; "Independent" -> "Ind."; "American" -> "AAC"; else -> l
-}
+private fun short(l: String) = if (l == "Independent") "Ind." else TieBreakers.shortName(l)
 
 @Composable
 private fun InviteCard(update: ((Career) -> Unit) -> Unit, c: Career, m: RealignMove) {

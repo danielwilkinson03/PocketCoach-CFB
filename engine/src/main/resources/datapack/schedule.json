@@ -11596,7 +11596,8 @@
    "date": "2026-12-12",
    "label": "Army-Navy Game",
    "fcsName": "",
-   "kickoff": "2026-12-12T20:00Z"
+   "kickoff": "2026-12-12T20:00Z",
+   "afterTitleGames": true
   }
  ],
  "championships": [

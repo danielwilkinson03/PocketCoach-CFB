@@ -1,0 +1,126 @@
+{
+ "_note": "Real names of college football's national awards, by the game's award id (hand-kept). Swap these for fictional names if licensing requires it; the game falls back to generic names for any award missing here.",
+ "awards": [
+  {
+   "id": "HEISMAN",
+   "name": "Heisman Trophy",
+   "blurb": "Most outstanding player",
+   "short": "Heisman"
+  },
+  {
+   "id": "MAXWELL",
+   "name": "Maxwell Award",
+   "blurb": "Player of the year"
+  },
+  {
+   "id": "WALTER_CAMP",
+   "name": "Walter Camp Award",
+   "blurb": "Player of the year"
+  },
+  {
+   "id": "OBRIEN",
+   "name": "Davey O'Brien Award",
+   "blurb": "Best quarterback"
+  },
+  {
+   "id": "UNITAS",
+   "name": "Johnny Unitas Golden Arm",
+   "blurb": "Best senior quarterback"
+  },
+  {
+   "id": "DOAK_WALKER",
+   "name": "Doak Walker Award",
+   "blurb": "Best running back"
+  },
+  {
+   "id": "BILETNIKOFF",
+   "name": "Biletnikoff Award",
+   "blurb": "Best receiver"
+  },
+  {
+   "id": "MACKEY",
+   "name": "John Mackey Award",
+   "blurb": "Best tight end"
+  },
+  {
+   "id": "OUTLAND",
+   "name": "Outland Trophy",
+   "blurb": "Best interior lineman"
+  },
+  {
+   "id": "JOE_MOORE",
+   "name": "Joe Moore Award",
+   "blurb": "Best offensive line (unit)"
+  },
+  {
+   "id": "BEDNARIK",
+   "name": "Chuck Bednarik Award",
+   "blurb": "Defensive player of the year"
+  },
+  {
+   "id": "NAGURSKI",
+   "name": "Bronko Nagurski Trophy",
+   "blurb": "Best defensive player"
+  },
+  {
+   "id": "LOMBARDI",
+   "name": "Lombardi Award",
+   "blurb": "Best lineman or linebacker"
+  },
+  {
+   "id": "HENDRICKS",
+   "name": "Ted Hendricks Award",
+   "blurb": "Best defensive end"
+  },
+  {
+   "id": "BUTKUS",
+   "name": "Butkus Award",
+   "blurb": "Best linebacker"
+  },
+  {
+   "id": "THORPE",
+   "name": "Jim Thorpe Award",
+   "blurb": "Best defensive back"
+  },
+  {
+   "id": "GROZA",
+   "name": "Lou Groza Award",
+   "blurb": "Best kicker"
+  },
+  {
+   "id": "RAY_GUY",
+   "name": "Ray Guy Award",
+   "blurb": "Best punter"
+  },
+  {
+   "id": "FRESHMAN",
+   "name": "Shaun Alexander Freshman of the Year",
+   "blurb": "Best freshman"
+  },
+  {
+   "id": "AP_COACH",
+   "name": "AP Coach of the Year",
+   "blurb": "Head coach"
+  },
+  {
+   "id": "ROBINSON",
+   "name": "Eddie Robinson Coach of the Year",
+   "blurb": "Head coach (writers)"
+  },
+  {
+   "id": "BRYANT",
+   "name": "Paul \"Bear\" Bryant Award",
+   "blurb": "Head coach"
+  },
+  {
+   "id": "CAMP_COACH",
+   "name": "Walter Camp Coach of the Year",
+   "blurb": "Head coach"
+  },
+  {
+   "id": "BROYLES",
+   "name": "Broyles Award",
+   "blurb": "Best assistant coach"
+  }
+ ]
+}

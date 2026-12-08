@@ -312,7 +312,7 @@ object Retirement {
             val pro = pros.firstOrNull { it.school == l.teamId && it.name == l.name && it.id !in proUsed }
             pro?.let { proUsed += it.id }
             val h = buildList {
-                if (l.heismans > 0) add(if (l.heismans > 1) "${l.heismans}x Heisman Trophy" else "Heisman Trophy")
+                if (l.heismans > 0) add(if (l.heismans > 1) "${l.heismans}x ${Award.HEISMAN.label}" else Award.HEISMAN.label)
                 if (l.allAmericaFirst > 0) add("${l.allAmericaFirst}x first-team All-American")
                 else if (l.allAmerica > 0) add("${l.allAmerica}x All-American")
                 val other = l.nationalAwards - l.heismans

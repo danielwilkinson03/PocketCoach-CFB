@@ -66,6 +66,11 @@ data class PackGame(
     val date: String = "",
     val label: String = "",
     val fcsName: String = "",
+    /**
+     * A regular-season game played after the conference title games (Army-Navy, the second Saturday of December).
+     * The game sits on the calendar the week after title weekend, so its teams can still play for a league title.
+     */
+    val afterTitleGames: Boolean = false,
     /** Real kickoff time in UTC ("2026-09-05T19:00Z"), when known. */
     val kickoff: String = "",
 )
@@ -144,7 +149,7 @@ data class VenueInfo(
     val lat: Double = 0.0,
     /** IANA time zone ("America/New_York"), for local kickoff times. */
     val timezone: String = "",
-    /** Biggest real crowd seen there this season (a stand-in for capacity). */
+    /** Real seating capacity (from the stadium's Wikipedia infobox; the biggest crowd ESPN reported where none was found). */
     val capacity: Int = 0,
     /** Month number ("9" = September) to typical weather. */
     val climate: Map<String, MonthClimate> = emptyMap(),

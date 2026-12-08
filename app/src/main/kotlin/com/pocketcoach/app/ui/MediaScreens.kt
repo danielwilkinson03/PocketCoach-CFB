@@ -13,6 +13,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
+import com.pocketcoach.engine.season.Award
 import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.Media
 
@@ -73,7 +74,7 @@ fun StorylinesScreen(vm: AppViewModel) {
             if (stories.isEmpty()) {
                 PcCard(Modifier.fillMaxWidth()) {
                     Text("No storylines yet.", style = FoType.body)
-                    Text("Breakouts, Heisman runs, comebacks, homecomings, transfer rumors and Senior Day stories show up as the season unfolds.", style = FoType.small)
+                    Text("Breakouts, ${Award.HEISMAN.short} runs, comebacks, homecomings, transfer rumors and Senior Day stories show up as the season unfolds.", style = FoType.small)
                 }
             }
             stories.forEach { s ->

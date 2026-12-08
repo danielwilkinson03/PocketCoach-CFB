@@ -1,6 +1,7 @@
 package com.pocketcoach.engine.clinic
 
 import com.pocketcoach.engine.season.AdStyle
+import com.pocketcoach.engine.season.Award
 import com.pocketcoach.engine.season.FacilityArea
 import com.pocketcoach.engine.season.RecruitAction
 import com.pocketcoach.engine.season.RecruitPeriod
@@ -1354,7 +1355,7 @@ object ClinicLessons {
                 Table(listOf(
                     "Rookie / Pro" to "Fair fights you should win with smart calls.",
                     "All-American" to "You'll need a gamble to pay off.",
-                    "Heisman" to "One play, everything on it.",
+                    Award.HEISMAN.short to "One play, everything on it.",
                 )),
             ),
         ),
@@ -2180,8 +2181,8 @@ object ClinicLessons {
             ClinicPage(
                 "Saturday Countdown",
                 listOf(
-                    "Each week has a preview show you read page by page: the game of the week, a spotlight on your game, an upset alert, the Heisman watch and the playoff picture.",
-                    "The Heisman watch and the player stat lines use the same real season stats as the awards. Once the Heisman is handed out, the show celebrates the winner.",
+                    "Each week has a preview show you read page by page: the game of the week, a spotlight on your game, an upset alert, the ${Award.HEISMAN.short} watch and the playoff picture.",
+                    "The ${Award.HEISMAN.short} watch and the player stat lines use the same real season stats as the awards. Once the ${Award.HEISMAN.short} is handed out, the show celebrates the winner.",
                     "The panel's picks come from each team's real strength, and once a pick airs it is locked in: the show keeps score of exactly what each analyst picked. Your game's spotlight ends with a coach's key to winning it.",
                 ),
                 Table(listOf(
@@ -2703,10 +2704,10 @@ object ClinicLessons {
             ClinicPage(
                 "Storylines",
                 listOf(
-                    "Up to three player stories run at once: a breakout, a Heisman run, a comeback from injury, a homecoming, transfer rumors or Senior Day.",
+                    "Up to three player stories run at once: a breakout, a ${Award.HEISMAN.short} run, a comeback from injury, a homecoming, transfer rumors or Senior Day.",
                     "Some ask you to decide (start a senior on Senior Day, how to handle an unhappy player). Leave it a week and the hands-off choice is made for you.",
                     "Promise a player the start and he gets it: the automatic lineup won't bench him again. A player you give a bigger role stays a starter for the rest of the season (you can still move him on the depth chart).",
-                    "Stories pay off: a breakout adds ratings, a Heisman front-runner lifts recruiting, a homecoming win warms up recruits from that state.",
+                    "Stories pay off: a breakout adds ratings, a ${Award.HEISMAN.short} front-runner lifts recruiting, a homecoming win warms up recruits from that state.",
                 ),
             ),
         ),
@@ -3345,7 +3346,7 @@ object ClinicLessons {
                 ),
                 Table(listOf(
                     "Opponents" to "Your record, current streak and last result against every team you've faced.",
-                    "Produced" to "Your coaching tree, plus Heisman winners, All-Americans, draft picks, Pro Bowls and Super Bowl rings from your players.",
+                    "Produced" to "Your coaching tree, plus ${Award.HEISMAN.short} winners, All-Americans, draft picks, Pro Bowls and Super Bowl rings from your players.",
                 )),
             ),
         ),
@@ -3442,12 +3443,12 @@ object ClinicLessons {
 
     private val honors = ClinicLesson(
         id = "honors", chapter = ClinicChapter.PROGRAM, title = "Awards, records and legacy",
-        summary = "The Heisman, record books, Rings of Honor and the Hall of Fame.",
+        summary = "The ${Award.HEISMAN.short}, record books, Rings of Honor and the Hall of Fame.",
         pages = listOf(
             ClinicPage(
                 "Awards night",
                 listOf(
-                    "After the conference title games, the real awards are handed out: the Heisman (with full voting), position awards like the Biletnikoff and Butkus, coaching awards, All-Americans and all-conference teams.",
+                    "After the conference title games, the real awards are handed out: the ${Award.HEISMAN.short} (with full voting), position awards like the ${Award.BILETNIKOFF.label} and ${Award.BUTKUS.label}, coaching awards, All-Americans and all-conference teams.",
                     "Winners come from stats, talent and team success, so a great player on a winning team has the best shot. As a coordinator you can win the Broyles Award for the best assistant.",
                     "Follow the race all season on the Leaders tab of Awards & history (Career tab).",
                 ),
@@ -3456,7 +3457,7 @@ object ClinicLessons {
                 "Records and legacy",
                 listOf(
                     "Every school and all of FBS keep record books: single game, season and career. The national book starts with the real NCAA records; where there is no official record (tackles and sacks were only tracked from 2000), it takes a truly big number to get in.",
-                    "When great careers end, schools add players to their Ring of Honor: Heisman winners, repeat first-team All-Americans and national award winners. A school career record only helps once it is a career worth celebrating, not just the first mark in a new book.",
+                    "When great careers end, schools add players to their Ring of Honor: ${Award.HEISMAN.short} winners, repeat first-team All-Americans and national award winners. A school career record only helps once it is a career worth celebrating, not just the first mark in a new book.",
                     "First-team All-Americans can make the Hall of Fame three seasons after they leave.",
                 ),
             ),
@@ -3464,7 +3465,7 @@ object ClinicLessons {
         quiz = listOf(
             ClinicQuestion(
                 "Who can be voted into the Hall of Fame?",
-                listOf("Any senior", "First-team All-Americans", "Only Heisman winners"), 1,
+                listOf("Any senior", "First-team All-Americans", "Only ${Award.HEISMAN.short} winners"), 1,
                 "Like the real Hall, only first-team All-Americans qualify, three seasons after their careers end.",
             ),
         ),
@@ -3491,7 +3492,7 @@ object ClinicLessons {
                 "The career scrapbook",
                 listOf(
                     "The scrapbook's cover adds up your whole career: record, titles, playoff trips, bowl record, trophies and award winners, with every school you coached.",
-                    "Career firsts mark the big moments: first win, first ranked and top-5 wins, first bowl win, first 10-win season, first trophy, first titles and your first Heisman winner.",
+                    "Career firsts mark the big moments: first win, first ranked and top-5 wins, first bowl win, first 10-win season, first trophy, first titles and your first ${Award.HEISMAN.short} winner.",
                     "Seasons played before the yearbook existed get a shorter page with what your save still knows.",
                     "The scrapbook follows you while you coach. When you retire, your whole career is also written into the retirement yearbook in the title screen's Retired section.",
                 ),

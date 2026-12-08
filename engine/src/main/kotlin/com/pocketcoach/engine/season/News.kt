@@ -683,16 +683,16 @@ object News {
         val heisman = Honors.season(c, c.season)?.awards?.firstOrNull { it.award == Award.HEISMAN }
         if (heisman != null) {
             val w = heisman.winner
-            segs += ShowSegment("The Heisman winner", "PLAYERS", listOf(
-                ShowLine(Analyst.HOST, "Congratulations to this year's Heisman Trophy winner."),
+            segs += ShowSegment("The ${Award.HEISMAN.short} winner", "PLAYERS", listOf(
+                ShowLine(Analyst.HOST, "Congratulations to this year's ${Award.HEISMAN.label} winner."),
                 ShowLine(Analyst.TRE, endSentence("${w.name}, ${w.pos} at ${c.info(w.teamId).school}") + (if (w.line.isNotBlank()) " ${w.line}. " else " ") + "He earned every vote."),
             ), table = heisman.finalists.mapIndexed { i, h -> listOf(if (i == 0) "Winner" else "Finalist", "${h.name}, ${h.pos}", c.info(h.teamId).school, h.line) })
         } else {
             val heis = if (c.week >= 3) Honors.heismanWatch(c, 5) else emptyList()
             if (heis.isNotEmpty()) {
                 val lead = heis[0]
-                segs += ShowSegment("Heisman watch", "PLAYERS", listOf(
-                    ShowLine(Analyst.HOST, "The race for the Heisman Trophy. Tre, who's leading?"),
+                segs += ShowSegment("${Award.HEISMAN.short} watch", "PLAYERS", listOf(
+                    ShowLine(Analyst.HOST, "The race for the ${Award.HEISMAN.label}. Tre, who's leading?"),
                     ShowLine(Analyst.TRE, endSentence("Right now it's ${lead.name}") + " ${lead.pos} at ${c.info(lead.teamId).school}, ${lead.line}. ${if (lead.pos == Position.QB.label) "He makes the throws nobody else can make." else "You can't take your eyes off him."}"),
                 ), table = heis.mapIndexed { i, h -> listOf("${i + 1}", "${h.name}, ${h.pos}", c.info(h.teamId).school, h.line) })
             }
@@ -787,7 +787,7 @@ object News {
             add(ShowLine(Analyst.RACHEL, "For the record, home teams with a crowd like this pick up about a field goal's worth of edge in my numbers. Visitors: practice that silent count."))
             if (guest != null) {
                 val pick = if (rng.nextDouble() < 0.85) g.homeId else m.favId
-                add(ShowLine(Analyst.HOST, "Our guest picker this week is ${guest.year} Heisman Trophy winner ${guest.name}. Welcome home."))
+                add(ShowLine(Analyst.HOST, "Our guest picker this week is ${guest.year} ${Award.HEISMAN.label} winner ${guest.name}. Welcome home."))
                 add(ShowLine(null, "${guest.name} picks ${teamName(c, pick, g)}. The crowd goes wild."))
             } else if (!g.neutral) {
                 add(ShowLine(Analyst.HOST, "Our guest picker is the ${home.school} student body president, who has been told the whole country is watching."))

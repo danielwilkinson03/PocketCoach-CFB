@@ -221,6 +221,8 @@ object Contracts {
         val st = state(c)
         val k = st.current!!
         if (c.fired) return
+        // An athletic director who has lost faith in you won't extend you while your deal still runs.
+        if (c.role == Role.HC && k.yearsLeft > 0 && AthleticDirectors.state(c).confidence < 25) return
         val rng = Random(c.worldSeed + c.season * 83L)
         val market = marketTerms(c, c.userTeamId, c.role, rng)
         val bigger = c.offers.filter { ((c.ts(it.teamId)?.prestige ?: 0) > c.userSeason.prestige && it.role == c.role) || (it.role == Role.HC && c.role != Role.HC) }

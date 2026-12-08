@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -43,6 +44,7 @@ import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.WeekPlanner
 import com.pocketcoach.engine.season.CoachingTree
 import com.pocketcoach.engine.season.Staff
+import com.pocketcoach.app.ui.BowlPrepContent
 import org.junit.Rule
 import org.junit.Test
 
@@ -80,10 +82,45 @@ class FrontOfficeScreenshotTest {
         }
     }
 
+    /** Spring position battles before and after the spring game (Alabama, staff-run game). */
+    @Test
+    fun springBattles() {
+        val c = SeasonEngine.newCareer(DataPackLoader.load(), CareerMode.PICK_ANY, "alabama", Role.HC, Difficulty.NORMAL, 1)
+        c.phase = com.pocketcoach.engine.season.SeasonPhase.OFFSEASON
+        c.offseasonStep = com.pocketcoach.engine.season.OffseasonStep.SPRING
+        val s = com.pocketcoach.engine.season.SpringGame.state(c)
+        val before = s.battles.map { it.copy() }
+        com.pocketcoach.engine.season.SpringGame.simByStaff(c)
+        paparazzi.snapshot {
+            Studio(c) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    com.pocketcoach.app.ui.SpringBattlesCard(c, before, decided = false)
+                    com.pocketcoach.app.ui.SpringBattlesCard(c, s.battles, decided = true)
+                }
+            }
+        }
+    }
+
     @Test
     fun weekHub() {
         val c = career()
         paparazzi.snapshot { Studio(c) { HubShell(c, HubTab.WEEK, act, 0) { WeekTab(c, act, 0) } } }
+    }
+
+    /** Bowl week: two draft prospects deciding, one sitting out, practice plan not picked yet. */
+    @Test
+    fun bowlPrep() {
+        val c = career()
+        val prospects = c.roster.filter { it.year == com.pocketcoach.engine.model.ClassYear.SR || it.year == com.pocketcoach.engine.model.ClassYear.JR }
+            .sortedByDescending { it.overall }.take(3)
+        val st = com.pocketcoach.engine.season.BowlState(c.season, "Citrus Bowl", false)
+        prospects.forEachIndexed { i, p ->
+            st.cases += com.pocketcoach.engine.season.OptOutCase(p.id, p.name, p.position, p.year, i + 1, listOf(78, 45, 20)[i],
+                status = if (i == 2) com.pocketcoach.engine.season.OptOutStatus.OPTED_OUT else com.pocketcoach.engine.season.OptOutStatus.CONSIDERING)
+        }
+        c.userGameThisWeek()?.let { g -> st.cpuNotes[g.opponentOf(c.userTeamId)] = mutableListOf("WR Sample Player (projected 1st round)") }
+        c.bowl = st
+        paparazzi.snapshot { Studio(c) { BowlPrepContent(c, act) } }
     }
 
     /** Summer conditioning, with the offensive line pushed on strength work. */
@@ -189,6 +226,29 @@ class FrontOfficeScreenshotTest {
         listOf("michigan", "alabama", "purdue").forEach { id ->
             val c = career(id)
             paparazzi.snapshot(id) { Studio(c) { HubShell(c, HubTab.WEEK, act, 0) { WeekTab(c, act, 0) } } }
+        }
+    }
+
+    /** A finished season's yearbook page (Georgia, quick-simmed). */
+    @Test
+    fun yearbookPage() {
+        val c = SeasonEngine.newCareer(DataPackLoader.load(), CareerMode.PICK_ANY, "georgia", Role.HC, Difficulty.NO_FIRING, 21)
+        var guard = 0
+        while (c.phase != com.pocketcoach.engine.season.SeasonPhase.REVIEW && guard++ < 40) {
+            if (c.userGameThisWeek() == null) { SeasonEngine.endWeek(c); continue }
+            SeasonEngine.prepareForGame(c)
+            val sim = com.pocketcoach.engine.sim.GameSim(SeasonEngine.gameSetup(c, com.pocketcoach.engine.sim.PlayMode.QUICK_SIM, true, true))
+            sim.simToEnd()
+            SeasonEngine.finishUserGame(c, sim)
+        }
+        SeasonEngine.reviewSeason(c)
+        val page = com.pocketcoach.engine.season.Scrapbook.page(c, c.season)!!
+        paparazzi.snapshot {
+            Studio(c) {
+                Column(Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(14.dp)) {
+                    com.pocketcoach.app.ui.YearbookPageBody(c, page) {}
+                }
+            }
         }
     }
 

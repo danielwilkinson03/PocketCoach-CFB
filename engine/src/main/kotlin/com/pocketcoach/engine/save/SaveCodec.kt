@@ -1,6 +1,7 @@
 package com.pocketcoach.engine.save
 
 import com.pocketcoach.engine.season.Career
+import com.pocketcoach.engine.season.PositionCoaches
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.booleanOrNull
@@ -121,6 +122,36 @@ object SaveCodec {
         // 35 -> 36: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
         // "summer" defaults to an empty plan (the strength staff's picks); a save sitting on draft night moves on to it.
         { it },
+        // 36 -> 37: position coaches (Career.positionCoaches, positionPool). Empty in old saves; [decode] hires a
+        // staff that fits the budget, so the game keeps going with a typical staff.
+        { it },
+        // 37 -> 38: the spring game ("spring" starts empty; it is set up when spring practice opens).
+        { it },
+        // 38 -> 39: in-game rotation by position group ("rotation" starts empty: every group uses the staff's default).
+        { it },
+        // 39 -> 40: real team uniforms. Career.uniforms starts empty and a game in progress wears the usual sets.
+        { it },
+        // 40 -> 41: the athletic director (Career.ad). Created from the school on first use, with no demand or
+        // meeting until the next season starts.
+        { it },
+        // 41 -> 42: ticket sales and attendance (Career.tickets). Season tickets are sold the first time the save is used;
+        // a game in progress keeps its old crowd (LiveGameLog.gate = false).
+        { it },
+        // 42 -> 43: career yearbook and scrapbook ("yearbook" starts empty; seasons already played get shorter pages
+        // rebuilt from the season history, awards and trophy case when the scrapbook is opened).
+        { it },
+        // 43 -> 44: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
+        // RecruitingState.bonusNextK). All default to a neutral booster with this season's wish still open.
+        { it },
+        // 44 -> 45: Signing Day shows (RecruitingState.shows). Starts empty; a save past this year's early signing
+        // period simply has no December show to watch, and February's show is built when Signing Day comes.
+        { it },
+        // 45 -> 46: offseason position changes and two-way players (Player.learning, movedFrom, twoWay and
+        // Career.positionMoves). All default to "never moved", so nothing in the old JSON needs changing.
+        { it },
+        // 46 -> 47: bowl season (opt-outs, bowl practices, bowl trip). "bowl" starts empty and is set up on the next
+        // selection day; a save made during bowl week plays that bowl as before (nobody opts out).
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {
@@ -153,6 +184,7 @@ object SaveCodec {
         // from before captains hold their vote now, so screens only ever read them.
         return json.decodeFromJsonElement(Career.serializer(), obj).also {
             com.pocketcoach.engine.season.Discipline.ensure(it)
+            if (it.positionCoaches.isEmpty()) PositionCoaches.ensure(it)
             if (it.roster.isNotEmpty()) com.pocketcoach.engine.season.Captains.state(it)
         }
     }

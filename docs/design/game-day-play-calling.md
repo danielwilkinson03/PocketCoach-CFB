@@ -70,6 +70,31 @@ replaced the one-play-at-a-time swipe carousel. The call sheet strip and clock
 tools stay above the picker.
 - **Tempo:** a small toggle for Hurry-up / Normal / Milk the clock (offense only).
 
+## Personnel packages (Daniel asked, December 2026)
+
+- **Offense personnel** uses real two-digit names (backs, then tight ends): 10 (4 WR), 11 (3 WR), 12 (2 TE),
+  13 (3 TE), 21 (fullback), 22 (heavy / goal line). Every play carries its personnel, worked out from who lines up
+  in it; the formation stays the same and only who stands in the flexible spots (tight end, slot, split end,
+  fullback) changes. Six playbook plays run from 10 personnel (Slants, Spacing, Four Verticals, Fade Away, HB Draw,
+  QB Draw). The fourth receiver, extra tight ends, nickel and dime backs and fifth lineman come off the depth chart.
+- **Defense packages:** Base 4-3, Nickel, Dime, 3rd-down rush (the four best pass rushers up front, even a
+  linebacker) and Goal line (a fifth lineman). The 11 jobs (rush, zone, man) stay the same; the players in them
+  change.
+- **Subbing to match:** computer defenses (and yours, by default) answer 10 with dime, 11 with nickel (rush package
+  on 3rd and 7+), tight ends and fullbacks with base, and heavy sets in tight or on 3rd and 1 with goal line.
+  **No-huddle:** when the offense snaps again right away on Hurry tempo with the same personnel, the defense can't
+  sub and stays in its last package (both ways, user and computer).
+- **Mismatches:** too few DBs (a linebacker on a receiver) helps passes; too many (dime against a fullback) helps
+  runs and play action; a linebacker at tackle in the rush package softens it against draws. Matched personnel is
+  even, so league averages are unchanged.
+- **Picking plays:** the first step of both pickers has a "By concept / By personnel" switch (remembered on the
+  phone). By personnel shows a button per package, then its plays with concept (or call type) chips to narrow
+  down. On defense, picking by personnel sends out that package; picking by concept lets the staff match. The
+  offense picker says which package the defense will likely answer with; the defense sees the offense's personnel.
+- **Play editor:** offense plays pick their personnel from what the formation allows (Gun sets 11/10/12,
+  Singleback 12/11/13, I-form 21, Goal line 22/13). Drawn defenses can be tied to a package or "Match the offense".
+- Rules version 19 (games in progress from older builds restart). No save format change: drawn plays gained an
+  optional field that old saves don't have.
 ## At the line: audibles, hot routes and defensive checks (decided, December 2026)
 
 Daniel asked (December 7, 2026): once a play is selected, offense and defense get
@@ -161,6 +186,7 @@ Each snap is simulated player by player, not rolled as one number:
    carrier vs tacklers, using player ratings (`world-data.md`).
 3. **Energy, injuries, weather and crowd:** tired players perform worse; road
    crowds can cause false starts and slow communication on big downs.
+   See "In-game energy and rotation" below.
 4. **Star power:** big talent gaps can override the call matchup. A great player
    can beat a bad call; a mismatch in the trenches shows up whatever is called.
 5. **Real chance:** drops, tipped balls, fumbles, penalties and the odd broken
@@ -457,6 +483,16 @@ Advice comes from the other coaches on your staff, like a real headset:
 - Advice is optional to follow. Its quality depends on that coach's ratings, so a
   good staff gives better advice. A setting can turn it off.
 
+## Replay review and coach challenges (decided, December 2026)
+
+Daniel picked this from the December 2026 ideas list. It follows the real 2026 college rules (NCAA Rule 12).
+
+- **Close calls.** A few plays a game are bang-bang: a sideline catch, a runner down at the 1 or in the end zone, a spot right at the line to gain on 3rd or 4th down, fumble or down by contact, an interception or a trap. On those, the officials' ruling on the field can be wrong. The engine decides what really happened first; the dots always show the truth, and the text shows the ruling on the field.
+- **The booth.** The replay booth always checks touchdowns and turnovers ruled on the field, and stops the game for other close calls when it sees a likely mistake. A ruling is overturned only with clear video; otherwise it is upheld (2025 wording: "upheld" or "overturned").
+- **Challenges (head coach only).** Two per game; winning either of the first two earns a third. A challenge needs a timeout: a lost challenge costs it, a won challenge doesn't. It must come before the next snap and can't target a play the booth already reviewed. A CLOSE CALL card shows the ruling, a hint from the booth coaches (right more often than not) and Challenge / Watch replay / Let it go. Computer-run snaps wait about 8 seconds for the decision. As OC or DC, and in quick sims, the computer head coach decides.
+- **How it's built.** `sim/ReplayReview.kt` finds close calls and settles reviews on its own dice per snap, so reviews never shift the field dice. A user challenge is recorded as `GameAction.CHALLENGE` (n = the challenged snap) and the game is rebuilt from its inputs with the challenge settled on that snap (`GameSim.challenge`). Rules version 18.
+- **Tuning (Claude's call, not yet confirmed by Daniel).** About 2 reviews a game, about 40% overturned, about 0.25 computer challenges a game (`ReplayReviewTest`).
+
 ## Report card: coach and coordinator grades (built, December 2026)
 Daniel asked for a full-game grade for the head coach and grades for the
 coordinators "just like the grades for players", plus a report card on key
@@ -480,3 +516,32 @@ calls. After every career game (engine `season/GameGrades.kt`, saved in
   graded from stats only.
 - Claude's choices, not yet confirmed by Daniel: grades are information only
   (no effect on hot seat or staff), two seasons of report cards are kept.
+
+## In-game energy and rotation
+
+Daniel's pick (December 2026): player rotation with live energy bars for each
+position group. Built in `engine/.../sim/Rotation.kt` and `GameTeam`.
+
+- **Energy:** every player starts a game at 100 and loses energy on each snap
+  he is on the field. Cost per snap depends on position (defensive line and
+  running backs most, quarterbacks least), play length, carrying the ball,
+  stamina rating, how worn down he came in from the week, and heat or altitude.
+  Players recover on the sideline (most), between snaps in the huddle (less at
+  hurry-up, none at all), at timeouts, quarter breaks and most of the way at
+  halftime. Performance falls about 14% at half a tank and 28% when empty.
+  Weekly energy from practice stays a separate, smaller effect.
+- **Rotation per position group** (QB, RB, WR, TE, OL, DL, LB, CB, S): Ride
+  starters (sub below 35%), Light (60%), Normal (75%), Heavy (85%). A player
+  goes back in after recovering 16 points (capped at 96). The next fresh
+  player on the depth chart takes the tired player's spot. Staff defaults
+  follow real staffs: QB and OL ride starters, RB and WR normal, TE, LB and DBs
+  light, DL heavy. Computer teams use the defaults.
+- **Tempo:** under NCAA rules the defense only subs when the offense does. On a
+  hurry-up snap mid-drive nobody subs; a change of possession, timeout or
+  quarter break opens a substitution window again.
+- **Screens:** live energy bars above the play picker (your unit, plus the
+  other side's overall energy); tap to open the in-game depth chart, which
+  shows each player's energy and snap count and the group's rotation choice.
+- **Saving:** in-game rotation changes are recorded inputs (`GameAction.ROTATION`)
+  and carry into the next game through `Career.rotation` (save v37). Only
+  groups you run can be changed (HC all, OC offense, DC defense).

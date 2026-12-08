@@ -52,6 +52,7 @@ The side you don't control is run by an AI coordinator with its own ratings and 
   - OC / DC: win total plus points scored / allowed per game against the projection (blue blood 2 points better, contender 1, solid 0.5).
 - A **hot seat meter** moves after each game by how surprising the result was (a loss as a big favorite hurts most, an upset win helps most), plus, for coordinators, their unit's points against the projection. Bigger jobs move it harder (blue blood 1.35x, rebuilding 0.8x).
 - At season end it moves with goals met and missed and with wins against the projection.
+- **Fan mood** (0-100, `season/Fans.kt`, Daniel's pick Dec 2026) reacts to results against expectations, rivalry games, the poll, podium quotes, hires and recruit commitments, and shows in a fan reactions feed. It feeds the hot seat only a little: +1 a week below 35, +2 below 25, -1 at 80+, and up to 3 at season end.
 - Missing most goals two years in a row puts you at real risk of being fired. A first season at a new job is a honeymoon (no firing) except on Ruthless, where a blue blood can still fire you. Normal gives a rebuilding job three years; Relaxed gives three years everywhere except blue bloods (two). If fired, you get offers from weaker programs.
 - **Difficulty setting** (decided): Relaxed / Normal / Ruthless / Firing off.
 

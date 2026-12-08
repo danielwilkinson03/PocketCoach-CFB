@@ -99,7 +99,9 @@ object SaveCodec {
         { it },
         // 27 -> 28: veteran mentors for freshmen. "mentorPicks" starts empty, so the staff pairs every freshman.
         { it },
-        // 28 -> 29: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
+        // 28 -> 29: fan reactions feed and fan mood meter ("fans" starts at a neutral mood with an empty feed).
+        { it },
+        // 29 -> 30: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
         // "summer" defaults to an empty plan (the strength staff's picks); a save sitting on draft night moves on to it.
         { it },
     )

@@ -3,6 +3,8 @@ package com.pocketcoach.engine.season
 import com.pocketcoach.engine.data.RosterGen
 import com.pocketcoach.engine.model.ClassYear
 import com.pocketcoach.engine.model.Morale
+import com.pocketcoach.engine.model.Personality
+import com.pocketcoach.engine.model.personality
 import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Role
@@ -382,14 +384,15 @@ object Media {
         c.hotSeat = (c.hotSeat + a.hotSeat).coerceIn(0, 100)
         Reputation.nudge(c, a.reputation)
         boostRecruits(c, a.recruiting, a.playingTimeRecruits)
-        a.playerId?.let { setMorale(c, it, a.playerMorale) }
-        a.otherPlayerId?.let { setMorale(c, it, a.otherMorale) }
+        a.playerId?.let { pressMorale(c, it, a.playerMorale) }
+        a.otherPlayerId?.let { pressMorale(c, it, a.otherMorale) }
         a.pledge?.let { c.media.pledge = it }
         // Keyed to your next game, even when the podium comes before a bye week.
         if (a.firesUpOpponent) c.media.firedUpGame = c.season * 100 +
             (c.schedule.filter { it.involves(c.userTeamId) && !it.played && it.week >= c.week }.minOfOrNull { it.week } ?: c.week)
         if (a.quote.isNotBlank()) {
             c.news.add(0, "${c.userTeam.school} ${c.role.label}: \"${a.quote}\"")
+            Fans.onQuote(c, a)
             News.yourTeam(c, "\"${a.quote}\"", "${c.userTeam.school}'s ${c.role.longLabel.lowercase()} at the podium, asked: ${q.text}")
         }
         if (press.done) c.media.press = null
@@ -642,6 +645,27 @@ object Media {
         if (s.rushAtt > 0 && (s.rushYds >= 20 || s.passAtt == 0)) add("${s.rushYds} rush yds${if (s.rushTd > 0) ", ${s.rushTd} TD" else ""}")
         if (s.rec > 0) add("${plural(s.rec, "catch", "catches")}, ${s.recYds} yds${if (s.recTd > 0) ", ${s.recTd} TD" else ""}")
     }.joinToString("; ")
+
+    /**
+     * Morale from something you said at the podium, filtered through his personality: a team-first player shrugs off
+     * criticism, a hothead fires back (the locker room feels it), and a diva who is praised also pulls the room a
+     * little toward himself.
+     */
+    internal fun pressMorale(c: Career, id: Int, delta: Int) {
+        val p = c.roster.firstOrNull { it.id == id } ?: return
+        when {
+            delta < 0 && p.personality == Personality.TEAM_FIRST -> {
+                c.news.add(0, "${p.name} on your comments: \"Coach is right. I have to be better.\"")
+                return
+            }
+            delta < 0 && p.personality == Personality.HOTHEAD -> {
+                c.chemistry = (c.chemistry - 2).coerceIn(0, 100)
+                c.news.add(0, "${p.name} fired back at your comments on social media. The locker room noticed.")
+            }
+            delta > 0 && p.personality == Personality.DIVA -> c.chemistry = (c.chemistry - 1).coerceIn(0, 100)
+        }
+        setMorale(c, id, delta)
+    }
 
     private fun setMorale(c: Career, id: Int, delta: Int, neutral: Boolean = false) {
         c.roster = c.roster.map { p ->

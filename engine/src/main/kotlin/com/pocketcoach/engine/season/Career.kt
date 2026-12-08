@@ -312,7 +312,9 @@ class Career(
     var coaches: CoachLeagueState = CoachLeagueState(),
     /** Revenue-share pay for your roster (save version 34+; built from the roster on first use). */
     var payroll: PayrollState = PayrollState(),
-    /** Yearbook pages for every season and the season's signature play so far (save version 35+). */
+    /** Post-game report cards: grades for both sidelines' coaches and your key calls (save version 35+). */
+    var grades: GradeBook = GradeBook(),
+    /** Yearbook pages for every season and the season's signature play so far (save version 36+). */
     var yearbook: YearbookState = YearbookState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -327,7 +329,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 35
+        const val CURRENT_SAVE_VERSION = 36
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

@@ -94,7 +94,10 @@ object SaveCodec {
         { it },
         // 25 -> 26: team captains ("captains"). Starts empty; the team holds its vote when the save loads.
         { it },
-        // 26 -> 27: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
+        // 26 -> 27: the playoff selection committee's weekly rankings ("committee" starts empty; a season in progress
+        // gets its first committee ranking at the next release week, and the playoff is picked from the final one).
+        { it },
+        // 27 -> 28: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
         // "summer" defaults to an empty plan (the strength staff's picks); a save sitting on draft night moves on to it.
         { it },
     )

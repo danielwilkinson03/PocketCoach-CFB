@@ -104,7 +104,10 @@ object SaveCodec {
         // 29 -> 30: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
         // data pack are placed from the data pack each time the save is opened (not stored) (seasons after the one being played).
         { it },
-        // 30 -> 31: Signing Day shows (RecruitingState.shows). Starts empty; a save past this year's early signing
+        // 30 -> 31: coach profile game log ("coachLog"). The log
+        // starts empty and fills in the season in progress the first time it's used; older seasons keep their totals.
+        { it },
+        // 31 -> 32: Signing Day shows (RecruitingState.shows). Starts empty; a save past this year's early signing
         // period simply has no December show to watch, and February's show is built when Signing Day comes.
         { it },
     )

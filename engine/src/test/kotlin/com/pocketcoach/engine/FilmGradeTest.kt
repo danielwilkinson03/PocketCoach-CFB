@@ -95,9 +95,12 @@ class FilmGradeTest {
             played++
         }
         assertEquals(5, FilmGrades.games(c).size)
-        val qb = c.roster.filter { it.position == Position.QB }.maxBy { FilmGrades.history(c, it.id).size }
+        // The starter can get hurt (in-game injuries) and miss a game, so take the busiest QB who played the last one.
+        val qb = c.roster.filter { it.position == Position.QB && FilmGrades.lastGame(c)!!.grades.containsKey(it.id) }
+            .maxBy { FilmGrades.history(c, it.id).size }
         val s = FilmGrades.summary(c, qb.id)!!
-        assertEquals(5, s.games)
+        assertEquals(FilmGrades.history(c, qb.id).size, s.games)
+        assertTrue(s.games >= 3, "QB graded in ${s.games} of 5")
         assertTrue(s.trend != null && s.last != null)
         assertTrue(FilmGrades.lastGame(c)!!.label.matches(Regex("[WL] \\d+-\\d+ (vs|at) .+")), FilmGrades.lastGame(c)!!.label)
         // Every listed starter who played is graded; the opponent's players are not kept.

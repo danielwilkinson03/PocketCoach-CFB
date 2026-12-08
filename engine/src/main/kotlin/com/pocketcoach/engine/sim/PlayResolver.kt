@@ -84,6 +84,12 @@ data class PlayContext(
     val offenseIsAway: Boolean = false,
     /** The offense snaps on a silent count: fewer false starts, but the line gets off the ball late. */
     val silentCount: Boolean = false,
+    /** The quarterback uses a hard count on this snap (see [HardCount]): the defense may jump, the rush waits on the ball. */
+    val hardCount: Boolean = false,
+    /** Extra chance of a defensive offside from the hard count. */
+    val hardCountJump: Double = 0.0,
+    /** Extra chance the offense's own line flinches at the hard count. */
+    val hardCountFlinch: Double = 0.0,
     /** Trailing (or tied) in the last two minutes of a half: ball carriers fight to get out of bounds. */
     val hurryUp: Boolean = false,
     /** The offense wants the clock running: ball carriers cut back inside instead of stepping out (a yard shorter). */
@@ -278,12 +284,13 @@ class PlayResolver(
         val noise = ctx.hostileCrowd
         val silentCut = if (ctx.silentCount) 0.4 else 1.0
         // Flag rates are tuned so a game has about 6 accepted penalties a team, like real FBS games (2024: 6.0 for 52 yards).
-        val falseStart = 0.017 + noise * (if (bigDown) 0.03 else 0.012) * silentCut
+        val falseStart = 0.017 + noise * (if (bigDown) 0.03 else 0.012) * silentCut + ctx.hardCountFlinch
         if (chance(falseStart)) {
             val loud = noise >= 0.55
             return PlayResult(
                 PlayType.PENALTY, -5,
-                if (loud) "False start! The crowd noise gets to the line. 5 yards." else "False start on the offense, 5 yards.",
+                if (ctx.hardCount) "Hard count, but the offense's own line flinches. False start, 5 yards."
+                else if (loud) "False start! The crowd noise gets to the line. 5 yards." else "False start on the offense, 5 yards.",
                 clockStops = true, durationSeconds = 0, anim = null, penalty = Penalty("False start", -5, onOffense = true),
             )
         }
@@ -301,10 +308,10 @@ class PlayResolver(
                 durationSeconds = 0, anim = null, penalty = Penalty(what, -5, onOffense = true),
             )
         }
-        if (chance(0.015)) {
+        if (chance(0.015 + ctx.hardCountJump)) {
             val what = listOf("Offside", "Encroachment", "Neutral zone infraction")[rng.nextInt(3)]
             return PlayResult(
-                PlayType.PENALTY, 5, "$what on the defense, 5 yards.", clockStops = true,
+                PlayType.PENALTY, 5, if (ctx.hardCount) "The hard count works! $what on the defense, 5 yards." else "$what on the defense, 5 yards.", clockStops = true,
                 durationSeconds = 0, anim = null, penalty = Penalty(what, 5, onOffense = false),
             )
         }
@@ -809,7 +816,9 @@ class PlayResolver(
         val rushGroup = def.filter { it.key in dp.rushers }
         val protect = blockers.map {
             (if (it.label == "OL") it.player.ratings.passBlock else it.player.ratings.blocking) * fatigueMult(it.player, ctx.offenseFatigue)
-        }.average() + (if (c == OffConcept.PLAY_ACTION || play.playAction) 3.0 else 0.0) - (if (ctx.silentCount) 3.0 else 0.0)
+        }.average() + (if (c == OffConcept.PLAY_ACTION || play.playAction) 3.0 else 0.0) - (if (ctx.silentCount) 3.0 else 0.0) +
+            // After a hard count the rush has to wait on the ball instead of timing the snap.
+            (if (ctx.hardCount) 1.5 else 0.0)
         // A roaring home crowd gets its pass rush off the ball first.
         val crowdJump = if (ctx.offenseIsAway) ctx.hostileCrowd * 3.0 else 0.0
         val rush = rushGroup.map { it.player.ratings.passRush * fatigueMult(it.player, ctx.defenseFatigue) }.average() + crowdJump

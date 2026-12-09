@@ -45,9 +45,37 @@ class QaFinalTuningRegressionTest {
     /** Over four seasons the spread of team ratings stays near the data pack's (it used to sag to about 6.0 by year 3). */
     @Test
     fun ratingSpreadHoldsThroughEarlySeasons() {
-        val r = LeagueMeasure.run(4, seed = 9L)
+        val r = league
         val sd = r.seasons.indices.map { r.ratingSpread(it).second }
         println("rating spread by season: ${sd.map { "%.2f".format(it) }}")
         assertTrue(sd.all { kotlin.math.abs(it - sd[0]) <= 0.6 }, "spread holds: $sd")
+    }
+
+    /**
+     * Computer coaches go for two like real FBS teams: about 0.25 tries a team game in regulation (416 in 2024).
+     * They used to try only about 0.07, all in the 4th quarter.
+     */
+    @Test
+    fun computerCoachesGoForTwoAsOftenAsRealTeams() {
+        val a = RealismMeasure.measure(300, seed = 41L)
+        println("two-point tries per team game (regulation): %.3f".format(a["twoPt"]))
+        assertTrue(a["twoPt"] in 0.15..0.35, "two-point tries ${a["twoPt"]}")
+    }
+
+    /**
+     * No school sends more than about 15 players to one NFL draft (the real record is 15; top schools usually 12-14).
+     * The best roster used to send 18-19.
+     */
+    @Test
+    fun topSchoolDraftHaulLooksReal() {
+        val tops = league.seasons.map { s -> s.draftPicks.values.maxOrNull() ?: 0 }
+        println("most picks from one school by draft: $tops; seconds ${league.seasons.map { s -> s.draftPicks.values.sortedDescending().getOrElse(1) { 0 } }}")
+        assertTrue(tops.all { it in 9..16 }, "top school's picks by draft: $tops")
+        assertTrue(tops.average() <= 15.0, "top school's average haul: $tops")
+    }
+
+    companion object {
+        /** One four-season league run shared by the tests above (it takes a few minutes). */
+        val league by lazy { LeagueMeasure.run(4, seed = 9L) }
     }
 }

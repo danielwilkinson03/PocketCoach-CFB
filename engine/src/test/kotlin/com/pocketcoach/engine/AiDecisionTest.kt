@@ -73,8 +73,8 @@ class AiDecisionTest {
         assertTrue(c.per(c.punts) in 3.0..6.0, "punts: $c")
         assertTrue(c.per(c.fourthTries) in 1.1..2.8, "fourth-down tries: $c")
         assertTrue(c.per(c.fgs) in 1.1..2.5, "field goal tries: $c")
-        // Fewer red zone touchdowns since the December 2026 tuning means a few fewer chances to go for two (about 0.05).
-        assertTrue(c.per(c.twoPt) in 0.03..0.6, "two-point tries: $c")
+        // Real FBS teams went for two about 0.25 times a game in regulation in 2024 (416 tries).
+        assertTrue(c.per(c.twoPt) in 0.1..0.6, "two-point tries: $c")
     }
 
     private fun fourth(q: Int, clock: Int, us: Int, them: Int, ballOn: Int, dist: Int, ourTimeouts: Int = 3): FourthDownChoice =
@@ -118,7 +118,11 @@ class AiDecisionTest {
         assertTrue(!goForTwo(4, 400, 26, 24), "up 2: kick")
         assertTrue(!goForTwo(4, 30, 20, 21), "down 1 at the end: kick to tie")
         assertTrue(!goForTwo(1, 800, 6, 0), "first quarter: kick")
-        assertTrue(!goForTwo(2, 300, 14, 16), "first half: kick")
+        assertTrue(!goForTwo(2, 300, 14, 17), "first half, down 3: kick")
+        assertTrue(goForTwo(4, 400, 14, 22), "down 8: go, so the next touchdown and kick wins")
+        assertTrue(goForTwo(3, 400, 14, 22), "second half, down 8: go")
+        assertTrue(goForTwo(4, 400, 33, 21), "up 12: go to make it a 14-point lead")
+        assertTrue(!goForTwo(4, 400, 21, 30), "down 9: kick to make it one score")
     }
 
     @Test

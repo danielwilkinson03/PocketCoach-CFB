@@ -59,6 +59,7 @@ object RealismMeasure {
                 add("rzScore", rz.count { it.result == "Touchdown" || it.result == "Field goal" })
                 add("topSeconds", g.possessionSeconds(side))
                 add("kickoffs", g.plays.count { it.kind == PlayKind.KICKOFF && it.offense == side })
+                add("twoPt", g.moments.count { it.kind == MomentKind.TRY && it.side == side && it.call == PatChoice.TWO.name })
             }
         }
         val per = sum.mapValues { it.value / teamGames }.toMutableMap()

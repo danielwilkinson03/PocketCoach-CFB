@@ -3382,8 +3382,10 @@ class GameSim(val setup: GameSetup) {
          * 24: final QA pass fixes.
          * 25: the red zone squeezes the field (deep zones stop at the end line, tighter throws, stuffed runs near the
          *    goal line) and completions between the 20s are a touch easier.
+         * 26: computer coaches use the full two-point chart through the second half (down 8 included), bold ones
+         *    early too, like real FBS teams (about one try every four games).
          */
-        const val RULES_VERSION = 25
+        const val RULES_VERSION = 26
         /** Marks a halftime input that carries matchup adjustments (see [halftimeChanges]). */
         const val MATCHUP_MARK = "MATCHUPS"
 

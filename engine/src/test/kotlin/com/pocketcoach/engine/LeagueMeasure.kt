@@ -7,6 +7,7 @@ import com.pocketcoach.engine.season.CareerMode
 import com.pocketcoach.engine.season.Difficulty
 import com.pocketcoach.engine.season.League
 import com.pocketcoach.engine.season.OffseasonStep
+import com.pocketcoach.engine.season.Pros
 import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.SeasonPhase
 import com.pocketcoach.engine.sim.GameSim
@@ -17,7 +18,9 @@ import com.pocketcoach.engine.sim.PlayMode
  * that computer programs rise and fall like real ones (see [LeagueTest]). Prints a summary when [verbose].
  */
 object LeagueMeasure {
-    class Season(val year: Int, val top25: List<String>, val champion: String?, val rating: Map<String, Int>, val prestige: Map<String, Int>, val classTop: List<String>)
+    class Season(val year: Int, val top25: List<String>, val champion: String?, val rating: Map<String, Int>, val prestige: Map<String, Int>, val classTop: List<String>,
+        /** Players drafted from each school in the NFL draft after this season. */
+        val draftPicks: Map<String, Int> = emptyMap())
 
     class Result(val seasons: List<Season>, val brand: Map<String, Int>) {
         /** Average number of last season's final top 25 who are in this season's final top 25. */
@@ -60,7 +63,8 @@ object LeagueMeasure {
             while (c.offseasonStep != OffseasonStep.DRAFT && guard++ < 20) SeasonEngine.advanceOffseason(c)
             val classes = League.topClasses(c, 5).map { it.first }
             while (c.offseasonStep != OffseasonStep.NONE && guard++ < 25) SeasonEngine.advanceOffseason(c) // summer, then the next season
-            out += Season(c.season - 1, top, champ, rating, prestige, classes)
+            val draft = Pros.state(c).drafts.lastOrNull()?.picks.orEmpty().groupingBy { it.school }.eachCount()
+            out += Season(c.season - 1, top, champ, rating, prestige, classes, draft)
         }
         return Result(out, pack.teams.associate { it.id to it.brand })
     }

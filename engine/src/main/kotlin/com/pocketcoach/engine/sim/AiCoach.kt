@@ -423,20 +423,31 @@ object AiCoach {
     }
 
     /**
-     * The two-point chart real coaches carry, used in the 4th quarter. [g] is lined up for the try, so the
-     * score already includes the touchdown. Down 2: tie it. Down 5: make it a field goal game. Down 10: make it
-     * one score. Up 1, 5 or 12: stretch the lead to 3, 7 or 14. Everything else (and the first three
-     * quarters): kick. In overtime only a try that ties the game is worth it, until the rules force two.
+     * The two-point chart real coaches carry. [g] is lined up for the try, so the score already includes the
+     * touchdown. Down 2: tie it. Down 5: make it a field goal game. Down 8: the analytics call (make it, and the next
+     * touchdown and kick wins; miss, and a touchdown and two still ties). Down 10, 13 or 16: save a possession. Up 1,
+     * 5, 12 or 15: stretch the lead to a field goal, a touchdown, two or three scores. Everyone uses it in the second
+     * half; bold coaches also go when down 2 or 5 or up 1 in the first half. Down 1 in the last minute: kick and tie.
+     * In overtime only a try that ties the game is worth it, until the rules force two.
+     * Real FBS teams went for two about 0.25 times a game in regulation in 2024 (416 tries).
      */
     fun goForTwo(g: GameSim): Boolean {
         val diff = g.score(g.possession) - g.score(g.possession.other())
         if (g.overtime > 0) return diff == -2
-        if (g.quarter < 4) return false
-        return diff in TWO_POINT_BEHIND || diff in TWO_POINT_AHEAD
+        if (diff !in TWO_POINT_BEHIND && diff !in TWO_POINT_AHEAD) return false
+        val bold = aggressiveness(g.team(g.possession))
+        return when (g.quarter) {
+            3, 4 -> true
+            else -> bold >= TWO_EARLY_BOLDNESS && diff in TWO_POINT_EARLY
+        }
     }
 
-    private val TWO_POINT_BEHIND = setOf(-2, -5, -10)
-    private val TWO_POINT_AHEAD = setOf(1, 5, 12)
+    private val TWO_POINT_BEHIND = setOf(-2, -5, -8, -10, -13, -16)
+    private val TWO_POINT_AHEAD = setOf(1, 5, 12, 15)
+    /** Before the second half, only the tries that are right whatever happens next. */
+    private val TWO_POINT_EARLY = setOf(-2, -5, 1)
+    /** How bold (see [aggressiveness]) a coach must be to use the early chart in the first half. */
+    private const val TWO_EARLY_BOLDNESS = 0.1
 
     /**
      * Should the offense try to score before the half (or at the end of a tied game)? Only with enough clock

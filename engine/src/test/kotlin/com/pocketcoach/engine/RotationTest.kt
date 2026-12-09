@@ -84,9 +84,10 @@ class RotationTest {
             val all = us.depthOrder(Position.DL).sumOf { us.snaps(it.id) }
             return Triple(starters.sumOf { us.snaps(it.id) }, all, energy / count)
         }
-        // Three games, not one: a single game can turn into a blowout where the backups finish it.
+        // Six games, not one: a single game can turn into a blowout where the backups finish it (three flipped on one seed
+        // when the December 2026 two-point tuning changed how games play out).
         fun dlStarterSnaps(plan: RotationPlan): Pair<Int, Double> {
-            val games = listOf(99L, 100L, 101L).map { dlStarterSnapsOnce(plan, it) }
+            val games = listOf(99L, 100L, 101L, 102L, 103L, 104L).map { dlStarterSnapsOnce(plan, it) }
             return games.sumOf { it.first } * 100 / games.sumOf { it.second } to games.map { it.third }.average()
         }
         val (heavySnaps, heavyEnergy) = dlStarterSnaps(RotationPlan.HEAVY)

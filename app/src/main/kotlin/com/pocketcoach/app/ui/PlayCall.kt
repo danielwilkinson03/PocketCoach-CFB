@@ -373,6 +373,28 @@ fun OffensePicker(
     onByPersonnel: (Boolean) -> Unit = {},
     /** The package the defense will most likely send out against a personnel group at this tempo, if known. */
     answer: ((Personnel, Tempo) -> DefPackage)? = null,
+    modifier: Modifier = Modifier,
+    onCall: (OffPlay, Boolean, Tempo) -> Unit,
+) {
+    // One Column around every row, so the picker stacks top to bottom wherever it is placed
+    // (inside a Box its rows were drawn on top of each other, covering the clock tools: v0.3.0 bug).
+    Column(modifier.fillMaxWidth()) {
+        OffensePickerRows(nearGoal, custom, isPinned, onPin, tempo, onTempo, startConcept, byPersonnel, onByPersonnel, answer, onCall)
+    }
+}
+
+@Composable
+private fun OffensePickerRows(
+    nearGoal: Boolean,
+    custom: List<OffPlay>,
+    isPinned: (String) -> Boolean,
+    onPin: ((String) -> Unit)?,
+    tempo: Tempo,
+    onTempo: (Tempo) -> Unit,
+    startConcept: String?,
+    byPersonnel: Boolean,
+    onByPersonnel: (Boolean) -> Unit,
+    answer: ((Personnel, Tempo) -> DefPackage)?,
     onCall: (OffPlay, Boolean, Tempo) -> Unit,
 ) {
     // Group keys: null (the first step), "mine" (plays you drew), an OffConcept name, or PKG + a Personnel name.
@@ -473,7 +495,27 @@ fun DefensePicker(
     match: DefPackage? = null,
     /** No-huddle with the same players: there's no time to sub, so only this package is possible. */
     locked: DefPackage? = null,
+    modifier: Modifier = Modifier,
     /** The call, and the package you picked (null = let the staff match the offense). */
+    onCall: (DefPlay, DefPackage?) -> Unit,
+) {
+    // One Column around every row, like the offense picker, so it never stacks its rows on top of each other.
+    Column(modifier.fillMaxWidth()) {
+        DefensePickerRows(goalLine, custom, isPinned, onPin, startCategory, byPersonnel, onByPersonnel, match, locked, onCall)
+    }
+}
+
+@Composable
+private fun DefensePickerRows(
+    goalLine: Boolean,
+    custom: List<DefPlay>,
+    isPinned: (String) -> Boolean,
+    onPin: ((String) -> Unit)?,
+    startCategory: String?,
+    byPersonnel: Boolean,
+    onByPersonnel: (Boolean) -> Unit,
+    match: DefPackage?,
+    locked: DefPackage?,
     onCall: (DefPlay, DefPackage?) -> Unit,
 ) {
     var cat by remember { mutableStateOf(startCategory) }

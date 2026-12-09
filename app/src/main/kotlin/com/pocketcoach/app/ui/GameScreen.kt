@@ -446,7 +446,8 @@ fun GameScreen(vm: AppViewModel) {
     // The package the user picked for the defense they lined up in (null = staff matches).
     var linePkg by remember { mutableStateOf<com.pocketcoach.engine.sim.DefPackage?>(null) }
 
-    Box(Modifier.fillMaxSize()) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        val panelMax = callPanelMax(maxHeight)
         Column(Modifier.fillMaxSize()) {
             ScoreBar(sim, shownClock, if (calling) playClock else null, onPause = { paused = true })
             PulseStrip(sim)
@@ -533,7 +534,9 @@ fun GameScreen(vm: AppViewModel) {
                 }
             }
             // Bottom panel
-            Column(Modifier.fillMaxWidth().heightIn(min = 200.dp).background(Pc.Navy).verticalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp)) {
+            // Capped so the field always keeps the top of the screen (reading the defense is the point);
+            // everything below scrolls inside the panel instead of pushing the field off.
+            Column(Modifier.fillMaxWidth().heightIn(min = 200.dp, max = panelMax).background(Pc.Navy).verticalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp)) {
                 val offer = if (a == null && !busy && !reviewing && isHc) sim.challengeOffer()?.takeIf { it.snapNo != waivedSnap } else null
                 if (offer != null) {
                     val lastPlay = sim.plays.lastOrNull { it.kind == com.pocketcoach.engine.sim.PlayKind.SCRIMMAGE }?.takeIf { it.canReplay }
@@ -635,7 +638,9 @@ fun GameScreen(vm: AppViewModel) {
                             onDelay = { doSnap { sim.takeDelay() } },
                             onHardCount = { then -> doSnap { sim.hardCountThen(then) } },
                         )
-                        Box(Modifier.crowdShake(p.noise)) { OffensePicker(
+                        // The picker lays out its own rows in a Column; the crowd shake only moves it sideways.
+                        OffensePicker(
+                            modifier = Modifier.crowdShake(p.noise),
                             nearGoal = sim.ballOn >= 85,
                             custom = sim.customOffense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, true, sit, id) } ?: false },
@@ -647,7 +652,7 @@ fun GameScreen(vm: AppViewModel) {
                             answer = { pers, t -> sim.expectedPackage(pers, t) },
                         ) { play, flipped, t ->
                             callOff(play.id, flipped, t)
-                        } }
+                        }
                     }
                     is Pending.DefenseCall -> if (lineUi != null && !lineUi.lineUp.offense) {
                         DefenseLineUpPanel(sim, lineUi, p.formation.label + if (p.flipped) " (strength left)" else "", onChanged = { vm.haptics.tick() }) {
@@ -809,6 +814,13 @@ fun GameScreen(vm: AppViewModel) {
         }
     }
 }
+
+/** The call panel's share of the game screen: the field keeps the rest (at least about a third on any phone). */
+internal const val CALL_PANEL_SHARE = 0.64f
+
+/** Tallest the call panel may be on a screen [screenHeight] tall. */
+internal fun callPanelMax(screenHeight: androidx.compose.ui.unit.Dp): androidx.compose.ui.unit.Dp =
+    maxOf(200.dp, screenHeight * CALL_PANEL_SHARE)
 
 /**
  * A close call went against you and the booth didn't stop the game: throw the challenge flag before the next snap.
@@ -1117,7 +1129,7 @@ internal fun ReadLine(text: String, onHide: () -> Unit) {
 }
 
 @Composable
-private fun ReadToggle(onShow: () -> Unit) {
+internal fun ReadToggle(onShow: () -> Unit) {
     Text("Show pre-snap read", style = PcType.small.copy(color = Pc.Muted),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onShow).wrapContentHeight(Alignment.CenterVertically).padding(vertical = 2.dp))
 }

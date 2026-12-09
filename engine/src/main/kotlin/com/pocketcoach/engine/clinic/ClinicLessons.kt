@@ -21,8 +21,9 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
  * new, never-reused id. Keep pages short (2 to 4 sentences each, plain English) and end with one or two
  * quiz questions. Players who already finished the clinic see the new lesson tagged NEW.
  *
- * Most ids use underscores, but three older ones use hyphens ("the-booth", "non-conference-scheduling",
- * "press-storylines"). Never rename them (or any id): finished lessons are saved by id.
+ * Most ids use underscores, but some older ones use hyphens ("non-conference-scheduling",
+ * "press-storylines"). Never rename them (or any id): finished lessons are saved by id. Retired ids, never
+ * reuse: "the-booth" (PA announcer and radio call, removed December 2026).
  */
 object ClinicLessons {
     /** Every lesson in order. Player personalities sit right after the week's shortcuts. */
@@ -31,7 +32,6 @@ object ClinicLessons {
     private val lessons: List<ClinicLesson> by lazy {
         listOf(
             welcome, savesSettings, gameDay, callingPlays, atTheLine, personnel, clockManagement, hardCount, callSheet, gameSubs, gameRotation, weather, replayChallenges, createPlay, replayAndStats,
-            theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, specialTeams, halftimeLockerRoom, otherSideline, reportCard, quickPlay, historicMoments,
             week, captains, filmRoom, injuries, matchups, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, positionChanges, signingDay, boosters, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, bowlSeason, rulesCommittee, realignment, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
@@ -124,13 +124,11 @@ object ClinicLessons {
                 )),
             ),
             ClinicPage(
-                "Sound and vibration",
+                "Vibration",
                 listOf(
-                    "Under \"Sound and vibration\" on the title screen or the Career tab, turn vibration and the crowd and band on or off, and set the crowd and band volume.",
-                    "These belong to your phone, not to one career, so they apply to every career, exhibition, scenario and Historic Moment. Volume is saved when you lift your finger off the slider.",
-                    "The crowd is a real stadium recording that follows the game: it swells on third downs and late in close games, roars for the home team's big plays, boos the visitors and groans when things go wrong. Road games sound different from home games because the crowd is always the home crowd.",
-                    "After a score, the home band plays the school's real fight song when the game has a recording of it, and the visiting band answers with theirs, farther away. A drumline plays between plays when it's calm.",
-                    "Under \"School songs and chants\" you can add your own recordings for any school: its fight song, up to six chants that the home crowd starts when its defense needs a stop, and a crowd recording. They stay on your phone.",
+                    "Under \"Vibration\" on the title screen or the Career tab, turn the phone's vibration on or off. It buzzes on the snap, on big plays and when a loud road crowd shakes the stadium.",
+                    "This belongs to your phone, not to one career, so it applies to every career, exhibition, scenario and Historic Moment.",
+                    "The game has no crowd sound, band or announcer: games are silent so you can focus on the call. Crowd noise still matters on the field, through false starts and the silent count.",
                 ),
             ),
             ClinicPage(
@@ -2474,42 +2472,6 @@ object ClinicLessons {
                 "Which loss hurts your playoff ranking the most?",
                 listOf("By 3 on the road at the No. 2 team", "By 10 at home to an unranked team with a losing record", "By 6 on a neutral field to the No. 8 team"), 1,
                 "The committee weighs who you lost to. A loss to a weak team is the most damaging; a close loss to a top team barely moves you.",
-            ),
-        ),
-    )
-
-    private val theBooth = ClinicLesson(
-        id = "the-booth", chapter = ClinicChapter.GAME_DAY, title = "The PA announcer and the radio call",
-        summary = "Hear every snap the way the stadium and the radio call it.", forRole = "Everyone",
-        pages = listOf(
-            ClinicPage(
-                "The stadium PA",
-                listOf(
-                    "After each snap, the home team's PA announcer reads the result under the field: who carried it, the gain, and the next down.",
-                    "The PA works for the home team. Its first downs, touchdowns, sacks and takeaways get the big call, and the visitors get a flat one. At a neutral site, the PA stays neutral.",
-                    "Many schools have their real traditions: Penn State's \"FIRST DOWN... PENN STATE!\", Utah's \"Third down for what?\", Iowa's wave after the first quarter, Wisconsin's \"Jump Around\" before the fourth, Texas firing Smokey the Cannon after a score.",
-                ),
-            ),
-            ClinicPage(
-                "The radio call",
-                listOf(
-                    "The radio call is your own school's network, so it cheers for you: a big \"TOUCHDOWN!\" for your scores and a groan for theirs. Every few snaps it gives the score and the clock.",
-                    "The booth only talks after a play ends, so it never gives a result away early. It changes nothing in the game.",
-                ),
-            ),
-            ClinicPage(
-                "Settings",
-                listOf(
-                    "Under \"Sound and vibration\" on the title screen or the Career tab, turn the PA and the radio call on or off.",
-                    "\"Read aloud\" has your phone's built-in voice say the PA or the radio call out loud. It works offline. Pick one, since two voices at once would talk over each other.",
-                ),
-            ),
-        ),
-        quiz = listOf(
-            ClinicQuestion(
-                "You're the road team and score a touchdown. How does the stadium PA call it?",
-                listOf("With the big home call and a chant", "Flat: \"Touchdown,\" and your school's name", "It says nothing"), 1,
-                "The PA works for the home team. Your own radio network gives you the big call instead.",
             ),
         ),
     )

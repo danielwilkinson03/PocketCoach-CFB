@@ -59,14 +59,17 @@ import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 
+/** The layout library's density bucket for [value] dpi, or [fallback] if this version has none. */
+private fun dpi(value: Int, fallback: Density): Density = Density.values().firstOrNull { it.dpiValue == value } ?: fallback
+
 /** Pixel 9 Pro at its default resolution (1008 x 2244, 420 dpi: about 384 x 855 dp). */
 internal val PIXEL_9_PRO = DeviceConfig(
     screenHeight = 2244, screenWidth = 1008, xdpi = 420, ydpi = 420,
-    orientation = ScreenOrientation.PORTRAIT, density = Density.DPI_420, softButtons = false,
+    orientation = ScreenOrientation.PORTRAIT, density = dpi(420, Density.XXHIGH), softButtons = false,
 )
 
 /** Pixel 9 Pro with Display size at Largest (560 dpi: about 288 x 641 dp) and the phone's font size at 130%. */
-internal val PIXEL_9_PRO_LARGEST = PIXEL_9_PRO.copy(density = Density.DPI_560, fontScale = 1.3f)
+internal val PIXEL_9_PRO_LARGEST = PIXEL_9_PRO.copy(density = dpi(560, Density.XXXHIGH), fontScale = 1.3f)
 
 /**
  * The whole game screen while you call a play, laid out exactly like GameScreen: score bar, pulse strip, the field,

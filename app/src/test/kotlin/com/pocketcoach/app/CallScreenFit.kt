@@ -1,6 +1,5 @@
 package com.pocketcoach.app
 
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -8,13 +7,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
@@ -24,32 +21,32 @@ import com.android.resources.Density
 import com.android.resources.ScreenOrientation
 import com.pocketcoach.app.ui.A11y
 import com.pocketcoach.app.ui.AdviceLine
-import com.pocketcoach.app.ui.BackupsChip
-import com.pocketcoach.app.ui.ClockTools
-import com.pocketcoach.app.ui.DefensePicker
+import com.pocketcoach.app.ui.CALL_PANEL_TEXT_CAP
+import com.pocketcoach.app.ui.CallPanelColumn
+import com.pocketcoach.app.ui.CapTextScale
+import com.pocketcoach.app.ui.ClockActions
+import com.pocketcoach.app.ui.DefenseCallPanel
+import com.pocketcoach.app.ui.DefenseLineUpPanel
 import com.pocketcoach.app.ui.Dot
-import com.pocketcoach.app.ui.EnergyStrip
 import com.pocketcoach.app.ui.FieldView
+import com.pocketcoach.app.ui.FitBody
 import com.pocketcoach.app.ui.FourthDownPanel
-import com.pocketcoach.app.ui.HardCountChip
-import com.pocketcoach.app.ui.OffensePicker
+import com.pocketcoach.app.ui.KickoffPanel
+import com.pocketcoach.app.ui.LocalFitReport
+import com.pocketcoach.app.ui.OffenseCallPanel
+import com.pocketcoach.app.ui.OffenseLineUpPanel
 import com.pocketcoach.app.ui.Pc
 import com.pocketcoach.app.ui.PcType
 import com.pocketcoach.app.ui.PocketCoachTheme
 import com.pocketcoach.app.ui.PulseStrip
-import com.pocketcoach.app.ui.ReadLine
-import com.pocketcoach.app.ui.ReadToggle
 import com.pocketcoach.app.ui.ReturnButtons
 import com.pocketcoach.app.ui.ScoreBar
 import com.pocketcoach.app.ui.callPanelMax
-import com.pocketcoach.app.ui.CALL_PANEL_TEXT_CAP
-import com.pocketcoach.app.ui.CapTextScale
-import com.pocketcoach.app.ui.crowdShake
+import com.pocketcoach.app.ui.rememberLineUpUi
 import com.pocketcoach.app.ui.teamColor
 import com.pocketcoach.engine.data.DataPackLoader
 import com.pocketcoach.engine.sim.GameSetup
 import com.pocketcoach.engine.sim.GameSim
-import com.pocketcoach.engine.sim.KickoffChoice
 import com.pocketcoach.engine.sim.Pending
 import com.pocketcoach.engine.sim.PlayMode
 import com.pocketcoach.engine.sim.Pt
@@ -57,7 +54,9 @@ import com.pocketcoach.engine.sim.ReturnCall
 import com.pocketcoach.engine.sim.Sideline
 import com.pocketcoach.engine.sim.TeamFactory
 import com.pocketcoach.engine.sim.TeamSide
+import com.pocketcoach.engine.sim.Tempo
 import org.junit.After
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -75,11 +74,11 @@ internal val PIXEL_9_PRO_LARGEST = PIXEL_9_PRO.copy(density = dpi(560, Density.X
 
 /**
  * The whole game screen while you call a play, laid out exactly like GameScreen: score bar, pulse strip, the field,
- * then the call panel capped by [callPanelMax] and scrolling inside. [atBottom] scrolls the panel to its end, to
- * show the CALL button and the last rows can be reached.
+ * then the call panel capped by [callPanelMax]. Every fitted part of the panel tells [report] how far it would have
+ * to scroll; 0 everywhere means the whole call fits on screen.
  */
 @Composable
-internal fun CallScreen(g: GameSim, atBottom: Boolean, panel: @Composable ColumnScope.() -> Unit) {
+internal fun CallScreen(g: GameSim, report: (String, Int) -> Unit, panel: @Composable ColumnScope.() -> Unit) {
     PocketCoachTheme {
         BoxWithConstraints(Modifier.fillMaxSize().background(Pc.Navy)) {
             val panelMax = callPanelMax(maxHeight)
@@ -93,45 +92,42 @@ internal fun CallScreen(g: GameSim, atBottom: Boolean, panel: @Composable Column
                         teamColor(g.offenseTeam.info.primaryColor), teamColor(g.defenseTeam.info.primaryColor), g.setup.home.info, g.possession == TeamSide.HOME,
                     )
                 }
-                val scroll = remember { ScrollState(if (atBottom) Int.MAX_VALUE else 0) }
-                CapTextScale(CALL_PANEL_TEXT_CAP) {
-                    Column(
-                        Modifier.fillMaxWidth().heightIn(min = 200.dp, max = panelMax).background(Pc.Navy).verticalScroll(scroll)
-                            .padding(horizontal = 10.dp, vertical = 6.dp),
-                        content = panel,
-                    )
+                CompositionLocalProvider(LocalFitReport provides report) {
+                    CapTextScale(CALL_PANEL_TEXT_CAP) {
+                        CallPanelColumn(panelMax, content = panel)
+                    }
                 }
             }
         }
     }
 }
 
-/** The offense call panel in GameScreen's order: advice, chips, read, clock tools, then the picker (in a shaking crowd). */
+/** The offense call panel exactly as the game shows it (career call sheet pinned, so that row shows too). */
 @Composable
-internal fun OffensePanel(g: GameSim, startConcept: String?) {
+internal fun ColumnScope.OffensePanel(g: GameSim, startConcept: String?, tray: Boolean = false) {
     val p = g.pending() as Pending.OffenseCall
-    p.advice?.let { AdviceLine("OC", it) }
-    BackupsChip(g) {}
-    EnergyStrip(g, offense = true) {}
-    HardCountChip(false, false) {}
-    ReadToggle {}
-    ClockTools(
-        g, hc = true, sideline = Sideline.AUTO, onSideline = {},
-        onKneel = {}, onSpike = {}, onFakeSpike = {}, onTimeout = {},
-        onTimeoutAtThree = {}, onBleed = {}, onDelay = {}, onHardCount = {},
-    )
-    // Loudest crowd: the picker shakes, which used to wrap it in a Box that stacked every row on top of each other.
-    OffensePicker(modifier = Modifier.crowdShake(1f), nearGoal = false, startConcept = startConcept, answer = { pers, t -> g.expectedPackage(pers, t) }) { _, _, _ -> }
+    OffenseCallPanel(
+        sim = g, p = p, isHc = true,
+        tempo = Tempo.NORMAL, onTempo = {}, sideline = Sideline.AUTO, onSideline = {},
+        showRead = true, onShowRead = {},
+        clock = ClockActions(),
+        onHardCountToggle = {}, onSilentCount = {}, onBackups = {}, onRotation = {}, onEarlyFieldGoal = {},
+        sheet = listOf("mesh" to "Mesh", "inside_zone" to "Inside Zone", "stick" to "Stick"), onSheetCall = {},
+        custom = emptyList(), isPinned = { false }, onPin = {},
+        byPersonnel = false, onByPersonnel = {},
+        startConcept = startConcept, trayStartsOpen = tray,
+    ) { _, _, _ -> }
 }
 
 @Composable
-internal fun DefensePanel(g: GameSim, startCategory: String?) {
+internal fun ColumnScope.DefensePanel(g: GameSim, startCategory: String?) {
     val p = g.pending() as Pending.DefenseCall
-    p.advice?.let { AdviceLine("DC", it) }
-    BackupsChip(g) {}
-    EnergyStrip(g, offense = false) {}
-    ReadLine("Offense shows: ${p.formation.label} · ${p.personnel.code} personnel (${p.personnel.label})") {}
-    DefensePicker(goalLine = false, startCategory = startCategory, match = p.match, locked = p.locked) { _, _ -> }
+    DefenseCallPanel(
+        sim = g, p = p, isHc = true, onTimeout = {}, onBackups = {}, onRotation = {},
+        sheet = listOf("c3_sky" to "Cover 3 Sky"), onSheetCall = {},
+        custom = emptyList(), isPinned = { false }, onPin = {},
+        byPersonnel = false, onByPersonnel = {}, startCategory = startCategory,
+    ) { _, _ -> }
 }
 
 /** Head coach game for the away team (calls both sides and every big decision). */
@@ -150,10 +146,11 @@ internal fun GameSim.simTo(stop: GameSim.() -> Boolean): GameSim {
 }
 
 /**
- * Every call screen on a Pixel 9 Pro: offense (concepts, then a concept's plays with the full clock menu late in the
- * half), defense, and the special teams calls. Each panel is drawn at the top and scrolled to its end.
+ * Every call screen on a Pixel 9 Pro: offense (concepts, a concept's plays and the clock tray late in the half, the
+ * trick plays with the most cards), defense, at the line on both sides, 4th down and the special teams calls.
+ * At default settings ([mustFit]) the test fails if any part of the call panel would need scrolling.
  */
-abstract class CallScreenFitBase(config: DeviceConfig, private val appText: Float) {
+abstract class CallScreenFitBase(config: DeviceConfig, private val appText: Float, private val mustFit: Boolean) {
     @get:Rule
     val paparazzi = Paparazzi(deviceConfig = config)
 
@@ -164,8 +161,13 @@ abstract class CallScreenFitBase(config: DeviceConfig, private val appText: Floa
 
     private fun shot(name: String, g: GameSim, panel: @Composable ColumnScope.() -> Unit) {
         A11y.textScale = appText
-        paparazzi.snapshot("${name}_top") { CallScreen(g, atBottom = false, panel) }
-        paparazzi.snapshot("${name}_bottom") { CallScreen(g, atBottom = true, panel) }
+        val overflow = linkedMapOf<String, Int>()
+        paparazzi.snapshot(name) { CallScreen(g, { tag, px -> overflow[tag] = px }, panel) }
+        println("$name scroll needed (px): $overflow")
+        if (mustFit) {
+            assertTrue("$name: the panel never reported its size", "panel" in overflow)
+            assertTrue("$name needs scrolling at default settings: $overflow", overflow.values.all { it == 0 })
+        }
     }
 
     /** Late in the 2nd quarter, so spike, timeouts, :03 and the rest of the clock menu are all showing. */
@@ -183,6 +185,29 @@ abstract class CallScreenFitBase(config: DeviceConfig, private val appText: Floa
         shot("offensePlays", g) { OffensePanel(g, "MEDIUM_PASS") }
     }
 
+    /** Trick plays: the most cards in one group (10). */
+    @Test
+    fun offenseTrickPlays() {
+        val g = twoMinuteOffense()
+        shot("offenseTrickPlays", g) { OffensePanel(g, "TRICK") }
+    }
+
+    @Test
+    fun offenseClockTray() {
+        val g = twoMinuteOffense()
+        shot("offenseClockTray", g) { OffensePanel(g, "MEDIUM_PASS", tray = true) }
+    }
+
+    @Test
+    fun offenseAtTheLine() {
+        val g = twoMinuteOffense()
+        check(g.lineUp("mesh"))
+        shot("offenseAtTheLine", g) {
+            val ui = rememberLineUpUi(g)!!
+            FitBody("offense line") { OffenseLineUpPanel(g, ui, (g.pending() as Pending.OffenseCall).look.describe().joinToString(" · "), onChanged = {}) {} }
+        }
+    }
+
     @Test
     fun defensePlays() {
         val g = hcGame().simTo { pending() is Pending.DefenseCall }
@@ -190,32 +215,64 @@ abstract class CallScreenFitBase(config: DeviceConfig, private val appText: Floa
     }
 
     @Test
-    fun fourthDown() {
-        val g = hcGame().simTo { pending() is Pending.FourthDown && possession == userSide && ballOn >= 45 }
-        val p = g.pending() as Pending.FourthDown
-        shot("fourthDown", g) { FourthDownPanel(g, p, onChoice = {}, onDelay = {}, onHardCount = {}) }
+    fun defenseConcepts() {
+        val g = hcGame().simTo { pending() is Pending.DefenseCall }
+        shot("defenseConcepts", g) { DefensePanel(g, null) }
     }
 
     @Test
-    fun kickoffAndReturns() {
+    fun defenseAtTheLine() {
+        val g = hcGame().simTo { pending() is Pending.DefenseCall }
+        check(g.lineUp("c3_sky"))
+        shot("defenseAtTheLine", g) {
+            val ui = rememberLineUpUi(g)!!
+            FitBody("defense line") { DefenseLineUpPanel(g, ui, "Gun Trips", onChanged = {}) {} }
+        }
+    }
+
+    @Test
+    fun fourthDown() {
+        val g = hcGame().simTo { pending() is Pending.FourthDown && possession == userSide && ballOn >= 45 }
+        val p = g.pending() as Pending.FourthDown
+        shot("fourthDown", g) { FitBody("fourth down") { FourthDownPanel(g, p, onChoice = {}, onDelay = {}, onHardCount = {}) } }
+    }
+
+    @Test
+    fun kickoff() {
         val g = hcGame().simTo { pending() is Pending.OffenseCall }
-        shot("kickoffAndReturns", g) {
-            Text("KICKOFF", style = PcType.title.copy(color = Pc.Gold))
-            AdviceLine("Staff", "Their returner is dangerous. Kick it deep and high.")
-            KickoffChoice.entries.forEach { k ->
-                com.pocketcoach.app.ui.BigButton(k.label, Modifier.fillMaxWidth().padding(bottom = 6.dp), sub = k.blurb) {}
+        shot("kickoff", g) { FitBody("kickoff") { KickoffPanel("Their returner is dangerous. Kick it deep and high.") {} } }
+    }
+
+    @Test
+    fun puntReturn() {
+        val g = hcGame().simTo { pending() is Pending.OffenseCall }
+        shot("puntReturn", g) {
+            FitBody("punt return") {
+                Text("PUNT RETURN", style = PcType.title.copy(color = Pc.Gold))
+                AdviceLine("ST", "Their punter kicks to our left most of the time on film. Set the wall left.")
+                ReturnButtons(ReturnCall.forPunt) {}
             }
-            Text("PUNT RETURN", style = PcType.title.copy(color = Pc.Gold))
-            AdviceLine("ST", "Their punter kicks to our left most of the time on film. Set the wall left.")
-            ReturnButtons(ReturnCall.forPunt) {}
-            Text("KICKOFF RETURN", style = PcType.title.copy(color = Pc.Gold))
-            ReturnButtons(ReturnCall.forKickoff) {}
+        }
+    }
+
+    @Test
+    fun kickReturn() {
+        val g = hcGame().simTo { pending() is Pending.OffenseCall }
+        shot("kickReturn", g) {
+            FitBody("kick return") {
+                Text("KICKOFF RETURN", style = PcType.title.copy(color = Pc.Gold))
+                AdviceLine("ST", "They like to squib it. Hands team up close.")
+                ReturnButtons(ReturnCall.forKickoff) {}
+            }
         }
     }
 }
 
-/** Default Pixel 9 Pro settings. */
-class Pixel9ProCallScreenTest : CallScreenFitBase(PIXEL_9_PRO, appText = 1f)
+/** Default Pixel 9 Pro settings: every call must fit with no scrolling. */
+class Pixel9ProCallScreenTest : CallScreenFitBase(PIXEL_9_PRO, appText = 1f, mustFit = true)
 
-/** Worst case: Display size Largest, phone font 130%, and the game's own Largest text (another 130%). */
-class Pixel9ProLargestCallScreenTest : CallScreenFitBase(PIXEL_9_PRO_LARGEST, appText = 1.3f)
+/**
+ * Worst case: Display size Largest, phone font 130%, and the game's own Largest text (another 130%). The CALL button
+ * still shows; the play cards or a long list may scroll on their own here.
+ */
+class Pixel9ProLargestCallScreenTest : CallScreenFitBase(PIXEL_9_PRO_LARGEST, appText = 1.3f, mustFit = false)

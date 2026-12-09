@@ -231,7 +231,7 @@ object ClinicLessons {
             ClinicPage(
                 "The clock menu",
                 listOf(
-                    "Above the play picker is the CLOCK row. Swipe it sideways: only the tools that are legal right now show up, so it stays short.",
+                    "Tap ⏱ Clock & snap above the plays: the clock tray opens in place of the play cards. Only the tools that are legal right now show up. Tap one and the tray closes, or tap Done.",
                     "Kneel: the quarterback takes a knee and loses a yard. With the clock running, the play clock runs all the way down first, and the clock keeps running after it.",
                     "Spike: a quick snap thrown into the ground. It stops the clock but costs you a down, so it's never offered on 4th down.",
                 ),
@@ -251,7 +251,7 @@ object ClinicLessons {
             ClinicPage(
                 "When to snap",
                 listOf(
-                    "The SNAP row in the play picker sets your tempo, and it sticks from play to play until you change it.",
+                    "The SNAP row in the clock tray sets your tempo (the ⏱ button shows the one you're on), and it sticks from play to play until you change it.",
                     "No-huddle: hurry to the line and snap, so little clock runs. Huddle: the normal pace. Snap at :03: huddle, then let the play clock run down to 3 seconds before the snap. That burns about 37 seconds of a running clock.",
                     "Snapping at :03 instead of :00 leaves room for a late substitution or a quick timeout without risking a delay of game.",
                 ),
@@ -259,7 +259,7 @@ object ClinicLessons {
             ClinicPage(
                 "Get out or stay in bounds",
                 listOf(
-                    "The BALL CARRIER row tells runners and receivers what to do at the sideline. Auto does what a smart player would: get out when you're behind late, stay in when you're ahead late.",
+                    "The BALL CARRIER row in the clock tray tells runners and receivers what to do at the sideline. Auto does what a smart player would: get out when you're behind late, stay in when you're ahead late.",
                     "Get out: step out of bounds whenever it's close. In the last two minutes of a half that stops the clock until the snap. Earlier, the clock starts again when the ball is ready, so it saves only a few seconds.",
                     "Stay in: cut back inside so the clock keeps running. It usually costs a yard.",
                     "Your choice lasts for the drive and goes back to Auto when your offense next takes the field. Computer coaches make the same choices.",
@@ -453,7 +453,8 @@ object ClinicLessons {
                 "Find the play",
                 listOf(
                     "First tap a concept button: inside run, outside run, quick pass, medium pass, deep shot, screen, play action, QB run or trick play. Plays you drew sit under ★ My plays.",
-                    "Every play in that concept then shows at once, each with its diagram. Tap one to select it (gold border). The formation chips narrow the list, and ◀ Concepts goes back.",
+                    "Every play in that concept then shows at once, each with its diagram, all on one screen with no scrolling. Tap one to select it (gold border). The formation chips beside the back button narrow the list, and the back button (◀ and the concept's name) goes back.",
+                    "The row of buttons above the plays holds everything else: ⏱ Clock & snap opens the clock tray, 📣 Hard count, ⚡ Energy (your most tired group; tap for the rotation) and 👁 Read (show or hide the pre-snap read).",
                 ),
             ),
             ClinicPage(
@@ -467,8 +468,8 @@ object ClinicLessons {
             ClinicPage(
                 "Flip, tempo, call",
                 listOf(
-                    "Flip mirrors the plays to the other side (every card on the screen at once), for example to attack a corner who cheats inside.",
-                    "Pick a tempo, then tap the gold CALL button, which names the play you selected. Both teams line up, and you snap the ball from the line (see At the line). The dots you watch are the real result, player by player.",
+                    "⇆ Flip, the small button beside CALL, mirrors the plays to the other side (every card on the screen at once), for example to attack a corner who cheats inside.",
+                    "Set the tempo in the clock tray if you want to change it, then tap the gold CALL button, which names the play you selected. Both teams line up, and you snap the ball from the line (see At the line). The dots you watch are the real result, player by player.",
                     "Watch them to learn: how close the cover man is when the ball arrives shows how open your receiver really was, and the defender who makes the tackle took his angle from wherever he really was on the field.",
                 ),
                 OffArt("smash", flipped = true),
@@ -626,8 +627,8 @@ object ClinicLessons {
             ClinicPage(
                 "Using it in a game",
                 listOf(
-                    "Above the play picker, a strip shows the box that fits the snap, like \"Call sheet · 3rd & short\". Tap a play there to call it straight away. Two-minute calls go at hurry-up tempo.",
-                    "Tap \"Pin to call sheet\" on any play card to add it to the current box, or tap again to remove it.",
+                    "Above the play picker, the 📋 Sheet row shows the plays you pinned in the box that fits the snap (3rd & short, red zone...). Tap one to call it straight away. Two-minute calls go at hurry-up tempo.",
+                    "Select a play and tap 📌 Pin, beside the CALL button, to add it to the current box, or tap again to remove it.",
                     "To build the whole sheet, open Call sheet on the Week screen. \"Staff suggestions\" fills every box with standard calls you can change.",
                 ),
             ),
@@ -798,7 +799,7 @@ object ClinicLessons {
                 listOf(
                     "Every player starts the game full and loses energy on each snap he plays. Linemen on defense and running backs tire fastest, quarterbacks slowest. Long plays, carrying the ball, heat and thin air cost more, and a high stamina rating means he tires slower.",
                     "Tired players play worse: a player at half a tank is about 14% worse than when he's fresh. Players get their wind back on the sideline, a little between snaps, at timeouts, quarter breaks and most of it at halftime.",
-                    "The bars above the play picker show your unit on the field, group by group, plus the other side's energy. Tap them to open the depth chart and rotation.",
+                    "The ⚡ Energy button above the play picker shows your most tired position group on the field, in green, gold or red. Tap it to open the depth chart and rotation, with a bar for every group.",
                 ),
             ),
             ClinicPage(
@@ -942,7 +943,7 @@ object ClinicLessons {
                 "Individual habits",
                 listOf(
                     "Some defenders have habits that repeat all game. A corner who shades inside leaves the sideline open: flip the play to his side and throw outside.",
-                    "Tap \"Show pre-snap read\" on the play-call screen and your staff calls out everything they see.",
+                    "The pre-snap read sits under the button row on the play-call screen (👁 Read shows or hides it): your staff calls out everything they see.",
                 ),
                 Field(look(DefCall.BASE_ZONE, DefTendency.LEFT_CB_SHADES_INSIDE), Formation.DOUBLES),
             ),

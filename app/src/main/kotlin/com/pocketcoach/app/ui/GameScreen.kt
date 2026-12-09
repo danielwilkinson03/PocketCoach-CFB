@@ -534,72 +534,53 @@ fun GameScreen(vm: AppViewModel) {
                 }
             }
             // Bottom panel
-            // Capped so the field always keeps the top of the screen (reading the defense is the point);
-            // everything below scrolls inside the panel instead of pushing the field off.
+            // Capped so the field always keeps the top of the screen (reading the defense is the point). The rows are
+            // built to fit a Pixel 9 Pro without scrolling: the play cards take what's left and shrink to fit, and the
+            // CALL button is always the last row (see CallPanels.kt). Only at the largest display settings does a
+            // middle part scroll on its own.
             // Text in the panel stops growing at CALL_PANEL_TEXT_CAP (phone font x game text), so half-width buttons never split words.
             CapTextScale(CALL_PANEL_TEXT_CAP) {
-            Column(Modifier.fillMaxWidth().heightIn(min = 200.dp, max = panelMax).background(Pc.Navy).verticalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp)) {
+            CallPanelColumn(panelMax) {
                 val offer = if (a == null && !busy && !reviewing && isHc) sim.challengeOffer()?.takeIf { it.snapNo != waivedSnap } else null
                 if (offer != null) {
                     val lastPlay = sim.plays.lastOrNull { it.kind == com.pocketcoach.engine.sim.PlayKind.SCRIMMAGE }?.takeIf { it.canReplay }
                     ChallengeCard(offer, onChallenge = { throwFlag() }, onReplay = lastPlay?.let { pl -> { replayRec = pl } }, onLetGo = { waivedSnap = offer.snapNo })
                 }
+                val userTimeout = {
+                    val left = sim.timeouts(sim.userSide)
+                    // Not while a play is running: the clock is only stopped between snaps.
+                    if (!busy && anim == null && left > 0 && (sim.clockRunning || calling) && sim.callTimeout(sim.userSide)) {
+                        lastText = "Timeout, ${sim.team(sim.userSide).info.abbr}. Clock stopped."
+                        vm.haptics.tick()
+                        vm.recordGame()
+                        refreshPending()
+                    }
+                }
                 if (a != null) Text("…", style = PcType.body) else when (val p = pending) {
                     is Pending.OffenseCall -> if (lineUi != null && lineUi.lineUp.offense) {
-                        Box(Modifier.crowdShake(p.noise)) { Column {
-                            OffenseLineUpPanel(sim, lineUi, p.look.describe().joinToString(" · "), onChanged = { vm.haptics.tick() }) {
-                                val elapsed = sim.playClockSeconds - playClock
-                                val id = lineUi.playId; val flipped = lineUi.flipped; val t = lineUi.lineUp.tempo
-                                gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeOffense(sim, snap, id, flipped, t) }
-                                doSnap {
-                                    sim.adjustOffense(lineUi.hot)
-                                    sim.submitOffense(id, flipped, t, elapsed, sideline)
+                        FitBody("offense line") {
+                            Column(Modifier.crowdShake(p.noise)) {
+                                OffenseLineUpPanel(sim, lineUi, p.look.describe().joinToString(" · "), onChanged = { vm.haptics.tick() }) {
+                                    val elapsed = sim.playClockSeconds - playClock
+                                    val id = lineUi.playId; val flipped = lineUi.flipped; val t = lineUi.lineUp.tempo
+                                    gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeOffense(sim, snap, id, flipped, t) }
+                                    doSnap {
+                                        sim.adjustOffense(lineUi.hot)
+                                        sim.submitOffense(id, flipped, t, elapsed, sideline)
+                                    }
+                                }
+                                // The quarterback's cadence: a hard count on this snap can still be called at the line.
+                                HardCountChip(sim.hardCountNext, sim.silentCount && sim.userSide == TeamSide.AWAY && !sim.setup.neutralSite) {
+                                    sim.setHardCount(!sim.hardCountNext)
+                                    vm.recordGame()
+                                    vm.haptics.tick()
+                                    refresh++
                                 }
                             }
-                            // The quarterback's cadence: a hard count on this snap can still be called at the line.
-                            HardCountChip(sim.hardCountNext, sim.silentCount && sim.userSide == TeamSide.AWAY && !sim.setup.neutralSite) {
-                                sim.setHardCount(!sim.hardCountNext)
-                                vm.recordGame()
-                                vm.haptics.tick()
-                                refresh++
-                            }
-                        } }
+                        }
                     } else {
-                        p.advice?.let { AdviceLine(if (isHc) "OC" else "HC", it) }
-                        BackupsChip(sim) {
-                            sim.toggleBackups()
-                            vm.recordGame()
-                            vm.haptics.tick()
-                            refresh++
-                        }
-                        EnergyStrip(sim, offense = true) { depthStart = com.pocketcoach.engine.model.Side.OFFENSE; paused = true; depthOpen = true }
-                        if (sim.userSide == TeamSide.AWAY && !sim.setup.neutralSite) {
-                            SilentCountChip(sim.silentCount, p.noise) {
-                                sim.setSilentCount(!sim.silentCount)
-                                vm.recordGame()
-                                vm.haptics.tick()
-                                refresh++
-                            }
-                        }
-                        HardCountChip(sim.hardCountNext, sim.silentCount && sim.userSide == TeamSide.AWAY && !sim.setup.neutralSite) {
-                            sim.setHardCount(!sim.hardCountNext)
-                            vm.recordGame()
-                            vm.haptics.tick()
-                            refresh++
-                        }
-                        if (showRead) ReadLine(p.look.describe().joinToString(" · ")) { showRead = false } else ReadToggle { showRead = true }
                         val sit = CallSheets.situation(sim)
                         val elapsedNow = { sim.playClockSeconds - playClock }
-                        // Head coach calling his own offense: kick on 1st-3rd down at the end of a half or in overtime.
-                        if (sim.earlyFieldGoalOffered()) {
-                            BigButton(
-                                "Kick field goal", Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                                sub = "${sim.fgDistance()} yards · about ${(sim.fgProbability() * 100).toInt()}%" +
-                                    if (sim.clockRunning && sim.overtime == 0) " · clock running: the kick team has to hurry on" else "",
-                            ) {
-                                doSnap { sim.kickFieldGoalEarly(elapsedNow()) }
-                            }
-                        }
                         if (sidelineDrive != sim.drives.size) { sidelineDrive = sim.drives.size; sideline = Sideline.AUTO }
                         // Calling a play lines everyone up; the snap comes from the line (audibles, hot routes, SNAP).
                         val callOff = { id: String, flipped: Boolean, t: Tempo ->
@@ -611,12 +592,6 @@ fun GameScreen(vm: AppViewModel) {
                                 refreshPending()
                             }
                         }
-                        if (sheetCareer != null) {
-                            CallSheetStrip(sheetOffense(sheetCareer, sit, sim.ballOn >= 85), sit) { id ->
-                                // Two-minute calls go at hurry-up tempo, like a real sheet's no-huddle section.
-                                callOff(id, false, if (sit == SheetSituation.TWO_MINUTE) Tempo.HURRY else tempo)
-                            }
-                        }
                         /** A clock tool that stops the clock without a snap: show what happened and wait for the call. */
                         fun clockStop(done: Boolean) {
                             if (!done) return
@@ -626,58 +601,54 @@ fun GameScreen(vm: AppViewModel) {
                             refreshPending()
                             lastUserSnapEnd = android.os.SystemClock.elapsedRealtime()
                         }
-                        ClockTools(
-                            sim = sim,
-                            hc = isHc,
-                            sideline = sideline,
-                            onSideline = { sideline = it; vm.haptics.tick() },
-                            onKneel = { doSnap { sim.submitKneel(elapsedNow()) } },
-                            onSpike = { doSnap { sim.submitSpike(elapsedNow()) } },
-                            onFakeSpike = { doSnap { sim.submitFakeSpike(elapsedNow()) } },
-                            onTimeout = { if (!tapBlocked()) clockStop(sim.callTimeout(sim.userSide)) },
-                            onTimeoutAtThree = { if (!tapBlocked()) clockStop(sim.timeoutAtThree()) },
-                            onBleed = { if (!tapBlocked()) clockStop(sim.bleedAndTimeout()) },
-                            onDelay = { doSnap { sim.takeDelay() } },
-                            onHardCount = { then -> doSnap { sim.hardCountThen(then) } },
-                        )
-                        // The picker lays out its own rows in a Column; the crowd shake only moves it sideways.
-                        OffensePicker(
-                            modifier = Modifier.crowdShake(p.noise),
-                            nearGoal = sim.ballOn >= 85,
+                        val toggle = { change: () -> Unit -> change(); vm.recordGame(); vm.haptics.tick(); refresh += 1 }
+                        OffenseCallPanel(
+                            sim = sim, p = p, isHc = isHc,
+                            tempo = tempo, onTempo = { tempo = it; vm.haptics.tick() },
+                            sideline = sideline, onSideline = { sideline = it; vm.haptics.tick() },
+                            showRead = showRead, onShowRead = { showRead = it },
+                            clock = ClockActions(
+                                onKneel = { doSnap { sim.submitKneel(elapsedNow()) } },
+                                onSpike = { doSnap { sim.submitSpike(elapsedNow()) } },
+                                onFakeSpike = { doSnap { sim.submitFakeSpike(elapsedNow()) } },
+                                onTimeout = { if (!tapBlocked()) clockStop(sim.callTimeout(sim.userSide)) },
+                                onTimeoutAtThree = { if (!tapBlocked()) clockStop(sim.timeoutAtThree()) },
+                                onBleed = { if (!tapBlocked()) clockStop(sim.bleedAndTimeout()) },
+                                onDelay = { doSnap { sim.takeDelay() } },
+                                onHardCount = { then -> doSnap { sim.hardCountThen(then) } },
+                            ),
+                            onHardCountToggle = { toggle { sim.setHardCount(!sim.hardCountNext) } },
+                            onSilentCount = { toggle { sim.setSilentCount(!sim.silentCount) } },
+                            onBackups = { toggle { sim.toggleBackups() } },
+                            onRotation = { depthStart = com.pocketcoach.engine.model.Side.OFFENSE; paused = true; depthOpen = true },
+                            onEarlyFieldGoal = { doSnap { sim.kickFieldGoalEarly(elapsedNow()) } },
+                            sheet = sheetCareer?.let { sheetOffense(it, sit, sim.ballOn >= 85) },
+                            // Two-minute calls go at hurry-up tempo, like a real sheet's no-huddle section.
+                            onSheetCall = { id -> callOff(id, false, if (sit == SheetSituation.TWO_MINUTE) Tempo.HURRY else tempo) },
                             custom = sim.customOffense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, true, sit, id) } ?: false },
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, true, sit, id) { lastText = it } },
-                            tempo = tempo,
-                            onTempo = { tempo = it },
                             byPersonnel = vm.prefs.pickByPersonnel,
                             onByPersonnel = { vm.prefs.savePickByPersonnel(it) },
-                            answer = { pers, t -> sim.expectedPackage(pers, t) },
                         ) { play, flipped, t ->
                             callOff(play.id, flipped, t)
                         }
                     }
                     is Pending.DefenseCall -> if (lineUi != null && !lineUi.lineUp.offense) {
-                        DefenseLineUpPanel(sim, lineUi, p.formation.label + if (p.flipped) " (strength left)" else "", onChanged = { vm.haptics.tick() }) {
-                            val elapsed = sim.playClockSeconds - playClock
-                            val id = lineUi.playId
-                            gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, id) }
-                            doSnap {
-                                sim.adjustDefense(lineUi.adjust)
-                                val pkg = linePkg
-                                linePkg = null
-                                sim.submitDefense(id, elapsed, pkg)
+                        FitBody("defense line") {
+                            DefenseLineUpPanel(sim, lineUi, p.formation.label + if (p.flipped) " (strength left)" else "", onChanged = { vm.haptics.tick() }) {
+                                val elapsed = sim.playClockSeconds - playClock
+                                val id = lineUi.playId
+                                gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, id) }
+                                doSnap {
+                                    sim.adjustDefense(lineUi.adjust)
+                                    val pkg = linePkg
+                                    linePkg = null
+                                    sim.submitDefense(id, elapsed, pkg)
+                                }
                             }
                         }
                     } else {
-                        p.advice?.let { AdviceLine(if (isHc) "DC" else "HC", it) }
-                        BackupsChip(sim) {
-                            sim.toggleBackups()
-                            vm.recordGame()
-                            vm.haptics.tick()
-                            refresh++
-                        }
-                        EnergyStrip(sim, offense = false) { depthStart = com.pocketcoach.engine.model.Side.DEFENSE; paused = true; depthOpen = true }
-                        ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""} · ${p.personnel.code} personnel (${p.personnel.label})") {}
                         val sit = CallSheets.situation(sim)
                         val callDef = { id: String, pkg: com.pocketcoach.engine.sim.DefPackage? ->
                             if (!tapBlocked() && sim.lineUp(id)) {
@@ -688,65 +659,56 @@ fun GameScreen(vm: AppViewModel) {
                                 refreshPending()
                             }
                         }
-                        if (sheetCareer != null) {
-                            CallSheetStrip(sheetDefense(sheetCareer, sit, sim.ballOn >= 90), sit) { id -> callDef(id, null) }
-                        }
-                        DefensePicker(
-                            goalLine = sim.ballOn >= 90,
+                        DefenseCallPanel(
+                            sim = sim, p = p, isHc = isHc,
+                            onTimeout = if (isHc && !sim.isOver) userTimeout else null,
+                            onBackups = { sim.toggleBackups(); vm.recordGame(); vm.haptics.tick(); refresh++ },
+                            onRotation = { depthStart = com.pocketcoach.engine.model.Side.DEFENSE; paused = true; depthOpen = true },
+                            sheet = sheetCareer?.let { sheetDefense(it, sit, sim.ballOn >= 90) },
+                            onSheetCall = { id -> callDef(id, null) },
                             custom = sim.customDefense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, false, sit, id) } ?: false },
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, false, sit, id) { lastText = it } },
                             byPersonnel = vm.prefs.pickByPersonnel,
                             onByPersonnel = { vm.prefs.savePickByPersonnel(it) },
-                            match = p.match,
-                            locked = p.locked,
                         ) { def, pkg ->
                             callDef(def.id, pkg)
                         }
                     }
-                    is Pending.FourthDown -> FourthDownPanel(
-                        sim, p,
-                        onChoice = { fourth(it) },
-                        onDelay = { doSnap { sim.takeDelay() } },
-                        onHardCount = { then -> doSnap { sim.hardCountThen(then) } },
-                    )
-                    is Pending.Pat -> {
+                    is Pending.FourthDown -> FitBody("fourth down") {
+                        FourthDownPanel(
+                            sim, p,
+                            onChoice = { fourth(it) },
+                            onDelay = { doSnap { sim.takeDelay() } },
+                            onHardCount = { then -> doSnap { sim.hardCountThen(then) } },
+                        )
+                    }
+                    is Pending.Pat -> FitBody("pat") {
                         Text("AFTER THE TOUCHDOWN", style = PcType.title.copy(color = Pc.Gold))
                         AdviceLine("Staff", p.advice)
-                        Gap(6.dp)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            BigButton("Kick PAT", Modifier.weight(1f)) { doSnap { sim.decidePat(PatChoice.KICK) } }
-                            BigButton("Go for two", Modifier.weight(1f)) { doSnap { sim.decidePat(PatChoice.TWO) } }
+                        DecisionRow {
+                            DecisionButton("Kick PAT", Modifier.weight(1f)) { doSnap { sim.decidePat(PatChoice.KICK) } }
+                            DecisionButton("Go for two", Modifier.weight(1f)) { doSnap { sim.decidePat(PatChoice.TWO) } }
                         }
                     }
-                    is Pending.Kickoff -> {
-                        Text("KICKOFF", style = PcType.title.copy(color = Pc.Gold))
-                        AdviceLine("Staff", p.advice)
-                        Gap(6.dp)
-                        KickoffChoice.entries.forEach { k ->
-                            BigButton(k.label, Modifier.fillMaxWidth().padding(bottom = 6.dp), sub = k.blurb) { doSnap { sim.decideKickoff(k) } }
-                        }
-                    }
-                    is Pending.PuntReturn -> {
+                    is Pending.Kickoff -> FitBody("kickoff") { KickoffPanel(p.advice) { k -> doSnap { sim.decideKickoff(k) } } }
+                    is Pending.PuntReturn -> FitBody("punt return") {
                         Text("PUNT RETURN", style = PcType.title.copy(color = Pc.Gold))
                         AdviceLine("ST", p.advice)
-                        Gap(6.dp)
                         ReturnButtons(ReturnCall.forPunt) { c -> doSnap { sim.decideReturn(c) } }
                     }
-                    is Pending.KickReturn -> {
+                    is Pending.KickReturn -> FitBody("kick return") {
                         Text("KICKOFF RETURN", style = PcType.title.copy(color = Pc.Gold))
                         AdviceLine("ST", p.advice)
-                        Gap(6.dp)
                         ReturnButtons(ReturnCall.forKickoff) { c -> doSnap { sim.decideReturn(c) } }
                     }
-                    is Pending.IceKicker -> {
+                    is Pending.IceKicker -> FitBody("ice") {
                         Text("ICE THE KICKER?", style = PcType.title.copy(color = Pc.Gold))
                         Text("${sim.offenseTeam.info.abbr} lines up a ${p.distance}-yard field goal · about ${(p.chance * 100).toInt()}%", style = PcType.small)
                         AdviceLine("Staff", p.advice)
-                        Gap(6.dp)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            BigButton("Call timeout", Modifier.weight(1f), sub = "${sim.timeouts(sim.userSide)} left") { doSnap { sim.decideIce(true) } }
-                            BigButton("Let him kick", Modifier.weight(1f), sub = "Keep the timeout") { doSnap { sim.decideIce(false) } }
+                        DecisionRow {
+                            DecisionButton("Call timeout", Modifier.weight(1f), sub = "${sim.timeouts(sim.userSide)} left") { doSnap { sim.decideIce(true) } }
+                            DecisionButton("Let him kick", Modifier.weight(1f), sub = "Keep the timeout") { doSnap { sim.decideIce(false) } }
                         }
                     }
                     Pending.Auto, null -> {
@@ -760,20 +722,13 @@ fun GameScreen(vm: AppViewModel) {
                         BigButton("Final: see box score", Modifier.fillMaxWidth(), gold = true) { vm.go(Screen.PostGame) }
                     }
                 }
-                // On offense the timeout sits in the clock tools instead, except once lined up (the clock tools are hidden then).
-                val linedUpOnOffense = pending is Pending.OffenseCall && lineUi != null && lineUi.lineUp.offense
-                if (isHc && !sim.isOver && (pending !is Pending.OffenseCall || linedUpOnOffense)) {
+                // The timeout sits in the clock tray on offense and in the tool row on defense; lined up, and on
+                // special teams and the rest, it's this small chip under the panel.
+                val inTools = (pending is Pending.OffenseCall || pending is Pending.DefenseCall) && lineUi == null
+                if (isHc && !sim.isOver && !inTools) {
                     val left = sim.timeouts(sim.userSide)
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
-                        MiniChip("Timeout ($left left)", false, Modifier) {
-                            // Not while a play is running: the clock is only stopped between snaps.
-                            if (!busy && anim == null && left > 0 && (sim.clockRunning || calling) && sim.callTimeout(sim.userSide)) {
-                                lastText = "Timeout, ${sim.team(sim.userSide).info.abbr}. Clock stopped."
-                                vm.haptics.tick()
-                                vm.recordGame()
-                                refreshPending()
-                            }
-                        }
+                        MiniChip("Timeout ($left left)", false, Modifier) { userTimeout() }
                     }
                 }
             }
@@ -861,103 +816,6 @@ private fun ChallengeCard(o: com.pocketcoach.engine.sim.ChallengeOffer, onChalle
                 sub = "${o.challengesLeft} left · a timeout if it stands") { onChallenge() }
             if (onReplay != null) BigButton("Watch replay", Modifier.weight(1f)) { onReplay() }
             BigButton("Let it go", Modifier.weight(0.9f)) { onLetGo() }
-        }
-    }
-}
-
-/**
- * The clock menu above the play picker, one row you can swipe sideways: only the tools that are legal and make
- * sense right now show. Below it, the ball carrier's sideline plan (sticks for the drive). Snap timing (no-huddle,
- * huddle, snap at :03) is the tempo row in the picker. The early field goal button sits just above.
- */
-@Composable
-internal fun ClockTools(
-    sim: GameSim, hc: Boolean, sideline: Sideline, onSideline: (Sideline) -> Unit,
-    onKneel: () -> Unit, onSpike: () -> Unit, onFakeSpike: () -> Unit, onTimeout: () -> Unit,
-    onTimeoutAtThree: () -> Unit, onBleed: () -> Unit, onDelay: () -> Unit, onHardCount: (HardCountThen) -> Unit,
-) {
-    if (!sim.atScrimmage) return
-    val victory = sim.kneelEndsIt && sim.score(sim.possession) > sim.score(sim.possession.other())
-    if (victory) {
-        Text("Victory formation: kneeling on every down runs out the clock.", style = PcType.small.copy(color = Pc.Gold), modifier = Modifier.padding(bottom = 2.dp))
-    }
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("CLOCK", style = PcType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 2.dp))
-        if (sim.canSpike) MiniChip("Spike", false, Modifier) { onSpike() }
-        if (sim.canBleed) MiniChip("Run to :03 + TO", false, Modifier) { onBleed() }
-        if (hc && sim.timeouts(sim.userSide) > 0) MiniChip("Timeout (${sim.timeouts(sim.userSide)})", false, Modifier) { onTimeout() }
-        if (sim.canTimeoutAtThree) MiniChip("Play clock :03 + TO", false, Modifier) { onTimeoutAtThree() }
-        if (sim.canSpike) MiniChip("Fake spike", false, Modifier) { onFakeSpike() }
-        MiniChip(if (victory) "🏁 Kneel" else "Kneel", victory, Modifier) { onKneel() }
-        if (sim.canTakeDelay) MiniChip("Take delay (−5)", false, Modifier) { onDelay() }
-        if (sim.canHardCountTimeout) MiniChip("Hard count + TO", false, Modifier) { onHardCount(HardCountThen.TIMEOUT) }
-        if (sim.canHardCountDelay) MiniChip("Hard count + delay", false, Modifier) { onHardCount(HardCountThen.DELAY) }
-    }
-    // Scrolls sideways like the clock row, so big text never squeezes the chips into a letter per line.
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("BALL CARRIER", style = PcType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 2.dp))
-        Sideline.entries.forEach { s -> MiniChip(s.label, sideline == s, Modifier.widthIn(min = 76.dp)) { onSideline(s) } }
-    }
-}
-
-/**
- * The 4th-down decision: go, punt (pooch and coffin corner past midfield), field goal, a delay first, a hard count,
- * or a fake. Its own composable so the build server can draw it (see ScreenshotTest).
- */
-@Composable
-internal fun FourthDownPanel(
-    sim: GameSim,
-    p: Pending.FourthDown,
-    onChoice: (FourthDownChoice) -> Unit,
-    onDelay: () -> Unit,
-    onHardCount: (HardCountThen) -> Unit,
-) {
-    Text(if (p.suggestOnly) "4TH DOWN: YOUR SUGGESTION" else "4TH DOWN DECISION", style = PcType.title.copy(color = Pc.Gold))
-    AdviceLine(if (p.suggestOnly) "HC" else "Staff", p.advice)
-    Gap(6.dp)
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        // Same path as the kicks: the score is read before the play, so the crowd and buzz react to it.
-        BigButton("Go for it", Modifier.weight(1f)) { onChoice(FourthDownChoice.GO) }
-        BigButton("Punt", Modifier.weight(1f)) { onChoice(FourthDownChoice.PUNT) }
-    }
-    // Past midfield a full punt sails into the end zone: offer the pooch and the coffin corner.
-    if (sim.ballOn >= 45) {
-        Gap(8.dp)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            BigButton("Pooch punt", Modifier.weight(1f), sub = "High and short, pin them deep") { onChoice(FourthDownChoice.POOCH_PUNT) }
-            BigButton("Coffin corner", Modifier.weight(1f), sub = "Out of bounds inside the 10") { onChoice(FourthDownChoice.COFFIN_CORNER) }
-        }
-    }
-    Gap(8.dp)
-    BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= GameSim.MAX_FIELD_GOAL, sub = "${p.fieldGoalDistance} yards · about ${(sim.fgProbability() * 100).toInt()}%") {
-        onChoice(FourthDownChoice.FIELD_GOAL)
-    }
-    if (sim.canTakeDelay && !p.suggestOnly) {
-        Gap(8.dp)
-        BigButton("Take a delay first", Modifier.fillMaxWidth(), sub = "Burns the play clock and backs you up 5 yards: room for the punter. Then you decide again.") {
-            onDelay()
-        }
-    }
-    if (!p.suggestOnly && (sim.canHardCountTimeout || sim.canHardCountDelay)) {
-        Gap(8.dp)
-        Text("TRY TO DRAW THEM OFFSIDE (ABOUT ${(sim.hardCountOdds() * 100).roundToInt().coerceAtLeast(1)}% THEY JUMP)", style = PcType.label)
-        Gap(4.dp)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (sim.canHardCountTimeout) BigButton("Hard count, then timeout", Modifier.weight(1f), sub = "Keeps the yards if they don't bite") {
-                onHardCount(HardCountThen.TIMEOUT)
-            }
-            if (sim.canHardCountDelay) BigButton("Hard count, then delay", Modifier.weight(1f), sub = "Back 5 yards if they don't bite") {
-                onHardCount(HardCountThen.DELAY)
-            }
-        }
-    }
-    Gap(8.dp)
-    Text("OR FAKE IT", style = PcType.label)
-    Gap(4.dp)
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        BigButton("Fake punt", Modifier.weight(1f), sub = "Run or pass") { onChoice(FourthDownChoice.FAKE_PUNT) }
-        BigButton("Fake field goal", Modifier.weight(1f), enabled = p.fieldGoalDistance <= 55, sub = "Holder runs or throws") {
-            onChoice(FourthDownChoice.FAKE_FIELD_GOAL)
         }
     }
 }
@@ -1392,22 +1250,6 @@ private fun <T> StyleChips(options: List<T>, selected: T, label: (T) -> String, 
             row.forEach { o -> SmallButton(label(o), Modifier.weight(1f), selected = o == selected) { onPick(o) } }
             if (row.size == 1) Spacer(Modifier.weight(1f))
         }
-    }
-}
-
-/** Return calls: the three return sides in one row, then the other two choices. */
-@Composable
-internal fun ReturnButtons(calls: List<ReturnCall>, onCall: (ReturnCall) -> Unit) {
-    val sides = calls.filter { it.direction != null }
-    val rest = calls.filter { it.direction == null }
-    Text("SET THE RETURN", style = PcType.label)
-    Gap(4.dp)
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        sides.forEach { c -> BigButton(c.direction!!.label.replaceFirstChar { it.uppercase() }, Modifier.weight(1f), sub = "Return") { onCall(c) } }
-    }
-    Gap(8.dp)
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        rest.forEach { c -> BigButton(c.label, Modifier.weight(1f), sub = c.blurb.substringBefore(".")) { onCall(c) } }
     }
 }
 

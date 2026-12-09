@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -71,13 +72,19 @@ import kotlin.math.roundToInt
 internal val LocalFitReport = compositionLocalOf<((String, Int) -> Unit)?> { null }
 
 /**
+ * True when the call panel lays out to fit the screen (the play cards share the height left). False with very big
+ * text on a short screen, where nothing useful would fit: then the whole panel scrolls, as it used to.
+ */
+internal val LocalPanelFits = compositionLocalOf { false }
+
+/**
  * A part of the call panel that takes the height left over (never more than it needs). If even that isn't enough
  * (only at the largest display settings) it scrolls on its own, so the rows pinned below it stay on screen.
  * Without [fit] it is a plain column (used where the picker sits inside a scrolling page).
  */
 @Composable
 internal fun ColumnScope.FitBody(tag: String, fit: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
-    if (!fit) {
+    if (!fit || !LocalPanelFits.current) {
         Column(Modifier.fillMaxWidth(), content = content)
         return
     }
@@ -97,16 +104,25 @@ internal fun ColumnScope.FitBody(tag: String, fit: Boolean = true, content: @Com
 @Composable
 internal fun CallPanelColumn(maxHeight: Dp, content: @Composable ColumnScope.() -> Unit) {
     val report = LocalFitReport.current
-    Column(Modifier.fillMaxWidth().heightIn(min = 160.dp, max = maxHeight).background(Pc.Navy).padding(horizontal = 10.dp, vertical = 6.dp)) {
-        content()
-        // A probe after the last row: if it lands below the panel's bottom edge, something was cut off.
-        if (report != null) {
-            Spacer(
-                Modifier.height(0.dp).onGloballyPositioned { c ->
-                    val panelHeight = c.parentLayoutCoordinates?.size?.height ?: return@onGloballyPositioned
-                    report("panel", (c.positionInParent().y - panelHeight).roundToInt().coerceAtLeast(0))
-                },
-            )
+    // About 330 dp of rows (advice, tools, read, header, CALL) at normal text, plus room for two rows of play cards.
+    val fits = maxHeight >= 330.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale + 110.dp
+    report?.invoke("panel fit mode", if (fits) 0 else 1)
+    CompositionLocalProvider(LocalPanelFits provides fits) {
+        Column(
+            Modifier.fillMaxWidth().heightIn(min = 160.dp, max = maxHeight).background(Pc.Navy)
+                .then(if (fits) Modifier else Modifier.verticalScroll(rememberScrollState()))
+                .padding(horizontal = 10.dp, vertical = 6.dp),
+        ) {
+            content()
+            // A probe after the last row: if it lands below the panel's bottom edge, something was cut off.
+            if (report != null && fits) {
+                Spacer(
+                    Modifier.height(0.dp).onGloballyPositioned { c ->
+                        val panelHeight = c.parentLayoutCoordinates?.size?.height ?: return@onGloballyPositioned
+                        report("panel", (c.positionInParent().y - panelHeight).roundToInt().coerceAtLeast(0))
+                    },
+                )
+            }
         }
     }
 }
@@ -230,8 +246,9 @@ internal fun ColumnScope.OffenseCallPanel(
     }
     if (!sheet.isNullOrEmpty()) SheetRow(sheet, onSheetCall)
     // The picker lays out its own rows in a Column; the crowd shake only moves it sideways.
+    val fits = LocalPanelFits.current
     OffensePicker(
-        modifier = Modifier.weight(1f, fill = false).crowdShake(p.noise),
+        modifier = (if (fits) Modifier.weight(1f, fill = false) else Modifier).crowdShake(p.noise),
         nearGoal = sim.ballOn >= 85,
         custom = custom,
         isPinned = isPinned,
@@ -243,7 +260,7 @@ internal fun ColumnScope.OffenseCallPanel(
         onByPersonnel = onByPersonnel,
         answer = { pers: Personnel, t: Tempo -> sim.expectedPackage(pers, t) },
         showTempo = false,
-        fitHeight = true,
+        fitHeight = fits,
         onCall = onCall,
     )
 }
@@ -357,8 +374,9 @@ internal fun ColumnScope.DefenseCallPanel(
         style = PcType.small.copy(fontSize = 12.sp), maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(vertical = 1.dp),
     )
     if (!sheet.isNullOrEmpty()) SheetRow(sheet, onSheetCall)
+    val fits = LocalPanelFits.current
     DefensePicker(
-        modifier = Modifier.weight(1f, fill = false),
+        modifier = if (fits) Modifier.weight(1f, fill = false) else Modifier,
         goalLine = sim.ballOn >= 90,
         custom = custom,
         isPinned = isPinned,
@@ -368,7 +386,7 @@ internal fun ColumnScope.DefenseCallPanel(
         onByPersonnel = onByPersonnel,
         match = p.match,
         locked = p.locked,
-        fitHeight = true,
+        fitHeight = fits,
         onCall = onCall,
     )
 }

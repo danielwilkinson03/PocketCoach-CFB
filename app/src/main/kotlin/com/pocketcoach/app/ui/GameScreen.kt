@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.widthIn
-import com.pocketcoach.app.AppPrefs
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -120,21 +119,6 @@ fun GameScreen(vm: AppViewModel) {
         )
     }
     val log = remember { mutableStateListOf<String>() }
-    /** The stadium PA and radio lines for the last snap, and the first play-by-play record they haven't covered yet. */
-    var booth by remember { mutableStateOf<com.pocketcoach.engine.sim.BoothCall?>(null) }
-    var boothFrom by remember { mutableIntStateOf(sim.plays.size) }
-    fun showBooth() {
-        val prefs = vm.prefs
-        if (!prefs.paAnnouncer && !prefs.radioCall && prefs.boothVoice == AppPrefs.VOICE_OFF) { boothFrom = sim.plays.size; booth = null; return }
-        val c = com.pocketcoach.engine.sim.Broadcast.callFor(sim, boothFrom)
-        boothFrom = sim.plays.size
-        if (c.pa == null && c.radio == null) return
-        booth = c
-        when (prefs.boothVoice) {
-            AppPrefs.VOICE_PA -> c.pa?.let { vm.announcer.say(it, pa = true) }
-            AppPrefs.VOICE_RADIO -> c.radio?.let { vm.announcer.say(it, pa = false) }
-        }
-    }
     var paused by remember { mutableStateOf(false) }
     /** Which side of the ball the depth chart opens on (from the energy bars), or null for the first you run. */
     var depthStart by remember { mutableStateOf<com.pocketcoach.engine.model.Side?>(null) }
@@ -209,14 +193,13 @@ fun GameScreen(vm: AppViewModel) {
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
-    // A paused game is quiet: the read-aloud call stops too.
-    // Pausing also saves any snaps still waiting for a save (see AppViewModel.recordGame).
-    LaunchedEffect(paused) { if (paused) { vm.announcer.stop(); vm.saveGameNow() } }
+    // Pausing saves any snaps still waiting for a save (see AppViewModel.recordGame).
+    LaunchedEffect(paused) { if (paused) vm.saveGameNow() }
     // The screen stays on while a game is open.
     val view = LocalView.current
     DisposableEffect(view) {
         view.keepScreenOn = true
-        onDispose { view.keepScreenOn = false; vm.announcer.stop() }
+        onDispose { view.keepScreenOn = false }
     }
 
     fun userGood(o: SnapOutcome, beforeUser: Int, beforeOpp: Int): Boolean {
@@ -228,11 +211,7 @@ fun GameScreen(vm: AppViewModel) {
 
     fun refreshPending() {
         pending = sim.pending()
-        val close = kotlin.math.abs(sim.homeScore - sim.awayScore) <= 8
-        vm.sound.situation((if (sim.down == 3) 0.45f else if (sim.down == 4) 0.6f else 0.1f) + (if (sim.quarter >= 4 && close) 0.35f else 0f) + (if (sim.isRedZone) 0.15f else 0f))
-        vm.sound.crowdPulse(if (sim.setup.neutralSite) 0.35f else sim.pulse.percent / 100f, homeOffense = sim.possession == TeamSide.HOME)
         if (pending is Pending.OffenseCall && (pending as Pending.OffenseCall).noise >= 0.8f) vm.haptics.crowdRumble((pending as Pending.OffenseCall).noise)
-        if (pending is Pending.OffenseCall || pending is Pending.DefenseCall) vm.sound.betweenPlays()
         val p = pending
         playClock = sim.playClockSeconds
         shownClock = sim.clock
@@ -248,13 +227,6 @@ fun GameScreen(vm: AppViewModel) {
     /** The latest change in the weather, shown over the field for a few plays. */
     var weatherBanner by remember { mutableStateOf<String?>(null) }
     var weatherBannerAt by remember { mutableIntStateOf(0) }
-    fun weatherSound() {
-        val wx = sim.conditions
-        vm.sound.weather(
-            if (wx.indoor) 0f else when (wx.sky) { com.pocketcoach.engine.sim.Sky.RAIN -> 0.5f; com.pocketcoach.engine.sim.Sky.DOWNPOUR -> 1f; com.pocketcoach.engine.sim.Sky.SNOW -> 0.12f; else -> 0f },
-            if (wx.indoor) 0 else wx.windMph,
-        )
-    }
     /** Show any weather change since the last play (rain moving in, wind switching). */
     fun showWeatherNews() {
         val news = generateSequence { sim.takeWeatherNews() }.toList()
@@ -265,7 +237,6 @@ fun GameScreen(vm: AppViewModel) {
         news.forEach { log.add(0, it) }
         weatherBanner = news.last().removePrefix("Weather: ")
         weatherBannerAt = sim.plays.size
-        weatherSound()
     }
 
     /** Handle a finished snap: queue its animation, then show the result. */
@@ -284,10 +255,8 @@ fun GameScreen(vm: AppViewModel) {
             lastText = o.text
             log.add(0, o.text)
             showWeatherNews()
-            showBooth()
             o.review?.let { reviewBanner = if (it.overturned) "OVERTURNED" else "RULING UPHELD" }
             vm.haptics.react(o.events, good)
-            vm.sound.react(o.events, good)
             refreshPending()
         }
         if (GameEvent.GAME_OVER in o.events || sim.isOver) {
@@ -367,7 +336,6 @@ fun GameScreen(vm: AppViewModel) {
 
     // Also runs again when a challenge swaps in the rebuilt game.
     LaunchedEffect(sim) {
-        weatherSound()
         refreshPending()
     }
 
@@ -391,10 +359,8 @@ fun GameScreen(vm: AppViewModel) {
             lastText = o.text
             log.add(0, o.text)
             showWeatherNews()
-            showBooth()
             o.review?.let { reviewBanner = if (it.overturned) "OVERTURNED" else "RULING UPHELD" }
             vm.haptics.react(o.events, pendingGood)
-            vm.sound.react(o.events, pendingGood)
         }
         anim = null
         pendingPlay = null
@@ -489,12 +455,6 @@ fun GameScreen(vm: AppViewModel) {
                         modifier = Modifier.fillMaxWidth().background(Pc.NavyDark.copy(alpha = 0.82f)).padding(8.dp),
                         maxLines = 4,
                     )
-                    // The booth: hidden while a play runs, so it never gives the result away.
-                    val b = booth
-                    if (b != null && a == null) {
-                        if (vm.prefs.paAnnouncer) b.pa?.let { BoothLine("PA", it) }
-                        if (vm.prefs.radioCall) b.radio?.let { BoothLine("RADIO", it) }
-                    }
                 }
                 if (reviewing || reviewBanner != null) {
                     Column(
@@ -1408,14 +1368,5 @@ internal fun ReturnButtons(calls: List<ReturnCall>, onCall: (ReturnCall) -> Unit
     Gap(8.dp)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         rest.forEach { c -> BigButton(c.label, Modifier.weight(1f), sub = c.blurb.substringBefore(".")) { onCall(c) } }
-    }
-}
-
-/** One line from the booth under the result banner: a small gold tag, then the call. */
-@Composable
-private fun BoothLine(tag: String, text: String) {
-    Row(Modifier.fillMaxWidth().background(Pc.NavyDark.copy(alpha = 0.7f)).padding(horizontal = 8.dp, vertical = 4.dp)) {
-        Text(tag, style = PcType.label.copy(color = Pc.Gold, fontSize = 10.sp), modifier = Modifier.widthIn(min = 44.dp).padding(top = 2.dp, end = 6.dp))
-        Text(text, style = PcType.small.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), maxLines = 3, overflow = TextOverflow.Ellipsis)
     }
 }

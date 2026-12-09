@@ -3,7 +3,7 @@
 Agreed with Daniel on 2026-12-05. This covers everything that happens during a
 game: choosing how much to play, the play-call screen, reading the defense, how
 plays are decided and shown, the clock, and what each role controls.
-Visual style, sound and vibration live in `look-and-feel.md`; this file sets the
+Visual style and vibration live in `look-and-feel.md`; this file sets the
 gameplay rules behind them.
 
 Design goal (Daniel): **as realistic as possible, like real college football.**
@@ -346,17 +346,12 @@ blocking). Computer road teams use it when it gets loud. Your staff tells you wh
   before about a third of 4th-and-short punts (then delay) and a fifth of short field goals (then
   timeout, only with 2+ timeouts and outside the last 2 minutes of a half).
 
-Sound and vibration follow the pulse: the crowd bed swells and rumbles, roars when it peaks, rain
-hisses and wind gusts; the phone gives a rolling buzz when a road crowd is deafening and a sharp
-double buzz on a false start.
+Vibration follows the pulse: the phone gives a rolling buzz when a road crowd is deafening and a sharp
+double buzz on a false start. (Crowd and weather audio was removed in December 2026 at Daniel's request.)
 
-## The PA announcer and the radio call (built, December 2026)
-Daniel asked for both. After each snap, two optional lines appear under the result banner (settings on the Sound and vibration card, phone-wide):
-- **Stadium PA**: the home team's PA. Reads the carrier with jersey number, the gain and the next down; big calls for the home team, flat calls for the visitors, neutral at neutral sites. Uses each school's real traditions from `datapack/traditions.json` (first-down call and crowd answer, chants, after-score and between-quarter traditions, postgame). Schools not listed get generic calls.
-- **Radio play-by-play**: the user's own school's network, a homer. Calls each snap with names, gives the score and clock every few snaps.
-- **Read aloud**: Off / PA / Radio, using Android's built-in text-to-speech (free, offline). Only one voice at a time so they never talk over each other.
-- The booth only speaks after the dots finish, so it never spoils a play. It is built from the play-by-play records and never changes the game (no rules or save change).
-- Claude's calls, not yet confirmed by Daniel: both lines default on, voice defaults off; real announcer names are not used.
+## The PA announcer and the radio call (removed, December 2026)
+Built in December 2026, then removed at Daniel's request ("get rid of the PA/radio scripts"). There are
+no booth lines under the field. The lesson id "the-booth" is retired.
 
 ## Roles in the game (decided)
 | | Calls offense | Calls defense | Big decisions |

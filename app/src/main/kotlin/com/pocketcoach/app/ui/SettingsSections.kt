@@ -6,14 +6,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -46,57 +42,15 @@ fun AccessibilityCard(vm: AppViewModel) {
 }
 
 /**
- * Sound and vibration. Phone-wide (not per save, since December 2026), so the same card sits on the title
+ * Vibration. Phone-wide (not per save, since December 2026), so the same card sits on the title
  * screen (for exhibitions, scenarios and Historic Moments) and in the Career tab's settings.
  */
 @Composable
-fun SoundCard(vm: AppViewModel) {
+fun VibrationCard(vm: AppViewModel) {
     val prefs = vm.prefs
     PcCard(Modifier.fillMaxWidth()) {
         ToggleRow("Vibration", prefs.vibration) { on -> prefs.saveVibration(on); vm.applyAudio() }
-        ToggleRow("Crowd and band sound", prefs.sound) { on -> prefs.saveSound(on); vm.applyAudio() }
-        // While dragging only the live sound changes; the setting is saved once, when the finger lifts.
-        var crowd by remember(prefs.crowdVolume) { mutableFloatStateOf(prefs.crowdVolume / 100f) }
-        var band by remember(prefs.bandVolume) { mutableFloatStateOf(prefs.bandVolume / 100f) }
-        Text("Crowd volume", style = FoType.small)
-        Slider(value = crowd, onValueChange = { f -> crowd = f; vm.sound.crowdVolume = f },
-            onValueChangeFinished = { prefs.saveCrowdVolume((crowd * 100).toInt()); vm.applyAudio() },
-            colors = SliderDefaults.colors(thumbColor = Fo.Gold, activeTrackColor = Fo.Gold))
-        Text("Band volume", style = FoType.small)
-        Slider(value = band, onValueChange = { f -> band = f; vm.sound.bandVolume = f },
-            onValueChangeFinished = { prefs.saveBandVolume((band * 100).toInt()); vm.applyAudio() },
-            colors = SliderDefaults.colors(thumbColor = Fo.Gold, activeTrackColor = Fo.Gold))
-        Text("These apply on this phone to every career and to quick games.", style = FoType.small.copy(color = Fo.Muted))
-    }
-    Gap(8.dp)
-    BoothCard(vm)
-}
-
-/** The stadium PA announcer and the radio play-by-play: show either one under the field, and pick one to hear out loud. */
-@Composable
-fun BoothCard(vm: AppViewModel) {
-    val prefs = vm.prefs
-    PcCard(Modifier.fillMaxWidth()) {
-        ToggleRow("Stadium PA announcer", prefs.paAnnouncer) { on -> prefs.saveBooth(pa = on) }
-        Text("The home team's PA: first-down calls, touchdown calls and each school's real chants and traditions.", style = FoType.small.copy(color = Fo.Muted))
-        ToggleRow("Radio play-by-play", prefs.radioCall) { on -> prefs.saveBooth(radio = on) }
-        Text("Your school's radio call of every snap. Yes, he's a homer.", style = FoType.small.copy(color = Fo.Muted))
-        Gap(6.dp)
-        Text("Read aloud", style = FoType.small)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 4.dp)) {
-            listOf(AppPrefs.VOICE_OFF to "Off", AppPrefs.VOICE_PA to "PA", AppPrefs.VOICE_RADIO to "Radio").forEach { (v, label) ->
-                MiniChip(label, prefs.boothVoice == v, Modifier.weight(1f)) {
-                    vm.haptics.tick()
-                    prefs.saveBooth(voice = v)
-                    when (v) {
-                        AppPrefs.VOICE_PA -> vm.announcer.say("Welcome to the ballgame!", pa = true)
-                        AppPrefs.VOICE_RADIO -> vm.announcer.say("Here we go, it's a beautiful day for football.", pa = false)
-                        else -> vm.announcer.stop()
-                    }
-                }
-            }
-        }
-        Text("Uses your phone's built-in voice. It works offline.", style = FoType.small.copy(color = Fo.Muted))
+        Text("Applies on this phone to every career and to quick games.", style = FoType.small.copy(color = Fo.Muted))
     }
 }
 

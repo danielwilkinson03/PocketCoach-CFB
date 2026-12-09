@@ -9,9 +9,6 @@ The four fonts in `app/src/main/res/font/` are free under the SIL Open Font Lice
 - JetBrains Mono: `JetBrainsMono-OFL.txt`
 - Oswald: `Oswald-OFL.txt`
 
-## Game-day recordings
-The bundled crowd, band and fight-song recordings in `app/src/main/assets/sounds/` are free ones only. Each file's title, author, source link and license are listed under `credits` in `app/src/main/assets/sounds/manifest.json`, and the app shows the same list on its recording credits screen ("School songs and chants"). Today the licenses are public domain, CC0 and one CC BY-SA 4.0 recording. Songs and chants the player adds on the phone stay on the phone and are never part of the repo.
-
 ## Weather (Open-Meteo)
 Stadium climate averages in `engine/src/main/resources/datapack/venues.json` are built from Open-Meteo's weather archive, licensed CC BY 4.0. Credit and the list of changes: `Open-Meteo-weather-data.txt`. Stadium locations come from Open-Meteo's free geocoding.
 

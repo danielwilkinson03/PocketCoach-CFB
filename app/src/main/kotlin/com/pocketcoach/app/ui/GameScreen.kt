@@ -815,6 +815,22 @@ fun GameScreen(vm: AppViewModel) {
     }
 }
 
+/**
+ * The score bar and pulse strip are a fixed TV graphic: their text grows with the phone's font size only up to this
+ * much, so the largest settings can't push the score and clock out of the bar or squeeze the field away.
+ */
+internal const val SCORE_BAR_TEXT_CAP = 1.15f
+
+/** Draws [content] with the text size (phone font size times the game's text size) capped at [max]. */
+@Composable
+internal fun CapTextScale(max: Float, content: @Composable () -> Unit) {
+    val d = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density, minOf(d.fontScale, max)),
+        content = content,
+    )
+}
+
 /** The call panel's share of the game screen: the field keeps the rest (at least about a third on any phone). */
 internal const val CALL_PANEL_SHARE = 0.64f
 
@@ -871,9 +887,10 @@ internal fun ClockTools(
         if (sim.canHardCountTimeout) MiniChip("Hard count + TO", false, Modifier) { onHardCount(HardCountThen.TIMEOUT) }
         if (sim.canHardCountDelay) MiniChip("Hard count + delay", false, Modifier) { onHardCount(HardCountThen.DELAY) }
     }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+    // Scrolls sideways like the clock row, so big text never squeezes the chips into a letter per line.
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("BALL CARRIER", style = PcType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 2.dp))
-        Sideline.entries.forEach { s -> MiniChip(s.label, sideline == s, Modifier.weight(1f)) { onSideline(s) } }
+        Sideline.entries.forEach { s -> MiniChip(s.label, sideline == s, Modifier.widthIn(min = 76.dp)) { onSideline(s) } }
     }
 }
 
@@ -951,11 +968,11 @@ private fun pinToSheet(vm: AppViewModel, offense: Boolean, s: SheetSituation, id
 private fun lerpPt(a: Pt, b: Pt, f: Float) = Pt(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f)
 
 @Composable
-internal fun ScoreBar(sim: GameSim, clock: Int, playClock: Int?, onPause: () -> Unit) {
+internal fun ScoreBar(sim: GameSim, clock: Int, playClock: Int?, onPause: () -> Unit) = CapTextScale(SCORE_BAR_TEXT_CAP) {
     val home = sim.setup.home.info
     val away = sim.setup.away.info
     Column(Modifier.fillMaxWidth().background(Pc.NavyDark)) {
-        Row(Modifier.fillMaxWidth().height(56.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min).heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
             TeamScore(away.abbr, sim.awayScore, teamColor(away.primaryColor), sim.possession == TeamSide.AWAY, sim.awayTimeouts, Modifier.weight(1f))
             Column(Modifier.padding(horizontal = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(sim.periodText(), style = PcType.label.copy(color = Pc.Text))

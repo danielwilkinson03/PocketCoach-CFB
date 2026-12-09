@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -265,11 +266,11 @@ private fun PickerHeader(title: String, count: Int, noun: String = "play", back:
             Modifier.heightIn(min = 44.dp).clip(CardShape).background(Pc.Card).clickable(onClick = onBack).padding(horizontal = 12.dp),
             contentAlignment = Alignment.Center,
         ) { Text("◀ $back", style = PcType.label.copy(color = Pc.Gold, fontSize = 13.sp), maxLines = 1) }
-        Text(
-            title.uppercase(), style = PcType.title.copy(fontSize = 17.sp), maxLines = 1, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).padding(start = 10.dp),
-        )
-        Text("$count $noun${if (count == 1) "" else "s"}", style = PcType.small.copy(fontSize = 12.sp), maxLines = 1)
+        // Title over the count, so at big text sizes the title still gets the whole width beside the back button.
+        Column(Modifier.weight(1f).padding(start = 10.dp)) {
+            Text(title.uppercase(), style = PcType.title.copy(fontSize = 17.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text("$count $noun${if (count == 1) "" else "s"}", style = PcType.small.copy(fontSize = 12.sp), maxLines = 1)
+        }
     }
 }
 
@@ -405,9 +406,9 @@ private fun OffensePickerRows(
     var flipped by remember { mutableStateOf(false) }
     val ghost = remember { PlayArt.defense(Playbook.def("c3_sky")) }
 
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("SNAP", style = PcType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 2.dp))
-        Tempo.entries.forEach { t -> MiniChip(t.label, tempo == t, Modifier.weight(1f)) { onTempo(t) } }
+        Tempo.entries.forEach { t -> MiniChip(t.label, tempo == t, Modifier.widthIn(min = 76.dp)) { onTempo(t) } }
     }
 
     val c = concept

@@ -540,7 +540,7 @@ class ScreenshotTest {
         }
     }
 
-    /** The clock row (spike, timeout, kneel...) and the ball carrier's sideline plan, late in the 2nd quarter. */
+    /** The clock tray (spike, timeout, kneel..., snap tempo, ball carrier), late in the 2nd quarter. */
     @Test
     fun clockTools() {
         val g = headCoachGame().simUntil { pending() is Pending.OffenseCall && quarter == 2 && clock <= 120 }
@@ -549,11 +549,7 @@ class ScreenshotTest {
                 Column(Modifier.fillMaxSize().background(Pc.Navy)) {
                     ScoreBar(g, g.clock, 30, onPause = {})
                     Column(Modifier.padding(10.dp)) {
-                        com.pocketcoach.app.ui.ClockTools(
-                            g, hc = true, sideline = com.pocketcoach.engine.sim.Sideline.GET_OUT, onSideline = {},
-                            onKneel = {}, onSpike = {}, onFakeSpike = {}, onTimeout = {},
-                            onTimeoutAtThree = {}, onBleed = {}, onDelay = {}, onHardCount = {},
-                        )
+                        OffensePanel(g, "MEDIUM_PASS", tray = true)
                     }
                 }
             }

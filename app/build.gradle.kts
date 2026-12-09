@@ -68,3 +68,11 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
 }
+
+// Failed app tests print their full message in the build log (the call-screen fit test says what would scroll).
+tasks.withType<Test>().configureEach {
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+}

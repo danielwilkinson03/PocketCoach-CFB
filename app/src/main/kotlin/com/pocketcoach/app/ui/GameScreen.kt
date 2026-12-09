@@ -536,6 +536,8 @@ fun GameScreen(vm: AppViewModel) {
             // Bottom panel
             // Capped so the field always keeps the top of the screen (reading the defense is the point);
             // everything below scrolls inside the panel instead of pushing the field off.
+            // Text in the panel stops growing at CALL_PANEL_TEXT_CAP (phone font x game text), so half-width buttons never split words.
+            CapTextScale(CALL_PANEL_TEXT_CAP) {
             Column(Modifier.fillMaxWidth().heightIn(min = 200.dp, max = panelMax).background(Pc.Navy).verticalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp)) {
                 val offer = if (a == null && !busy && !reviewing && isHc) sim.challengeOffer()?.takeIf { it.snapNo != waivedSnap } else null
                 if (offer != null) {
@@ -775,6 +777,7 @@ fun GameScreen(vm: AppViewModel) {
                     }
                 }
             }
+            }
         }
         if (halftime && !paused && anim == null && halftimeForm != null) {
             HalftimeOverlay(
@@ -820,6 +823,9 @@ fun GameScreen(vm: AppViewModel) {
  * much, so the largest settings can't push the score and clock out of the bar or squeeze the field away.
  */
 internal const val SCORE_BAR_TEXT_CAP = 1.15f
+
+/** Largest text scale in the call panel: the game's Largest text (130%) always fits, beyond that it stops growing. */
+internal const val CALL_PANEL_TEXT_CAP = 1.45f
 
 /** Draws [content] with the text size (phone font size times the game's text size) capped at [max]. */
 @Composable

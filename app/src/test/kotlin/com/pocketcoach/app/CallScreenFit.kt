@@ -42,6 +42,8 @@ import com.pocketcoach.app.ui.ReadToggle
 import com.pocketcoach.app.ui.ReturnButtons
 import com.pocketcoach.app.ui.ScoreBar
 import com.pocketcoach.app.ui.callPanelMax
+import com.pocketcoach.app.ui.CALL_PANEL_TEXT_CAP
+import com.pocketcoach.app.ui.CapTextScale
 import com.pocketcoach.app.ui.crowdShake
 import com.pocketcoach.app.ui.teamColor
 import com.pocketcoach.engine.data.DataPackLoader
@@ -92,11 +94,13 @@ internal fun CallScreen(g: GameSim, atBottom: Boolean, panel: @Composable Column
                     )
                 }
                 val scroll = remember { ScrollState(if (atBottom) Int.MAX_VALUE else 0) }
-                Column(
-                    Modifier.fillMaxWidth().heightIn(min = 200.dp, max = panelMax).background(Pc.Navy).verticalScroll(scroll)
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                    content = panel,
-                )
+                CapTextScale(CALL_PANEL_TEXT_CAP) {
+                    Column(
+                        Modifier.fillMaxWidth().heightIn(min = 200.dp, max = panelMax).background(Pc.Navy).verticalScroll(scroll)
+                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                        content = panel,
+                    )
+                }
             }
         }
     }

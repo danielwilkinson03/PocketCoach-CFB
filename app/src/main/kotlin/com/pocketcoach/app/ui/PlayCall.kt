@@ -396,7 +396,7 @@ private const val PKG = "P:"
 /** "By concept" / "By personnel": how the first step of the picker groups the plays. Remembered on the phone. */
 @Composable
 private fun GroupToggle(byPersonnel: Boolean, onChange: (Boolean) -> Unit) {
-    TabRow(listOf(false to "By concept", true to "By personnel"), byPersonnel, onChange)
+    TabRow(listOf(false to "By concept", true to "By personnel"), byPersonnel, onPick = onChange)
 }
 
 /** Every play (yours first) called from personnel [p]. */

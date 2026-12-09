@@ -17,8 +17,8 @@ Short notes for features that landed without a build-status entry. Each has its 
 ### At the line: audibles and hot routes
 - After a call both teams line up and the play clock keeps running until you tap SNAP (or SET on defense). The offense can audible to another play from the same formation, flip it and hot-route receivers; the defense can check to another coverage or move its pressure. A player or two can miss the call, more often in a loud stadium (`sim/PreSnap.kt`, `ui/LineUpScreens.kt`). Computer quarterbacks check too. Clinic lesson "At the line: audibles and hot routes".
 
-### PA announcer and radio call
-- After every snap the home stadium's PA announcer and your school's radio network call the play under the field, built only from the play-by-play, so they never change the game. Real school traditions come from `datapack/traditions.json` (first-down calls, chants, between-quarter traditions, radio touchdown calls); schools not listed get the generic call. The phone can read the call aloud with its built-in text-to-speech voice (Sound settings). Clinic lesson "The PA announcer and the radio call".
+### PA announcer and radio call (removed)
+- Removed December 9 2026 at Daniel's request, along with all game-day sound. Games are silent; vibration stays.
 
 ### Live win probability
 - A broadcast-style win chance before every snap of every game (a fixed formula with no dice, so it never changes a game), shown as a line chart on the "Win %" tab of the in-game and final box score, with the plays that swung it most (`sim/WinProbability.kt`, checked by `WinProbabilityTest`).
@@ -57,8 +57,8 @@ Short notes for features that landed without a build-status entry. Each has its 
 ### In-season player development
 - Every healthy player on every team gets one small growth roll each game week (about +1 to +2 overall over a season, more for freshmen, less for seniors, never past potential). Computer teams practice the staff default; your practice plan can speed it up to 40% or slow it (`season/Development.kt`).
 
-### Game-day recordings and your own school sounds
-- Real recordings are mixed live with the synthesized crowd: bundled public-domain, CC0 and Creative Commons crowd, drumline and fight-song recordings (`app/src/main/assets/sounds/`, picked in `tools/audio/sound_picks.json`, credited in the app). "School songs and chants" lets you add your own fight song, chants or crowd for any school; those files stay on the phone. Anything missing falls back to the synthesized band and crowd.
+### Game-day recordings and your own school sounds (removed)
+- Removed December 9 2026: no crowd, band or fight-song audio, and no "School songs and chants" screen.
 
 ### App icon and school colors
 - The app's menus take your career school's two colors (or a menu look when no school is picked), and the home-screen icon can be switched to a coach headset in any school's colors from the App icon picker on the title screen and Career tab (`ui/AppIconScreens.kt`, `IconSwitcher`).
@@ -227,9 +227,9 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Game day**: the call grader can no longer change the live game or break a resume; drawn plays that could crash are caught in the editor; stray or repeated taps are ignored by the game; computer coaches use timeouts and kick last-second field goals; onside kicks only when the clock demands it; end-zone interceptions are touchbacks; you call two-point plays (and all of overtime 3 and later); sack numbers are realistic; box score player and team totals agree.
 - **Career rules**: the NIL budget is enforced and no longer starts in the red; injuries last as long as announced; bye-week practice counts; Army and Navy can reach the American title game; a fired coach always gets offers; staff hires that save money are always allowed; two kickers and punters stay on rosters; the matchup panel's win chances match the games.
 - **Awards, news and text**: careers no longer close early for linemen and kickers; no trivial "national records"; the show's Heisman watch, ranking arrows and analyst records are right; trophies only change hands in the rivalry game; Senior Day promotions stick; plural and punctuation slips fixed; save files grow more slowly.
-- **App**: the game pauses when you leave the app and the screen stays on; double taps can't advance twice; halftime always shows; depth-chart drag lands where you drop it; saves are written in the background; readable text on bright team colors; resumed games have sound; clear messages for a save that won't open.
+- **App**: the game pauses when you leave the app and the screen stays on; double taps can't advance twice; halftime always shows; depth-chart drag lands where you drop it; saves are written in the background; readable text on bright team colors; clear messages for a save that won't open.
 - Sim rules version 6: a game saved halfway through in an older build restarts from kickoff. Save format is still version 12.
-- Since fixed: painted turf colors now come from the data pack; sound and vibration are phone-wide settings on the title screen and Career tab; a head coach calling his own offense can kick a field goal before 4th down late in a half or in overtime; drawn plays are named by tapping words, no keyboard; an offensive foul on a two-point try is walked off and the try replayed; slow simulations run in the background behind a "Simulating..." screen. Kneel-downs and spikes arrived with clock management, above.
+- Since fixed: painted turf colors now come from the data pack; vibration is a phone-wide setting on the title screen and Career tab; a head coach calling his own offense can kick a field goal before 4th down late in a half or in overtime; drawn plays are named by tapping words, no keyboard; an offensive foul on a two-point try is walked off and the try replayed; slow simulations run in the background behind a "Simulating..." screen. Kneel-downs and spikes arrived with clock management, above.
 
 ## Exhibition games and scenarios (December 2026)
 - **Quick play on the title screen**: Exhibition and Scenarios buttons, plus a Resume card when a standalone game was left in progress. Standalone games never touch a career save (their own file, `exhibition.json`).
@@ -290,7 +290,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - Save version 8. Older saves build their history the first time they load and count games already played that season.
 
 ## Weather and stadium pulse (December 2026)
-- **Weather and stadium pulse**: real kickoff times and stadium facts (domes, turf, altitude, crowd size), weather drawn from each stadium's real monthly climate (rain, downpours, snow, wind that changes with ends each quarter, cold, heat), shown on the week hub, game-day screen, under the score bar and on the field (rain/snow, night lights). Weather changes fumbles, drops, footing, deep accuracy, kick and punt distance, fatigue and computer play calling. A live home-crowd meter drives road false starts, "can't hear the call" delays, rattled quarterbacks, a home pass-rush jump, a shaking call screen and a crackling headset; road offenses can use a silent count. Crowd sound, rain and wind audio and vibration follow it. Post-game box score lists conditions and crowd-noise penalties. See `docs/design/game-day-play-calling.md`.
+- **Weather and stadium pulse**: real kickoff times and stadium facts (domes, turf, altitude, crowd size), weather drawn from each stadium's real monthly climate (rain, downpours, snow, wind that changes with ends each quarter, cold, heat), shown on the week hub, game-day screen, under the score bar and on the field (rain/snow, night lights). Weather changes fumbles, drops, footing, deep accuracy, kick and punt distance, fatigue and computer play calling. A live home-crowd meter drives road false starts, "can't hear the call" delays, rattled quarterbacks, a home pass-rush jump, a shaking call screen and a crackling headset; road offenses can use a silent count. Vibration follows it. Post-game box score lists conditions and crowd-noise penalties. See `docs/design/game-day-play-calling.md`.
 
 ## Bowl season (December 2026)
 - **NFL opt-outs**: on selection day your seniors and juniors with NFL grades weigh sitting out. Rates follow recent real bowl seasons: about 80% of projected first-rounders skip a non-playoff bowl, about half of day-two picks, few day-three picks, almost nobody in the playoff. Projections rank every postseason team's prospects nationally (about 32 first-rounders a year).
@@ -369,7 +369,6 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Mid-game saves**: closing the app in the middle of a game loses nothing; it resumes on the same snap.
 - **Halftime**: head coach can change who calls offense/defense for the second half; everyone can adjust the game plan, give a locker-room speech (calm, fiery, or fix one thing; coordinators talk to their own side) and set second-half offense/defense styles for the staff's calls. Computer coaches give speeches and adjust their styles too.
 - **OC 4th-down suggestion**: as OC you suggest go/punt/kick; the head coach agrees or overrules (listens more as your reputation grows).
-- **Crowd and band sound**: synthesized on the phone. The home crowd roars for home-team big plays and groans for the visitors', gets louder on third downs and late in close games; the band plays original riffs after scores and at halftime, plus drum cadences. Volume sliders and an on/off switch.
 - **Drag-and-drop depth chart**: hold the handle and drag.
 
 ### Simplified or not built yet

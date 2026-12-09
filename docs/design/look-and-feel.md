@@ -41,18 +41,11 @@ The mockup's red `#8C1D2F` and blue `#1F4E8C` are placeholders for those.
 - Text size setting (Normal 100%, Large 115%, Largest 130%) multiplies the phone's own font scale for every screen. New screens must still fit at Largest: avoid fixed heights that clip text, or let text wrap or ellipsize.
 - Colorblind mode: play art switches to the Okabe-Ito palette (first read yellow, runs/rush orange, deep zone sky blue, hook zone bluish green, flat zone pink) and adds shape cues so nothing relies on color alone: filled circle for the first read, solid/dashed/dotted outlines for deep/hook/flat zones. `Pc.Good`/`Pc.Bad` become blue/orange. Use `Pc.Good`/`Pc.Bad` (never raw green/red) for good/bad meaning so new screens follow the setting.
 
-## Sound (decided 2026-12-05)
-Full game-day audio during games: crowd noise and a marching band.
-- **Dynamic, not looped.** The crowd reacts to each play's outcome (groan on a sack,
-  roar on a long gain, explosion on a touchdown, stunned quiet on a pick-six).
-- **Game situation raises the volume and tension:** close games, 4th quarter,
-  red zone, 3rd and 4th downs, rivalry games get louder and more urgent.
-- **Home vs away:** at home the crowd cheers your big plays and gets loud when the
-  opponent has the ball; on the road your big plays meet silence or boos, and the
-  crowd is loud while you are on offense (pre-snap noise).
-- Band plays between plays, after scores, and at breaks; fight songs are team data
-  (swappable, and real fight songs need licensing checks before release).
-- Separate volume sliders for crowd, band and interface sounds, plus a mute.
+## Sound (removed 2026-12-09)
+Daniel asked for games without noise: no crowd, band, fight songs or announcer. The game is silent;
+the crowd still matters on the field through the stadium pulse (false starts, silent count, missed
+calls at the line), shown on screen and felt through vibration. Don't add game-day audio back
+without asking him.
 
 ## Vibration (decided 2026-12-05)
 Use haptics as a real part of the feel, not decoration. The Pixel 9 Pro supports

@@ -100,7 +100,6 @@ sealed interface Screen {
     data class AppIcon(val back: Screen) : Screen
     data class HomeWidget(val back: Screen) : Screen
     /** Add your own fight songs, chants and crowd recordings for any school. */
-    data class MySounds(val back: Screen) : Screen
     /** Weekly film grades for your players. */
     data class FilmRoom(val back: Screen = Hub(HubTab.TEAM)) : Screen
     /** A retired coach's yearbook; [fresh] = just retired (the send-off). */
@@ -126,10 +125,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     val store = SaveStore(app)
     val haptics = Haptics(app)
-    val sound = Sound(app)
     val prefs = AppPrefs(app).also { it.load() }
-    /** Reads the PA or radio call aloud when that setting is on. */
-    val announcer = Announcer(app)
     val clinic = ClinicProgress(app)
     /** The guided first week (skippable tips for a new player). */
     val guide = GuideProgress(app)
@@ -270,7 +266,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun recoverFromSlowError(s: Int) {
         game = null
         springGame = false
-        sound.stop()
         if (exhibition != null) {
             // A standalone game: no career was touched. Its last saved inputs can be resumed from the title screen.
             exhibition = null
@@ -356,7 +351,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         } else {
             exSave.live = ExhibitionLive(cfg)
             saveEx()
-            startSound(sim, sim.userSide == com.pocketcoach.engine.sim.TeamSide.HOME && !sim.setup.neutralSite)
             screen = Screen.Game
         }
     }
@@ -368,7 +362,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (sim == null) { exSave.live = null; saveEx(); return }
         exhibition = live.config
         game = sim
-        if (!sim.isOver) startSound(sim, sim.userSide == com.pocketcoach.engine.sim.TeamSide.HOME && !sim.setup.neutralSite)
         screen = if (sim.isOver) Screen.PostGame else Screen.Game
     }
 
@@ -384,7 +377,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         saveEx()
         exhibition = null
         game = null
-        sound.stop()
         screen = Screen.Title
     }
 
@@ -402,7 +394,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (cfg.daily >= 0 && sim != null && sim.isOver) recordDailyResult(cfg.daily, won)
         saveEx()
         game = null
-        sound.stop()
         if (again) { startExhibitionNow(cfg.copy(seed = System.currentTimeMillis())); return }
         exhibition = null
         screen = when {
@@ -458,7 +449,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         prefs.iconTeam?.let { team -> applyIcon(team) }
         career = store.load(slot)
         career?.let { com.pocketcoach.engine.season.Atmosphere.announce(it) }
-        // Sound and vibration are phone-wide now: the first run after the update copies them from the last career.
+        // Vibration is phone-wide now: the first run after the update copies them from the last career.
         prefs.seedAudio(career?.settings)
         applyAudio()
     }
@@ -468,17 +459,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // happen on the main thread once it is done), so the last complete save stays on disk.
         saveGameNow()
         store.flush()
-        announcer.shutdown()
         simWorker.shutdown()
         super.onCleared()
     }
 
-    /** Start the game-day crowd, with both schools' bands and any sounds the player added for them. */
-    private fun startSound(sim: com.pocketcoach.engine.sim.GameSim, userHome: Boolean) =
-        sound.gameStart(userHome, sim.setup.home.info.id, sim.setup.away.info.id)
-
-    /** Push the phone-wide sound and vibration settings ([AppPrefs]) into [sound] and [haptics]. */
-    fun applyAudio() = prefs.applyAudio(sound, haptics)
+    /** Push the phone-wide vibration setting ([AppPrefs]) into [haptics]. */
+    fun applyAudio() = prefs.applyAudio(haptics)
 
     /** Where the depth chart's back button goes: the hub tab it was opened from. */
     var depthChartBack by mutableStateOf<Screen>(Screen.Hub())
@@ -543,14 +529,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 exhibition = null
                 springGame = true
                 game = sg
-                if (!sg.isOver) sound.gameStart(true)
                 screen = if (sg.isOver) Screen.PostGame else Screen.Game
                 return@runSlow
             }
             resumed?.let { g ->
                 exhibition = null
                 game = g
-                if (!g.isOver) startSound(g, c.userGameThisWeek()?.homeId == c.userTeamId && !g.setup.neutralSite)
                 screen = if (g.isOver) Screen.PostGame else Screen.Game
                 return@runSlow
             }
@@ -676,7 +660,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val sim = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense, uniform)
         game = sim
         recordGame(force = true)
-        startSound(sim, c.userGameThisWeek()?.homeId == c.userTeamId && !sim.setup.neutralSite)
         screen = Screen.Game
     }
 
@@ -710,7 +693,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         game = sim
         springGame = true
         recordGame(force = true)
-        sound.gameStart(true)
         screen = Screen.Game
     }
 
@@ -719,13 +701,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         update { SpringGame.abandon(it) }
         springGame = false
         game = null
-        sound.stop()
         screen = Screen.Offseason
     }
 
     private fun finishSpringGame() {
         val sim = game ?: return
-        sound.stop()
         update { SpringGame.finish(it, sim) }
         springGame = false
         game = null
@@ -848,7 +828,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (exhibition != null) { finishExhibition(again = false); return }
         if (springGame) { finishSpringGame(); return }
         val c = career ?: return
-        sound.stop()
         saveGameNow()
         // Finishing the game plays out the rest of the week (every other game, rankings, news): in the background.
         runSlow("Simulating the rest of week ${c.week}", work = {

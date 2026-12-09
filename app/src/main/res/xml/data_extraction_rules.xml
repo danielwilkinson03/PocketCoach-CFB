@@ -14,8 +14,8 @@
         <exclude domain="file" path="career_slot5.json.tmp" />
         <exclude domain="file" path="exhibition.json.tmp" />
         <exclude domain="file" path="retired_write.tmp" />
-        <!-- School songs and chants the player added: big audio files, kept out of the size-limited cloud backup
-             (a phone-to-phone transfer below still brings them). -->
+        <!-- Audio files players added before game-day sound was removed (December 2026): kept out of the
+             size-limited cloud backup. -->
         <exclude domain="file" path="my_sounds/" />
     </cloud-backup>
     <device-transfer>

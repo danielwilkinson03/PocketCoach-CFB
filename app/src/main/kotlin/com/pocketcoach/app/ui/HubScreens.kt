@@ -870,10 +870,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Text("${vm.clinic.doneCount} of ${vm.clinic.total} lessons finished", style = FoType.bodyStrong)
             Text("Lessons on every system, plus film-room reps for reading defenses.", style = FoType.small.copy(color = Fo.Muted))
         }
-        SectionLabel("Sound and vibration")
-        SoundCard(vm)
-        Gap(8.dp)
-        SoundLinks(vm, Screen.Hub(HubTab.CAREER))
+        SectionLabel("Vibration")
+        VibrationCard(vm)
         SectionLabel("Daily reminder")
         ReminderCard(vm)
         SectionLabel("Text and colors")

@@ -36,7 +36,7 @@ class PlayRecord(
     val marginBefore: Int,
     val quarterNumber: Int,
     val overtime: Int,
-    /** Who ran or caught the ball, who threw it, and the defender who made the sack or interception (for the booth calls). */
+    /** Who ran or caught the ball, who threw it, and the defender who made the sack or interception (film grades, box scores). */
     val carrierId: Int? = null,
     val passerId: Int? = null,
     val defenderId: Int? = null,

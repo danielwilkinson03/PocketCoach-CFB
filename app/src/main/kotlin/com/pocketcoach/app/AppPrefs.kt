@@ -11,52 +11,25 @@ import com.pocketcoach.engine.season.Settings
 
 /**
  * Settings that belong to the phone rather than to one career (text size, colorblind-safe colors,
- * sound and vibration). Kept in SharedPreferences so they apply on the title screen, in exhibitions and
+ * vibration). Kept in SharedPreferences so they apply on the title screen, in exhibitions and
  * Historic Moments too, need no save-format change, and are included in Android's automatic backup
  * (see res/xml/backup_rules.xml).
  */
 class AppPrefs(context: Context) {
     private val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    /** Sound and vibration (phone-wide since December 2026; careers still carry their old copies, unread). */
+    /** Vibration (phone-wide since December 2026; careers still carry their old copies, unread). */
     var vibration by mutableStateOf(true)
-        private set
-    var sound by mutableStateOf(true)
-        private set
-    /** Crowd and band volume, 0..100. */
-    var crowdVolume by mutableIntStateOf(80)
-        private set
-    var bandVolume by mutableIntStateOf(70)
         private set
     /** The play picker opens on personnel packages instead of concepts. */
     var pickByPersonnel by mutableStateOf(false)
         private set
-
-    /** The stadium PA announcer and the radio play-by-play under the field (written lines). */
-    var paAnnouncer by mutableStateOf(true)
-        private set
-    var radioCall by mutableStateOf(true)
-        private set
-    /** Which call the phone reads out loud: [VOICE_OFF], [VOICE_PA] or [VOICE_RADIO]. */
-    var boothVoice by mutableIntStateOf(VOICE_OFF)
-        private set
-
-    fun saveBooth(pa: Boolean = paAnnouncer, radio: Boolean = radioCall, voice: Int = boothVoice) {
-        paAnnouncer = pa; radioCall = radio; boothVoice = voice.coerceIn(0, 2)
-        prefs.edit().putBoolean(KEY_PA, pa).putBoolean(KEY_RADIO, radio).putInt(KEY_VOICE, boothVoice).apply()
-    }
 
     /** Copy the stored values into [A11y] so every screen picks them up. */
     fun load() {
         A11y.textScale = prefs.getFloat(KEY_TEXT, 1f).let { s -> TEXT_SIZES.minByOrNull { kotlin.math.abs(it.first - s) }!!.first }
         A11y.colorblind = prefs.getBoolean(KEY_CB, false)
         vibration = prefs.getBoolean(KEY_VIBRATION, true)
-        sound = prefs.getBoolean(KEY_SOUND, true)
-        crowdVolume = prefs.getInt(KEY_CROWD, 80)
-        bandVolume = prefs.getInt(KEY_BAND, 70)
-        paAnnouncer = prefs.getBoolean(KEY_PA, true)
-        radioCall = prefs.getBoolean(KEY_RADIO, true)
-        boothVoice = prefs.getInt(KEY_VOICE, VOICE_OFF).coerceIn(0, 2)
         loadReminder()
         pickByPersonnel = prefs.getBoolean(KEY_PICK_PERSONNEL, false)
     }
@@ -66,54 +39,32 @@ class AppPrefs(context: Context) {
         prefs.edit().putBoolean(KEY_PICK_PERSONNEL, on).apply()
     }
 
-    /** True once sound and vibration live here (first run after the update copies them from the last career). */
+    /** True once vibration lives here (first run after the update copies them from the last career). */
     val audioSeeded: Boolean get() = prefs.getBoolean(KEY_AUDIO_SEEDED, false)
 
     /**
-     * First run after the update: take sound and vibration from the career that was open last, so nobody's
+     * First run after the update: take vibration from the career that was open last, so nobody's
      * settings change. With no career, the defaults stay. Runs once.
      */
     fun seedAudio(from: Settings?) {
         if (audioSeeded) return
         if (from != null) {
             vibration = from.vibration
-            sound = from.sound
-            crowdVolume = from.crowdVolume.coerceIn(0, 100)
-            bandVolume = from.bandVolume.coerceIn(0, 100)
         }
         prefs.edit()
-            .putBoolean(KEY_VIBRATION, vibration).putBoolean(KEY_SOUND, sound)
-            .putInt(KEY_CROWD, crowdVolume).putInt(KEY_BAND, bandVolume)
+            .putBoolean(KEY_VIBRATION, vibration)
             .putBoolean(KEY_AUDIO_SEEDED, true)
             .apply()
     }
 
-    /** Push the sound and vibration settings into the players that use them. */
-    fun applyAudio(soundPlayer: Sound, haptics: Haptics) {
+    /** Push the vibration setting into [haptics]. */
+    fun applyAudio(haptics: Haptics) {
         haptics.enabled = vibration
-        soundPlayer.enabled = sound
-        soundPlayer.crowdVolume = crowdVolume / 100f
-        soundPlayer.bandVolume = bandVolume / 100f
     }
 
     fun saveVibration(on: Boolean) {
         vibration = on
         prefs.edit().putBoolean(KEY_VIBRATION, on).apply()
-    }
-
-    fun saveSound(on: Boolean) {
-        sound = on
-        prefs.edit().putBoolean(KEY_SOUND, on).apply()
-    }
-
-    fun saveCrowdVolume(v: Int) {
-        crowdVolume = v.coerceIn(0, 100)
-        prefs.edit().putInt(KEY_CROWD, crowdVolume).apply()
-    }
-
-    fun saveBandVolume(v: Int) {
-        bandVolume = v.coerceIn(0, 100)
-        prefs.edit().putInt(KEY_BAND, bandVolume).apply()
     }
 
     fun setTextScale(scale: Float) {
@@ -169,16 +120,7 @@ class AppPrefs(context: Context) {
         private const val KEY_TEXT = "text_scale"
         private const val KEY_CB = "colorblind"
         private const val KEY_VIBRATION = "vibration"
-        private const val KEY_SOUND = "sound"
-        private const val KEY_CROWD = "crowd_volume"
-        private const val KEY_BAND = "band_volume"
         private const val KEY_AUDIO_SEEDED = "audio_seeded"
-        private const val KEY_PA = "booth_pa"
-        private const val KEY_RADIO = "booth_radio"
-        private const val KEY_VOICE = "booth_voice"
-        const val VOICE_OFF = 0
-        const val VOICE_PA = 1
-        const val VOICE_RADIO = 2
         /** Choices on the settings screen. On top of the phone's own font size setting. */
         val TEXT_SIZES = listOf(1f to "Normal", 1.15f to "Large", 1.3f to "Largest")
     }

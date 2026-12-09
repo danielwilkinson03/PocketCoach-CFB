@@ -238,23 +238,27 @@ internal fun <T> TabRow(items: List<Pair<T, String>>, selected: T, modifier: Mod
 /** A concept button on the first step of the play picker. */
 internal data class ConceptTile(val key: String, val label: String, val sub: String)
 
-/** Step 1 of the play picker: big concept buttons in a 2-column grid (style guide: play-call buttons are a 2-column grid). */
+/**
+ * Step 1 of the play picker: big concept buttons, 3 across on a normal phone (2 with big display settings), so every
+ * concept shows without scrolling.
+ */
 @Composable
-internal fun ConceptGrid(tiles: List<ConceptTile>, onPick: (String) -> Unit) {
+internal fun ConceptGrid(tiles: List<ConceptTile>, onPick: (String) -> Unit) = androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val cols = if (maxWidth >= 300.dp) 3 else 2
     Column(Modifier.fillMaxWidth().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        tiles.chunked(2).forEach { row ->
+        tiles.chunked(cols).forEach { row ->
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 row.forEach { t ->
                     Column(
-                        Modifier.weight(1f).fillMaxHeight().heightIn(min = 56.dp).clip(CardShape).background(Pc.Card)
-                            .clickable { onPick(t.key) }.padding(horizontal = 10.dp, vertical = 6.dp),
+                        Modifier.weight(1f).fillMaxHeight().heightIn(min = 52.dp).clip(CardShape).background(Pc.Card)
+                            .clickable { onPick(t.key) }.padding(horizontal = 8.dp, vertical = 5.dp),
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        Text(t.label.uppercase(), style = PcType.title.copy(fontSize = 16.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        Text(t.sub, style = PcType.small.copy(fontSize = 12.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(t.label.uppercase(), style = PcType.title.copy(fontSize = 15.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(t.sub, style = PcType.small.copy(fontSize = 11.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
-                if (row.size == 1) Box(Modifier.weight(1f))
+                repeat(cols - row.size) { Box(Modifier.weight(1f)) }
             }
         }
     }
@@ -294,12 +298,21 @@ private fun <T> PlayGrid(
     art: @Composable (T, Modifier) -> Unit,
 ) {
     androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth().padding(top = 4.dp)) {
-        val cols = if (maxWidth >= 330.dp) 3 else 2
-        val rows = (plays.size + cols - 1) / cols
         val gap = 6.dp
-        // Name and formation lines under the art, at the current text size.
-        val textH = with(androidx.compose.ui.platform.LocalDensity.current) { 17.sp.toDp() + 15.sp.toDp() } + 10.dp
+        val baseCols = if (maxWidth >= 300.dp) 3 else 2
+        // Name line, and the formation line under it, at the current text size.
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val nameH = with(density) { 17.sp.toDp() } + 6.dp
+        val subH = with(density) { 14.sp.toDp() } + 2.dp
         val bounded = fit && constraints.hasBoundedHeight
+        // Fitted: the roomiest layout whose cards still fit. First the usual columns, then without the formation line,
+        // then one more column. Only if none fits does the grid scroll (largest display settings).
+        fun rowsFor(c: Int) = (plays.size + c - 1) / c
+        fun fits(c: Int, textH: androidx.compose.ui.unit.Dp) = rowsFor(c) * (textH + MIN_ART) + gap * (rowsFor(c) - 1) <= maxHeight
+        val layouts = listOf(baseCols to true, baseCols to false, baseCols + 1 to true, baseCols + 1 to false)
+        val (cols, showSub) = if (!bounded) layouts.first() else layouts.firstOrNull { (c, sub) -> fits(c, nameH + if (sub) subH else 0.dp) } ?: layouts.last()
+        val textH = nameH + if (showSub) subH else 0.dp
+        val rows = rowsFor(cols)
         val fitRow = if (bounded && rows > 0) (maxHeight - gap * (rows - 1)) / rows else 0.dp
         val rowH = when {
             bounded && fitRow >= textH + MIN_ART -> minOf(fitRow, textH + MAX_ART)
@@ -328,10 +341,13 @@ private fun <T> PlayGrid(
                                     title(play).uppercase(), style = PcType.label.copy(color = if (on) Pc.Gold else Pc.Text, fontSize = 12.sp),
                                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 3.dp),
                                 )
-                                Text(
-                                    sub(play), style = PcType.small.copy(fontSize = 10.sp), maxLines = 1, overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(start = 6.dp, end = 6.dp, bottom = 4.dp),
-                                )
+                                if (showSub) {
+                                    Text(
+                                        sub(play), style = PcType.small.copy(fontSize = 10.sp), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.padding(start = 6.dp, end = 6.dp),
+                                    )
+                                }
+                                Box(Modifier.height(3.dp))
                             }
                         }
                     }
@@ -343,7 +359,7 @@ private fun <T> PlayGrid(
 }
 
 /** Smallest and largest play-art height on a fitted card. */
-private val MIN_ART = 30.dp
+private val MIN_ART = 28.dp
 private val MAX_ART = 86.dp
 
 /**

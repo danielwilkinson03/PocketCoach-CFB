@@ -149,7 +149,7 @@ private fun RowScope.EnergyTool(sim: GameSim, offense: Boolean, onOpen: () -> Un
     val us = sim.team(sim.userSide)
     val low = Rotation.groups.filter { (it.side == Side.OFFENSE) == offense }.map { it to us.groupEnergy(it) }.minByOrNull { it.second }
     val text = if (low == null || low.second >= 90) "All fresh" else "${low.first.label} ${low.second}%"
-    ToolChip("⚡ ENERGY", text, bottomColor = low?.let { gameEnergyColor(it.second) }, enabled = sim.userDepthSides.isNotEmpty(), onClick = onOpen)
+    ToolChip("ENERGY", text, bottomColor = low?.let { gameEnergyColor(it.second) }, enabled = sim.userDepthSides.isNotEmpty(), onClick = onOpen)
 }
 
 /** What the clock tray's buttons do (the game screen wires them to the game). */
@@ -207,10 +207,10 @@ internal fun ColumnScope.OffenseCallPanel(
             road && sim.silentCount -> "${tempo.label} · silent"
             else -> tempo.label
         }
-        ToolChip(if (tray) "✕ CLOSE" else "⏱ CLOCK & SNAP", clockSub, on = tray) { tray = !tray }
-        ToolChip("📣 HARD COUNT", if (sim.hardCountNext) "ON this snap" else "Off", on = sim.hardCountNext, onClick = onHardCountToggle)
+        ToolChip(if (tray) "✕ CLOSE" else "CLOCK", clockSub, on = tray) { tray = !tray }
+        ToolChip("HARD COUNT", if (sim.hardCountNext) "ON this snap" else "Off", on = sim.hardCountNext, onClick = onHardCountToggle)
         EnergyTool(sim, offense = true, onOpen = onRotation)
-        ToolChip("👁 READ", if (showRead) "Showing" else "Hidden", on = false) { onShowRead(!showRead) }
+        ToolChip("READ", if (showRead) "Showing" else "Hidden", on = false) { onShowRead(!showRead) }
     }
     if (showRead) {
         Text(p.look.describe().joinToString(" · "), style = PcType.small.copy(fontSize = 12.sp), maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(vertical = 1.dp))
@@ -300,7 +300,6 @@ private fun ClockTray(
     }
     if (road) SilentCountChip(sim.silentCount, noise) { onSilentCount() }
     BackupsChip(sim) { onBackups() }
-    MiniChip("✓ Done", false, Modifier.fillMaxWidth().padding(top = 6.dp)) { onClose() }
 }
 
 @Composable
@@ -346,11 +345,11 @@ internal fun ColumnScope.DefenseCallPanel(
         EnergyTool(sim, offense = false, onOpen = onRotation)
         if (onTimeout != null) {
             val left = sim.timeouts(sim.userSide)
-            ToolChip("⏱ TIMEOUT", "$left left", enabled = left > 0, onClick = onTimeout)
+            ToolChip("TIMEOUT", "$left left", enabled = left > 0, onClick = onTimeout)
         }
         if (sim.blowoutSubsOffered()) {
             val resting = sim.userRestingSides().isNotEmpty()
-            ToolChip("⇄ BACKUPS", if (resting) "In · tap to undo" else "Rest starters", on = resting, onClick = onBackups)
+            ToolChip("BACKUPS", if (resting) "In · tap to undo" else "Rest starters", on = resting, onClick = onBackups)
         }
     }
     Text(

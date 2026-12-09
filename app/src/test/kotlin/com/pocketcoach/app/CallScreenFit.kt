@@ -92,6 +92,8 @@ internal fun CallScreen(g: GameSim, report: (String, Int) -> Unit, panel: @Compo
                         teamColor(g.offenseTeam.info.primaryColor), teamColor(g.defenseTeam.info.primaryColor), g.setup.home.info, g.possession == TeamSide.HOME,
                     )
                 }
+                val conf = androidx.compose.ui.platform.LocalConfiguration.current
+                report("screen ${conf.screenWidthDp}x${conf.screenHeightDp} dp", 0)
                 CompositionLocalProvider(LocalFitReport provides report) {
                     CapTextScale(CALL_PANEL_TEXT_CAP) {
                         CallPanelColumn(panelMax, content = panel)

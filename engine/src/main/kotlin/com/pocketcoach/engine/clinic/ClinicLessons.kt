@@ -231,7 +231,7 @@ object ClinicLessons {
             ClinicPage(
                 "The clock menu",
                 listOf(
-                    "Tap ⏱ Clock & snap above the plays: the clock tray opens in place of the play cards. Only the tools that are legal right now show up. Tap one and the tray closes, or tap Done.",
+                    "Tap Clock above the plays: the clock tray opens in place of the play cards. Only the tools that are legal right now show up. Tap one and the tray closes, or tap ✕ Close.",
                     "Kneel: the quarterback takes a knee and loses a yard. With the clock running, the play clock runs all the way down first, and the clock keeps running after it.",
                     "Spike: a quick snap thrown into the ground. It stops the clock but costs you a down, so it's never offered on 4th down.",
                 ),
@@ -251,7 +251,7 @@ object ClinicLessons {
             ClinicPage(
                 "When to snap",
                 listOf(
-                    "The SNAP row in the clock tray sets your tempo (the ⏱ button shows the one you're on), and it sticks from play to play until you change it.",
+                    "The SNAP row in the clock tray sets your tempo (the Clock button shows the one you're on), and it sticks from play to play until you change it.",
                     "No-huddle: hurry to the line and snap, so little clock runs. Huddle: the normal pace. Snap at :03: huddle, then let the play clock run down to 3 seconds before the snap. That burns about 37 seconds of a running clock.",
                     "Snapping at :03 instead of :00 leaves room for a late substitution or a quick timeout without risking a delay of game.",
                 ),
@@ -454,7 +454,7 @@ object ClinicLessons {
                 listOf(
                     "First tap a concept button: inside run, outside run, quick pass, medium pass, deep shot, screen, play action, QB run or trick play. Plays you drew sit under ★ My plays.",
                     "Every play in that concept then shows at once, each with its diagram, all on one screen with no scrolling. Tap one to select it (gold border). The formation chips beside the back button narrow the list, and the back button (◀ and the concept's name) goes back.",
-                    "The row of buttons above the plays holds everything else: ⏱ Clock & snap opens the clock tray, 📣 Hard count, ⚡ Energy (your most tired group; tap for the rotation) and 👁 Read (show or hide the pre-snap read).",
+                    "The row of buttons above the plays holds everything else: Clock opens the clock tray, Hard count, Energy (your most tired group; tap for the rotation) and Read (show or hide the pre-snap read).",
                 ),
             ),
             ClinicPage(
@@ -799,7 +799,7 @@ object ClinicLessons {
                 listOf(
                     "Every player starts the game full and loses energy on each snap he plays. Linemen on defense and running backs tire fastest, quarterbacks slowest. Long plays, carrying the ball, heat and thin air cost more, and a high stamina rating means he tires slower.",
                     "Tired players play worse: a player at half a tank is about 14% worse than when he's fresh. Players get their wind back on the sideline, a little between snaps, at timeouts, quarter breaks and most of it at halftime.",
-                    "The ⚡ Energy button above the play picker shows your most tired position group on the field, in green, gold or red. Tap it to open the depth chart and rotation, with a bar for every group.",
+                    "The Energy button above the play picker shows your most tired position group on the field, in green, gold or red. Tap it to open the depth chart and rotation, with a bar for every group.",
                 ),
             ),
             ClinicPage(
@@ -943,7 +943,7 @@ object ClinicLessons {
                 "Individual habits",
                 listOf(
                     "Some defenders have habits that repeat all game. A corner who shades inside leaves the sideline open: flip the play to his side and throw outside.",
-                    "The pre-snap read sits under the button row on the play-call screen (👁 Read shows or hides it): your staff calls out everything they see.",
+                    "The pre-snap read sits under the button row on the play-call screen (the Read button shows or hides it): your staff calls out everything they see.",
                 ),
                 Field(look(DefCall.BASE_ZONE, DefTendency.LEFT_CB_SHADES_INSIDE), Formation.DOUBLES),
             ),

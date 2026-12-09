@@ -11,7 +11,7 @@ A college football coaching sim for Android phones. The player runs full seasons
 ## Commands
 - Engine tests (works in the cloud sandbox, no Android SDK needed): `./gradlew -PengineOnly=true :engine:test`
 - Full tests + debug APK (needs the Android SDK): `./gradlew :engine:test :app:assembleDebug`
-- Screenshots of game screens (Paparazzi, needs the Android SDK): `./gradlew :app:recordPaparazziDebug`. CI pushes the images to the `ci-screenshots` branch, one folder per branch name, so they can be viewed with `git fetch origin ci-screenshots`.
+- Screenshots of game screens (Paparazzi, needs the Android SDK): `./gradlew :app:recordPaparazziDebug`. CI pushes the images to the `ci-screenshots` branch, one folder per branch name, so they can be viewed with `git fetch origin ci-screenshots`. `CallScreenFit.kt` draws every in-game call screen (offense, defense, special teams) whole, at Pixel 9 Pro size and at its Largest display and font settings, scrolled to the top and the bottom: check them after any game-screen layout change.
 - The cloud sandbox cannot download the Android SDK (Google's download host is blocked), so APKs are built by GitHub Actions (`.github/workflows/android.yml`) on every push (except to `data-refresh/` branches and `ci-screenshots`). Check the result with `gh api repos/danielwilkinson03/PocketCoach-CFB/commits/<sha>/check-runs`.
 - APK output: `app/build/outputs/apk/debug/app-debug.apk`. Every push to `main` also publishes it as the GitHub release `latest-debug` (file `PocketCoachCFB-debug.apk`).
 - Run tests before every commit: at least the engine tests locally, and wait for the GitHub build to pass before merging.

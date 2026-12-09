@@ -446,7 +446,8 @@ fun GameScreen(vm: AppViewModel) {
     // The package the user picked for the defense they lined up in (null = staff matches).
     var linePkg by remember { mutableStateOf<com.pocketcoach.engine.sim.DefPackage?>(null) }
 
-    Box(Modifier.fillMaxSize()) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        val panelMax = callPanelMax(maxHeight)
         Column(Modifier.fillMaxSize()) {
             ScoreBar(sim, shownClock, if (calling) playClock else null, onPause = { paused = true })
             PulseStrip(sim)
@@ -533,7 +534,11 @@ fun GameScreen(vm: AppViewModel) {
                 }
             }
             // Bottom panel
-            Column(Modifier.fillMaxWidth().heightIn(min = 200.dp).background(Pc.Navy).verticalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp)) {
+            // Capped so the field always keeps the top of the screen (reading the defense is the point);
+            // everything below scrolls inside the panel instead of pushing the field off.
+            // Text in the panel stops growing at CALL_PANEL_TEXT_CAP (phone font x game text), so half-width buttons never split words.
+            CapTextScale(CALL_PANEL_TEXT_CAP) {
+            Column(Modifier.fillMaxWidth().heightIn(min = 200.dp, max = panelMax).background(Pc.Navy).verticalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp)) {
                 val offer = if (a == null && !busy && !reviewing && isHc) sim.challengeOffer()?.takeIf { it.snapNo != waivedSnap } else null
                 if (offer != null) {
                     val lastPlay = sim.plays.lastOrNull { it.kind == com.pocketcoach.engine.sim.PlayKind.SCRIMMAGE }?.takeIf { it.canReplay }
@@ -635,7 +640,9 @@ fun GameScreen(vm: AppViewModel) {
                             onDelay = { doSnap { sim.takeDelay() } },
                             onHardCount = { then -> doSnap { sim.hardCountThen(then) } },
                         )
-                        Box(Modifier.crowdShake(p.noise)) { OffensePicker(
+                        // The picker lays out its own rows in a Column; the crowd shake only moves it sideways.
+                        OffensePicker(
+                            modifier = Modifier.crowdShake(p.noise),
                             nearGoal = sim.ballOn >= 85,
                             custom = sim.customOffense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, true, sit, id) } ?: false },
@@ -647,7 +654,7 @@ fun GameScreen(vm: AppViewModel) {
                             answer = { pers, t -> sim.expectedPackage(pers, t) },
                         ) { play, flipped, t ->
                             callOff(play.id, flipped, t)
-                        } }
+                        }
                     }
                     is Pending.DefenseCall -> if (lineUi != null && !lineUi.lineUp.offense) {
                         DefenseLineUpPanel(sim, lineUi, p.formation.label + if (p.flipped) " (strength left)" else "", onChanged = { vm.haptics.tick() }) {
@@ -770,6 +777,7 @@ fun GameScreen(vm: AppViewModel) {
                     }
                 }
             }
+            }
         }
         if (halftime && !paused && anim == null && halftimeForm != null) {
             HalftimeOverlay(
@@ -809,6 +817,32 @@ fun GameScreen(vm: AppViewModel) {
         }
     }
 }
+
+/**
+ * The score bar and pulse strip are a fixed TV graphic: their text grows with the phone's font size only up to this
+ * much, so the largest settings can't push the score and clock out of the bar or squeeze the field away.
+ */
+internal const val SCORE_BAR_TEXT_CAP = 1.15f
+
+/** Largest text scale in the call panel: the game's Largest text (130%) always fits, beyond that it stops growing. */
+internal const val CALL_PANEL_TEXT_CAP = 1.45f
+
+/** Draws [content] with the text size (phone font size times the game's text size) capped at [max]. */
+@Composable
+internal fun CapTextScale(max: Float, content: @Composable () -> Unit) {
+    val d = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density, minOf(d.fontScale, max)),
+        content = content,
+    )
+}
+
+/** The call panel's share of the game screen: the field keeps the rest (at least about a third on any phone). */
+internal const val CALL_PANEL_SHARE = 0.64f
+
+/** Tallest the call panel may be on a screen [screenHeight] tall. */
+internal fun callPanelMax(screenHeight: androidx.compose.ui.unit.Dp): androidx.compose.ui.unit.Dp =
+    maxOf(200.dp, screenHeight * CALL_PANEL_SHARE)
 
 /**
  * A close call went against you and the booth didn't stop the game: throw the challenge flag before the next snap.
@@ -859,9 +893,10 @@ internal fun ClockTools(
         if (sim.canHardCountTimeout) MiniChip("Hard count + TO", false, Modifier) { onHardCount(HardCountThen.TIMEOUT) }
         if (sim.canHardCountDelay) MiniChip("Hard count + delay", false, Modifier) { onHardCount(HardCountThen.DELAY) }
     }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+    // Scrolls sideways like the clock row, so big text never squeezes the chips into a letter per line.
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("BALL CARRIER", style = PcType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 2.dp))
-        Sideline.entries.forEach { s -> MiniChip(s.label, sideline == s, Modifier.weight(1f)) { onSideline(s) } }
+        Sideline.entries.forEach { s -> MiniChip(s.label, sideline == s, Modifier.widthIn(min = 76.dp)) { onSideline(s) } }
     }
 }
 
@@ -939,11 +974,11 @@ private fun pinToSheet(vm: AppViewModel, offense: Boolean, s: SheetSituation, id
 private fun lerpPt(a: Pt, b: Pt, f: Float) = Pt(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f)
 
 @Composable
-internal fun ScoreBar(sim: GameSim, clock: Int, playClock: Int?, onPause: () -> Unit) {
+internal fun ScoreBar(sim: GameSim, clock: Int, playClock: Int?, onPause: () -> Unit) = CapTextScale(SCORE_BAR_TEXT_CAP) {
     val home = sim.setup.home.info
     val away = sim.setup.away.info
     Column(Modifier.fillMaxWidth().background(Pc.NavyDark)) {
-        Row(Modifier.fillMaxWidth().height(56.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min).heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
             TeamScore(away.abbr, sim.awayScore, teamColor(away.primaryColor), sim.possession == TeamSide.AWAY, sim.awayTimeouts, Modifier.weight(1f))
             Column(Modifier.padding(horizontal = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(sim.periodText(), style = PcType.label.copy(color = Pc.Text))
@@ -1117,7 +1152,7 @@ internal fun ReadLine(text: String, onHide: () -> Unit) {
 }
 
 @Composable
-private fun ReadToggle(onShow: () -> Unit) {
+internal fun ReadToggle(onShow: () -> Unit) {
     Text("Show pre-snap read", style = PcType.small.copy(color = Pc.Muted),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onShow).wrapContentHeight(Alignment.CenterVertically).padding(vertical = 2.dp))
 }

@@ -112,7 +112,7 @@ internal fun ConditionsCard(wx: GameConditions, crowd: CrowdSetup, userHome: Boo
 
 /** Strip under the score bar: weather on the left, the live stadium pulse on the right. */
 @Composable
-internal fun PulseStrip(sim: GameSim) {
+internal fun PulseStrip(sim: GameSim) = CapTextScale(SCORE_BAR_TEXT_CAP) {
     val wx = sim.conditions
     val p = sim.pulse
     val tail = wx.tailwind(sim.possession, sim.quarter, sim.overtime)

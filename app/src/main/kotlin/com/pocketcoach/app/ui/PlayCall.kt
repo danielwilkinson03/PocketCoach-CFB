@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -265,11 +266,11 @@ private fun PickerHeader(title: String, count: Int, noun: String = "play", back:
             Modifier.heightIn(min = 44.dp).clip(CardShape).background(Pc.Card).clickable(onClick = onBack).padding(horizontal = 12.dp),
             contentAlignment = Alignment.Center,
         ) { Text("◀ $back", style = PcType.label.copy(color = Pc.Gold, fontSize = 13.sp), maxLines = 1) }
-        Text(
-            title.uppercase(), style = PcType.title.copy(fontSize = 17.sp), maxLines = 1, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).padding(start = 10.dp),
-        )
-        Text("$count $noun${if (count == 1) "" else "s"}", style = PcType.small.copy(fontSize = 12.sp), maxLines = 1)
+        // Title over the count, so at big text sizes the title still gets the whole width beside the back button.
+        Column(Modifier.weight(1f).padding(start = 10.dp)) {
+            Text(title.uppercase(), style = PcType.title.copy(fontSize = 17.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text("$count $noun${if (count == 1) "" else "s"}", style = PcType.small.copy(fontSize = 12.sp), maxLines = 1)
+        }
     }
 }
 
@@ -373,6 +374,28 @@ fun OffensePicker(
     onByPersonnel: (Boolean) -> Unit = {},
     /** The package the defense will most likely send out against a personnel group at this tempo, if known. */
     answer: ((Personnel, Tempo) -> DefPackage)? = null,
+    modifier: Modifier = Modifier,
+    onCall: (OffPlay, Boolean, Tempo) -> Unit,
+) {
+    // One Column around every row, so the picker stacks top to bottom wherever it is placed
+    // (inside a Box its rows were drawn on top of each other, covering the clock tools: v0.3.0 bug).
+    Column(modifier.fillMaxWidth()) {
+        OffensePickerRows(nearGoal, custom, isPinned, onPin, tempo, onTempo, startConcept, byPersonnel, onByPersonnel, answer, onCall)
+    }
+}
+
+@Composable
+private fun OffensePickerRows(
+    nearGoal: Boolean,
+    custom: List<OffPlay>,
+    isPinned: (String) -> Boolean,
+    onPin: ((String) -> Unit)?,
+    tempo: Tempo,
+    onTempo: (Tempo) -> Unit,
+    startConcept: String?,
+    byPersonnel: Boolean,
+    onByPersonnel: (Boolean) -> Unit,
+    answer: ((Personnel, Tempo) -> DefPackage)?,
     onCall: (OffPlay, Boolean, Tempo) -> Unit,
 ) {
     // Group keys: null (the first step), "mine" (plays you drew), an OffConcept name, or PKG + a Personnel name.
@@ -383,9 +406,9 @@ fun OffensePicker(
     var flipped by remember { mutableStateOf(false) }
     val ghost = remember { PlayArt.defense(Playbook.def("c3_sky")) }
 
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("SNAP", style = PcType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 2.dp))
-        Tempo.entries.forEach { t -> MiniChip(t.label, tempo == t, Modifier.weight(1f)) { onTempo(t) } }
+        Tempo.entries.forEach { t -> MiniChip(t.label, tempo == t, Modifier.widthIn(min = 76.dp)) { onTempo(t) } }
     }
 
     val c = concept
@@ -473,7 +496,27 @@ fun DefensePicker(
     match: DefPackage? = null,
     /** No-huddle with the same players: there's no time to sub, so only this package is possible. */
     locked: DefPackage? = null,
+    modifier: Modifier = Modifier,
     /** The call, and the package you picked (null = let the staff match the offense). */
+    onCall: (DefPlay, DefPackage?) -> Unit,
+) {
+    // One Column around every row, like the offense picker, so it never stacks its rows on top of each other.
+    Column(modifier.fillMaxWidth()) {
+        DefensePickerRows(goalLine, custom, isPinned, onPin, startCategory, byPersonnel, onByPersonnel, match, locked, onCall)
+    }
+}
+
+@Composable
+private fun DefensePickerRows(
+    goalLine: Boolean,
+    custom: List<DefPlay>,
+    isPinned: (String) -> Boolean,
+    onPin: ((String) -> Unit)?,
+    startCategory: String?,
+    byPersonnel: Boolean,
+    onByPersonnel: (Boolean) -> Unit,
+    match: DefPackage?,
+    locked: DefPackage?,
     onCall: (DefPlay, DefPackage?) -> Unit,
 ) {
     var cat by remember { mutableStateOf(startCategory) }

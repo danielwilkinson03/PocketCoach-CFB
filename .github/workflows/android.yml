@@ -92,6 +92,8 @@ jobs:
       - name: Record screenshots
         run: ./gradlew :app:recordPaparazziDebug
       - name: Push screenshots to ci-screenshots branch
+        # Runs even when a screenshot test fails, so the failing screen can be looked at.
+        if: always()
         # One folder per branch: fetch the existing branch, replace only this branch's folder, and push
         # (no force), retrying on top of the newest ci-screenshots if another run pushed first.
         env:

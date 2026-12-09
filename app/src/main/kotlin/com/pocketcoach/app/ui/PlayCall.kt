@@ -308,7 +308,7 @@ private fun <T> PlayGrid(
         // Fitted: the roomiest layout whose cards still fit. First the usual columns, then without the formation line,
         // then one more column. Only if none fits does the grid scroll (largest display settings).
         fun rowsFor(c: Int) = (plays.size + c - 1) / c
-        fun fits(c: Int, textH: androidx.compose.ui.unit.Dp) = rowsFor(c) * (textH + MIN_ART) + gap * (rowsFor(c) - 1) <= maxHeight
+        fun fits(c: Int, textH: androidx.compose.ui.unit.Dp) = (textH + MIN_ART) * rowsFor(c) + gap * (rowsFor(c) - 1) <= maxHeight
         val layouts = listOf(baseCols to true, baseCols to false, baseCols + 1 to true, baseCols + 1 to false)
         val (cols, showSub) = if (!bounded) layouts.first() else layouts.firstOrNull { (c, sub) -> fits(c, nameH + if (sub) subH else 0.dp) } ?: layouts.last()
         val textH = nameH + if (showSub) subH else 0.dp

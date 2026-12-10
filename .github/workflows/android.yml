@@ -74,7 +74,8 @@ jobs:
       - name: Check the APK's signing certificate
         if: env.KEY_SHA256 != ''
         env:
-          EXPECTED_SHA256: ""
+          # The fixed key's certificate (public, read from every APK). Change only if the key is ever replaced on purpose.
+          EXPECTED_SHA256: "f91bcad2f6cb34bd173f16a9290811d280ff8a42affe1b95158807426fefd89c"
         run: |
           APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
           APK_SHA=$("$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | grep -m1 'certificate SHA-256 digest' | sed 's/.*digest: *//')

@@ -1843,12 +1843,25 @@ object ClinicLessons {
                     "He can't commit without an offer. Visits are the biggest boost, best on a home-game week. Commits can still flip if things go badly.",
                 ),
             ),
+            ClinicPage(
+                "Recommended recruits",
+                listOf(
+                    "The Recommended tab on the Recruiting screen lists open recruits you can realistically land, best first, so you don't waste hours on kids who were never coming.",
+                    "It weighs your pipelines and feeder schools in his state, how far he lives from campus, whether his star level fits your program, your grades on what he wants, who else is after him and who leads, whether you can afford his ask, and how many players you'll have at his position next season.",
+                    "Each recruit gets a chance (Strong, Good, Fair or Long shot) that assumes you work him every week, plus his top reasons. Tap + Board to add him to your board.",
+                ),
+            ),
         ),
         quiz = listOf(
             ClinicQuestion(
                 "When is an official visit worth the most?",
                 listOf("During a bye week", "On a home-game week", "After Signing Day"), 1,
                 "Game-day visits on a home weekend give the biggest boost.",
+            ),
+            ClinicQuestion(
+                "A 5-star recruit lives across the country and a blue blood leads his race. What does Recommended say?",
+                listOf("Strong chance", "Long shot or not listed", "It hides all 5-stars"), 1,
+                "Far from home, above your level and behind in the race: Recommended steers your hours to recruits you can land.",
             ),
         ),
     )

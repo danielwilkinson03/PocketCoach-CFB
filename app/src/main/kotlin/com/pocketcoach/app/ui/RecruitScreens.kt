@@ -48,6 +48,9 @@ import com.pocketcoach.engine.season.Recruiting
 import com.pocketcoach.engine.season.PayStatus
 import com.pocketcoach.engine.season.RevenueShare
 import com.pocketcoach.engine.season.RecruitingTrail
+import com.pocketcoach.engine.season.LandingChance
+import com.pocketcoach.engine.season.RecruitTarget
+import com.pocketcoach.engine.season.RecruitTargets
 
 /** One prospect as a table row: position, name, stars and hometown, your interest, the leader, status. */
 @Composable
@@ -106,10 +109,16 @@ fun ProspectRow(c: Career, p: Prospect, onClick: () -> Unit) {
 fun RecruitTab(vm: AppViewModel, c: Career) {
     @Suppress("UNUSED_VARIABLE") val v = vm.version
     val st = Recruiting.state(c)
-    var showBoard by rememberSaveable { mutableStateOf(true) }
+    // 0 = my board, 1 = find prospects, 5 = recommended for you.
+    var mode by rememberSaveable { mutableIntStateOf(0) }
+    val showBoard = mode == 0
     var pos by rememberSaveable { mutableStateOf<String?>(null) }
     var minStars by rememberSaveable { mutableIntStateOf(0) }
     var origin by rememberSaveable { mutableStateOf<String?>(null) }
+    fun keep(p: Prospect) = (pos == null || p.position.name == pos) && p.stars >= minStars && (origin == null || p.origin.name == origin)
+    val targets = remember(v, mode, pos, minStars, origin) {
+        if (mode == 5) RecruitTargets.recommend(c).filter { keep(it.prospect) } else emptyList()
+    }
     val list = remember(v, showBoard, pos, minStars, origin) {
         val base = if (showBoard) st.board.mapNotNull { id -> st.prospects.firstOrNull { it.id == id } }
         else st.prospects.filter { !it.transfer && it.committedTo == null }
@@ -147,8 +156,8 @@ fun RecruitTab(vm: AppViewModel, c: Career) {
             ) { vm.go(Screen.SigningShow(national = false, back = Screen.Hub(com.pocketcoach.app.HubTab.RECRUIT))) }
             Hairline()
         }
-        SubTabs(listOf(0 to "My board (${st.board.size})", 1 to "Find prospects", 3 to "Pipelines", 4 to "Pay", 2 to "NIL"), if (showBoard) 0 else 1) {
-            when (it) { 0 -> showBoard = true; 1 -> showBoard = false; 3 -> vm.go(Screen.Pipelines(Screen.Hub(HubTab.RECRUIT))); 4 -> vm.go(Screen.Payroll); else -> vm.go(Screen.Nil) }
+        SubTabs(listOf(0 to "My board (${st.board.size})", 5 to "Recommended", 1 to "Find prospects", 3 to "Pipelines", 4 to "Pay", 2 to "NIL"), mode) {
+            when (it) { 0, 1, 5 -> mode = it; 3 -> vm.go(Screen.Pipelines(Screen.Hub(HubTab.RECRUIT))); 4 -> vm.go(Screen.Payroll); else -> vm.go(Screen.Nil) }
         }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             MiniChip("All", pos == null, Modifier) { pos = null }
@@ -164,11 +173,29 @@ fun RecruitTab(vm: AppViewModel, c: Career) {
                     if (c.role != Role.HC) Text("As ${c.role.label} you recruit your side of the ball; the head coach signs off on offers and NIL.", style = FoType.small.copy(color = Fo.Muted))
                 }
             }
-            item { TableHeader("Prospect" to 3f, "Interest" to 1f, "Lead" to 0.7f, "Status" to 1.1f, end = setOf(1, 3)) }
-            if (list.isEmpty()) item {
+            if (mode == 5) {
+                item {
+                    Text(
+                        "Recruits you can realistically land, best first: your pipelines, distance from campus, your program's level, " +
+                            "what each one wants, who else is after him, your money and your needs next season. The chance assumes you work him every week.",
+                        style = FoType.small, modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp),
+                    )
+                }
+                if (Recruiting.classRoom(c) <= 0) item {
+                    Text("Your class is full: no scholarships left for new commits.", style = FoType.small.copy(color = Fo.Gold), modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+                }
+                item { TableHeader("Prospect" to 3f, "Chance" to 1.4f, end = setOf(1)) }
+                if (targets.isEmpty()) item { Text("No realistic targets match right now.", style = FoType.small, modifier = Modifier.padding(16.dp)) }
+                items(targets, key = { it.prospect.id }) { t ->
+                    TargetRow(c, t, onBoard = t.prospect.id in st.board, boardFull = st.board.size >= Recruiting.BOARD_LIMIT, onAdd = { vm.update { Recruiting.addToBoard(it, t.prospect) } }) {
+                        vm.go(Screen.Prospect(t.prospect.id, Screen.Hub(HubTab.RECRUIT)))
+                    }
+                }
+            } else item { TableHeader("Prospect" to 3f, "Interest" to 1f, "Lead" to 0.7f, "Status" to 1.1f, end = setOf(1, 3)) }
+            if (mode != 5 && list.isEmpty()) item {
                 Text(if (showBoard) "Your board is empty. Open Find prospects and add players." else "No prospects match.", style = FoType.small, modifier = Modifier.padding(16.dp))
             }
-            items(list, key = { it.id }) { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Hub(HubTab.RECRUIT))) } }
+            if (mode != 5) items(list, key = { it.id }) { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Hub(HubTab.RECRUIT))) } }
             item {
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                     ToggleRow("Staff use my leftover hours", st.staffHandlesRecruiting) { on -> vm.update { Recruiting.state(it).staffHandlesRecruiting = on } }
@@ -176,6 +203,53 @@ fun RecruitTab(vm: AppViewModel, c: Career) {
             }
         }
     }
+}
+
+/** One recommended recruit: who he is, your chance and need at his spot, the main reasons, and a quick add to the board. */
+@Composable
+fun TargetRow(c: Career, t: RecruitTarget, onBoard: Boolean, boardFull: Boolean, onAdd: () -> Unit, onClick: () -> Unit) {
+    val p = t.prospect
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 64.dp).padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(3f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(p.position.label, style = FoType.label.copy(fontSize = 11.sp, color = Fo.Text2), modifier = Modifier.width(30.dp))
+                Text(p.name, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 3.dp)) {
+                StarDots(p.stars)
+                HGap(8.dp)
+                Text(
+                    (if (p.transfer) "Transfer · " else if (p.juco) "JUCO · " else "") + "${p.state} · ovr ${Recruiting.rangeText(p)} · ${t.need.label}",
+                    style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+            }
+            t.reasons.take(3).forEach { r ->
+                Text(
+                    (if (r.good == true) "+ " else if (r.good == false) "– " else "· ") + r.text,
+                    style = FoType.small.copy(color = when (r.good) { true -> Fo.Good; false -> Fo.Gold; null -> Fo.Text2 }),
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+        }
+        Column(Modifier.weight(1.4f), horizontalAlignment = Alignment.End) {
+            Text(
+                t.chance.label, textAlign = TextAlign.End, maxLines = 2,
+                style = FoType.small.copy(fontWeight = FontWeight.Medium, color = when (t.chance) {
+                    LandingChance.STRONG -> Fo.Good; LandingChance.GOOD -> Fo.Text; LandingChance.FAIR -> Fo.Text2; LandingChance.LONG_SHOT -> Fo.Muted
+                }),
+            )
+            Box(
+                Modifier.padding(top = 4.dp).heightIn(min = 44.dp).clickable(enabled = !onBoard && !boardFull, onClick = onAdd).padding(horizontal = 8.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(if (onBoard) "On board" else if (boardFull) "Board full" else "+ Board", style = FoType.small.copy(color = if (onBoard || boardFull) Fo.Muted else LocalAccent.current, fontWeight = FontWeight.SemiBold))
+            }
+        }
+    }
+    Hairline(Fo.LineSoft)
 }
 
 /** Prospect page: the race over time, what you know of his game, what he wants, and the actions. */

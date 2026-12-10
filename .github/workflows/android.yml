@@ -27,17 +27,29 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      # Optional fixed debug signing key from the DEBUG_KEYSTORE_B64 repository secret (base64 of a debug.keystore
-      # with the standard "android" passwords). With it, every debug build has the same signature, so new versions
-      # install over old ones on the phone and keep saves. Without it, Gradle makes a one-off debug key.
+      # Fixed debug signing key from the DEBUG_KEYSTORE_B64 repository secret (base64 of a debug.keystore with the
+      # standard "android" passwords). The file goes outside the repo and its path is handed to Gradle in
+      # POCKETCOACH_DEBUG_KEYSTORE (app/build.gradle.kts signs with it), so every build has the same signature and
+      # new versions install over old ones on the phone, keeping saves. Builds of main refuse to run without it.
+      # (Until Dec 2026 the key was copied to ~/.android/debug.keystore, which Gradle didn't read on GitHub's
+      # runners: every build got a new random key and the phone refused each update.)
       - name: Fixed debug signing key (from repository secret)
         env:
           DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
         run: |
           if [ -n "$DEBUG_KEYSTORE_B64" ]; then
-            mkdir -p ~/.android
-            echo "$DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
-            echo "Using the fixed debug key."
+            KS="$RUNNER_TEMP/pocketcoach-debug.keystore"
+            echo "$DEBUG_KEYSTORE_B64" | base64 -d > "$KS"
+            echo "POCKETCOACH_DEBUG_KEYSTORE=$KS" >> "$GITHUB_ENV"
+            # Certificate fingerprints are public (anyone can read them from the APK); the key stays secret.
+            KS_SHA=$(keytool -list -v -keystore "$KS" -storepass android | grep -m1 'SHA256:' | sed 's/.*SHA256: *//' | tr -d ':' | tr 'A-F' 'a-f')
+            ALIAS=$(keytool -list -v -keystore "$KS" -storepass android | grep -m1 'Alias name:' | sed 's/Alias name: *//')
+            echo "POCKETCOACH_DEBUG_KEY_ALIAS=$ALIAS" >> "$GITHUB_ENV"
+            echo "KEY_SHA256=$KS_SHA" >> "$GITHUB_ENV"
+            echo "Using the fixed debug key (alias $ALIAS, certificate SHA-256 $KS_SHA)."
+          elif [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            echo "::error::The DEBUG_KEYSTORE_B64 secret is missing, so this APK could not install over the one on the phone."
+            exit 1
           else
             echo "No DEBUG_KEYSTORE_B64 secret: this build uses a one-off debug key."
           fi
@@ -56,6 +68,27 @@ jobs:
           grep -A6 "What went wrong" build.log | head -30 | while IFS= read -r line; do
             echo "::error::${line}"
           done
+
+      # Makes sure the APK really is signed with the fixed key (and that the key is the one the phone has), so a
+      # build that the phone would refuse as an update never reaches the latest-debug release.
+      - name: Check the APK's signing certificate
+        if: env.KEY_SHA256 != ''
+        env:
+          # The fixed key's certificate (public, read from every APK). Change only if the key is ever replaced on purpose.
+          EXPECTED_SHA256: "f91bcad2f6cb34bd173f16a9290811d280ff8a42affe1b95158807426fefd89c"
+        run: |
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          APK_SHA=$("$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | grep -m1 'certificate SHA-256 digest' | sed 's/.*digest: *//')
+          echo "APK certificate SHA-256: $APK_SHA"
+          if [ "$APK_SHA" != "$KEY_SHA256" ]; then
+            echo "::error::The APK is not signed with the fixed debug key ($APK_SHA, expected $KEY_SHA256)."
+            exit 1
+          fi
+          if [ -n "$EXPECTED_SHA256" ] && [ "$APK_SHA" != "$EXPECTED_SHA256" ]; then
+            echo "::error::The DEBUG_KEYSTORE_B64 secret holds a different key than before ($APK_SHA, expected $EXPECTED_SHA256). Phones with the old build would refuse this update."
+            exit 1
+          fi
+          echo "The APK is signed with the fixed debug key."
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

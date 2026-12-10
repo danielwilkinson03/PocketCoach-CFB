@@ -602,18 +602,21 @@ object Recruiting {
         p.interest.putIfAbsent(c.userTeamId, (if (c.info(c.userTeamId).state == p.state) rng.nextInt(80, 200) else rng.nextInt(0, 90)) + RecruitingTrail.startBonus(c, p))
     }
 
+    /** How well a prospect's star level matches a school of this strength (team rating or recruiting pull). */
+    fun tierFit(stars: Int, strength: Double): Double = when (stars) {
+        5 -> ((strength - 80) / 4).coerceAtLeast(0.05)
+        4 -> ((strength - 72) / 6).coerceAtLeast(0.1)
+        3 -> 1.0 - abs(strength - 72) / 40
+        else -> ((80 - strength) / 10).coerceAtLeast(0.1)
+    }.coerceAtLeast(0.02)
+
     /** How likely a school is to chase a prospect: talent tier match, more for in-state kids. */
     private fun schoolWeight(c: Career, id: String, p: Prospect): Double {
         val info = c.info(id)
         val t = c.ts(id)
         // Computer schools recruit at their pull (prestige, current team, brand, recent finishes, head coach, NIL).
         val strength = if (id != c.userTeamId && t != null) League.recruitPull(c, id) else (t?.rating?.takeIf { it > 0 } ?: info.overall).toDouble()
-        val tierFit = when (p.stars) {
-            5 -> ((strength - 80) / 4).coerceAtLeast(0.05)
-            4 -> ((strength - 72) / 6).coerceAtLeast(0.1)
-            3 -> 1.0 - abs(strength - 72) / 40
-            else -> ((80 - strength) / 10).coerceAtLeast(0.1)
-        }.coerceAtLeast(0.02)
+        val tierFit = tierFit(p.stars, strength)
         val near = if (info.state == p.state) 3.0 else 1.0
         // Pipelines: where the school's real roster comes from (your own pipelines for your school).
         val pipe = if (id == c.userTeamId) 1.0 + RecruitingTrail.pipeline(c, p.state) / 100.0 else RecruitingTrail.aiPipelineFactor(id, p.state)

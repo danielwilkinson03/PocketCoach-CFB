@@ -52,6 +52,12 @@ Added December 2026 (owner's pick from the feature list). Code: `engine/.../seas
 - Interest goes up by (effort spent) × (how well your grades match his motives). Rival schools (AI) compete on the same scale.
 - When a recruit's top school leads by enough, he **commits**. Commits can **flip** if interest drops (for example after a losing streak or a coaching change).
 
+## Recommended recruits (added December 2026)
+- A Recommended tab on the Recruiting screen lists up to 40 open recruits on your side of the ball that you can realistically land, ranked by landing chance times star value times position need.
+- The chance (Strong / Good / Fair / Long shot) projects the race 8 weeks ahead with the real rules: your weekly gain from steady work (your grades on his motives, pipelines, feeder school, position coach) against each rival's usual pace and fit, starting from today's interest. It is cut for recruits above your program's star level (blue chips draw more big schools late), when you can't afford his ask, and when your class is full. Long shots under 8% are left off.
+- Need per position compares next season's players (seniors moving on, transfers out and juniors turning pro removed, commits added) with normal roster depth and returning starters.
+- Each row shows the top reasons (pipeline, distance in miles from state centers, level, motive grades, race leader, money) and a + Board button. Uses stars and the scouted range only, never hidden ratings. Read-only: nothing is saved.
+
 ## Scouting fog
 - Unscouted: only a star range (for example "3 to 4 stars") and position.
 - Each scouting action narrows the ranges. Fully scouted shows true ratings and potential.

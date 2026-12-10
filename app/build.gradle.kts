@@ -14,12 +14,31 @@ android {
         applicationId = "com.pocketcoach.cfb"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
+        // Every build from GitHub Actions gets a higher versionCode than the one before it (100 + the run number),
+        // so the phone always sees a new APK as an update of the installed one. Local builds stay at 3.
+        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()?.let { 100 + it } ?: 3
         versionName = "0.3.0"
+    }
+
+    // The fixed debug key. CI decodes the DEBUG_KEYSTORE_B64 repository secret to a file and passes its path in
+    // POCKETCOACH_DEBUG_KEYSTORE, so every build is signed with the same key and installs over the last one,
+    // keeping saves. Without it (local builds, forks) Gradle's own per-machine debug key is used.
+    // The key itself is never in the repo.
+    val fixedDebugKeystore = System.getenv("POCKETCOACH_DEBUG_KEYSTORE")?.let { file(it) }?.takeIf { it.isFile }
+    signingConfigs {
+        getByName("debug") {
+            if (fixedDebugKeystore != null) {
+                storeFile = fixedDebugKeystore
+                storePassword = "android"
+                keyAlias = System.getenv("POCKETCOACH_DEBUG_KEY_ALIAS") ?: "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
     }
 
     buildTypes {
         debug {
+            signingConfig = signingConfigs.getByName("debug")
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
         }

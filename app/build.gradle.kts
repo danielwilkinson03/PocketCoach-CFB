@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.compose.compiler.gradle.ComposeFeatureFlag
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -65,6 +67,13 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+}
+
+// Screens redraw from one counter (AppViewModel.version) because the career is changed in place. Strong skipping
+// would let a child screen part skip when it gets the same Career/Player object back, so a tap saved but the screen
+// kept showing the old choice until you left and came back (December 2026 injury report bug). Keep it off.
+composeCompiler {
+    featureFlags = setOf(ComposeFeatureFlag.StrongSkipping.disabled())
 }
 
 dependencies {

@@ -420,32 +420,24 @@ fun GameScreen(vm: AppViewModel) {
             // Field
             val offInfo = if (anim != null) sim.team(animOffense).info else sim.offenseTeam.info
             val defInfo = if (anim != null) sim.team(animOffense.other()).info else sim.defenseTeam.info
-            val dots: List<Dot>
-            val ball: Pt?
-            val ballOn: Int
-            val firstDown: Float?
             val a = anim
-            if (a != null) {
-                val i = frame.toInt().coerceIn(0, a.frameCount - 1)
-                val j = (i + 1).coerceAtMost(a.frameCount - 1)
-                val f = frame - i
-                dots = a.tracks.map { tr -> Dot(tr.label, tr.offense, lerpPt(tr.points[i], tr.points[j], f), tr.highlight) }
-                ball = lerpPt(a.ball[i], a.ball[j], f)
-                ballOn = animBallOn
-                firstDown = a.firstDownY
-            } else {
-                dots = if (calling) (lineUi?.dots(sim) ?: lastPicture) else emptyList()
-                ball = Pt(0f, -0.7f)
-                ballOn = sim.ballOn
-                firstDown = if (sim.goalToGo) null else sim.distance.toFloat()
-            }
             Box(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 8.dp, vertical = 6.dp).clip(RoundedCornerShape(10.dp))) {
                 val offSide = if (anim != null) animOffense else sim.possession
-                FieldView(
-                    dots, ball, ballOn, firstDown, teamColor(offInfo.primaryColor), teamColor(defInfo.primaryColor), sim.setup.home.info, offSide == TeamSide.HOME,
-                    offKit = sim.kit(offSide), defKit = sim.kit(offSide.other()),
-                    art = if (a == null) lineUi?.art(sim) ?: emptyList() else emptyList(),
-                )
+                if (a != null) {
+                    // Only this part reads the animation frame, so the rest of the game screen isn't redrawn 60 times a second.
+                    AnimatedField(
+                        a, { frame }, animBallOn, teamColor(offInfo.primaryColor), teamColor(defInfo.primaryColor), sim.setup.home.info,
+                        offSide == TeamSide.HOME, sim.kit(offSide), sim.kit(offSide.other()),
+                    )
+                } else {
+                    FieldView(
+                        if (calling) (lineUi?.dots(sim) ?: lastPicture) else emptyList(), Pt(0f, -0.7f), sim.ballOn,
+                        if (sim.goalToGo) null else sim.distance.toFloat(),
+                        teamColor(offInfo.primaryColor), teamColor(defInfo.primaryColor), sim.setup.home.info, offSide == TeamSide.HOME,
+                        offKit = sim.kit(offSide), defKit = sim.kit(offSide.other()),
+                        art = lineUi?.art(sim) ?: emptyList(),
+                    )
+                }
                 WeatherOverlay(sim.conditions)
                 weatherBanner?.let { WeatherBanner(it, Modifier.align(Alignment.BottomCenter)) }
                 Column(Modifier.align(Alignment.TopCenter).fillMaxWidth()) {
@@ -832,6 +824,22 @@ private fun turfFor(home: TeamInfo): Color =
     DataPackLoader.venue(home.stadium, home.city)?.turfColor?.let { hex ->
         runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrNull()
     } ?: Pc.Field
+
+@Composable
+private fun AnimatedField(
+    a: PlayAnim, frame: () -> Float, ballOn: Int, offColor: Color, defColor: Color, home: TeamInfo, homeOnOffense: Boolean,
+    offKit: Uniform?, defKit: Uniform?,
+) {
+    val fr = frame()
+    val i = fr.toInt().coerceIn(0, a.frameCount - 1)
+    val j = (i + 1).coerceAtMost(a.frameCount - 1)
+    val f = fr - i
+    FieldView(
+        a.tracks.map { tr -> Dot(tr.label, tr.offense, lerpPt(tr.points[i], tr.points[j], f), tr.highlight) },
+        lerpPt(a.ball[i], a.ball[j], f), ballOn, a.firstDownY, offColor, defColor, home, homeOnOffense,
+        offKit = offKit, defKit = defKit,
+    )
+}
 
 @Composable
 internal fun FieldView(

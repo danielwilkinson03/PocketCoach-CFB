@@ -4,6 +4,7 @@ A college football coaching sim for Android phones. The player runs full seasons
 
 ## Tech stack
 - Native Android app in Kotlin with Jetpack Compose (UI). Game rules live in a plain-Kotlin `:engine` module with no Android code, so they can be tested anywhere.
+- Compose strong skipping is turned off in `app/build.gradle.kts`: the career is changed in place and screens redraw from `AppViewModel.version`, so a child screen part must redraw whenever its screen does (`QaUiRegressionTest` checks it). Read fast-changing state (like the play animation frame) inside the small part that draws it.
 - Gradle 8.14.3 (wrapper), Android Gradle Plugin 8.9.1, Kotlin 2.1.20, compileSdk/targetSdk 35, minSdk 26. Java 17.
 - Saves: kotlinx.serialization JSON in the app's private storage, 5 save slots (`SaveStore`, `SaveCodec`); retired careers move out of the slots into `filesDir/retired/` (`RetiredStore`). A game in progress is saved as its list of inputs and replayed on load (`GameSim.replay`).
 - Sound: none. Game-day crowd, band, fight songs and the PA/radio lines were removed in December 2026 at the owner's request; games are silent and vibration (`Haptics`) carries the feel. Don't add audio back without asking him.

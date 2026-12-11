@@ -113,6 +113,18 @@ sealed interface Screen {
     data class YearbookPage(val season: Int, val back: Screen) : Screen
 }
 
+/**
+ * Where the depth chart's back button should go when it is opened from [from], given the current choice [current].
+ * Coming back from a player's page, or from a film room the depth chart itself opened, keeps the earlier choice:
+ * pointing back at that film room would bounce between the two screens forever.
+ */
+internal fun depthChartBackFor(from: Screen, current: Screen): Screen = when {
+    from is Screen.FilmRoom && from.back == Screen.DepthChart -> current
+    from is Screen.Hub || from is Screen.FilmRoom -> from
+    from == Screen.DepthChart || from is Screen.PlayerDetail -> current
+    else -> Screen.Hub()
+}
+
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     companion object {
         /** Taps on a slow button this soon after a slow action finished are dropped (see [guarded]). */
@@ -472,12 +484,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun go(s: Screen) {
         haptics.tick()
-        if (s == Screen.DepthChart) {
-            val from = screen
-            // Coming back from a player's page keeps the earlier choice.
-            if (from is Screen.Hub || from is Screen.FilmRoom) depthChartBack = from
-            else if (from != Screen.DepthChart && from !is Screen.PlayerDetail) depthChartBack = Screen.Hub()
-        }
+        if (s == Screen.DepthChart) depthChartBack = depthChartBackFor(screen, depthChartBack)
         screen = s
     }
 

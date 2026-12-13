@@ -174,6 +174,8 @@ internal class ClockActions(
     val onSpike: () -> Unit = {},
     val onFakeSpike: () -> Unit = {},
     val onTimeout: () -> Unit = {},
+    /** A coordinator asks the computer head coach for a timeout. */
+    val onAskTimeout: () -> Unit = {},
     val onTimeoutAtThree: () -> Unit = {},
     val onBleed: () -> Unit = {},
     val onDelay: () -> Unit = {},
@@ -296,10 +298,13 @@ private fun ClockTray(
         val victory = sim.kneelEndsIt && sim.score(sim.possession) > sim.score(sim.possession.other())
         TrayLabel("CLOCK")
         if (victory) Text("Victory formation: kneeling on every down runs out the clock.", style = PcType.small.copy(color = Pc.Gold, fontSize = 12.sp))
+        val left = sim.timeouts(sim.userSide)
         val tools = buildList<Pair<String, () -> Unit>> {
+            // The timeout comes first: the head coach calls it, a coordinator asks the head coach for one.
+            if (hc && left > 0) add("⏱ Timeout ($left)" to act(clock.onTimeout))
+            if (!hc && sim.canAskForTimeout) add("⏱ Ask HC for TO ($left)" to act(clock.onAskTimeout))
             if (sim.canSpike) add("Spike" to act(clock.onSpike))
             if (sim.canBleed) add("Run to :03 + TO" to act(clock.onBleed))
-            if (hc && sim.timeouts(sim.userSide) > 0) add("Timeout (${sim.timeouts(sim.userSide)})" to act(clock.onTimeout))
             if (sim.canTimeoutAtThree) add("Play clock :03 + TO" to act(clock.onTimeoutAtThree))
             if (sim.canSpike) add("Fake spike" to act(clock.onFakeSpike))
             add((if (victory) "🏁 Kneel" else "Kneel") to act(clock.onKneel))
@@ -307,6 +312,7 @@ private fun ClockTray(
             if (sim.canHardCountTimeout) add("Hard count + TO" to act { clock.onHardCount(HardCountThen.TIMEOUT) })
             if (sim.canHardCountDelay) add("Hard count + delay" to act { clock.onHardCount(HardCountThen.DELAY) })
         }
+        if (left == 0) Text("No timeouts left this half.", style = PcType.small.copy(fontSize = 12.sp))
         TrayChips(tools.map { it.first }, -1) { i -> tools[i].second() }
     }
     TrayLabel("SNAP")
@@ -345,6 +351,7 @@ internal fun ColumnScope.DefenseCallPanel(
     p: Pending.DefenseCall,
     isHc: Boolean,
     onTimeout: (() -> Unit)?,
+    onAskTimeout: (() -> Unit)? = null,
     onBackups: () -> Unit,
     onRotation: () -> Unit,
     sheet: List<Pair<String, String>>?,
@@ -363,6 +370,9 @@ internal fun ColumnScope.DefenseCallPanel(
         if (onTimeout != null) {
             val left = sim.timeouts(sim.userSide)
             ToolChip("TIMEOUT", "$left left", enabled = left > 0, onClick = onTimeout)
+        } else if (onAskTimeout != null) {
+            val left = sim.timeouts(sim.userSide)
+            ToolChip("TIMEOUT", if (sim.canAskForTimeout) "Ask HC · $left" else "$left left", enabled = sim.canAskForTimeout, onClick = onAskTimeout)
         }
         if (sim.blowoutSubsOffered()) {
             val resting = sim.userRestingSides().isNotEmpty()

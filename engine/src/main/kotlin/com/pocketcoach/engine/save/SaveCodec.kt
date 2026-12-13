@@ -192,6 +192,7 @@ object SaveCodec {
         // from before captains hold their vote now, so screens only ever read them.
         return json.decodeFromJsonElement(Career.serializer(), obj).also {
             com.pocketcoach.engine.season.Discipline.ensure(it)
+            com.pocketcoach.engine.season.Honors.ensureConferenceBooks(it)
             if (it.positionCoaches.isEmpty()) PositionCoaches.ensure(it)
             if (it.roster.isNotEmpty()) com.pocketcoach.engine.season.Captains.state(it)
         }

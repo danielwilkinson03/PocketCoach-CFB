@@ -335,7 +335,7 @@ object Retirement {
             val end = r.years.substringAfter('-', "").let { tail -> if (tail.length == 2) year / 100 * 100 + tail.toInt() else year }
             coachedThere(r.holderTeam, year, maxOf(year, end))
         }.map { r ->
-            val book = if (r.book == RecordMark.FBS) "FBS record" else "${c.info(r.book).school} record"
+            val book = "${Honors.bookName(c, r.book)} record"
             val what = r.stat?.label ?: r.teamStat?.label ?: ""
             YbLine("$book: ${r.scope.label.lowercase()} $what", "%,d by ${r.holder} (${r.years})".format(r.value) + if (r.detail.isNotEmpty()) ", ${r.detail}" else "", r.holderTeam)
         }.sortedBy { if (it.title.startsWith("FBS")) 0 else 1 }

@@ -3434,26 +3434,40 @@ object ClinicLessons {
 
     private val honors = ClinicLesson(
         id = "honors", chapter = ClinicChapter.PROGRAM, title = "Awards, records and legacy",
-        summary = "The ${Award.HEISMAN.short}, record books, Rings of Honor and the Hall of Fame.",
+        summary = "The ${Award.HEISMAN.short}, league stats, record books, Rings of Honor and the Hall of Fame.",
         pages = listOf(
             ClinicPage(
                 "Awards night",
                 listOf(
                     "After the conference title games, the real awards are handed out: the ${Award.HEISMAN.short} (with full voting), position awards like the ${Award.BILETNIKOFF.label} and ${Award.BUTKUS.label}, coaching awards, All-Americans and all-conference teams.",
                     "Winners come from stats, talent and team success, so a great player on a winning team has the best shot. As a coordinator you can win the Broyles Award for the best assistant.",
-                    "Follow the race all season on the Leaders tab of Awards & history (Career tab).",
+                    "Follow the race all season on the Stats tab of Awards & history (Career tab, or League stats on the Rankings tab).",
+                ),
+            ),
+            ClinicPage(
+                "League stats",
+                listOf(
+                    "The Stats tab shows the whole country or one conference at a time: pick All FBS or a conference from the chips at the top.",
+                    "Player leaders rank the top 25 in passing, rushing, receiving, tackles, sacks and interceptions. Team stats rank every team by record, points and yards for and against, sacks and interception margin.",
+                    "Your games count with their real box scores. Every other game's stats are built from its final score and the two rosters, so better players put up bigger numbers.",
                 ),
             ),
             ClinicPage(
                 "Records and legacy",
                 listOf(
-                    "Every school and all of FBS keep record books: single game, season and career. The national book starts with the real NCAA records; where there is no official record (tackles and sacks were only tracked from 2000), it takes a truly big number to get in.",
+                    "Every school, every conference and all of FBS keep record books: single game, season and career. The national book starts with the real NCAA records; where there is no official record (tackles and sacks were only tracked from 2000), it takes a truly big number to get in.",
+                    "A conference book holds the best marks set by its schools while they were in that league. Pick League, Conference or School at the top of the Records tab.",
                     "When great careers end, schools add players to their Ring of Honor: ${Award.HEISMAN.short} winners, repeat first-team All-Americans and national award winners. A school career record only helps once it is a career worth celebrating, not just the first mark in a new book.",
                     "First-team All-Americans can make the Hall of Fame three seasons after they leave.",
                 ),
             ),
         ),
         quiz = listOf(
+            ClinicQuestion(
+                "Which record books does a 300-yard rushing game at your school go into?",
+                listOf("Only your school's", "Your school's, your conference's and the FBS book, if it beats each one", "Only the FBS book"), 1,
+                "Every great game is checked against three books: your school's, your conference's and all of FBS.",
+            ),
             ClinicQuestion(
                 "Who can be voted into the Hall of Fame?",
                 listOf("Any senior", "First-team All-Americans", "Only ${Award.HEISMAN.short} winners"), 1,

@@ -475,6 +475,12 @@ fun RankingsTab(c: Career, act: HubActions) {
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             confs.forEach { MiniChip(it, view == it, Modifier) { view = it } }
         }
+        PanelRow(
+            "League stats & record books",
+            detail = "Player leaders and team stats by conference; school, conference and FBS records",
+            status = "Open", statusColor = LocalAccent.current, first = true,
+        ) { act.go(Screen.Honors(HonorsTab.LEADERS)) }
+        Hairline()
         if (view == CFP_VIEW && committee != null) {
             PanelRow(
                 "Selection committee · ${committee.label}",
@@ -797,8 +803,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Honors()) }) {
             val last = com.pocketcoach.engine.season.Honors.state(c).seasons.lastOrNull()
             val heisman = last?.awards?.firstOrNull { it.award == com.pocketcoach.engine.season.Award.HEISMAN }?.winner
-            Text(if (heisman != null && last != null) "${last.season} ${Award.HEISMAN.short}: ${heisman.name}, ${c.info(heisman.teamId).school}" else "${Award.HEISMAN.short} watch, national leaders and awards night", style = FoType.bodyStrong)
-            Text("Awards, All-Americans, record books, Ring of Honor and the Hall of Fame.", style = FoType.small.copy(color = Fo.Muted))
+            Text(if (heisman != null && last != null) "${last.season} ${Award.HEISMAN.short}: ${heisman.name}, ${c.info(heisman.teamId).school}" else "${Award.HEISMAN.short} watch, league stats and awards night", style = FoType.bodyStrong)
+            Text("Awards, league stats by conference, school, conference and FBS record books, Ring of Honor and the Hall of Fame.", style = FoType.small.copy(color = Fo.Muted))
         }
         SectionLabel("Yearbook & scrapbook")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Scrapbook()) }) {

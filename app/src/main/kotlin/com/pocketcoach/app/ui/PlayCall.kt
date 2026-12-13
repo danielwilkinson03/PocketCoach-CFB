@@ -247,7 +247,7 @@ internal data class ConceptTile(val key: String, val label: String, val sub: Str
 @Composable
 internal fun ConceptGrid(tiles: List<ConceptTile>, compact: Boolean = false, onPick: (String) -> Unit) = androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
     // Compact (16 formations): 4 across with smaller names, so the whole list still fits without scrolling.
-    val cols = if (compact && maxWidth >= 340.dp) 4 else if (maxWidth >= 300.dp) 3 else 2
+    val cols = if (compact && maxWidth >= 300.dp) 4 else if (maxWidth >= 300.dp) 3 else 2
     Column(Modifier.fillMaxWidth().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 6.dp)) {
         tiles.chunked(cols).forEach { row ->
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(6.dp)) {

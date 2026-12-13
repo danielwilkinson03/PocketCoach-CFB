@@ -30,7 +30,6 @@ import com.pocketcoach.app.ui.DefenseLineUpPanel
 import com.pocketcoach.app.ui.Dot
 import com.pocketcoach.app.ui.FieldView
 import com.pocketcoach.app.ui.FitBody
-import com.pocketcoach.app.ui.PlayGroup
 import com.pocketcoach.app.ui.FourthDownPanel
 import com.pocketcoach.app.ui.KickoffPanel
 import com.pocketcoach.app.ui.LocalFitReport
@@ -107,7 +106,7 @@ internal fun CallScreen(g: GameSim, report: (String, Int) -> Unit, panel: @Compo
 
 /** The offense call panel exactly as the game shows it (career call sheet pinned, so that row shows too). */
 @Composable
-internal fun ColumnScope.OffensePanel(g: GameSim, startConcept: String?, tray: Boolean = false, group: PlayGroup = PlayGroup.CONCEPT) {
+internal fun ColumnScope.OffensePanel(g: GameSim, startConcept: String?, tray: Boolean = false) {
     val p = g.pending() as Pending.OffenseCall
     OffenseCallPanel(
         sim = g, p = p, isHc = true,
@@ -117,7 +116,6 @@ internal fun ColumnScope.OffensePanel(g: GameSim, startConcept: String?, tray: B
         onHardCountToggle = {}, onSilentCount = {}, onBackups = {}, onRotation = {}, onEarlyFieldGoal = {},
         sheet = listOf("mesh" to "Mesh", "inside_zone" to "Inside Zone", "stick" to "Stick"), onSheetCall = {},
         custom = emptyList(), isPinned = { false }, onPin = {},
-        group = group, onGroup = {},
         startConcept = startConcept, trayStartsOpen = tray,
     ) { _, _, _ -> }
 }
@@ -195,11 +193,11 @@ abstract class CallScreenFitBase(config: DeviceConfig, private val appText: Floa
         shot("offenseTrickPlays", g) { OffensePanel(g, "TRICK") }
     }
 
-    /** By formation: 16 formation buttons, 4 across. */
+    /** The formation filter open: 16 formations plus Any, 4 across. */
     @Test
     fun offenseFormations() {
         val g = twoMinuteOffense()
-        shot("offenseFormations", g) { OffensePanel(g, null, group = PlayGroup.FORMATION) }
+        shot("offenseFormations", g) { OffensePanel(g, "OPEN:FORMATION") }
     }
 
     /** One formation's plays: the biggest group, on pages, with the concept and personnel filters. */

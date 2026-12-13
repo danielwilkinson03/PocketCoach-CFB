@@ -307,17 +307,23 @@ private fun <T> PlayGrid(
         val gap = 6.dp
         val baseCols = if (maxWidth >= 300.dp) 3 else 2
         if (page != null) {
-            // Paged: as many rows as fit at a readable size (at most PAGE_ROWS), with the page row on top.
+            // Paged: as many cards as fit at a readable size (at most PAGE_ROWS rows), with the page row on top.
+            // Like the fitted grid below: the usual columns first, then without the formation line, then one more column.
             val density0 = androidx.compose.ui.platform.LocalDensity.current
-            val textH0 = with(density0) { 17.sp.toDp() + 14.sp.toDp() } + 8.dp
-            val pageRowH = 44.dp
+            val nameH0 = with(density0) { 17.sp.toDp() } + 6.dp
+            val subH0 = with(density0) { 14.sp.toDp() } + 2.dp
+            val pageRowH = 36.dp
             val boundedH = fit && constraints.hasBoundedHeight
-            fun rowsIn(h: androidx.compose.ui.unit.Dp) = ((h + gap) / (textH0 + PAGE_MIN_ART + gap)).toInt().coerceIn(1, PAGE_ROWS)
-            val allRows = (plays.size + baseCols - 1) / baseCols
-            val oneRows = if (boundedH) rowsIn(maxHeight) else PAGE_ROWS
-            val single = allRows <= oneRows
-            val rows = if (single) allRows else if (boundedH) rowsIn(maxHeight - pageRowH) else PAGE_ROWS
-            val perPage = (baseCols * rows).coerceAtLeast(1)
+            fun capacity(h: androidx.compose.ui.unit.Dp, cols: Int, withSub: Boolean): Int {
+                val rowH = nameH0 + (if (withSub) subH0 else 0.dp) + PAGE_MIN_ART + gap
+                return cols * ((h + gap) / rowH).toInt().coerceIn(0, PAGE_ROWS)
+            }
+            fun best(h: androidx.compose.ui.unit.Dp): Int {
+                val options = listOf(baseCols to true, baseCols to false, baseCols + 1 to true, baseCols + 1 to false).map { (c, sub) -> capacity(h, c, sub) }
+                return (options.firstOrNull { it >= baseCols * 2 } ?: options.max()).coerceAtLeast(1)
+            }
+            val single = !boundedH && plays.size <= baseCols * PAGE_ROWS || boundedH && plays.size <= best(maxHeight)
+            val perPage = if (!boundedH) baseCols * PAGE_ROWS else if (single) plays.size.coerceAtLeast(1) else best(maxHeight - pageRowH)
             val pages = if (single) 1 else (plays.size + perPage - 1) / perPage
             val pg = page.coerceIn(0, pages - 1)
             val from = pg * perPage
@@ -456,7 +462,7 @@ private const val PKG = "P:"
 private const val FORM = "F:"
 
 /** How the first step of the offense picker groups the plays. Remembered on the phone. */
-enum class PlayGroup(val label: String) { CONCEPT("By concept"), FORMATION("By formation"), PERSONNEL("By personnel") }
+enum class PlayGroup(val label: String) { CONCEPT("Concept"), FORMATION("Formation"), PERSONNEL("Personnel") }
 
 /** "By concept" / "By personnel": how the first step of the defense picker groups the calls. Remembered on the phone. */
 @Composable
@@ -481,7 +487,7 @@ private enum class FilterKind(val label: String) { CONCEPT("Concept"), FORMATION
 private const val PAGE_ROWS = 3
 
 /** Smallest play-art height on a paged card: a page holds fewer rows rather than shrinking art below this. */
-private val PAGE_MIN_ART = 40.dp
+private val PAGE_MIN_ART = 32.dp
 
 /**
  * Offense play call, in two steps like a console playbook: first pick a concept (inside run, quick pass, ★ My plays...),
@@ -577,7 +583,7 @@ private fun ColumnScope.OffensePickerRows(
                 PlayGroup.FORMATION -> Formation.entries.forEach { f ->
                     val plays = filtered(OffFilter(formation = f), nearGoal, custom)
                     if (plays.isNotEmpty() && (nearGoal || f != Formation.GOAL_LINE)) {
-                        add(ConceptTile(FORM + f.name, f.label, "${plays.size} · ${plays.map { it.personnel }.distinct().sortedBy { Personnel.order.indexOf(it) }.joinToString("/") { it.code }}"))
+                        add(ConceptTile(FORM + f.name, f.label, "${plays.size} plays · ${plays.map { it.personnel }.distinct().sortedBy { Personnel.order.indexOf(it) }.joinToString("/") { it.code }}"))
                     }
                 }
                 PlayGroup.PERSONNEL -> Personnel.order.forEach { p ->
@@ -695,10 +701,10 @@ private fun FilterChip(label: String, value: String?, open: Boolean, modifier: M
 /** "◀  Page 2 of 4 · 31 plays  ▶": turns the page of play cards. */
 @Composable
 private fun PageRow(page: Int, pages: Int, total: Int, onPage: (Int) -> Unit) {
-    Row(Modifier.fillMaxWidth().height(40.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().height(36.dp).padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         PageArrow("◀", page > 0) { onPage(page - 1) }
         Text(
-            "Page ${page + 1} of $pages · $total plays · swipe for more", style = PcType.small.copy(fontSize = 11.sp),
+            "Page ${page + 1} of $pages · $total plays", style = PcType.small.copy(fontSize = 11.sp),
             textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
         )
         PageArrow("▶", page < pages - 1) { onPage(page + 1) }
@@ -708,7 +714,7 @@ private fun PageRow(page: Int, pages: Int, total: Int, onPage: (Int) -> Unit) {
 @Composable
 private fun PageArrow(icon: String, enabled: Boolean, onClick: () -> Unit) {
     Box(
-        Modifier.widthIn(min = 64.dp).heightIn(min = 36.dp).clip(CardShape).background(if (enabled) Pc.CardHi else Pc.Card)
+        Modifier.widthIn(min = 72.dp).fillMaxHeight().clip(CardShape).background(if (enabled) Pc.CardHi else Pc.Card)
             .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier),
         contentAlignment = Alignment.Center,
     ) { Text(icon, style = PcType.label.copy(fontSize = 14.sp, color = if (enabled) Pc.Gold else Pc.Muted)) }

@@ -672,7 +672,7 @@ object ClinicLessons {
             ClinicPage(
                 "Picking plays by personnel",
                 listOf(
-                    "At the top of the play picker, switch between By concept, By formation and By personnel. By personnel shows a button for each package; tap one to see every play you can call from it, then narrow it down with the Concept and Formation buttons.",
+                    "At the top of the play picker, switch between Concept, Formation and Personnel. Personnel shows a button for each package; tap one to see every play you can call from it, then narrow it down with the Concept and Formation buttons.",
                     "On defense, By personnel lets you choose the package yourself (Base, Nickel, Dime, 3rd-down rush or Goal line) and shows only the defenses that work from it. By concept leaves the subs to your staff, who match the offense.",
                     "Your depth chart decides who plays: the fourth receiver, the second and third tight ends, the nickel and dime backs, and your fifth lineman come from it. In the play editor you can pick the personnel for any play you draw.",
                 ),
@@ -722,9 +722,9 @@ object ClinicLessons {
             ClinicPage(
                 "Finding a play",
                 listOf(
-                    "Pick how to start at the top of the play picker: By concept (quick pass, inside run...), By formation, or By personnel (10, 11, 12...). The phone remembers your choice.",
+                    "Pick how to start with the tabs at the top of the play picker: Concept (quick pass, inside run...), Formation, or Personnel (10, 11, 12...). The phone remembers your choice.",
                     "After you tap a group, the buttons beside the back button narrow it down by the other two. Tap one, pick a choice (the number tells you how many plays are left), or pick Any to clear it.",
-                    "Big groups go on pages of nine cards. Swipe the cards sideways or tap the arrows. The CALL button always names the selected play.",
+                    "Big groups go on pages, sized so the cards fit without scrolling. Swipe the cards sideways or tap the arrows. The CALL button always names the selected play.",
                 ),
             ),
         ),
@@ -736,7 +736,7 @@ object ClinicLessons {
             ),
             ClinicQuestion(
                 "You want a play action pass with two tight ends on the field. Fastest way to find it?",
-                listOf("By personnel: 12, then Concept: Play action", "Scroll through every play", "By concept: Screen"), 0,
+                listOf("Personnel tab: 12, then Concept: Play action", "Scroll through every play", "Concept tab: Screen"), 0,
                 "Start with 12 personnel and narrow it by concept: every card left is play action with two tight ends.",
             ),
         ),

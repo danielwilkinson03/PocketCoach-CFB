@@ -107,9 +107,9 @@ tools stay above the picker.
   coverages and the computer reads it the same way; only the pre-snap picture changes. A fullback in a formation
   version never runs deep (his route turns into a flat). Original play ids never change (saves, sheets).
 - **Picking plays (option Claude recommended, decision card posted):** the first step of the offense picker has
-  three choices, By concept / By formation / By personnel (remembered on the phone). After a group is tapped,
+  three tabs, Concept / Formation / Personnel (remembered on the phone). After a group is tapped,
   filter buttons beside the back button narrow it by the other two (each choice shows how many plays it leaves,
-  Any clears it). Big groups show nine cards a page: swipe or tap the arrows, never scroll. The defense picker
+  Any clears it). Big groups go on pages sized to fit the screen (six cards on a Pixel 9 Pro mid-game): swipe or tap the arrows, never scroll. The defense picker
   keeps its two choices.
 - The computer coaches call the new plays and formations too. Rules version 30.
 ## At the line: audibles, hot routes and defensive checks (decided, December 2026)

@@ -100,7 +100,9 @@ object RosterGen {
                 group += Proto(first, Names.lastFor(first, rng), pos, ClassYear.FR, 0, 0, homeState, 0, rng.nextInt(-6, 7))
             }
             // Depth order: experience matters, plus individual talent.
-            val ordered = group.sortedByDescending { classWeight(it.year) + it.bonus + rng.nextInt(-3, 4) }
+            // Each player's sort key is rolled once: a fresh roll on every comparison broke the sort's rules and
+            // could crash roster building ("Comparison method violates its general contract").
+            val ordered = group.map { it to classWeight(it.year) + it.bonus + rng.nextInt(-3, 4) }.sortedByDescending { it.second }.map { it.first }
             val starters = startersAt(pos)
             ordered.forEachIndexed { depth, pr ->
                 // An elite program's near-starter depth is its young blue-chips; an upperclassman still on the bench is a backup for a reason.

@@ -2125,6 +2125,7 @@ class GameSim(val setup: GameSetup) {
         offenseIsAway = possession == TeamSide.AWAY && !setup.neutralSite,
         silentCount = offenseSilent(),
         preSnapEdge = lineEdge,
+        catchesSoFar = { id -> playerStats[id]?.rec ?: 0 },
     )
 
     /**
@@ -3386,8 +3387,10 @@ class GameSim(val setup: GameSetup) {
          *    early too, like real FBS teams (about one try every four games).
          * 27: routes near the goal line stop a yard inside the end line instead of running out the back of the end
          *    zone, so the catch spot (and how deep the throw counts) fits the field that's left.
+         * 28: the ball spreads around: a defense keys on a receiver who keeps catching passes, quarterbacks lean
+         *    toward their better receivers, and a back's carries tire him faster, so the backup gets his share.
          */
-        const val RULES_VERSION = 27
+        const val RULES_VERSION = 28
         /** Marks a halftime input that carries matchup adjustments (see [halftimeChanges]). */
         const val MATCHUP_MARK = "MATCHUPS"
 

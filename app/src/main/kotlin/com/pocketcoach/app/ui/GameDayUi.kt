@@ -112,10 +112,11 @@ internal fun ConditionsCard(wx: GameConditions, crowd: CrowdSetup, userHome: Boo
 
 /** Strip under the score bar: weather on the left, the live stadium pulse on the right. */
 @Composable
-internal fun PulseStrip(sim: GameSim) = CapTextScale(SCORE_BAR_TEXT_CAP) {
+internal fun PulseStrip(sim: GameSim, frozen: com.pocketcoach.engine.sim.Scoreboard? = null) = CapTextScale(SCORE_BAR_TEXT_CAP) {
     val wx = sim.conditions
     val p = sim.pulse
-    val tail = wx.tailwind(sim.possession, sim.quarter, sim.overtime)
+    // Wind "at their back" follows the offense, so during a play it uses the pre-snap offense (a turnover would show).
+    val tail = if (frozen != null) wx.tailwind(frozen.possession, frozen.quarter, frozen.overtime) else wx.tailwind(sim.possession, sim.quarter, sim.overtime)
     Row(
         Modifier.fillMaxWidth().background(Pc.NavyDark).padding(horizontal = 10.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,

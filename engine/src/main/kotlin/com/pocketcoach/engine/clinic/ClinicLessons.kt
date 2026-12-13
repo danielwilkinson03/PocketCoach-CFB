@@ -1016,6 +1016,7 @@ object ClinicLessons {
                 "The red zone",
                 listOf(
                     "Inside the 20 the field shrinks. Deep zones can't drop past the end line, so every defender sits closer to every route, windows get tight and throws get contested. Near the goal line the box fills up and runs get stuffed.",
+                    "Routes shrink too: a go or post stops a yard short of the end line and works along it, so a fade near the goal line ends in the back corner of the end zone.",
                     "Expect it to get harder the closer you get: real FBS offenses score a touchdown on about 6 of every 10 trips inside the 20 and kick a field goal on most of the rest. Take the points when 4th and goal is long.",
                 ),
             ),

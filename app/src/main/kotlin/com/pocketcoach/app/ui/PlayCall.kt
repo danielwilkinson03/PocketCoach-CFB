@@ -33,6 +33,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -243,18 +245,19 @@ internal data class ConceptTile(val key: String, val label: String, val sub: Str
  * concept shows without scrolling.
  */
 @Composable
-internal fun ConceptGrid(tiles: List<ConceptTile>, onPick: (String) -> Unit) = androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
-    val cols = if (maxWidth >= 300.dp) 3 else 2
+internal fun ConceptGrid(tiles: List<ConceptTile>, compact: Boolean = false, onPick: (String) -> Unit) = androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+    // Compact (16 formations): 4 across with smaller names, so the whole list still fits without scrolling.
+    val cols = if (compact && maxWidth >= 340.dp) 4 else if (maxWidth >= 300.dp) 3 else 2
     Column(Modifier.fillMaxWidth().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         tiles.chunked(cols).forEach { row ->
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 row.forEach { t ->
                     Column(
-                        Modifier.weight(1f).fillMaxHeight().heightIn(min = 52.dp).clip(CardShape).background(Pc.Card)
-                            .clickable { onPick(t.key) }.padding(horizontal = 8.dp, vertical = 5.dp),
+                        Modifier.weight(1f).fillMaxHeight().heightIn(min = if (compact) 46.dp else 52.dp).clip(CardShape).background(Pc.Card)
+                            .clickable { onPick(t.key) }.padding(horizontal = if (compact) 6.dp else 8.dp, vertical = 5.dp),
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        Text(t.label.uppercase(), style = PcType.title.copy(fontSize = 15.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(t.label.uppercase(), style = PcType.title.copy(fontSize = if (compact) 13.sp else 15.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Text(t.sub, style = PcType.small.copy(fontSize = 11.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
@@ -409,21 +412,39 @@ private fun minePlays(custom: List<OffPlay>, nearGoal: Boolean) = custom.filter 
 /** Key prefix for a personnel package on the first step of the picker (the rest is the enum name). */
 private const val PKG = "P:"
 
-/** "By concept" / "By personnel": how the first step of the picker groups the plays. Remembered on the phone. */
+/** Key prefix for a formation on the first step of the offense picker (the rest is the enum name). */
+private const val FORM = "F:"
+
+/** How the first step of the offense picker groups the plays. Remembered on the phone. */
+enum class PlayGroup(val label: String) { CONCEPT("By concept"), FORMATION("By formation"), PERSONNEL("By personnel") }
+
+/** "By concept" / "By personnel": how the first step of the defense picker groups the calls. Remembered on the phone. */
 @Composable
 private fun GroupToggle(byPersonnel: Boolean, onChange: (Boolean) -> Unit) {
     TabRow(listOf(false to "By concept", true to "By personnel"), byPersonnel, onPick = onChange)
 }
 
-/** Every play (yours first) called from personnel [p]. */
-private fun personnelPlays(p: Personnel, nearGoal: Boolean, custom: List<OffPlay>): List<OffPlay> =
-    minePlays(custom, nearGoal).filter { it.personnel == p } + Playbook.forPersonnel(p, nearGoal)
+/** The three filters of the offense picker. Null = any. */
+private data class OffFilter(val concept: OffConcept? = null, val formation: Formation? = null, val personnel: Personnel? = null, val mine: Boolean = false)
+
+/** Every play (yours first) that passes all the filters that are set. */
+private fun filtered(f: OffFilter, nearGoal: Boolean, custom: List<OffPlay>): List<OffPlay> {
+    val mine = minePlays(custom, nearGoal)
+    if (f.mine) return mine.filter { (f.concept == null || it.concept == f.concept) && (f.formation == null || it.formation == f.formation) && (f.personnel == null || it.personnel == f.personnel) }
+    return Playbook.browse(f.concept, f.formation, f.personnel, nearGoal, mine)
+}
+
+/** Which filter chip is open (its choices replace the play cards until one is picked). */
+private enum class FilterKind(val label: String) { CONCEPT("Concept"), FORMATION("Formation"), PERSONNEL("Personnel") }
+
+/** Most play cards on one page: 3 rows of 3 on a normal phone (2 across with big display settings). Swipe or tap the arrows for more. */
+private const val PAGE_ROWS = 3
 
 /**
- * Offense play call, in two steps like a console playbook: tap a concept (inside run, quick pass, ★ My plays...)
- * or a personnel package (10, 11, 12...), then see all its plays at once as play-art cards. Tap one to select it,
- * flip it or narrow it down (by formation, or by concept inside a package), set the tempo, then CALL.
- * The tempo row stays on both steps.
+ * Offense play call, in two steps like a console playbook: first pick a concept (inside run, quick pass, ★ My plays...),
+ * a formation (Gun Trips, I-Form Pro...) or a personnel package (10, 11, 12...); then see its plays as play-art cards,
+ * narrowed by the other two with the filter buttons beside the back button. Tap a card to select it, flip it, set the
+ * tempo, then CALL. Big groups go on pages: swipe the cards or tap the arrows.
  */
 @Composable
 fun OffensePicker(
@@ -434,11 +455,14 @@ fun OffensePicker(
     /** The tempo is the game's, not the picker's: hurry-up stays on between snaps until you turn it off. */
     tempo: Tempo = Tempo.NORMAL,
     onTempo: (Tempo) -> Unit = {},
-    /** Opens straight on one concept's plays (screenshots and tests); null starts on the concept buttons. */
+    /**
+     * Opens straight on one group's plays (screenshots and tests): a concept name, "mine", "P:" + a personnel name or
+     * "F:" + a formation name. Null starts on the group buttons.
+     */
     startConcept: String? = null,
-    /** Group the first step by personnel package instead of concept (the phone remembers the choice). */
-    byPersonnel: Boolean = false,
-    onByPersonnel: (Boolean) -> Unit = {},
+    /** How the first step groups the plays (the phone remembers the choice). */
+    group: PlayGroup = PlayGroup.CONCEPT,
+    onGroup: (PlayGroup) -> Unit = {},
     /** The package the defense will most likely send out against a personnel group at this tempo, if known. */
     answer: ((Personnel, Tempo) -> DefPackage)? = null,
     /** Show the tempo row (off on the game screen, where the tempo lives in the clock tray). */
@@ -454,8 +478,16 @@ fun OffensePicker(
     // One Column around every row, so the picker stacks top to bottom wherever it is placed
     // (inside a Box its rows were drawn on top of each other, covering the clock tools: v0.3.0 bug).
     Column(modifier.fillMaxWidth()) {
-        OffensePickerRows(nearGoal, custom, isPinned, onPin, tempo, onTempo, startConcept, byPersonnel, onByPersonnel, answer, showTempo, fitHeight, onCall)
+        OffensePickerRows(nearGoal, custom, isPinned, onPin, tempo, onTempo, startConcept, group, onGroup, answer, showTempo, fitHeight, onCall)
     }
+}
+
+/** The group key of the first step as filters ("MEDIUM_PASS", "mine", "P:TEN", "F:BUNCH"). */
+private fun filterFor(key: String): OffFilter = when {
+    key == "mine" -> OffFilter(mine = true)
+    key.startsWith(PKG) -> OffFilter(personnel = Personnel.entries.firstOrNull { it.name == key.removePrefix(PKG) })
+    key.startsWith(FORM) -> OffFilter(formation = Formation.entries.firstOrNull { it.name == key.removePrefix(FORM) })
+    else -> OffFilter(concept = OffConcept.entries.firstOrNull { it.name == key })
 }
 
 @Composable
@@ -467,18 +499,19 @@ private fun ColumnScope.OffensePickerRows(
     tempo: Tempo,
     onTempo: (Tempo) -> Unit,
     startConcept: String?,
-    byPersonnel: Boolean,
-    onByPersonnel: (Boolean) -> Unit,
+    group: PlayGroup,
+    onGroup: (PlayGroup) -> Unit,
     answer: ((Personnel, Tempo) -> DefPackage)?,
     showTempo: Boolean,
     fit: Boolean,
     onCall: (OffPlay, Boolean, Tempo) -> Unit,
 ) {
-    // Group keys: null (the first step), "mine" (plays you drew), an OffConcept name, or PKG + a Personnel name.
-    var concept by remember { mutableStateOf(startConcept) }
-    var formation by remember { mutableStateOf<Formation?>(null) }
-    var conceptFilter by remember { mutableStateOf<OffConcept?>(null) }
+    // The group picked on the first step (null = still on it), and the filters narrowing it down.
+    var groupKey by remember { mutableStateOf(startConcept) }
+    var filter by remember { mutableStateOf(startConcept?.let { filterFor(it) } ?: OffFilter()) }
+    var open by remember { mutableStateOf<FilterKind?>(null) }
     var index by remember { mutableIntStateOf(0) }
+    var page by remember { mutableIntStateOf(0) }
     var flipped by remember { mutableStateOf(false) }
     val ghost = remember { PlayArt.defense(Playbook.def("c3_sky")) }
 
@@ -489,63 +522,103 @@ private fun ColumnScope.OffensePickerRows(
         }
     }
 
-    val c = concept
-    if (c == null || (c == "mine" && custom.isEmpty())) {
-        GroupToggle(byPersonnel, onByPersonnel)
+    val key = groupKey
+    if (key == null || (key == "mine" && custom.isEmpty())) {
+        TabRow(PlayGroup.entries.map { it to it.label }, group, onPick = onGroup)
         val tiles = buildList {
-            if (custom.isNotEmpty() && !byPersonnel) add(ConceptTile("mine", "★ My plays", "${minePlays(custom, nearGoal).size} drawn by you"))
-            if (byPersonnel) {
-                Personnel.order.forEach { p ->
-                    val n = personnelPlays(p, nearGoal, custom).size
-                    if (n > 0) add(ConceptTile(PKG + p.name, "${p.code} · ${p.label}", "$n plays"))
+            when (group) {
+                PlayGroup.CONCEPT -> {
+                    if (custom.isNotEmpty()) add(ConceptTile("mine", "★ My plays", "${minePlays(custom, nearGoal).size} drawn by you"))
+                    OffConcept.entries.forEach { oc -> add(ConceptTile(oc.name, oc.label, "${filtered(OffFilter(concept = oc), nearGoal, custom).size} plays")) }
                 }
-            } else {
-                OffConcept.entries.forEach { oc ->
-                    add(ConceptTile(oc.name, oc.label, "${PlayArt.carousel(oc, nearGoal, null, custom).size} plays"))
+                PlayGroup.FORMATION -> Formation.entries.forEach { f ->
+                    val plays = filtered(OffFilter(formation = f), nearGoal, custom)
+                    if (plays.isNotEmpty() && (nearGoal || f != Formation.GOAL_LINE)) {
+                        add(ConceptTile(FORM + f.name, f.label, "${plays.size} · ${plays.map { it.personnel }.distinct().sortedBy { Personnel.order.indexOf(it) }.joinToString("/") { it.code }}"))
+                    }
+                }
+                PlayGroup.PERSONNEL -> Personnel.order.forEach { p ->
+                    val n = filtered(OffFilter(personnel = p), nearGoal, custom).size
+                    if (n > 0) add(ConceptTile(PKG + p.name, "${p.code} · ${p.label}", "$n plays"))
                 }
             }
         }
         FitBody("offense concepts", fit) {
-            ConceptGrid(tiles) { key ->
-                concept = key; formation = null; index = 0
-                // A big package (11 personnel has 25 plays) opens on its first concept, so the cards stay big enough to read.
-                val p = if (key.startsWith(PKG)) Personnel.entries.firstOrNull { it.name == key.removePrefix(PKG) } else null
-                conceptFilter = p?.let { personnelPlays(it, nearGoal, custom) }?.takeIf { it.size > 9 }?.first()?.concept
+            ConceptGrid(tiles, compact = group == PlayGroup.FORMATION) { k ->
+                groupKey = k; filter = filterFor(k); open = null; index = 0; page = 0
             }
         }
         return
     }
 
-    val pers = if (c.startsWith(PKG)) Personnel.entries.firstOrNull { it.name == c.removePrefix(PKG) } else null
-    val inConcept = remember(c, nearGoal, custom) {
-        when {
-            pers != null -> personnelPlays(pers, nearGoal, custom)
-            c == "mine" -> minePlays(custom, nearGoal)
-            else -> PlayArt.carousel(OffConcept.entries.firstOrNull { it.name == c }, nearGoal, null, custom)
+    val inGroup = remember(key, nearGoal, custom) { filtered(filterFor(key), nearGoal, custom) }
+    val plays = remember(filter, nearGoal, custom) { filtered(filter, nearGoal, custom).ifEmpty { inGroup } }
+    val base = filterFor(key)
+    val title = when {
+        base.mine -> "★ My plays"
+        base.personnel != null -> "${base.personnel.code} personnel"
+        base.formation != null -> base.formation.label
+        else -> base.concept?.label ?: "Plays"
+    }
+    // The two filters the group doesn't already fix (three for your own plays, which can be anything).
+    val kinds = buildList {
+        if (base.concept == null) add(FilterKind.CONCEPT)
+        if (base.formation == null) add(FilterKind.FORMATION)
+        if (base.personnel == null) add(FilterKind.PERSONNEL)
+    }.let { if (base.mine) it.take(2) else it }
+    fun valueOf(k: FilterKind): String? = when (k) {
+        FilterKind.CONCEPT -> filter.concept?.label
+        FilterKind.FORMATION -> filter.formation?.short
+        FilterKind.PERSONNEL -> filter.personnel?.code
+    }
+    val back = { groupKey = null; filter = OffFilter(); open = null; index = 0; page = 0 }
+    PickerHeader(title, plays.size, onBack = back) { m ->
+        Row(m, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            kinds.forEach { k -> FilterChip(k.label, valueOf(k), open == k, Modifier.weight(1f)) { open = if (open == k) null else k } }
         }
     }
-    val plays = remember(inConcept, formation, conceptFilter) {
-        inConcept.filter { (formation == null || it.formation == formation) && (conceptFilter == null || it.concept == conceptFilter) }.ifEmpty { inConcept }
+
+    val openKind = open
+    if (openKind != null) {
+        // The choices for one filter, given the others: each with how many plays it leaves.
+        val without = when (openKind) {
+            FilterKind.CONCEPT -> filter.copy(concept = null)
+            FilterKind.FORMATION -> filter.copy(formation = null)
+            FilterKind.PERSONNEL -> filter.copy(personnel = null)
+        }
+        val pool = filtered(without, nearGoal, custom)
+        val tiles = buildList {
+            add(ConceptTile("", "Any", "${pool.size} plays"))
+            when (openKind) {
+                FilterKind.CONCEPT -> OffConcept.entries.forEach { oc -> pool.count { it.concept == oc }.takeIf { it > 0 }?.let { add(ConceptTile(oc.name, oc.label, "$it plays")) } }
+                FilterKind.FORMATION -> Formation.entries.forEach { f -> pool.count { it.formation == f }.takeIf { it > 0 }?.let { add(ConceptTile(f.name, f.label, "$it plays")) } }
+                FilterKind.PERSONNEL -> Personnel.order.forEach { p -> pool.count { it.personnel == p }.takeIf { it > 0 }?.let { add(ConceptTile(p.name, "${p.code} · ${p.label}", "$it plays")) } }
+            }
+        }
+        FitBody("offense filter", fit) {
+            ConceptGrid(tiles, compact = tiles.size > 9) { k ->
+                filter = when (openKind) {
+                    FilterKind.CONCEPT -> filter.copy(concept = OffConcept.entries.firstOrNull { it.name == k })
+                    FilterKind.FORMATION -> filter.copy(formation = Formation.entries.firstOrNull { it.name == k })
+                    FilterKind.PERSONNEL -> filter.copy(personnel = Personnel.entries.firstOrNull { it.name == k })
+                }
+                open = null; index = 0; page = 0
+            }
+        }
+        return
     }
-    val title = when {
-        pers != null -> "${pers.code} personnel · ${pers.label}"
-        c == "mine" -> "★ My plays"
-        else -> OffConcept.entries.firstOrNull { it.name == c }?.label ?: "Plays"
-    }
-    // Inside a package, narrow it down by concept; inside a concept, by formation. The tabs sit beside the back button.
-    val concepts = if (pers != null) inConcept.map { it.concept }.distinct() else emptyList()
-    val formations = if (pers == null) inConcept.map { it.formation }.distinct() else emptyList()
-    val tabs: (@Composable (Modifier) -> Unit)? = when {
-        concepts.size > 1 -> { m -> TabRow(listOf<Pair<OffConcept?, String>>(null to "Every play") + concepts.map { it to it.label }, conceptFilter, m) { conceptFilter = it; index = 0 } }
-        formations.size > 1 -> { m -> TabRow(listOf<Pair<Formation?, String>>(null to "Any formation") + formations.map { it to it.short }, formation, m) { formation = it; index = 0 } }
-        else -> null
-    }
-    PickerHeader(title, plays.size, onBack = { concept = null; formation = null; conceptFilter = null; index = 0 }, tabs = tabs)
+
     val sel = index.coerceIn(0, plays.size - 1)
-    PlayGrid(
-        plays, sel, onSelect = { index = it },
+    PagedPlayGrid(
+        plays, sel, page, onPage = { page = it }, onSelect = { index = it },
         idOf = { it.id }, title = { (if (it.isCustom) "★ " else "") + it.name },
-        sub = { if (pers != null) "${it.formation.short} · ${it.concept.label}" else "${it.formation.short} · ${it.personnel.code}" },
+        sub = { p ->
+            when {
+                base.personnel != null || filter.personnel != null -> "${p.formation.short} · ${p.concept.label}"
+                base.formation != null || filter.formation != null -> "${p.personnel.code} · ${p.concept.label}"
+                else -> "${p.formation.short} · ${p.personnel.code}"
+            }
+        },
         fit = fit, modifier = if (fit) Modifier.weight(1f, fill = false) else Modifier,
     ) { play, m -> PlayArtCanvas(remember(play, flipped) { PlayArt.offense(play, flipped) }, true, m, ghost) }
     // In colorblind mode the key stays on screen, since the colors differ from the usual playbook ones.
@@ -557,6 +630,83 @@ private fun ColumnScope.OffensePickerRows(
         flipped = flipped, onFlip = { flipped = !flipped },
         pinned = isPinned(play.id), onPin = if (onPin != null && !play.isCustom) ({ onPin(play.id) }) else null,
     ) { onCall(play, flipped, tempo) }
+}
+
+/** A filter button beside the back button: its name over what it is set to, gold while its choices are open. */
+@Composable
+private fun FilterChip(label: String, value: String?, open: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val set = value != null
+    Column(
+        modifier.heightIn(min = 42.dp).clip(CardShape).background(if (open) Pc.Gold else if (set) Pc.CardHi else Pc.Card)
+            .border(1.dp, if (set) Pc.Gold else Pc.CardHi, CardShape).clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 3.dp),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Text(label.uppercase(), style = PcType.small.copy(fontSize = 10.sp, color = if (open) Pc.NavyDark else Pc.Text2), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            "${value ?: "Any"} ▾", style = PcType.label.copy(fontSize = 13.sp, color = if (open) Pc.NavyDark else if (set) Pc.Gold else Pc.Text),
+            maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/**
+ * The play cards a page at a time: up to [PAGE_ROWS] rows. Swipe sideways or tap the arrows to turn the page, so a
+ * big group never needs scrolling and the cards stay big enough to read.
+ */
+@Composable
+private fun <T> ColumnScope.PagedPlayGrid(
+    plays: List<T>, selected: Int, page: Int, onPage: (Int) -> Unit, onSelect: (Int) -> Unit,
+    idOf: (T) -> String, title: (T) -> String, sub: (T) -> String,
+    fit: Boolean, modifier: Modifier,
+    art: @Composable (T, Modifier) -> Unit,
+) {
+    // Same column rule as the grid (3 across on a normal phone, 2 with the biggest display settings).
+    val cols = if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 320) 3 else 2
+    val perPage = cols * PAGE_ROWS
+    val pages = ((plays.size + perPage - 1) / perPage).coerceAtLeast(1)
+    val pg = page.coerceIn(0, pages - 1)
+    val from = pg * perPage
+    val shown = plays.subList(from, minOf(plays.size, from + perPage))
+    // Turning the page selects its first play, so the CALL button always names a card you can see.
+    val turn = { to: Int -> onPage(to); onSelect(to * perPage) }
+    if (pages > 1) PageRow(pg, pages, plays.size, turn)
+    var drag by remember { mutableStateOf(0f) }
+    PlayGrid(
+        shown, selected - from, onSelect = { onSelect(from + it) },
+        idOf = idOf, title = title, sub = sub, fit = fit,
+        modifier = modifier.pointerInput(pg, pages) {
+            detectHorizontalDragGestures(
+                onDragStart = { drag = 0f },
+                onDragEnd = {
+                    if (drag < -60f && pg < pages - 1) turn(pg + 1)
+                    if (drag > 60f && pg > 0) turn(pg - 1)
+                },
+            ) { _, dx -> drag += dx }
+        },
+        art = art,
+    )
+}
+
+/** "◀  Page 2 of 4 · 31 plays  ▶": turns the page of play cards. */
+@Composable
+private fun PageRow(page: Int, pages: Int, total: Int, onPage: (Int) -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        PageArrow("◀", page > 0) { onPage(page - 1) }
+        Text(
+            "Page ${page + 1} of $pages · $total plays · swipe for more", style = PcType.small.copy(fontSize = 11.sp),
+            textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+        )
+        PageArrow("▶", page < pages - 1) { onPage(page + 1) }
+    }
+}
+
+@Composable
+private fun PageArrow(icon: String, enabled: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier.widthIn(min = 64.dp).heightIn(min = 36.dp).clip(CardShape).background(if (enabled) Pc.CardHi else Pc.Card)
+            .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier),
+        contentAlignment = Alignment.Center,
+    ) { Text(icon, style = PcType.label.copy(fontSize = 14.sp, color = if (enabled) Pc.Gold else Pc.Muted)) }
 }
 
 /**

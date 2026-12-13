@@ -36,9 +36,10 @@ enum class Personnel(val code: String, val label: String, val backs: Int, val ti
 
         /** Personnel a formation can line up in, the formation's own first (for the play editor). */
         fun optionsFor(f: Formation): List<Personnel> = when (f) {
-            Formation.SHOTGUN, Formation.DOUBLES, Formation.BUNCH, Formation.EMPTY, Formation.PISTOL -> listOf(ELEVEN, TEN, TWELVE)
-            Formation.SINGLEBACK -> listOf(TWELVE, ELEVEN, THIRTEEN)
-            Formation.I_FORM -> listOf(TWENTY_ONE)
+            Formation.SHOTGUN, Formation.DOUBLES, Formation.BUNCH, Formation.EMPTY, Formation.PISTOL,
+            Formation.SINGLEBACK_DOUBLES, Formation.SINGLEBACK_TRIPS -> listOf(ELEVEN, TEN, TWELVE)
+            Formation.SINGLEBACK, Formation.GUN_TREY, Formation.PISTOL_WING -> listOf(TWELVE, ELEVEN, THIRTEEN)
+            Formation.I_FORM, Formation.I_TWINS, Formation.STRONG_I, Formation.WEAK_I, Formation.GUN_SPLIT -> listOf(TWENTY_ONE)
             Formation.GOAL_LINE -> listOf(TWENTY_TWO, THIRTEEN)
         }
 

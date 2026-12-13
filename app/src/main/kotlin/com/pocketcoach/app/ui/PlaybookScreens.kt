@@ -184,7 +184,7 @@ private fun NewOffenseChooser(onPick: (CustomOffense) -> Unit, id: String, name:
             Text(concept.label, style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp))
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Playbook.offense.filter { it.concept == concept }.forEach { p ->
-                    MiniChip(p.name, false, Modifier) { onPick(CustomPlays.fromPlaybook(id, "${p.name} (mine)", p)) }
+                    MiniChip(p.fullName, false, Modifier) { onPick(CustomPlays.fromPlaybook(id, "${p.name} (mine)", p)) }
                 }
             }
         }

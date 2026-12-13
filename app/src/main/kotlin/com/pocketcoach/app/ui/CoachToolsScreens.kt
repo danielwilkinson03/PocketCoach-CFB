@@ -157,7 +157,7 @@ fun CallSheetScreen(vm: AppViewModel, back: Screen) {
             if (offense) {
                 ChipRow(listOf<Pair<OffConcept?, String>>(null to "All") + OffConcept.entries.map { it to it.label }, concept) { concept = it }
                 val plays = Playbook.offense.filter { concept == null || it.concept == concept }
-                plays.forEach { p -> AddRow(p.name, "${p.concept.label} · ${p.formation.short}", p.id in pinned) { toggle(vm, true, situation, p.id) { message = it } } }
+                plays.forEach { p -> AddRow(p.fullName, "${p.concept.label} · ${p.formation.short}", p.id in pinned) { toggle(vm, true, situation, p.id) { message = it } } }
             } else {
                 ChipRow(listOf<Pair<DefCall?, String>>(null to "All") + DefCall.entries.map { it to it.label }, category) { category = it }
                 val plays = Playbook.defense.filter { category == null || it.category == category }
@@ -191,7 +191,7 @@ private fun AddRow(name: String, sub: String, pinned: Boolean, onTap: () -> Unit
 
 /** Plays from the sheet for the live game (offense), as id to name. */
 fun sheetOffense(c: Career, s: SheetSituation, nearGoal: Boolean): List<Pair<String, String>> =
-    CallSheets.offensePlays(c.callSheet, s, nearGoal).map { it.id to it.name }
+    CallSheets.offensePlays(c.callSheet, s, nearGoal).map { it.id to it.fullName }
 
 fun sheetDefense(c: Career, s: SheetSituation, goalLine: Boolean): List<Pair<String, String>> =
     CallSheets.defensePlays(c.callSheet, s, goalLine).map { it.id to it.name }

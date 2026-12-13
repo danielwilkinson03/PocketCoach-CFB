@@ -31,7 +31,7 @@ object ClinicLessons {
 
     private val lessons: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, atTheLine, personnel, clockManagement, hardCount, callSheet, gameSubs, gameRotation, weather, replayChallenges, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, atTheLine, personnel, formations, clockManagement, hardCount, callSheet, gameSubs, gameRotation, weather, replayChallenges, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, specialTeams, halftimeLockerRoom, otherSideline, reportCard, quickPlay, historicMoments,
             week, captains, filmRoom, injuries, matchups, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, positionChanges, signingDay, boosters, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, bowlSeason, rulesCommittee, realignment, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
@@ -672,7 +672,7 @@ object ClinicLessons {
             ClinicPage(
                 "Picking plays by personnel",
                 listOf(
-                    "At the top of the play picker, switch between By concept and By personnel. By personnel shows a button for each package; tap one to see every play you can call from it, then narrow it down by concept.",
+                    "At the top of the play picker, switch between By concept, By formation and By personnel. By personnel shows a button for each package; tap one to see every play you can call from it, then narrow it down with the Concept and Formation buttons.",
                     "On defense, By personnel lets you choose the package yourself (Base, Nickel, Dime, 3rd-down rush or Goal line) and shows only the defenses that work from it. By concept leaves the subs to your staff, who match the offense.",
                     "Your depth chart decides who plays: the fourth receiver, the second and third tight ends, the nickel and dime backs, and your fifth lineman come from it. In the play editor you can pick the personnel for any play you draw.",
                 ),
@@ -693,6 +693,51 @@ object ClinicLessons {
                 "You keep 10 personnel on the field and snap on Hurry tempo. What can the defense do?",
                 listOf("Sub to dime", "Nothing: no time to sub", "Call a timeout to sub for free"), 1,
                 "When the offense goes no-huddle with the same players, the defense has to stay with the players it has out there.",
+            ),
+        ),
+    )
+
+    private val formations = ClinicLesson(
+        id = "formations_playbook", chapter = ClinicChapter.GAME_DAY, title = "Formations and the big playbook",
+        summary = "Sixteen formations and close to 200 plays: how to find the one you want fast.",
+        pages = listOf(
+            ClinicPage(
+                "Same play, different look",
+                listOf(
+                    "Real offenses run their favorite plays from many formations. Mesh from Gun Doubles, from Gun Trips and from under center is the same play, but the defense sees a different picture before the snap.",
+                    "A play keeps its design in every formation: Mesh still beats man coverage and Smash still beats Cover 2, whichever formation you call it from.",
+                    "Formations come in families the defense can read: shotgun (QB 5 yards back), pistol (4 yards back, back behind him) and under center. Under center sells the run fake better; the gun gives the QB a quicker look at the coverage.",
+                ),
+                Field(look(DefCall.BASE_ZONE), Formation.GUN_TREY),
+            ),
+            ClinicPage(
+                "The new formations",
+                listOf(
+                    "Gun Trey puts two tight ends and a receiver to one side: a power run that way, or a flood. Gun Split Backs gives the QB a blocker on each side and a back who can leak out.",
+                    "Pistol Wing sets a tight end just off the tackle to seal the backside on split zone and counter. Singleback Doubles and Singleback Trips spread receivers out with the QB under center.",
+                    "I-Form Twins puts both receivers on one side. Strong I and Weak I offset the fullback toward or away from the tight end, telling the defense where the lead block is going, or pretending to.",
+                ),
+                Field(look(DefCall.RUN_STUFF), Formation.STRONG_I),
+            ),
+            ClinicPage(
+                "Finding a play",
+                listOf(
+                    "Pick how to start at the top of the play picker: By concept (quick pass, inside run...), By formation, or By personnel (10, 11, 12...). The phone remembers your choice.",
+                    "After you tap a group, the buttons beside the back button narrow it down by the other two. Tap one, pick a choice (the number tells you how many plays are left), or pick Any to clear it.",
+                    "Big groups go on pages of nine cards. Swipe the cards sideways or tap the arrows. The CALL button always names the selected play.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You call Smash from Singleback Doubles instead of Gun Doubles. What changes?",
+                listOf("Smash no longer beats Cover 2", "The look the defense sees before the snap", "The play becomes a run"), 1,
+                "The design is the same in every formation, so it still beats Cover 2. Only the picture before the snap changes.",
+            ),
+            ClinicQuestion(
+                "You want a play action pass with two tight ends on the field. Fastest way to find it?",
+                listOf("By personnel: 12, then Concept: Play action", "Scroll through every play", "By concept: Screen"), 0,
+                "Start with 12 personnel and narrow it by concept: every card left is play action with two tight ends.",
             ),
         ),
     )

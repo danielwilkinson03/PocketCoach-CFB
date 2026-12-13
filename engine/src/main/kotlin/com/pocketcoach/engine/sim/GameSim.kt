@@ -1081,6 +1081,13 @@ class GameSim(val setup: GameSetup) {
             Formation.DOUBLES -> if (OffTendency.PASS_HEAVY_SHOTGUN in offenseTeam.offTendencies) "Gun doubles: they love to throw here." else "Two by two. Balanced: could be zone read or a quick pass."
             Formation.BUNCH -> "Bunch set. Watch for crossing routes and rub plays. Man coverage gets picked."
             Formation.GOAL_LINE -> "Heavy goal line set. Stuff the run, but watch the tight end leak out."
+            Formation.GUN_TREY -> "Two tight ends to one side in the gun. Strong-side run or a flood that way."
+            Formation.GUN_SPLIT -> "Split backs. Watch the back leak out, or a lead run with the extra blocker."
+            Formation.PISTOL_WING -> "Pistol with a wing. Counter and play action off it."
+            Formation.SINGLEBACK_DOUBLES -> "Under center, two by two. Play action or a quick throw."
+            Formation.SINGLEBACK_TRIPS -> "Under center trips. Watch the boot and the flood to the trips side."
+            Formation.I_TWINS, Formation.STRONG_I, Formation.WEAK_I ->
+                if (OffTendency.RUNS_FROM_I_FORM in offenseTeam.offTendencies) "I-formation: they run from this almost every time. Stuff it." else "Fullback in the game. Lead run likely, watch play action."
         }
     }
 
@@ -3422,8 +3429,10 @@ class GameSim(val setup: GameSetup) {
          * 28: the ball spreads around: a defense keys on a receiver who keeps catching passes, quarterbacks lean
          *    toward their better receivers, and a back's carries tire him faster, so the backup gets his share.
          * 29: each team rolls a game-day form at kickoff ([DayForm]), so upsets happen as often as in real games.
+         * 30: the bigger playbook: 8 more formations, new designs and formation versions of old ones, which the
+         *    computer coaches call too.
          */
-        const val RULES_VERSION = 29
+        const val RULES_VERSION = 30
         /** Marks a halftime input that carries matchup adjustments (see [halftimeChanges]). */
         const val MATCHUP_MARK = "MATCHUPS"
 

@@ -508,6 +508,17 @@ fun GameScreen(vm: AppViewModel) {
                         refreshPending()
                     }
                 }
+                // A coordinator asks the computer head coach; he may say no (his answer shows either way).
+                val askTimeout = {
+                    if (!busy && anim == null && (sim.clockRunning || calling)) {
+                        sim.askForTimeout()?.let { answer ->
+                            lastText = answer
+                            vm.haptics.tick()
+                            vm.recordGame()
+                            refreshPending()
+                        }
+                    }
+                }
                 if (a != null) Text("…", style = PcType.body) else when (val p = pending) {
                     is Pending.OffenseCall -> if (lineUi != null && lineUi.lineUp.offense) {
                         FitBody("offense line") {
@@ -564,6 +575,7 @@ fun GameScreen(vm: AppViewModel) {
                                 onSpike = { doSnap { sim.submitSpike(elapsedNow()) } },
                                 onFakeSpike = { doSnap { sim.submitFakeSpike(elapsedNow()) } },
                                 onTimeout = { if (!tapBlocked()) clockStop(sim.callTimeout(sim.userSide)) },
+                                onAskTimeout = { if (!tapBlocked()) askTimeout() },
                                 onTimeoutAtThree = { if (!tapBlocked()) clockStop(sim.timeoutAtThree()) },
                                 onBleed = { if (!tapBlocked()) clockStop(sim.bleedAndTimeout()) },
                                 onDelay = { doSnap { sim.takeDelay() } },
@@ -614,6 +626,7 @@ fun GameScreen(vm: AppViewModel) {
                         DefenseCallPanel(
                             sim = sim, p = p, isHc = isHc,
                             onTimeout = if (isHc && !sim.isOver) userTimeout else null,
+                            onAskTimeout = if (!isHc && !sim.isOver) askTimeout else null,
                             onBackups = { sim.toggleBackups(); vm.recordGame(); vm.haptics.tick(); refresh++ },
                             onRotation = { depthStart = com.pocketcoach.engine.model.Side.DEFENSE; paused = true; depthOpen = true },
                             sheet = sheetCareer?.let { sheetDefense(it, sit, sim.ballOn >= 90) },

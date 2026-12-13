@@ -49,20 +49,24 @@ class DevelopmentTest {
 
     @Test
     fun everyoneGrowsByTheSameModestRules() {
-        val c = SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, "texas", Role.HC, Difficulty.NORMAL, 42)
-        val userBefore = c.roster.toList()
-        val cpuIds = c.teams.map { it.id }.filter { it != c.userTeamId }.take(25)
-        // Fresh rosters (no weeks yet) for the same teams, to compare against end of season.
-        val cpuStart = cpuIds.associateWith { id ->
-            com.pocketcoach.engine.season.League.roster(c, id).players
+        // Three careers: one season's injuries and results move a single roster's average by a few tenths.
+        val gains = (43L..45L).map { seed ->
+            val c = SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, "texas", Role.HC, Difficulty.NORMAL, seed)
+            val userBefore = c.roster.toList()
+            val cpuIds = c.teams.map { it.id }.filter { it != c.userTeamId }.take(25)
+            // Fresh rosters (no weeks yet) for the same teams, to compare against end of season.
+            val cpuStart = cpuIds.associateWith { id ->
+                com.pocketcoach.engine.season.League.roster(c, id).players
+            }
+            playSeason(c, null)
+            avgGain(userBefore, c.roster) to cpuIds.map { id -> avgGain(cpuStart[id]!!, SeasonEngine.computerTeam(c, id).players) }.average()
         }
-        playSeason(c, null)
-        val user = avgGain(userBefore, c.roster)
-        val cpu = cpuIds.map { id -> avgGain(cpuStart[id]!!, SeasonEngine.computerTeam(c, id).players) }.average()
+        val user = gains.map { it.first }.average()
+        val cpu = gains.map { it.second }.average()
         println("In-season gain with staff practice: user %.2f, computer %.2f".format(user, cpu))
         assertTrue(cpu in 0.8..2.5, "computer teams grow a little in season: $cpu")
         assertTrue(user in 0.8..2.5, "user team grows a little in season: $user")
-        // Same weekly rules; the gap is roster make-up (which players still have room), about 0.55-0.65 with this seed.
+        // Same weekly rules; the gap is roster make-up (which players still have room), about 0.5 over these careers.
         assertTrue(kotlin.math.abs(user - cpu) < 0.8, "same rules for everyone: user $user vs computer $cpu")
     }
 

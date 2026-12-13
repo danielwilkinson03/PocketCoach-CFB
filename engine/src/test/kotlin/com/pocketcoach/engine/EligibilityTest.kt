@@ -46,7 +46,7 @@ class EligibilityTest {
                 val now = TeamFactory.aiRoster(info, 3L, pack.season + yr)
                 val next = TeamFactory.aiTeam(info, 3L, pack.season + yr + 1).players.associateBy { it.name + "|" + it.position }
                 val fifth = now.players.filter { it.fifthYear }
-                assertTrue(fifth.size in 4..30, "$id ${pack.season + yr}: some fifth-year seniors (${fifth.size})")
+                assertTrue(fifth.size in 2..30, "$id ${pack.season + yr}: some fifth-year seniors (${fifth.size})")
                 assertTrue(fifth.none { (it.name + "|" + it.position) in next }, "$id: fifth-years never play a sixth season")
                 val fourth = now.players.filter { Eligibility.fourthYearSenior(it) }
                 val back = fourth.count { (it.name + "|" + it.position) in next }

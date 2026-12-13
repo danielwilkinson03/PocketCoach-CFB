@@ -87,6 +87,12 @@ class GameTeam(
     /** Halftime speech lift for the offense and defense right now (fades in the 4th quarter, gone in overtime). */
     var liftOff: Double = 0.0
     var liftDef: Double = 0.0
+    /**
+     * How sharp this team is today, in play-edge units, rolled once at kickoff from the game's seed and fixed for the
+     * whole game (see [DayForm]). Real teams have good and bad days whatever the score, which is why big underdogs win
+     * now and then. It never reacts to the score or the clock. Null until a game rolls it.
+     */
+    var dayForm: Double? = null
     /** The one thing a "fix one thing" speech worked on, and how much it helps right now. */
     var fix: FixTarget? = null
     var fixLift: Double = 0.0
@@ -273,6 +279,7 @@ class GameTeam(
             it.injuryFactor = injuryFactor
             it.offStyle = offStyle; it.defStyle = defStyle
             it.liftOff = liftOff; it.liftDef = liftDef; it.fix = fix; it.fixLift = fixLift
+            it.dayForm = dayForm
             it.snapshotStart()
         }
 

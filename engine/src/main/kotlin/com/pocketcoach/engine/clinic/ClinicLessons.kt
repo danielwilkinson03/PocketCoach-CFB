@@ -201,6 +201,7 @@ object ClinicLessons {
                 "Blowouts and comebacks",
                 listOf(
                     "Talent matters, but like a real Saturday: a great team beats a bad one by about 40 to 50, not by 100.",
+                    "Every team has good days and bad days. Each side's form is set at kickoff and stays the same all game: it never looks at the score, so nothing is scripted. So upsets happen about as often as in real college football: a 3-touchdown underdog wins roughly 1 game in 15.",
                     "Once a game is out of reach (about 35 up in the 3rd quarter or 24 up in the 4th) coaches send in the backups. If it gets close again, the starters come back.",
                     "A team way ahead runs the ball and milks the clock. A team behind late goes to a two-minute drill: quick throws to the sideline so receivers can step out of bounds.",
                 ),

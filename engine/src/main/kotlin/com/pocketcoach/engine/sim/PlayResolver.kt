@@ -441,6 +441,8 @@ class PlayResolver(
         e += 0.15 * (ctx.offense.chemistry - ctx.defense.chemistry)
         // Halftime speeches: a team-wide lift (or drop) and the one thing a "fix" talk worked on.
         e += ctx.offense.liftOff - ctx.defense.liftDef
+        // Good day or bad day: each team's form, fixed at kickoff.
+        e += (ctx.offense.dayForm ?: 0.0) - (ctx.defense.dayForm ?: 0.0)
         e += ctx.offense.fixEdge(true, c.isPass, dc == DefCall.BLITZ) - ctx.defense.fixEdge(false, c.isPass, dc == DefCall.BLITZ)
         return e
     }

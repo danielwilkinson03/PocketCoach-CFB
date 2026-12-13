@@ -248,17 +248,17 @@ internal data class ConceptTile(val key: String, val label: String, val sub: Str
 internal fun ConceptGrid(tiles: List<ConceptTile>, compact: Boolean = false, onPick: (String) -> Unit) = androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
     // Compact (16 formations): 4 across with smaller names, so the whole list still fits without scrolling.
     val cols = if (compact && maxWidth >= 340.dp) 4 else if (maxWidth >= 300.dp) 3 else 2
-    Column(Modifier.fillMaxWidth().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 6.dp)) {
         tiles.chunked(cols).forEach { row ->
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 row.forEach { t ->
                     Column(
-                        Modifier.weight(1f).fillMaxHeight().heightIn(min = if (compact) 46.dp else 52.dp).clip(CardShape).background(Pc.Card)
-                            .clickable { onPick(t.key) }.padding(horizontal = if (compact) 6.dp else 8.dp, vertical = 5.dp),
+                        Modifier.weight(1f).fillMaxHeight().heightIn(min = if (compact) 42.dp else 52.dp).clip(CardShape).background(Pc.Card)
+                            .clickable { onPick(t.key) }.padding(horizontal = if (compact) 6.dp else 8.dp, vertical = if (compact) 3.dp else 5.dp),
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        Text(t.label.uppercase(), style = PcType.title.copy(fontSize = if (compact) 13.sp else 15.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        Text(t.sub, style = PcType.small.copy(fontSize = 11.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(t.label.uppercase(), style = PcType.title.copy(fontSize = if (compact) 12.sp else 15.sp, lineHeight = if (compact) 13.sp else androidx.compose.ui.unit.TextUnit.Unspecified), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(t.sub, style = PcType.small.copy(fontSize = if (compact) 10.sp else 11.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
                 repeat(cols - row.size) { Box(Modifier.weight(1f)) }
@@ -298,11 +298,51 @@ private fun <T> PlayGrid(
     idOf: (T) -> String, title: (T) -> String, sub: (T) -> String,
     fit: Boolean = false,
     modifier: Modifier = Modifier,
+    /** Paging for big groups: the page shown and how to turn it. Null = every card at once (the defense). */
+    page: Int? = null,
+    onPage: (Int) -> Unit = {},
     art: @Composable (T, Modifier) -> Unit,
 ) {
     androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth().padding(top = 4.dp)) {
         val gap = 6.dp
         val baseCols = if (maxWidth >= 300.dp) 3 else 2
+        if (page != null) {
+            // Paged: as many rows as fit at a readable size (at most PAGE_ROWS), with the page row on top.
+            val density0 = androidx.compose.ui.platform.LocalDensity.current
+            val textH0 = with(density0) { 17.sp.toDp() + 14.sp.toDp() } + 8.dp
+            val pageRowH = 44.dp
+            val boundedH = fit && constraints.hasBoundedHeight
+            fun rowsIn(h: androidx.compose.ui.unit.Dp) = ((h + gap) / (textH0 + PAGE_MIN_ART + gap)).toInt().coerceIn(1, PAGE_ROWS)
+            val allRows = (plays.size + baseCols - 1) / baseCols
+            val oneRows = if (boundedH) rowsIn(maxHeight) else PAGE_ROWS
+            val single = allRows <= oneRows
+            val rows = if (single) allRows else if (boundedH) rowsIn(maxHeight - pageRowH) else PAGE_ROWS
+            val perPage = (baseCols * rows).coerceAtLeast(1)
+            val pages = if (single) 1 else (plays.size + perPage - 1) / perPage
+            val pg = page.coerceIn(0, pages - 1)
+            val from = pg * perPage
+            val shown = plays.subList(from, minOf(plays.size, from + perPage))
+            // Turning the page selects its first play, so the CALL button always names a card you can see.
+            val turn = { to: Int -> onPage(to); onSelect(to * perPage) }
+            var drag by remember { mutableStateOf(0f) }
+            Column(Modifier.fillMaxWidth()) {
+                if (pages > 1) PageRow(pg, pages, plays.size, turn)
+                PlayGrid(
+                    shown, selected - from, onSelect = { onSelect(from + it) }, idOf = idOf, title = title, sub = sub, fit = fit,
+                    modifier = Modifier.pointerInput(pg, pages) {
+                        detectHorizontalDragGestures(
+                            onDragStart = { drag = 0f },
+                            onDragEnd = {
+                                if (drag < -60f && pg < pages - 1) turn(pg + 1)
+                                if (drag > 60f && pg > 0) turn(pg - 1)
+                            },
+                        ) { _, dx -> drag += dx }
+                    },
+                    art = art,
+                )
+            }
+            return@BoxWithConstraints
+        }
         // Name line, and the formation line under it, at the current text size.
         val density = androidx.compose.ui.platform.LocalDensity.current
         val nameH = with(density) { 17.sp.toDp() } + 6.dp
@@ -437,8 +477,11 @@ private fun filtered(f: OffFilter, nearGoal: Boolean, custom: List<OffPlay>): Li
 /** Which filter chip is open (its choices replace the play cards until one is picked). */
 private enum class FilterKind(val label: String) { CONCEPT("Concept"), FORMATION("Formation"), PERSONNEL("Personnel") }
 
-/** Most play cards on one page: 3 rows of 3 on a normal phone (2 across with big display settings). Swipe or tap the arrows for more. */
+/** Most rows of play cards on one page (3 across on a normal phone): swipe or tap the arrows for more. */
 private const val PAGE_ROWS = 3
+
+/** Smallest play-art height on a paged card: a page holds fewer rows rather than shrinking art below this. */
+private val PAGE_MIN_ART = 40.dp
 
 /**
  * Offense play call, in two steps like a console playbook: first pick a concept (inside run, quick pass, ★ My plays...),
@@ -609,8 +652,8 @@ private fun ColumnScope.OffensePickerRows(
     }
 
     val sel = index.coerceIn(0, plays.size - 1)
-    PagedPlayGrid(
-        plays, sel, page, onPage = { page = it }, onSelect = { index = it },
+    PlayGrid(
+        plays, sel, onSelect = { index = it }, page = page, onPage = { page = it },
         idOf = { it.id }, title = { (if (it.isCustom) "★ " else "") + it.name },
         sub = { p ->
             when {
@@ -649,48 +692,10 @@ private fun FilterChip(label: String, value: String?, open: Boolean, modifier: M
     }
 }
 
-/**
- * The play cards a page at a time: up to [PAGE_ROWS] rows. Swipe sideways or tap the arrows to turn the page, so a
- * big group never needs scrolling and the cards stay big enough to read.
- */
-@Composable
-private fun <T> ColumnScope.PagedPlayGrid(
-    plays: List<T>, selected: Int, page: Int, onPage: (Int) -> Unit, onSelect: (Int) -> Unit,
-    idOf: (T) -> String, title: (T) -> String, sub: (T) -> String,
-    fit: Boolean, modifier: Modifier,
-    art: @Composable (T, Modifier) -> Unit,
-) {
-    // Same column rule as the grid (3 across on a normal phone, 2 with the biggest display settings).
-    val cols = if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 320) 3 else 2
-    val perPage = cols * PAGE_ROWS
-    val pages = ((plays.size + perPage - 1) / perPage).coerceAtLeast(1)
-    val pg = page.coerceIn(0, pages - 1)
-    val from = pg * perPage
-    val shown = plays.subList(from, minOf(plays.size, from + perPage))
-    // Turning the page selects its first play, so the CALL button always names a card you can see.
-    val turn = { to: Int -> onPage(to); onSelect(to * perPage) }
-    if (pages > 1) PageRow(pg, pages, plays.size, turn)
-    var drag by remember { mutableStateOf(0f) }
-    PlayGrid(
-        shown, selected - from, onSelect = { onSelect(from + it) },
-        idOf = idOf, title = title, sub = sub, fit = fit,
-        modifier = modifier.pointerInput(pg, pages) {
-            detectHorizontalDragGestures(
-                onDragStart = { drag = 0f },
-                onDragEnd = {
-                    if (drag < -60f && pg < pages - 1) turn(pg + 1)
-                    if (drag > 60f && pg > 0) turn(pg - 1)
-                },
-            ) { _, dx -> drag += dx }
-        },
-        art = art,
-    )
-}
-
 /** "◀  Page 2 of 4 · 31 plays  ▶": turns the page of play cards. */
 @Composable
 private fun PageRow(page: Int, pages: Int, total: Int, onPage: (Int) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().height(40.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         PageArrow("◀", page > 0) { onPage(page - 1) }
         Text(
             "Page ${page + 1} of $pages · $total plays · swipe for more", style = PcType.small.copy(fontSize = 11.sp),

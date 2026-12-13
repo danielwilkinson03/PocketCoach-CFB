@@ -430,8 +430,8 @@ class PlayResolver(
         if (GamePlanPoint.BEAT_THE_BLITZ in op && dc == DefCall.BLITZ && (c == OffConcept.QUICK_PASS || c == OffConcept.SCREEN)) e += 0.5
         if (GamePlanPoint.PLAY_ACTION_SHOTS in op && c == OffConcept.PLAY_ACTION) e += 0.4
         if (GamePlanPoint.POUND_THE_RUN in op && (c == OffConcept.INSIDE_RUN || c == OffConcept.OUTSIDE_RUN)) e += 0.3
-        if (GamePlanPoint.STOP_THE_I_FORM_RUN in dp && ctx.call.formation == Formation.I_FORM && !c.isPass) e -= 0.5
-        if (GamePlanPoint.SIT_ON_SHOTGUN_PASSES in dp && ctx.call.formation in setOf(Formation.SHOTGUN, Formation.DOUBLES, Formation.BUNCH, Formation.EMPTY) && c.isPass) e -= 0.3
+        if (GamePlanPoint.STOP_THE_I_FORM_RUN in dp && ctx.call.formation.iForm && !c.isPass) e -= 0.5
+        if (GamePlanPoint.SIT_ON_SHOTGUN_PASSES in dp && ctx.call.formation.gun && c.isPass) e -= 0.3
         if (GamePlanPoint.BRACKET_DEEP_SHOTS in dp && (c == OffConcept.DEEP_SHOT || c == OffConcept.PLAY_ACTION)) e -= 0.4
         if (GamePlanPoint.SNIFF_OUT_SCREENS in dp && c == OffConcept.SCREEN) e -= 0.6
         if (DefTendency.SOFT_VS_RUN in ctx.defense.defTendencies && !c.isPass) e += 0.4
@@ -458,7 +458,7 @@ class PlayResolver(
         val c4 = d.id == "c4" || d.id == "prevent"
         val man = d.man
         val blitz = d.category == DefCall.BLITZ
-        return when (play.id) {
+        return when (play.design) {
             "smash" -> if (c2) 1.0 else if (c4) -0.3 else 0.0
             "mesh" -> if (man) 1.0 else -0.2
             "slants" -> if (man || blitz) 0.6 else if (c2 || d.id == "tampa2" || d.category == DefCall.BASE_ZONE) -0.4 else 0.0
@@ -482,6 +482,44 @@ class PlayResolver(
             "zone_read", "speed_option" -> if (d.id == "fire_zone") -0.4 else if (man) 0.5 else 0.0
             "pa_post", "pa_shot" -> if (d.category == DefCall.RUN_STUFF || d.id == "c1_robber") 0.8 else if (c4) -0.5 else 0.0
             "pa_boot" -> if (blitz) -0.5 else 0.3
+            // December 2026 designs.
+            "all_hitch", "hank" -> if (!man) 0.5 else -0.3
+            "slant_flat" -> if (man || blitz) 0.4 else if (c3) 0.3 else 0.0
+            "texas", "rb_angle" -> if (man) 0.6 else 0.0
+            "whip" -> if (man) 0.7 else -0.2
+            "ins_outs" -> if (!man) 0.4 else 0.0
+            "y_option" -> if (man) 0.5 else 0.3
+            "drive" -> if (c3 || c4) 0.6 else if (man) -0.2 else 0.0
+            "shallow_cross" -> if (man) 0.7 else 0.1
+            "flood" -> if (c3) 0.8 else if (c2) -0.3 else 0.0
+            "bench" -> if (c2) 0.6 else if (c3) 0.3 else 0.0
+            "deep_outs" -> if (c3 || c4) 0.4 else if (man) -0.2 else 0.0
+            "double_post" -> if (c3 || d.id == "c1_press") 0.7 else if (c4) -0.4 else 0.0
+            "scissors", "pa_scissors" -> if (c4 || c2) 0.6 else 0.0
+            "sluggo" -> if (d.id == "c1_press" || d.id == "c0_blitz") 0.7 else if (c2) -0.3 else 0.0
+            "double_move" -> if (man) 0.6 else if (c4) -0.4 else 0.0
+            "post_corner" -> if (c4 || d.id == "c1_robber") 0.8 else 0.0
+            "verts_bender" -> if (c2 || c3) 0.7 else if (c4) -0.6 else 0.0
+            "jailbreak", "slip_screen", "fb_screen" -> if (blitz) 0.7 else if (d.category == DefCall.RUN_STUFF) -0.3 else 0.0
+            "swing_screen" -> if (!man) 0.3 else 0.0
+            "pa_yankee" -> if (d.category == DefCall.RUN_STUFF || c3) 0.7 else if (c4) -0.4 else 0.0
+            "pa_leak" -> if (d.category == DefCall.RUN_STUFF || man) 0.6 else 0.0
+            "pa_switch" -> if (c3) 0.6 else if (c4) -0.4 else 0.0
+            "pa_jumbo" -> if (d.category == DefCall.RUN_STUFF || d.category == DefCall.GOAL_LINE) 0.7 else 0.0
+            "pa_slide" -> if (d.category == DefCall.RUN_STUFF) 0.6 else 0.2
+            "iso" -> if (d.id == "robber_44" || d.category == DefCall.GOAL_LINE) -0.4 else if (d.category == DefCall.TWO_DEEP) 0.4 else 0.0
+            "trap" -> if (blitz || d.id == "pinch") 0.6 else 0.0
+            "split_zone", "weak_stretch" -> if (d.id == "pinch") 0.5 else if (d.id == "robber_44") -0.3 else 0.0
+            "wham" -> if (d.id == "pinch" || d.id == "stunt_fill") 0.5 else 0.0
+            "counter_trey", "qb_counter" -> if (d.id == "pinch" || d.id == "stunt_fill") 0.8 else 0.0
+            "lead_draw" -> if (blitz) 0.7 else if (d.category == DefCall.PREVENT) 0.9 else if (d.category == DefCall.RUN_STUFF) -0.5 else 0.0
+            "dart" -> if (d.category == DefCall.TWO_DEEP) 0.3 else 0.0
+            "jet_sweep" -> if (man) 0.6 else if (d.id == "pinch") 0.5 else 0.0
+            "crack_toss", "pitch_crack" -> if (d.id == "pinch" || blitz) 0.5 else if (d.category == DefCall.GOAL_LINE) -0.6 else 0.0
+            "buck_sweep" -> if (d.category == DefCall.TWO_DEEP) 0.4 else if (d.category == DefCall.GOAL_LINE) -0.5 else 0.0
+            "inverted_veer" -> if (d.id == "fire_zone") -0.4 else if (man) 0.5 else 0.0
+            "midline" -> if (blitz) -0.3 else if (man) 0.4 else 0.0
+            "triple_option" -> if (man) 0.6 else if (d.id == "fire_zone") -0.4 else 0.0
             else -> 0.0
         }
     }
@@ -537,7 +575,7 @@ class PlayResolver(
             else -> false
         }
         // Speed option: QB may pitch instead.
-        val pitch = play.id == "speed_option" && chance(0.45)
+        val pitch = play.design == "speed_option" && chance(0.45)
         val designed = trickCarrier ?: off.firstOrNull { it.key == rd.carrier } ?: off.first { it.key == Slots.RB }
         val rbSlot = off.first { it.key == Slots.RB }
         val carrier = when {
@@ -575,7 +613,7 @@ class PlayResolver(
         val tackleD = def.filter { it.label != "DL" }.map { it.player.ratings.tackling }.average()
         // The carrier against the men trying to bring him down, not against an absolute scale.
         val skillGap = soft((skill - tackleD) / 36.0, 0.7)
-        val shortYardage = play.id == "qb_sneak" || play.id == "fb_dive"
+        val shortYardage = play.design == "qb_sneak" || play.design == "fb_dive"
         val spread = when (rd.scheme) {
             RunScheme.OUTSIDE -> 3.4
             RunScheme.ZONE -> 2.6
@@ -686,7 +724,7 @@ class PlayResolver(
             fixed[Slots.QB] = Motion.follow(qb.start, carrierWps, qb.player, delay = 0.25f)
             handoffT = 0.25f
             // Back runs his fake / pitch relationship.
-            val fakeEnd = if (play.id == "speed_option") Pt(clampX(holeX * 1.6f), 2f) else Pt(-side * 4f, rb.start.y + 3f)
+            val fakeEnd = if (play.design == "speed_option") Pt(clampX(holeX * 1.6f), 2f) else Pt(-side * 4f, rb.start.y + 3f)
             fixed[Slots.RB] = Motion.follow(rb.start, listOf(mesh, fakeEnd), rb.player, delay = 0.1f)
             fixedUntil[Slots.RB] = 1.4f
         } else if (pitch) {
@@ -699,7 +737,7 @@ class PlayResolver(
             carrierWps = listOf(trail, edge) + (if (oob) toSideline(edge, endY, endX.sign) else (if (endY > 4f) listOf(Pt(clampX(holeX * 1.3f), 4f)) else emptyList()) + endPt)
             fixed[Slots.RB] = Motion.follow(rb.start, carrierWps, rb.player, delay = 0.1f)
         } else {
-            val toss = play.id == "toss"
+            val toss = play.design == "toss"
             val wps = mutableListOf<Pt>()
             if (toss) wps += Pt(holeX * 0.5f, carrier.start.y + 0.8f) else wps += mesh
             if (play.run?.scheme == RunScheme.ZONE) wps += Pt(holeX * 0.8f, -1.2f)
@@ -824,7 +862,7 @@ class PlayResolver(
         val flip = if (ctx.call.flipped) -1f else 1f
         val wps: List<Pt> = when {
             play.trick == TrickPlay.HOOK_AND_LADDER -> listOf(Pt(0f, qb.start.y - (if (under) 5.0f else 2.2f)))
-            play.id == "pa_boot" -> listOf(Pt(1.2f * flip, qb.start.y - 1.5f), Pt(-8f * flip, -6.5f))
+            play.design == "pa_boot" -> listOf(Pt(1.2f * flip, qb.start.y - 1.5f), Pt(-8f * flip, -6.5f))
             c == OffConcept.PLAY_ACTION || play.playAction -> listOf(Pt(0.9f * flip, qb.start.y - (if (under) 1.8f else 0.3f)), Pt(0f, if (under) -7.5f else -7.2f))
             c == OffConcept.SCREEN -> listOf(Pt(0f, qb.start.y - (if (under) 4.5f else 2.5f)))
             c == OffConcept.QUICK_PASS -> listOf(Pt(0f, qb.start.y - (if (under) 2.8f else 1.0f)))

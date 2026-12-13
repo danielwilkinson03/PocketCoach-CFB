@@ -49,24 +49,29 @@ class RotationTest {
 
     @Test
     fun playersTireAndTheDefensiveLineRotates() {
-        val c = career()
-        // No in-game injuries here, so only rotation decides who plays.
-        val setup = SeasonEngine.gameSetup(c, PlayMode.FULL, true, true).copy(injuries = false)
-        val sim = GameSim(setup)
-        val us = sim.team(setup.userSide)
-        val dl = us.depthOrder(Position.DL).filter { !it.injured }
-        val qbs = us.depthOrder(Position.QB).filter { !it.injured }
-        // Starters stay in even in a blowout, so only rotation decides who plays.
-        sim.setSubs(Side.OFFENSE, SubMode.STARTERS)
-        sim.setSubs(Side.DEFENSE, SubMode.STARTERS)
+        // Summed over five games: one game's split swings a lot with the score and the opponent's play calls.
         var lowest = 100
-        playAll(sim) { lowest = minOf(lowest, it.team(setup.userSide).groupEnergy(Position.DL)) }
+        var starterSnaps = 0
+        var backupSnaps = 0
+        for (seed in 95L..99L) {
+            val c = career(seed = seed)
+            // No in-game injuries here, so only rotation decides who plays.
+            val setup = SeasonEngine.gameSetup(c, PlayMode.FULL, true, true).copy(injuries = false)
+            val sim = GameSim(setup)
+            val us = sim.team(setup.userSide)
+            val dl = us.depthOrder(Position.DL).filter { !it.injured }
+            val qbs = us.depthOrder(Position.QB).filter { !it.injured }
+            // Starters stay in even in a blowout, so only rotation decides who plays.
+            sim.setSubs(Side.OFFENSE, SubMode.STARTERS)
+            sim.setSubs(Side.DEFENSE, SubMode.STARTERS)
+            playAll(sim) { lowest = minOf(lowest, it.team(setup.userSide).groupEnergy(Position.DL)) }
+            starterSnaps += dl.take(4).sumOf { us.snaps(it.id) }
+            backupSnaps += dl.drop(4).sumOf { us.snaps(it.id) }
+            assertEquals(0, qbs.drop(1).sumOf { us.snaps(it.id) }, "the quarterback plays every snap")
+        }
         assertTrue(lowest < 90, "the defensive line wears down during drives (lowest $lowest)")
-        val starterSnaps = dl.take(4).sumOf { us.snaps(it.id) }
-        val backupSnaps = dl.drop(4).sumOf { us.snaps(it.id) }
         assertTrue(backupSnaps > starterSnaps / 5, "backup linemen get real snaps (starters $starterSnaps, backups $backupSnaps)")
         assertTrue(starterSnaps > backupSnaps, "starters still play most of the snaps")
-        assertEquals(0, qbs.drop(1).sumOf { us.snaps(it.id) }, "the quarterback plays every snap")
     }
 
     @Test

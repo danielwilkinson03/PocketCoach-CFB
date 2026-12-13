@@ -592,8 +592,8 @@ fun GameScreen(vm: AppViewModel) {
                             custom = sim.customOffense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, true, sit, id) } ?: false },
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, true, sit, id) { lastText = it } },
-                            byPersonnel = vm.prefs.pickByPersonnel,
-                            onByPersonnel = { vm.prefs.savePickByPersonnel(it) },
+                            group = vm.prefs.offenseGroup,
+                            onGroup = { vm.prefs.saveOffenseGroup(it) },
                         ) { play, flipped, t ->
                             callOff(play.id, flipped, t)
                         }

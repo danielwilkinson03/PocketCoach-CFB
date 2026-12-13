@@ -152,11 +152,6 @@ object OpponentFilm {
         setOf(OffConcept.SCREEN),
     )
 
-    private val formationFamilies = listOf(
-        setOf(Formation.SINGLEBACK, Formation.I_FORM),
-        setOf(Formation.SHOTGUN, Formation.DOUBLES, Formation.BUNCH, Formation.EMPTY),
-        setOf(Formation.PISTOL),
-    )
 
     private fun offenseClip(opp: GameTeam, me: GameTeam, s: Sit, i: Int, rng: Random, used: MutableSet<OffConcept>): FilmClip {
         val weights = AiCoach.baseConceptWeights(s.down, s.dist, opp.qb.ratings.speed >= 75).filterKeys { it != OffConcept.TRICK }
@@ -171,7 +166,7 @@ object OpponentFilm {
         return if (!routesFirst) {
             // Formation: three choices, never two that look alike.
             val f = play.formation
-            val fam = formationFamilies.first { f in it }
+            val fam = Formation.entries.filter { it.family == f.family }.toSet()
             val other = Formation.entries.filter { it != Formation.GOAL_LINE && it !in fam }.shuffled(rng).take(1)
             val third = Formation.entries.filter { it != Formation.GOAL_LINE && it != f && it !in other }
                 .filter { it !in fam || fam.size == 1 }.shuffled(rng).take(1)
@@ -260,6 +255,14 @@ object OpponentFilm {
         Formation.SINGLEBACK -> "QB under center, one back behind him, two tight ends."
         Formation.I_FORM -> "QB under center with a fullback and tailback lined up behind him."
         Formation.GOAL_LINE -> "Everyone packed in tight with extra tight ends and a fullback."
+        Formation.GUN_TREY -> "QB 5 yards back, two tight ends and a receiver all to one side."
+        Formation.GUN_SPLIT -> "QB 5 yards back with a back on each side of him."
+        Formation.PISTOL_WING -> "QB 4 yards back, back behind him, a tight end set just off the tackle."
+        Formation.SINGLEBACK_DOUBLES -> "QB under center, one back, two receivers on each side."
+        Formation.SINGLEBACK_TRIPS -> "QB under center, one back, three receivers to one side."
+        Formation.I_TWINS -> "I-formation with both wide receivers on the same side."
+        Formation.STRONG_I -> "Under center, fullback offset toward the tight end."
+        Formation.WEAK_I -> "Under center, fullback offset away from the tight end."
     }
 
     fun conceptTell(c: OffConcept): String = when (c) {

@@ -65,9 +65,10 @@ class LeagueStatsTest {
         val defense = LeagueStats.teams(c, TeamColumn.POINTS_ALLOWED, sec)
         assertTrue(defense.all { it.conference == sec })
         assertTrue(defense.zipWithNext().all { (a, b) -> a.value(TeamColumn.POINTS_ALLOWED) <= b.value(TeamColumn.POINTS_ALLOWED) })
-        // Across the league, interceptions made and thrown nearly balance (FCS games aside).
+        // Across the league, interceptions made and thrown balance in FBS-vs-FBS games: only games against FCS teams
+        // (about one a team) leave anything over, either way.
         val margin = teams.sumOf { it.value(TeamColumn.TURNOVERS) }
-        assertTrue(kotlin.math.abs(margin) < 40, "league INT margin $margin")
+        assertTrue(kotlin.math.abs(margin) <= teams.size, "league INT margin $margin")
         println("Yards leader ${c.info(teams.first().teamId).school} ${teams.first().shown(TeamColumn.YARDS)}, user ${teams.first { it.teamId == c.userTeamId }.shown(TeamColumn.YARDS)}")
 
         // The conference book: every mark belongs to a member school and is the best of its schools' books.

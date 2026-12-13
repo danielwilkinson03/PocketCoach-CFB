@@ -48,16 +48,38 @@ enum class Sideline(val label: String) { AUTO("Auto"), GET_OUT("Get out"), STAY_
 
 /** Offensive personnel groupings / formations the defense can read pre-snap. */
 @Serializable
-enum class Formation(val label: String, val short: String) {
-    SHOTGUN("Gun Trips", "Trips"),
-    SINGLEBACK("Singleback Ace", "Ace"),
-    I_FORM("I-Form Pro", "I-Form"),
-    EMPTY("Gun Empty", "Empty"),
-    PISTOL("Pistol", "Pistol"),
-    DOUBLES("Gun Doubles", "Doubles"),
-    BUNCH("Gun Bunch", "Bunch"),
-    GOAL_LINE("Goal Line", "Goal line"),
+enum class Formation(val label: String, val short: String, val family: FormationFamily) {
+    // New entries go at the end: saved plays store the name.
+    SHOTGUN("Gun Trips", "Trips", FormationFamily.GUN),
+    SINGLEBACK("Singleback Ace", "Ace", FormationFamily.UNDER_CENTER),
+    I_FORM("I-Form Pro", "I-Form", FormationFamily.UNDER_CENTER),
+    EMPTY("Gun Empty", "Empty", FormationFamily.GUN),
+    PISTOL("Pistol", "Pistol", FormationFamily.PISTOL),
+    DOUBLES("Gun Doubles", "Doubles", FormationFamily.GUN),
+    BUNCH("Gun Bunch", "Bunch", FormationFamily.GUN),
+    GOAL_LINE("Goal Line", "Goal line", FormationFamily.HEAVY),
+    GUN_TREY("Gun Trey", "Trey", FormationFamily.GUN),
+    GUN_SPLIT("Gun Split Backs", "Split", FormationFamily.GUN),
+    PISTOL_WING("Pistol Wing", "Wing", FormationFamily.PISTOL),
+    SINGLEBACK_DOUBLES("Singleback Doubles", "SB Doubles", FormationFamily.UNDER_CENTER),
+    SINGLEBACK_TRIPS("Singleback Trips", "SB Trips", FormationFamily.UNDER_CENTER),
+    I_TWINS("I-Form Twins", "I Twins", FormationFamily.UNDER_CENTER),
+    STRONG_I("Strong I", "Strong I", FormationFamily.UNDER_CENTER),
+    WEAK_I("Weak I", "Weak I", FormationFamily.UNDER_CENTER),
+    ;
+
+    /** QB in the shotgun (5 yards back), so the defense reads "pass" a little more. */
+    val gun get() = family == FormationFamily.GUN
+
+    /** A fullback lines up in the backfield (I-form looks and split backs). */
+    val fullback get() = this in setOf(I_FORM, I_TWINS, STRONG_I, WEAK_I, GOAL_LINE, GUN_SPLIT)
+
+    /** The I-formation and its offset cousins: a fullback in front of the tailback, under center. */
+    val iForm get() = this in setOf(I_FORM, I_TWINS, STRONG_I, WEAK_I)
 }
+
+/** Formations that look alike from the defense's side (QB depth and backfield). */
+enum class FormationFamily(val label: String) { GUN("Shotgun"), PISTOL("Pistol"), UNDER_CENTER("Under center"), HEAVY("Goal line") }
 
 /** The offense's call: a play from the playbook, possibly flipped to the other side. */
 data class OffenseCall(val play: OffPlay, val flipped: Boolean = false) {

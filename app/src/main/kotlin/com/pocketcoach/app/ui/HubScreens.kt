@@ -441,7 +441,7 @@ fun ScheduleTab(c: Career, act: HubActions) {
                             val r = c.ts(oppId)?.rank ?: 0
                             Text((if (g.neutral) "vs " else if (home) "vs " else "at ") + (if (r in 1..25) "No. $r " else "") + gameTeamName(c, g), style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             val tag = listOf(g.rivalry, g.label, bigGameTag(c, g), g.date.takeIf { it.isNotBlank() }?.let { prettyDate(it) } ?: "").filter { it.isNotBlank() }.distinct().joinToString(" · ")
-                            if (tag.isNotBlank()) Text(tag, style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (tag.isNotBlank()) Text(tag, style = FoType.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         }
                     }
                     if (g.played) {
@@ -567,7 +567,7 @@ private fun TeamTab(vm: AppViewModel, c: Career) {
         ) {
             Column(Modifier.weight(1f)) {
                 Text("Film grades", style = FoType.bodyStrong)
-                Text(film?.let { "0-100 for every player · Week ${it.week}: ${it.label}" } ?: "0-100 for every player after each game", style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(film?.let { "0-100 for every player · Week ${it.week}: ${it.label}" } ?: "0-100 for every player after each game", style = FoType.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             Text("Open", style = FoType.bodyStrong.copy(color = LocalAccent.current))
         }

@@ -104,7 +104,7 @@ fun FoTopBar(
             }
             Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
                 Text(title, style = FoType.title.copy(color = onBar), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (subtitle != null) Text(subtitle, style = FoType.small.copy(color = OnBarSoft), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (subtitle != null) Text(subtitle, style = FoType.small.copy(color = OnBarSoft), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             CompositionLocalProvider(LocalOnBar provides true) { right?.invoke(this) }
             if (action != null && onAction != null) {
@@ -189,13 +189,13 @@ fun PanelRow(
 ) {
     if (!first) Hairline(Fo.LineSoft)
     Row(
-        Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).heightIn(min = 50.dp).padding(horizontal = 12.dp, vertical = 6.dp),
+        Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).heightIn(min = 50.dp).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leading != null) { leading(); HGap(10.dp) }
         Column(Modifier.weight(1f)) {
-            Text(title, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (detail != null) Text(detail, style = FoType.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(title, style = FoType.bodyStrong, maxLines = 4, overflow = TextOverflow.Ellipsis)
+            if (detail != null) Text(detail, style = FoType.small, maxLines = 4, overflow = TextOverflow.Ellipsis)
         }
         if (status != null) { HGap(8.dp); Text(status, style = FoType.small.copy(color = statusColor, fontWeight = FontWeight.SemiBold)) }
         if (onClick != null) { HGap(6.dp); LineIcon(LineIcons.Chevron, Fo.Faint, 14.dp, 2f) }

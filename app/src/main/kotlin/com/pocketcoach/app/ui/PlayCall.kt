@@ -275,14 +275,15 @@ internal fun ConceptGrid(tiles: List<ConceptTile>, compact: Boolean = false, onP
 private fun PickerHeader(title: String, count: Int, noun: String = "play", onBack: () -> Unit, tabs: (@Composable (Modifier) -> Unit)? = null) {
     Row(Modifier.fillMaxWidth().padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Column(
-            Modifier.widthIn(max = if (tabs == null) 400.dp else 168.dp).heightIn(min = 42.dp).clip(CardShape).background(Pc.Card)
+            // With filters beside it, the back button shares the row (about 2 to 3) so big text never squeezes them out.
+            (if (tabs == null) Modifier.widthIn(max = 400.dp) else Modifier.weight(1f).widthIn(max = 168.dp)).heightIn(min = 42.dp).clip(CardShape).background(Pc.Card)
                 .clickable(onClick = onBack).padding(horizontal = 10.dp, vertical = 3.dp),
             verticalArrangement = Arrangement.Center,
         ) {
             Text("◀ ${title.uppercase()}", style = PcType.label.copy(color = Pc.Gold, fontSize = 13.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text("$count $noun${if (count == 1) "" else "s"} · tap to go back", style = PcType.small.copy(fontSize = 10.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        tabs?.invoke(Modifier.weight(1f))
+        tabs?.invoke(Modifier.weight(1.5f))
     }
 }
 

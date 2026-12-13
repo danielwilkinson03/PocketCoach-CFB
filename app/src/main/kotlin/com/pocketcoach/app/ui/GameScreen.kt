@@ -72,6 +72,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import com.pocketcoach.engine.sim.GameEvent
 import com.pocketcoach.engine.sim.GameSim
+import com.pocketcoach.engine.sim.scoreboard
 import com.pocketcoach.engine.sim.HardCountThen
 import com.pocketcoach.engine.sim.KickoffChoice
 import com.pocketcoach.engine.sim.ReturnCall
@@ -107,6 +108,8 @@ fun GameScreen(vm: AppViewModel) {
     var anim by remember { mutableStateOf<PlayAnim?>(null) }
     var animBallOn by remember { mutableIntStateOf(25) }
     var animOffense by remember { mutableStateOf(TeamSide.AWAY) }
+    /** The score bar as it was just before the snap, shown until the play animation ends so it can't spoil the result. */
+    var animBoard by remember { mutableStateOf<com.pocketcoach.engine.sim.Scoreboard?>(null) }
     var frame by remember { mutableFloatStateOf(0f) }
     var skip by remember { mutableStateOf(false) }
     var lastText by remember {
@@ -240,9 +243,10 @@ fun GameScreen(vm: AppViewModel) {
     }
 
     /** Handle a finished snap: queue its animation, then show the result. */
-    fun handle(o: SnapOutcome, bu: Int, bo: Int) {
+    fun handle(o: SnapOutcome, bu: Int, bo: Int, board: com.pocketcoach.engine.sim.Scoreboard) {
         val good = userGood(o, bu, bo)
         if (o.anim != null) {
+            animBoard = board
             animBallOn = o.ballOnBefore
             animOffense = o.offenseBefore
             frame = 0f
@@ -275,13 +279,14 @@ fun GameScreen(vm: AppViewModel) {
         val wasCall = pending is Pending.OffenseCall || pending is Pending.DefenseCall
         try {
             val bu = sim.score(sim.userSide); val bo = sim.score(sim.userSide.other())
+            val board = sim.scoreboard(shownClock)
             val o = block()
             // The game wasn't waiting for this input (a stray or repeated tap): nothing happened, just re-read what it wants.
             if (o.ignored) { refreshPending(); return }
             if (user && wasCall) userSnaps++
             vm.recordGame()
             if (sim.atHalftime) halftime = true
-            handle(o, bu, bo)
+            handle(o, bu, bo, board)
         } finally {
             // With an animation queued, the playback effect clears busy when the play has been shown.
             if (anim == null) busy = false
@@ -295,11 +300,12 @@ fun GameScreen(vm: AppViewModel) {
         busy = true
         try {
             val bu = sim.score(sim.userSide); val bo = sim.score(sim.userSide.other())
+            val board = sim.scoreboard(shownClock)
             val o = sim.decideFourth(choice)
             sim.lastSuggestion?.let { lastText = it }
             vm.recordGame()
             if (sim.atHalftime) halftime = true
-            if (o != null && !o.ignored) handle(o, bu, bo) else refreshPending()
+            if (o != null && !o.ignored) handle(o, bu, bo, board) else refreshPending()
         } finally {
             if (anim == null) busy = false
             lastUserSnapEnd = android.os.SystemClock.elapsedRealtime()
@@ -363,6 +369,7 @@ fun GameScreen(vm: AppViewModel) {
             vm.haptics.react(o.events, pendingGood)
         }
         anim = null
+        animBoard = null
         pendingPlay = null
         busy = false
         if (sim.isOver) vm.go(Screen.PostGame) else refreshPending()
@@ -415,8 +422,10 @@ fun GameScreen(vm: AppViewModel) {
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
         val panelMax = callPanelMax(maxHeight)
         Column(Modifier.fillMaxSize()) {
-            ScoreBar(sim, shownClock, if (calling) playClock else null, onPause = { paused = true })
-            PulseStrip(sim)
+            // While a play animates, the bar keeps its pre-snap look (down, distance, spot, score, clock) until the dots stop.
+            val board = if (anim != null) animBoard else null
+            ScoreBar(sim, shownClock, if (calling) playClock else null, onPause = { paused = true }, frozen = board)
+            PulseStrip(sim, board)
             // Field
             val offInfo = if (anim != null) sim.team(animOffense).info else sim.offenseTeam.info
             val defInfo = if (anim != null) sim.team(animOffense.other()).info else sim.defenseTeam.info
@@ -795,23 +804,26 @@ private fun pinToSheet(vm: AppViewModel, offense: Boolean, s: SheetSituation, id
 private fun lerpPt(a: Pt, b: Pt, f: Float) = Pt(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f)
 
 @Composable
-internal fun ScoreBar(sim: GameSim, clock: Int, playClock: Int?, onPause: () -> Unit) = CapTextScale(SCORE_BAR_TEXT_CAP) {
+internal fun ScoreBar(
+    sim: GameSim, clock: Int, playClock: Int?, onPause: () -> Unit, frozen: com.pocketcoach.engine.sim.Scoreboard? = null,
+) = CapTextScale(SCORE_BAR_TEXT_CAP) {
     val home = sim.setup.home.info
     val away = sim.setup.away.info
+    val b = frozen ?: sim.scoreboard(clock)
     Column(Modifier.fillMaxWidth().background(Pc.NavyDark)) {
         Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min).heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
-            TeamScore(away.abbr, sim.awayScore, teamColor(away.primaryColor), sim.possession == TeamSide.AWAY, sim.awayTimeouts, Modifier.weight(1f))
+            TeamScore(away.abbr, b.awayScore, teamColor(away.primaryColor), b.possession == TeamSide.AWAY, b.awayTimeouts, Modifier.weight(1f))
             Column(Modifier.padding(horizontal = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(sim.periodText(), style = PcType.label.copy(color = Pc.Text))
-                Text(GameSim.fmtClock(clock), style = PcType.title)
+                Text(b.period, style = PcType.label.copy(color = Pc.Text))
+                Text(GameSim.fmtClock(b.clock), style = PcType.title)
             }
-            TeamScore(home.abbr, sim.homeScore, teamColor(home.primaryColor), sim.possession == TeamSide.HOME, sim.homeTimeouts, Modifier.weight(1f))
+            TeamScore(home.abbr, b.homeScore, teamColor(home.primaryColor), b.possession == TeamSide.HOME, b.homeTimeouts, Modifier.weight(1f))
             Box(Modifier.fillMaxHeight().clickable(onClick = onPause).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
                 Text("❚❚", style = PcType.title)
             }
         }
         Row(Modifier.fillMaxWidth().background(Pc.Gold).padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(sim.situationText(), style = PcType.title.copy(color = Pc.NavyDark, fontSize = 17.sp), modifier = Modifier.weight(1f))
+            Text(b.situation, style = PcType.title.copy(color = Pc.NavyDark, fontSize = 17.sp), modifier = Modifier.weight(1f))
             if (playClock != null) {
                 Text(":%02d".format(max(0, playClock)), style = PcType.title.copy(color = if (playClock <= 5) Color(0xFFB0001A) else Pc.NavyDark, fontSize = 17.sp))
             }

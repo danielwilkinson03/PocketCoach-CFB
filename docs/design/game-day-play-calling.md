@@ -99,7 +99,7 @@ tools stay above the picker.
 ## The big playbook: concept, formation and personnel (Daniel asked, December 13, 2026)
 
 - **Far more plays:** 16 formations (added Gun Trey, Gun Split Backs, Pistol Wing, Singleback Doubles,
-  Singleback Trips, I-Form Twins, Strong I, Weak I) and close to 200 offensive plays. About 45 are new designs
+  Singleback Trips, I-Form Twins, Strong I, Weak I) and 217 offensive plays (up from 48). About 45 are new designs
   (Iso, Trap, Split Zone, Jet Sweep, Buck Sweep, Drive, Flood, Shallow Cross, Scissors, Sluggo, Post-Corner,
   Jailbreak and Slip screens, PA Yankee, Inverted Veer, Midline, a 13-personnel jumbo package and more); the rest
   are formation versions of the classics (Mesh from five formations, Inside Zone from five...).

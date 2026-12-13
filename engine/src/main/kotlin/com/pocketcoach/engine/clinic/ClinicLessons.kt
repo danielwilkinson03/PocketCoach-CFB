@@ -699,7 +699,7 @@ object ClinicLessons {
 
     private val formations = ClinicLesson(
         id = "formations_playbook", chapter = ClinicChapter.GAME_DAY, title = "Formations and the big playbook",
-        summary = "Sixteen formations and close to 200 plays: how to find the one you want fast.",
+        summary = "Sixteen formations and over 200 plays: how to find the one you want fast.",
         pages = listOf(
             ClinicPage(
                 "Same play, different look",

@@ -24,9 +24,6 @@ class AppPrefs(context: Context) {
     /** The play picker opens on personnel packages instead of concepts. */
     var pickByPersonnel by mutableStateOf(false)
         private set
-    /** How the offense play picker groups plays first: by concept, formation or personnel. */
-    var offenseGroup by mutableStateOf(com.pocketcoach.app.ui.PlayGroup.CONCEPT)
-        private set
 
     /** Copy the stored values into [A11y] so every screen picks them up. */
     fun load() {
@@ -35,14 +32,6 @@ class AppPrefs(context: Context) {
         vibration = prefs.getBoolean(KEY_VIBRATION, true)
         loadReminder()
         pickByPersonnel = prefs.getBoolean(KEY_PICK_PERSONNEL, false)
-        // Before the formation choice existed, the offense followed the By personnel switch.
-        offenseGroup = prefs.getString(KEY_OFFENSE_GROUP, null)?.let { n -> com.pocketcoach.app.ui.PlayGroup.entries.firstOrNull { it.name == n } }
-            ?: if (pickByPersonnel) com.pocketcoach.app.ui.PlayGroup.PERSONNEL else com.pocketcoach.app.ui.PlayGroup.CONCEPT
-    }
-
-    fun saveOffenseGroup(g: com.pocketcoach.app.ui.PlayGroup) {
-        offenseGroup = g
-        prefs.edit().putString(KEY_OFFENSE_GROUP, g.name).apply()
     }
 
     fun savePickByPersonnel(on: Boolean) {
@@ -128,7 +117,6 @@ class AppPrefs(context: Context) {
 
         private const val KEY_ICON = "icon_team"
         private const val KEY_PICK_PERSONNEL = "pick_by_personnel"
-        private const val KEY_OFFENSE_GROUP = "offense_group"
         private const val KEY_TEXT = "text_scale"
         private const val KEY_CB = "colorblind"
         private const val KEY_VIBRATION = "vibration"

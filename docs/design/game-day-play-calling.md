@@ -106,10 +106,9 @@ tools stay above the picker.
 - **One design, many looks:** a formation version keeps its design (`OffPlay.design`), so it beats the same
   coverages and the computer reads it the same way; only the pre-snap picture changes. A fullback in a formation
   version never runs deep (his route turns into a flat). Original play ids never change (saves, sheets).
-- **Picking plays (option Claude recommended, decision card posted):** the first step of the offense picker has
-  three tabs, Concept / Formation / Personnel (remembered on the phone). After a group is tapped,
-  filter buttons beside the back button narrow it by the other two (each choice shows how many plays it leaves,
-  Any clears it). Big groups go on pages sized to fit the screen (six cards on a Pixel 9 Pro mid-game): swipe or tap the arrows, never scroll. The defense picker
+- **Picking plays (Daniel chose "three filters always on top", December 13, 2026):** the offense picker has no
+  first step any more. Concept, Formation and Personnel filter buttons (plus ★ Mine once you have drawn plays) sit
+  above one list of every play that matches them all (each choice shows how many plays it leaves, Any clears it). Big groups go on pages sized to fit the screen (six cards on a Pixel 9 Pro mid-game): swipe or tap the arrows, never scroll. The defense picker
   keeps its two choices.
 - The computer coaches call the new plays and formations too. Rules version 30.
 ## At the line: audibles, hot routes and defensive checks (decided, December 2026)

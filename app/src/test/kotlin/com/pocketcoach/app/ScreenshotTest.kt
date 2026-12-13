@@ -193,7 +193,7 @@ class ScreenshotTest {
         paparazzi.snapshot {
             PocketCoachTheme {
                 Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
-                    OffensePicker(nearGoal = false, group = com.pocketcoach.app.ui.PlayGroup.PERSONNEL) { _, _, _ -> }
+                    OffensePicker(nearGoal = false, startConcept = "P:TWELVE") { _, _, _ -> }
                     OffensePicker(nearGoal = false, startConcept = "P:TEN", answer = { _, _ -> com.pocketcoach.engine.sim.DefPackage.DIME }) { _, _, _ -> }
                 }
             }

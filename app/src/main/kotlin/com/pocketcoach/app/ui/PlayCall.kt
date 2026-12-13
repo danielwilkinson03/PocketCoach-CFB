@@ -459,12 +459,6 @@ private fun minePlays(custom: List<OffPlay>, nearGoal: Boolean) = custom.filter 
 /** Key prefix for a personnel package on the first step of the picker (the rest is the enum name). */
 private const val PKG = "P:"
 
-/** Key prefix for a formation on the first step of the offense picker (the rest is the enum name). */
-private const val FORM = "F:"
-
-/** How the first step of the offense picker groups the plays. Remembered on the phone. */
-enum class PlayGroup(val label: String) { CONCEPT("Concept"), FORMATION("Formation"), PERSONNEL("Personnel") }
-
 /** "By concept" / "By personnel": how the first step of the defense picker groups the calls. Remembered on the phone. */
 @Composable
 private fun GroupToggle(byPersonnel: Boolean, onChange: (Boolean) -> Unit) {
@@ -474,11 +468,11 @@ private fun GroupToggle(byPersonnel: Boolean, onChange: (Boolean) -> Unit) {
 /** The three filters of the offense picker. Null = any. */
 private data class OffFilter(val concept: OffConcept? = null, val formation: Formation? = null, val personnel: Personnel? = null, val mine: Boolean = false)
 
-/** Every play (yours first) that passes all the filters that are set. */
+/** Every play (yours first) that passes all the filters that are set, runs first through trick plays last. */
 private fun filtered(f: OffFilter, nearGoal: Boolean, custom: List<OffPlay>): List<OffPlay> {
     val mine = minePlays(custom, nearGoal)
     if (f.mine) return mine.filter { (f.concept == null || it.concept == f.concept) && (f.formation == null || it.formation == f.formation) && (f.personnel == null || it.personnel == f.personnel) }
-    return Playbook.browse(f.concept, f.formation, f.personnel, nearGoal, mine)
+    return Playbook.browse(f.concept, f.formation, f.personnel, nearGoal, mine).sortedBy { if (it.isCustom) -1 else it.concept.ordinal }
 }
 
 /** Which filter chip is open (its choices replace the play cards until one is picked). */
@@ -491,10 +485,10 @@ private const val PAGE_ROWS = 3
 private val PAGE_MIN_ART = 32.dp
 
 /**
- * Offense play call, in two steps like a console playbook: first pick a concept (inside run, quick pass, ★ My plays...),
- * a formation (Gun Trips, I-Form Pro...) or a personnel package (10, 11, 12...); then see its plays as play-art cards,
- * narrowed by the other two with the filter buttons beside the back button. Tap a card to select it, flip it, set the
- * tempo, then CALL. Big groups go on pages: swipe the cards or tap the arrows.
+ * Offense play call: three filter buttons always on top (Concept, Formation, Personnel, plus ★ Mine when you have drawn
+ * plays) over one list of every play that matches them, as play-art cards a page at a time (swipe or tap the arrows,
+ * never scroll). Tap a filter to pick a choice (each shows how many plays it leaves; Any clears it), tap a card to
+ * select it, flip it, set the tempo, then CALL.
  */
 @Composable
 fun OffensePicker(
@@ -506,13 +500,10 @@ fun OffensePicker(
     tempo: Tempo = Tempo.NORMAL,
     onTempo: (Tempo) -> Unit = {},
     /**
-     * Opens straight on one group's plays (screenshots and tests): a concept name, "mine", "P:" + a personnel name or
-     * "F:" + a formation name. Null starts on the group buttons.
+     * Opens with one filter already set (screenshots and tests): a concept name, "mine", "P:" + a personnel name or
+     * "F:" + a formation name ("OPEN:FORMATION" opens that filter's choices). Null opens on every play.
      */
     startConcept: String? = null,
-    /** How the first step groups the plays (the phone remembers the choice). */
-    group: PlayGroup = PlayGroup.CONCEPT,
-    onGroup: (PlayGroup) -> Unit = {},
     /** The package the defense will most likely send out against a personnel group at this tempo, if known. */
     answer: ((Personnel, Tempo) -> DefPackage)? = null,
     /** Show the tempo row (off on the game screen, where the tempo lives in the clock tray). */
@@ -528,11 +519,14 @@ fun OffensePicker(
     // One Column around every row, so the picker stacks top to bottom wherever it is placed
     // (inside a Box its rows were drawn on top of each other, covering the clock tools: v0.3.0 bug).
     Column(modifier.fillMaxWidth()) {
-        OffensePickerRows(nearGoal, custom, isPinned, onPin, tempo, onTempo, startConcept, group, onGroup, answer, showTempo, fitHeight, onCall)
+        OffensePickerRows(nearGoal, custom, isPinned, onPin, tempo, onTempo, startConcept, answer, showTempo, fitHeight, onCall)
     }
 }
 
-/** The group key of the first step as filters ("MEDIUM_PASS", "mine", "P:TEN", "F:BUNCH"). */
+/** Key prefix for a formation in [OffensePicker]'s start filter (the rest is the enum name). */
+private const val FORM = "F:"
+
+/** A start filter as filters ("MEDIUM_PASS", "mine", "P:TEN", "F:BUNCH"). */
 private fun filterFor(key: String): OffFilter = when {
     key == "mine" -> OffFilter(mine = true)
     key.startsWith(PKG) -> OffFilter(personnel = Personnel.entries.firstOrNull { it.name == key.removePrefix(PKG) })
@@ -549,17 +543,15 @@ private fun ColumnScope.OffensePickerRows(
     tempo: Tempo,
     onTempo: (Tempo) -> Unit,
     startConcept: String?,
-    group: PlayGroup,
-    onGroup: (PlayGroup) -> Unit,
     answer: ((Personnel, Tempo) -> DefPackage)?,
     showTempo: Boolean,
     fit: Boolean,
     onCall: (OffPlay, Boolean, Tempo) -> Unit,
 ) {
-    // The group picked on the first step (null = still on it), and the filters narrowing it down.
-    var groupKey by remember { mutableStateOf(startConcept) }
+    // The filters (all Any to start) and which filter's choices are open.
     var filter by remember { mutableStateOf(startConcept?.let { filterFor(it) } ?: OffFilter()) }
-    var open by remember { mutableStateOf<FilterKind?>(null) }
+    // "OPEN:FORMATION" (screenshots) opens that filter's choices.
+    var open by remember { mutableStateOf(FilterKind.entries.firstOrNull { "OPEN:" + it.name == startConcept }) }
     var index by remember { mutableIntStateOf(0) }
     var page by remember { mutableIntStateOf(0) }
     var flipped by remember { mutableStateOf(false) }
@@ -572,59 +564,22 @@ private fun ColumnScope.OffensePickerRows(
         }
     }
 
-    val key = groupKey
-    if (key == null || (key == "mine" && custom.isEmpty())) {
-        TabRow(PlayGroup.entries.map { it to it.label }, group, onPick = onGroup)
-        val tiles = buildList {
-            when (group) {
-                PlayGroup.CONCEPT -> {
-                    if (custom.isNotEmpty()) add(ConceptTile("mine", "★ My plays", "${minePlays(custom, nearGoal).size} drawn by you"))
-                    OffConcept.entries.forEach { oc -> add(ConceptTile(oc.name, oc.label, "${filtered(OffFilter(concept = oc), nearGoal, custom).size} plays")) }
-                }
-                PlayGroup.FORMATION -> Formation.entries.forEach { f ->
-                    val plays = filtered(OffFilter(formation = f), nearGoal, custom)
-                    if (plays.isNotEmpty() && (nearGoal || f != Formation.GOAL_LINE)) {
-                        add(ConceptTile(FORM + f.name, f.label, "${plays.size} plays · ${plays.map { it.personnel }.distinct().sortedBy { Personnel.order.indexOf(it) }.joinToString("/") { it.code }}"))
-                    }
-                }
-                PlayGroup.PERSONNEL -> Personnel.order.forEach { p ->
-                    val n = filtered(OffFilter(personnel = p), nearGoal, custom).size
-                    if (n > 0) add(ConceptTile(PKG + p.name, "${p.code} · ${p.label}", "$n plays"))
-                }
-            }
-        }
-        FitBody("offense concepts", fit) {
-            ConceptGrid(tiles, compact = group == PlayGroup.FORMATION) { k ->
-                groupKey = k; filter = filterFor(k); open = null; index = 0; page = 0
-            }
-        }
-        return
-    }
-
-    val inGroup = remember(key, nearGoal, custom) { filtered(filterFor(key), nearGoal, custom) }
-    val plays = remember(filter, nearGoal, custom) { filtered(filter, nearGoal, custom).ifEmpty { inGroup } }
-    val base = filterFor(key)
-    val title = when {
-        base.mine -> "★ My plays"
-        base.personnel != null -> "${base.personnel.code} personnel"
-        base.formation != null -> base.formation.label
-        else -> base.concept?.label ?: "Plays"
-    }
-    // The two filters the group doesn't already fix (three for your own plays, which can be anything).
-    val kinds = buildList {
-        if (base.concept == null) add(FilterKind.CONCEPT)
-        if (base.formation == null) add(FilterKind.FORMATION)
-        if (base.personnel == null) add(FilterKind.PERSONNEL)
-    }.let { if (base.mine) it.take(2) else it }
+    if (filter.mine && custom.isEmpty()) filter = filter.copy(mine = false)
+    val plays = remember(filter, nearGoal, custom) { filtered(filter, nearGoal, custom).ifEmpty { filtered(OffFilter(), nearGoal, custom) } }
     fun valueOf(k: FilterKind): String? = when (k) {
         FilterKind.CONCEPT -> filter.concept?.label
         FilterKind.FORMATION -> filter.formation?.short
         FilterKind.PERSONNEL -> filter.personnel?.code
     }
-    val back = { groupKey = null; filter = OffFilter(); open = null; index = 0; page = 0 }
-    PickerHeader(title, plays.size, onBack = back) { m ->
-        Row(m, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            kinds.forEach { k -> FilterChip(k.label, valueOf(k), open == k, Modifier.weight(1f)) { open = if (open == k) null else k } }
+    // The three filters, always on top; ★ Mine beside them once you have drawn plays.
+    Row(Modifier.fillMaxWidth().padding(top = 2.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FilterKind.entries.forEach { k -> FilterChip(k.label, valueOf(k), open == k, Modifier.weight(1f).fillMaxHeight()) { open = if (open == k) null else k } }
+        if (custom.isNotEmpty()) {
+            Box(
+                Modifier.widthIn(min = 56.dp).fillMaxHeight().heightIn(min = 42.dp).clip(CardShape).background(if (filter.mine) Pc.Gold else Pc.Card)
+                    .clickable { filter = filter.copy(mine = !filter.mine); open = null; index = 0; page = 0 }.padding(horizontal = 6.dp),
+                contentAlignment = Alignment.Center,
+            ) { Text("★ MINE", style = PcType.label.copy(fontSize = 12.sp, color = if (filter.mine) Pc.NavyDark else Pc.Text), maxLines = 1) }
         }
     }
 
@@ -664,8 +619,8 @@ private fun ColumnScope.OffensePickerRows(
         idOf = { it.id }, title = { (if (it.isCustom) "★ " else "") + it.name },
         sub = { p ->
             when {
-                base.personnel != null || filter.personnel != null -> "${p.formation.short} · ${p.concept.label}"
-                base.formation != null || filter.formation != null -> "${p.personnel.code} · ${p.concept.label}"
+                filter.concept == null -> "${p.concept.label} · ${p.formation.short}"
+                filter.personnel != null -> "${p.formation.short} · ${p.concept.label}"
                 else -> "${p.formation.short} · ${p.personnel.code}"
             }
         },
@@ -682,7 +637,7 @@ private fun ColumnScope.OffensePickerRows(
     ) { onCall(play, flipped, tempo) }
 }
 
-/** A filter button beside the back button: its name over what it is set to, gold while its choices are open. */
+/** A filter button on top of the play cards: its name over what it is set to, gold while its choices are open. */
 @Composable
 private fun FilterChip(label: String, value: String?, open: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val set = value != null

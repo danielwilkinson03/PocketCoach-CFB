@@ -448,13 +448,13 @@ object ClinicLessons {
 
     private val callingPlays = ClinicLesson(
         id = "calling_plays", chapter = ClinicChapter.GAME_DAY, title = "Calling a play",
-        summary = "Pick a concept, see its plays, flip, tempo.", forRole = "OC / HC",
+        summary = "Filter the plays, pick one, flip, tempo.", forRole = "OC / HC",
         pages = listOf(
             ClinicPage(
                 "Find the play",
                 listOf(
-                    "First tap a concept button: inside run, outside run, quick pass, medium pass, deep shot, screen, play action, QB run or trick play. Plays you drew sit under ★ My plays.",
-                    "Every play in that concept then shows at once, each with its diagram, all on one screen with no scrolling. Tap one to select it (gold border). The formation chips beside the back button narrow the list, and the back button (◀ and the concept's name) goes back.",
+                    "Three filter buttons sit on top of the plays: Concept (inside run, outside run, quick pass, medium pass, deep shot, screen, play action, QB run or trick play), Formation and Personnel. Tap one and pick a choice; Any clears it. Plays you drew sit under ★ Mine.",
+                    "Every play that matches all three shows below as cards with their diagrams, a page at a time with no scrolling: swipe sideways or tap the arrows for the next page. Tap a card to select it (gold border).",
                     "The row of buttons above the plays holds everything else: Clock opens the clock tray, Hard count, Energy (your most tired group; tap for the rotation) and Read (show or hide the pre-snap read).",
                 ),
             ),
@@ -479,8 +479,8 @@ object ClinicLessons {
         quiz = listOf(
             ClinicQuestion(
                 "How do you find a play-action pass on game day?",
-                listOf("Swipe through every play one by one", "Tap the Play action concept, then pick from its plays", "Ask the head coach"),
-                1, "Tap a concept button and every play in it shows at once. Tap the one you want, then CALL.",
+                listOf("Swipe through every play one by one", "Set the Concept filter to Play action, then pick from its plays", "Ask the head coach"),
+                1, "Set the Concept filter and only those plays are left. Tap the one you want, then CALL.",
             ),
             ClinicQuestion(
                 "On a play card, which route is the quarterback's first read?",
@@ -672,7 +672,7 @@ object ClinicLessons {
             ClinicPage(
                 "Picking plays by personnel",
                 listOf(
-                    "At the top of the play picker, switch between Concept, Formation and Personnel. Personnel shows a button for each package; tap one to see every play you can call from it, then narrow it down with the Concept and Formation buttons.",
+                    "Tap the Personnel filter on top of the play picker and pick a package to see every play you can call from it, then narrow it down with the Concept and Formation filters.",
                     "On defense, By personnel lets you choose the package yourself (Base, Nickel, Dime, 3rd-down rush or Goal line) and shows only the defenses that work from it. By concept leaves the subs to your staff, who match the offense.",
                     "Your depth chart decides who plays: the fourth receiver, the second and third tight ends, the nickel and dime backs, and your fifth lineman come from it. In the play editor you can pick the personnel for any play you draw.",
                 ),
@@ -722,9 +722,9 @@ object ClinicLessons {
             ClinicPage(
                 "Finding a play",
                 listOf(
-                    "Pick how to start with the tabs at the top of the play picker: Concept (quick pass, inside run...), Formation, or Personnel (10, 11, 12...). The phone remembers your choice.",
-                    "After you tap a group, the buttons beside the back button narrow it down by the other two. Tap one, pick a choice (the number tells you how many plays are left), or pick Any to clear it.",
-                    "Big groups go on pages, sized so the cards fit without scrolling. Swipe the cards sideways or tap the arrows. The CALL button always names the selected play.",
+                    "Three filters sit on top of the play picker all the time: Concept (quick pass, inside run...), Formation, and Personnel (10, 11, 12...). They work together: set any or all of them.",
+                    "Tap a filter to see its choices; the number on each tells you how many plays it would leave. Pick Any to clear it.",
+                    "The plays that match go on pages, sized so the cards fit without scrolling. Swipe the cards sideways or tap the arrows. The CALL button always names the selected play.",
                 ),
             ),
         ),
@@ -736,8 +736,8 @@ object ClinicLessons {
             ),
             ClinicQuestion(
                 "You want a play action pass with two tight ends on the field. Fastest way to find it?",
-                listOf("Personnel tab: 12, then Concept: Play action", "Scroll through every play", "Concept tab: Screen"), 0,
-                "Start with 12 personnel and narrow it by concept: every card left is play action with two tight ends.",
+                listOf("Set Personnel to 12 and Concept to Play action", "Page through every play", "Set Concept to Screen"), 0,
+                "Set both filters: every card left is play action with two tight ends.",
             ),
         ),
     )

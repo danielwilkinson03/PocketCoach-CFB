@@ -3384,8 +3384,10 @@ class GameSim(val setup: GameSetup) {
          *    goal line) and completions between the 20s are a touch easier.
          * 26: computer coaches use the full two-point chart through the second half (down 8 included), bold ones
          *    early too, like real FBS teams (about one try every four games).
+         * 27: routes near the goal line stop a yard inside the end line instead of running out the back of the end
+         *    zone, so the catch spot (and how deep the throw counts) fits the field that's left.
          */
-        const val RULES_VERSION = 26
+        const val RULES_VERSION = 27
         /** Marks a halftime input that carries matchup adjustments (see [halftimeChanges]). */
         const val MATCHUP_MARK = "MATCHUPS"
 

@@ -751,7 +751,7 @@ class PlayResolver(
             runReadDelay = if (play.run?.scheme == RunScheme.DRAW) 1.0f else 0.4f,
             highlightKey = carrier.key, deepZones = deepZoneKeys(ctx),
         )
-        return choreo.render(scene, ctx.distance.toFloat())
+        return choreo.render(scene, ctx.distance.toFloat(), endLine(ctx))
     }
 
     /**
@@ -792,6 +792,9 @@ class PlayResolver(
 
     private fun routesFor(ctx: PlayContext, off: List<Slot>, pressCorners: Boolean): List<Route> {
         val play = ctx.call.play
+        // Near the goal line a deep route runs out of field: the receiver settles a yard inside the end line and
+        // works along it (a fade ends in the back corner, a post flattens across the back of the end zone).
+        val routeBack = endLine(ctx) - ROUTE_END_LINE_GAP
         return play.routes.mapNotNull { (k, r) ->
             val s = off.firstOrNull { it.key == k } ?: return@mapNotNull null
             val wide = abs(s.start.x) > 15f
@@ -799,7 +802,7 @@ class PlayResolver(
             // A quarterback running a route (Philly Special) first drifts up behind the tackle, then releases.
             val base = if (k == Slots.QB) Pt(if (ctx.call.flipped) -3.5f else 3.5f, -1.3f) else s.start
             val pts = (if (k == Slots.QB) listOf(base) else emptyList()) +
-                routePoints(r, base, ctx.call.flipped).drop(1).map { Pt(clampX(it.x), it.y) }
+                routePoints(r, base, ctx.call.flipped).drop(1).map { Pt(clampX(it.x), min(it.y, routeBack)) }
             val delay = when {
                 k == Slots.QB -> 1.0f // Philly Special: the QB slips out after the pitch
                 r.depth == 0 && k == Slots.RB -> 0.6f // screens: sell the block first
@@ -1015,7 +1018,7 @@ class PlayResolver(
                 chance(0.25) -> {
                     val tThrow = timeToPressure.toFloat().coerceAtLeast(tReady + 0.2f)
                     val side = if (pick.route.slot.start.x < 0) -1f else 1f
-                    val away = Pt(side * 28f, max(2f, pick.route.at(tThrow).y))
+                    val away = Pt(side * 28f, max(2f, min(pick.route.at(tThrow).y, endLine(ctx) - 1f)))
                     passFilm = passFilm?.copy(miss = PassMiss.THROWN_AWAY)
                     return PlayResult(
                         PlayType.INCOMPLETE, 0, "Pressure! ${qb.shortName} throws it away.", clockStops = true, durationSeconds = 5,
@@ -1315,7 +1318,7 @@ class PlayResolver(
                 completed -> carrierPath!!.at(t)
                 interceptReturn != null -> interceptReturn.at(t - tCatch)
                 result == PassResult.THROWN_AWAY -> catchPt
-                else -> lerp(catchPt, catchPt + Pt(0f, 1.5f), ((t - tCatch) / 0.4f).coerceAtMost(1f))
+                else -> lerp(catchPt, Pt(catchPt.x, min(catchPt.y + 1.5f, endLine(ctx) - 0.3f).coerceAtLeast(catchPt.y)), ((t - tCatch) / 0.4f).coerceAtMost(1f))
             }
         }
         val scene = Scene(
@@ -1331,7 +1334,7 @@ class PlayResolver(
             highlightKey = if (completed) carrierKey else target.slot.key,
             passerKey = passerKey,
         )
-        return choreo.render(scene, ctx.distance.toFloat())
+        return choreo.render(scene, ctx.distance.toFloat(), endLine(ctx))
     }
 
     private fun animateSack(
@@ -1355,7 +1358,7 @@ class PlayResolver(
             tWhistle = tSack + 0.15f, endPt = sackPt, isRun = false, rushers = ctx.defPlay.rushers.toSet(), man = man, zones = zones,
             forcedTackler = rusher.key, highlightKey = passerKey, passerKey = passerKey, deepZones = deepZoneKeys(ctx),
         )
-        return choreo.render(scene, ctx.distance.toFloat())
+        return choreo.render(scene, ctx.distance.toFloat(), endLine(ctx))
     }
 
     private fun animateScramble(
@@ -1389,7 +1392,7 @@ class PlayResolver(
             carrierKey = passerKey, tCarry = tFlush, noTackle = td || oob, pushOut = oob, highlightKey = passerKey, passerKey = passerKey,
             deepZones = deepZoneKeys(ctx),
         )
-        return choreo.render(scene, ctx.distance.toFloat())
+        return choreo.render(scene, ctx.distance.toFloat(), endLine(ctx))
     }
 
     // ---------- trick plays ----------
@@ -1665,7 +1668,7 @@ class PlayResolver(
             carrierKey = carrier.key, tCarry = tCarry, noTackle = td || oob, pushOut = oob, runReadDelay = 0.3f, highlightKey = carrier.key,
             deepZones = deepZoneKeys(ctx),
         )
-        return choreo.render(scene, ctx.distance.toFloat())
+        return choreo.render(scene, ctx.distance.toFloat(), endLine(ctx))
     }
 
     /** Pre-snap picture without running the play, for the call screen. */
@@ -1687,6 +1690,8 @@ class PlayResolver(
         const val SACK_MAX = 0.30
         /** Seconds before a quick hot route is thrown. */
         const val HOT_TIME = 1.7
+        /** How far inside the end line (the back of the end zone) a route runner stays. */
+        const val ROUTE_END_LINE_GAP = 1.0f
         /**
          * The short field near the goal line (see [shortField]), at its fullest: a run's average gain drops this many
          * yards and a throw's completion chance this much. Set so about 62% of red zone trips end in a touchdown and

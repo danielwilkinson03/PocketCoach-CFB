@@ -2,6 +2,7 @@ package com.pocketcoach.engine
 
 import com.pocketcoach.engine.data.DataPackLoader
 import com.pocketcoach.engine.sim.DefLook
+import com.pocketcoach.engine.sim.MatchupAdjustment
 import com.pocketcoach.engine.sim.OffenseCall
 import com.pocketcoach.engine.sim.PlayContext
 import com.pocketcoach.engine.sim.PlayResolver
@@ -23,7 +24,19 @@ class QaEndZoneRegressionTest {
     private val away = TeamFactory.aiTeam(pack.teams.first { it.id == "michigan" }, 1L, 2026, idBase = 200_000)
 
     @Test
-    fun passesNearTheGoalLineStayInTheEndZone() {
+    fun passesNearTheGoalLineStayInTheEndZone() = check(matchups = false)
+
+    /**
+     * Daniel saw the same thing with the film room's matchup adjustments on (shadow, double, spy, chip, feed), which
+     * change who covers and who gets the ball: those plays must stay inside the end zone too.
+     */
+    @Test
+    fun matchupAdjustmentPlaysStayInTheEndZone() = check(matchups = true)
+
+    private fun check(matchups: Boolean) {
+        val all = if (matchups) MatchupAdjustment.entries.toSet() else emptySet()
+        home.liveMatchups = all
+        away.liveMatchups = all
         val resolver = PlayResolver(Random(7))
         val outBack = ArrayList<String>()
         val outSide = ArrayList<String>()
@@ -46,7 +59,7 @@ class QaEndZoneRegressionTest {
                 }
             }
         }
-        println("END ZONE plays=$plays out the back=${outBack.size} e.g. ${outBack.take(5)}")
+        println("END ZONE matchups=$matchups plays=$plays out the back=${outBack.size} e.g. ${outBack.take(5)}")
         println("END ZONE out the side=${outSide.size} e.g. ${outSide.take(5)}")
         assertTrue(outBack.isEmpty(), "dots past the back of the end zone: ${outBack.size}, e.g. ${outBack.take(5)}")
         assertTrue(outSide.isEmpty(), "route runners past the sideline: ${outSide.size}, e.g. ${outSide.take(5)}")

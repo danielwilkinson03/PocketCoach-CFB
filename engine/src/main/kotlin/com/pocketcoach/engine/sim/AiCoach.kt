@@ -539,6 +539,21 @@ object AiCoach {
         return null
     }
 
+    /**
+     * A coordinator asked the computer head coach for a timeout. He agrees unless it hurts the team: he keeps the
+     * last second-half timeout for the final two minutes, and he won't stop the clock for an opponent that's behind
+     * late in the game. Returns his reason for saying no, or null when he agrees.
+     */
+    fun refuseTimeout(g: GameSim, side: TeamSide): String? {
+        if (g.overtime > 0) return null
+        val q = g.quarter
+        val lead = g.score(side) - g.score(side.other())
+        val theirBall = g.possession != side
+        if (q == 4 && g.clock <= 300 && lead > 0 && theirBall && g.clockRunning) return "No. The clock is our friend, let it run."
+        if (q >= 3 && g.timeouts(side) == 1 && !(q == 4 && g.clock <= 120)) return "No. We're saving our last one for the end."
+        return null
+    }
+
     // ---------- clock management ----------
 
     /** Field goal chance at which a coach plays for the kick at the end of the game. */

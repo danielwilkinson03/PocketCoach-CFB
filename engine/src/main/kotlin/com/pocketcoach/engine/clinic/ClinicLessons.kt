@@ -232,11 +232,13 @@ object ClinicLessons {
                     "Tap Clock above the plays: the clock tray opens in place of the play cards. Only the tools that are legal right now show up. Tap one and the tray closes, or tap ✕ Close.",
                     "Kneel: the quarterback takes a knee and loses a yard. With the clock running, the play clock runs all the way down first, and the clock keeps running after it.",
                     "Spike: a quick snap thrown into the ground. It stops the clock but costs you a down, so it's never offered on 4th down.",
+                    "Timeout is the first button in the tray (on defense it's in the tool row). A head coach calls it. A coordinator asks the head coach for one, like over a real headset: he says yes unless he's saving his last second-half timeout for the final two minutes, or you're ahead late and stopping the clock would only help the other team.",
                 ),
                 Table(listOf(
                     "Spike" to "A few seconds, clock stops, lose a down",
                     "Fake spike" to "Look like a spike, then throw. Works best the first time",
                     "Timeout" to "Head coach: stop the clock now (also saves a delay of game)",
+                    "Ask HC for TO" to "Coordinator: ask the head coach to stop the clock",
                     "Play clock :03 + TO" to "Head coach: burn the play clock, then timeout",
                     "Run to :03 + TO" to "Head coach: burn the game clock to 0:03, then timeout",
                     "Kneel" to "About 40 seconds off a running clock, clock keeps running",

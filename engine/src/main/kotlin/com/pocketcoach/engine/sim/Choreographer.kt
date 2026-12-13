@@ -54,6 +54,8 @@ object Motion {
     fun follow(
         start: Pt, waypoints: List<Pt>, p: Player, delay: Float = 0f, maxTime: Float = 14f,
         speedScale: Float = 1f, startSpeed: Float = 0f,
+        /** Share of top speed he still has as he reaches the last point (0 = eases to a full stop). */
+        endSpeed: Float = 0.3f,
     ): SampledPath {
         val top = topSpeed(p) * speedScale
         val acc = accel(p)
@@ -75,7 +77,7 @@ object Motion {
                     val b = norm(legs[leg + 2] - target)
                     val cos = (a.x * b.x + a.y * b.y).coerceIn(-1f, 1f)
                     top * (0.35f + 0.25f * agility + 0.4f * ((cos + 1f) / 2f))
-                } else top * 0.3f
+                } else top * endSpeed
                 val brakeDist = (speed * speed - cornerSpeed * cornerSpeed).coerceAtLeast(0f) / (2f * acc * 1.4f)
                 speed = if (d <= brakeDist) max(cornerSpeed, speed - acc * 1.4f * DT) else min(top, speed + acc * DT)
                 var step = speed * DT
@@ -97,6 +99,42 @@ object Motion {
                 pts += pos
                 break
             }
+        }
+        return SampledPath(DT, pts)
+    }
+
+    /**
+     * A runner already moving at [v0] heads through [waypoints]: he can only change his velocity as fast as his
+     * legs allow, so a turn becomes a curve instead of a corner (a receiver caught in stride bends upfield).
+     * Passes each middle point within a stride and stops at the last one.
+     */
+    fun carry(start: Pt, v0: Pt, waypoints: List<Pt>, p: Player, maxTime: Float = 14f, maxY: Float = Float.MAX_VALUE): SampledPath {
+        val top = topSpeed(p)
+        val acc = accel(p) * 1.15f
+        val pts = ArrayList<Pt>()
+        var pos = start
+        var vel = v0
+        var leg = 0
+        var t = 0f
+        while (t <= maxTime) {
+            pts += pos
+            if (leg >= waypoints.size) break
+            val target = waypoints[leg]
+            val last = leg == waypoints.size - 1
+            val d = pos.dist(target)
+            if (last && d < 0.08f) { pts += target; break }
+            if (!last && d < 1.2f) { leg++; continue }
+            val speedWanted = if (last) min(top, sqrt(2f * acc * d) + 0.3f) else top
+            val want = norm(target - pos) * speedWanted
+            var dv = want - vel
+            val l = len(dv)
+            if (l > acc * DT) dv = dv * (acc * DT / l)
+            vel = vel + dv
+            val step = vel * DT
+            pos = if (last && len(step) >= d) target else pos + step
+            // He can't run through the back of the end zone.
+            if (pos.y > maxY) { pos = Pt(pos.x, maxY); if (vel.y > 0f) vel = Pt(vel.x, 0f) }
+            t += DT
         }
         return SampledPath(DT, pts)
     }
@@ -164,6 +202,9 @@ class Scene(
 )
 
 class Choreographer(private val rng: Random) {
+    private companion object {
+        const val SIDELINE_STOP = 26.3f
+    }
 
     private class Body(val slot: Slot, val offense: Boolean) {
         var pos = slot.start
@@ -320,6 +361,11 @@ class Choreographer(private val rng: Random) {
                 // The back of the end zone is a wall: pull up a step inside it.
                 val back = endLine - 0.4f
                 if (b.pos.y > back) { b.pos = Pt(b.pos.x, back); if (b.vel.y > 0f) b.vel = Pt(b.vel.x, 0f) }
+                // So is the sideline for anyone not carrying the ball: a receiver whose route is over pulls up at it.
+                if (abs(b.pos.x) > SIDELINE_STOP) {
+                    b.pos = Pt(SIDELINE_STOP * (if (b.pos.x > 0f) 1f else -1f), b.pos.y)
+                    if (b.vel.x * b.pos.x > 0f) b.vel = Pt(0f, b.vel.y)
+                }
             }
 
             if (step % 2 == 0) {

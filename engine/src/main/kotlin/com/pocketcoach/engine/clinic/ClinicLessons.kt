@@ -207,6 +207,13 @@ object ClinicLessons {
                 ),
             ),
             ClinicPage(
+                "Reading the dots",
+                listOf(
+                    "Every play is drawn like a real tracking-data replay. Receivers run through their breaks and catch the ball in stride; only hitches, curls and sit routes stop and turn back to the ball.",
+                    "Watch where an incompletion goes. A ball that sails past him, lands behind him or goes too wide was off target. A defender on his hip knocking it away is a breakup. A drop pops off his hands, and it's almost always with a defender close or arriving.",
+                ),
+            ),
+            ClinicPage(
                 "Pausing",
                 listOf(
                     "The pause button stops both clocks but hides the field and the play menus, so you can't study the defense for free.",

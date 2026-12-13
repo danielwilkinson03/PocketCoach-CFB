@@ -827,7 +827,8 @@ class PlayResolver(
 
     // ---------- passes ----------
 
-    class Route(val slot: Slot, val def: RouteDef, val path: SampledPath) {
+    /** [wps] and [delay]: how the path was built, so the animation can draw the same route run on past its end. */
+    class Route(val slot: Slot, val def: RouteDef, val path: SampledPath, val wps: List<Pt> = emptyList(), val delay: Float = 0f) {
         val depthClass get() = def.depth
         fun at(t: Float) = path.at(t)
     }
@@ -851,7 +852,7 @@ class PlayResolver(
                 r.depth == 0 && s.label == "TE" -> 0.7f
                 else -> 0.05f + jam
             }
-            Route(s, r, Motion.follow(s.start, pts, s.player, delay = delay, maxTime = 8f))
+            Route(s, r, Motion.follow(s.start, pts, s.player, delay = delay, maxTime = 8f), pts, delay)
         }
     }
 
@@ -1205,8 +1206,19 @@ class PlayResolver(
         }
         val why = when {
             pick.open < -0.5 -> "broken up by ${cover.player.shortName}"
-            chance(0.3) -> "dropped by ${recv.shortName}"
-            else -> "off target"
+            else -> {
+                // One roll splits the rest. Drops are mostly the contested ones (a man draped on him or a hit as the
+                // ball arrives); a wide-open drop happens, but rarely. The tighter the coverage, the more often the
+                // defender gets a hand on it. Real FBS: about one incompletion in eight is a drop, one in four a breakup.
+                val u = rng.nextDouble()
+                val pDrop = (0.2 - 0.06 * pick.open).coerceIn(0.06, 0.26)
+                val pBreakup = (0.24 - 0.12 * pick.open).coerceIn(0.04, 0.36)
+                when {
+                    u < pDrop -> "dropped by ${recv.shortName}"
+                    u < pDrop + pBreakup -> "broken up by ${cover.player.shortName}"
+                    else -> "off target"
+                }
+            }
         }
         passFilm = passFilm?.copy(miss = when {
             why.startsWith("broken") -> PassMiss.BROKEN_UP
@@ -1216,11 +1228,99 @@ class PlayResolver(
         return PlayResult(
             PlayType.INCOMPLETE, 0, "${play.name}: ${qb.shortName} looking for ${recv.shortName}, incomplete, $why.", clockStops = true, durationSeconds = 5,
             anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, cover, tThrow, catchPt, PassResult.INCOMPLETE, 0, 0, man, zones, air,
-                passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady,
-                // Broken up: he's on the ball. Dropped or off target: he's close but the ball beat him.
-                coverSep = if (screen) null else if (why.startsWith("broken")) 0.5f else 0.9f + animRng.nextFloat() * 1.6f) else null,
+                passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady, miss = passFilm?.miss,
+                // Broken up: he's on the ball. Dropped: he's close and maybe hits him as it arrives. Off target: close enough
+                // that the throw had to be perfect.
+                coverSep = if (screen) null else when {
+                    why.startsWith("broken") -> 0.5f
+                    why.startsWith("dropped") -> 0.7f + animRng.nextFloat() * (0.6f + 0.8f * pick.open.toFloat().coerceIn(0f, 2f))
+                    else -> 0.9f + animRng.nextFloat() * 1.6f
+                }) else null,
             passerId = qb.id,
         )
+    }
+
+    private class InStride(val tThrow: Float, val air: Float, val catchPt: Pt, val path: SampledPath)
+
+    /** Hitches, curls and other routes where the receiver stops and turns back to the ball. */
+    private fun settles(r: Route): Boolean {
+        val w = r.wps
+        if (w.isEmpty() || r.def.name in SETTLE_ROUTES) return true
+        val leg = w.last() - (if (w.size >= 2) w[w.size - 2] else r.slot.start)
+        return (leg.y < -0.2f && r.def.depth > 0) || Motion.len(leg) < 2f
+    }
+
+    /**
+     * The route as the dots show it: the same waypoints, but a receiver keeps running through the end of a
+     * breaking route (a slant keeps crossing, a go keeps going) and eases to a stop on a settling one.
+     */
+    private fun shownPath(ctx: PlayContext, r: Route, speedScale: Float = 1f, wait: Float = 0f): SampledPath {
+        if (r.wps.isEmpty()) return r.path
+        val wps = if (settles(r)) r.wps else {
+            val last = r.wps.last()
+            val dir = Motion.norm(last - (if (r.wps.size >= 2) r.wps[r.wps.size - 2] else r.slot.start))
+            val back = endLine(ctx) - ROUTE_END_LINE_GAP
+            val on = last + dir * 12f
+            if (abs(on.x) > 24.5f && abs(dir.x) > 0.5f) {
+                // Running out of room at the sideline: he turns it upfield along the boundary.
+                val edge = 24.5f * (if (on.x > 0f) 1f else -1f)
+                val k = if (abs(dir.x) > 1e-3f) ((edge - last.x) / dir.x).coerceAtLeast(0f) else 0f
+                val at = Pt(edge, min(last.y + dir.y * k, back))
+                val up = Pt(edge, min(at.y + 8f, back))
+                listOf(at, up).filter { it.dist(last) >= 0.8f }.let { r.wps + it.distinct() }
+            } else {
+                val ext = Pt(on.x.coerceIn(-25f, 25f), min(on.y, back))
+                if (ext.dist(last) >= 1.5f) r.wps + ext else r.wps
+            }
+        }
+        return Motion.follow(r.slot.start, wps, r.slot.player, delay = r.delay + wait, maxTime = 9f + wait, speedScale = speedScale, endSpeed = 0f)
+    }
+
+    /**
+     * When to throw so the ball meets the receiver in stride at the catch spot the play decided. If he gets there
+     * before the quarterback could have thrown, the ball leads him a little further along his route instead
+     * (as long as that still fits the result), or he runs the route a touch slower.
+     */
+    private fun inStride(
+        ctx: PlayContext, target: Route, shown: SampledPath, qbPath: SampledPath, simThrow: Float, simAir: Float, simCatch: Pt,
+        tReady: Float, maxY: Float,
+    ): InStride {
+        // A real college throw: a short dart is there in about half a second, a deep ball in about two.
+        fun airTo(t: Float, p: Pt) = 0.22f + p.dist(qbPath.at(t)) / 25f
+        val qbSet = qbPath.timeNear(qbPath.end, 0.4f) ?: 0f
+        val earliest = max(tReady + 0.15f, min(simThrow, max(0.75f, qbSet - 0.15f)))
+        val backY = endLine(ctx) - 0.6f
+        var firstArrive: Float? = null
+        for (scale in listOf(1f, 0.9f, 0.8f, 0.7f)) {
+            val path = if (scale == 1f) shown else shownPath(ctx, target, scale)
+            val t0 = path.timeNear(simCatch, 0.35f) ?: continue
+            if (firstArrive == null) firstArrive = t0
+            var tT = t0 - airTo(t0, simCatch)
+            tT = t0 - airTo(tT.coerceAtLeast(0f), simCatch)
+            if (tT >= earliest) return InStride(tT, t0 - tT, path.at(t0), path)
+            var tc = earliest + airTo(earliest, path.at(t0))
+            tc = earliest + airTo(earliest, path.at(tc))
+            val p = path.at(tc)
+            if (abs(p.x) <= 25.8f && p.y <= min(maxY, backY) && p.dist(simCatch) < 9f) return InStride(earliest, tc - earliest, p, path)
+        }
+        // Still too quick for the throw: he takes a beat before releasing (a back checks for the blitz, a receiver
+        // fights a jam), then runs the route at full speed into the ball.
+        val t1 = firstArrive
+        if (t1 != null) {
+            val tc = earliest + airTo(earliest, simCatch)
+            val wait = tc - t1 + 0.05f
+            // A back or tight end can stay in to block for a long beat first; a wideout only gets held up so long.
+            if (wait in 0f..(if (target.slot.label == "WR") 1.3f else 2.3f)) {
+                val path = shownPath(ctx, target, wait = wait)
+                val t0 = path.timeNear(simCatch, 0.35f)
+                if (t0 != null) {
+                    val tT = max(earliest, t0 - airTo(earliest, simCatch))
+                    val tc = max(t0, tT + 0.3f)
+                    return InStride(tT, tc - tT, path.at(tc), path)
+                }
+            }
+        }
+        return InStride(simThrow, simAir, simCatch, target.path)
     }
 
     private enum class PassResult { COMPLETE, COMPLETE_OOB, TOUCHDOWN, INCOMPLETE, INTERCEPTED, THROWN_AWAY }
@@ -1283,13 +1383,49 @@ class PlayResolver(
 
     private fun animatePass(
         ctx: PlayContext, off: List<Slot>, def: List<Slot>, routes: List<Route>, qbPath: SampledPath, target: Route, cover: Slot,
-        tThrow: Float, catchPt: Pt, result: PassResult, totalYards: Int, intReturn: Int,
+        simThrow: Float, simCatchPt: Pt, result: PassResult, totalYards: Int, intReturn: Int,
         man: Map<String, String>, zones: Map<String, Pt>, airTime: Float? = null,
         passerKey: String = Slots.QB, extra: Map<String, SampledPath> = emptyMap(), preBall: ((Float) -> Pt)? = null, tReady: Float = 0f,
-        ladder: Route? = null, coverSep: Float? = null,
+        ladder: Route? = null, coverSep: Float? = null, miss: PassMiss? = null,
     ): PlayAnim {
-        val air = airTime ?: (0.35f + catchPt.dist(qbPath.at(tThrow)) / 22f)
+        val simAir = airTime ?: (0.35f + simCatchPt.dist(qbPath.at(simThrow)) / 22f)
+        // Drawn like real tracking data: routes keep running past their last break, and the ball is thrown so it
+        // meets the receiver in stride (or as he settles on a hitch or curl), not after he's stood waiting for a second.
+        // The result is unchanged: same catch spot whenever possible, same end spot, same yards.
+        val retime = ladder == null && result != PassResult.THROWN_AWAY && target.wps.isNotEmpty()
+        val shown: Map<Route, SampledPath> = routes.associateWith { if (retime || (ladder != null && it !== target && it !== ladder)) shownPath(ctx, it) else it.path }
+        val endYards = if (result == PassResult.TOUCHDOWN) (100 - ctx.ballOn) + 2f else totalYards.toFloat()
+        val thrown = if (!retime) InStride(simThrow, simAir, simCatchPt, target.path) else inStride(
+            ctx, target, shown[target] ?: target.path, qbPath, simThrow, simAir, simCatchPt, tReady,
+            maxY = if (result == PassResult.COMPLETE || result == PassResult.COMPLETE_OOB) endYards - 1f else Float.MAX_VALUE,
+        )
+        val tThrow = thrown.tThrow
+        val air = thrown.air
+        val catchPt = thrown.catchPt
+        val targetPath = thrown.path
         val tCatch = tThrow + air
+        // Which way the receiver is moving as the ball gets there (for the catch, the drop and the miss).
+        val runDir = Motion.norm(targetPath.at(tCatch) - targetPath.at(tCatch - 0.15f)).let { if (Motion.len(it) < 0.5f) Pt(0f, 1f) else it }
+        val backY = endLine(ctx) - 0.3f
+        fun onField(p: Pt) = Pt(p.x.coerceIn(-28f, 28f), min(p.y, backY))
+        // An off-target throw sails past him, lands behind him or goes too wide: it never hits him in the hands.
+        val aimPt = if (result == PassResult.INCOMPLETE && miss == PassMiss.OFF_TARGET) {
+            val side = Pt(if (catchPt.x >= 0f) 1f else -1f, 0f)
+            val roll = animRng.nextFloat()
+            val deep = catchPt.y >= 15f
+            onField(when {
+                roll < (if (deep) 0.55f else 0.3f) -> catchPt + runDir * (2.5f + animRng.nextFloat() * 2.5f)
+                roll < (if (deep) 0.8f else 0.65f) -> catchPt + side * (2.2f + animRng.nextFloat() * 2f)
+                else -> catchPt + runDir * -(1.8f + animRng.nextFloat() * 1.5f) + Pt(0f, -0.6f)
+            })
+        } else catchPt
+        // After an incompletion the ball pops off his hands (drop), is knocked away (breakup) or skids on (miss).
+        val loosePt = when {
+            result != PassResult.INCOMPLETE -> catchPt
+            miss == PassMiss.BROKEN_UP -> onField(aimPt + Motion.norm(Pt(-runDir.y, runDir.x) * (if (animRng.nextBoolean()) 1f else -1f) + runDir * -0.5f) * (2f + animRng.nextFloat()))
+            miss == PassMiss.OFF_TARGET -> onField(aimPt + Motion.norm(aimPt - qbPath.at(tThrow)) * 1.5f)
+            else -> onField(aimPt + runDir * (1.2f + animRng.nextFloat()) + Pt(0f, 0.3f))
+        }
         val fixed = mutableMapOf<String, SampledPath>()
         fixed.putAll(extra)
         fixed[passerKey] = qbPath
@@ -1301,6 +1437,7 @@ class PlayResolver(
         var interceptReturn: SampledPath? = null
         for (r in routes) {
             if (r === target && completed) {
+                @Suppress("NAME_SHADOWING") val r = Route(r.slot, r.def, targetPath, r.wps, r.delay)
                 val endY = if (result == PassResult.TOUCHDOWN) (100 - ctx.ballOn) + 2f else totalYards.toFloat()
                 var endX = clampX(catchPt.x + (if (abs(catchPt.x) < 20f) catchPt.x.sign * min(4f, (endY - catchPt.y) * 0.25f) else 0f) + (animRng.nextFloat() - 0.5f) * 3f)
                 if (result == PassResult.COMPLETE_OOB) endX = 26.6f * (if (catchPt.x == 0f) 1f else catchPt.x.sign)
@@ -1327,12 +1464,16 @@ class PlayResolver(
                     endPt.dist(catchPt) > 6f -> listOf(mid, endPt)
                     else -> listOf(endPt)
                 }
-                val yac = Motion.follow(catchPt, yacWps, r.slot.player, startSpeed = speedAtCatch * 0.7f)
+                // He carries his momentum through the catch: caught in stride, he bends upfield in a curve rather
+                // than stopping and turning on a dime.
+                val v0 = runDir * (speedAtCatch * 0.9f)
+                val yac = if (speedAtCatch > 3f) Motion.carry(catchPt, v0, yacWps, r.slot.player, maxY = max(endPt.y, endLine(ctx) - 0.6f))
+                else Motion.follow(catchPt, yacWps, r.slot.player, startSpeed = speedAtCatch * 0.85f)
                 val full = concat(r.path, tCatch, yac)
                 fixed[r.slot.key] = full
                 tWhistle = (full.timeNear(endPt, 0.1f) ?: full.duration).coerceAtLeast(tCatch + 0.3f)
             } else if (r !== ladder || !completed) {
-                fixed[r.slot.key] = r.path
+                fixed[r.slot.key] = if (r === target) targetPath else shown[r] ?: r.path
             }
         }
         if (result == PassResult.INTERCEPTED) {
@@ -1355,14 +1496,14 @@ class PlayResolver(
                 preBall != null && t < tReady -> preBall(t)
                 t < 0.2f -> lerp(Pt(0f, -0.7f), off.first { it.key == Slots.QB }.start, t / 0.2f)
                 t < tThrow -> qbPath.at(t)
-                t < tCatch -> lerp(ballFrom, catchPt, (t - tThrow) / air)
+                t < tCatch -> lerp(ballFrom, aimPt, (t - tThrow) / air)
                 completed && carrierKey != target.slot.key && t < tCatch + 0.45f -> catcherPath!!.at(t)
                 completed && carrierKey != target.slot.key && t < tCarry ->
                     lerp(catcherPath!!.at(tCatch + 0.45f), carrierPath!!.at(tCarry), (t - (tCatch + 0.45f)) / (tCarry - tCatch - 0.45f))
                 completed -> carrierPath!!.at(t)
                 interceptReturn != null -> interceptReturn.at(t - tCatch)
                 result == PassResult.THROWN_AWAY -> catchPt
-                else -> lerp(catchPt, Pt(catchPt.x, min(catchPt.y + 1.5f, endLine(ctx) - 0.3f).coerceAtLeast(catchPt.y)), ((t - tCatch) / 0.4f).coerceAtMost(1f))
+                else -> lerp(aimPt, loosePt, ((t - tCatch) / 0.4f).coerceAtMost(1f))
             }
         }
         val scene = Scene(
@@ -1753,6 +1894,7 @@ class PlayResolver(
         const val TALENT_PREF = 0.4
         /** How far inside the end line (the back of the end zone) a route runner stays. */
         const val ROUTE_END_LINE_GAP = 1.0f
+        private val SETTLE_ROUTES = setOf("Hitch", "Stick", "Curl", "Comeback", "Sit")
         /**
          * The short field near the goal line (see [shortField]), at its fullest: a run's average gain drops this many
          * yards and a throw's completion chance this much. Set so about 62% of red zone trips end in a touchdown and

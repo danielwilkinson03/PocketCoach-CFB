@@ -59,7 +59,8 @@ class MovementRealismTest {
         val td = ballOn + r.yards >= 100
         if (r.type == PlayType.PASS_COMPLETE || r.type == PlayType.INCOMPLETE) {
             val cf = catchFrame(a, hl.points)
-            if (cf != null && !r.text.contains("throws it away")) {
+            // An off-target ball never reaches him, so there's no catch point to measure.
+            if (cf != null && !r.text.contains("throws it away") && !r.text.contains("off target")) {
                 val sep = nearestDef(a, cf, hl.points[cf])
                 val depth = hl.points[cf].y
                 when {

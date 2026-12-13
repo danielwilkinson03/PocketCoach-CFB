@@ -597,8 +597,10 @@ object Honors {
     fun ensureConferenceBooks(c: Career) {
         val st = state(c)
         if (st.confBooks) return
-        st.confBooks = true
         val schoolMarks = st.records.filter { it.book != RecordMark.FBS && !RecordMark.isConference(it.book) }
+        // Nothing to copy yet (a new career): the first season close turns the books on.
+        if (schoolMarks.isEmpty()) return
+        st.confBooks = true
         for (m in schoolMarks.sortedByDescending { it.value }) {
             val conf = conferenceBook(c, m.book) ?: continue
             offer(c, conf, m.scope, m.stat, m.teamStat, m.value, m.holder, m.holderTeam, m.years, m.detail)
@@ -655,6 +657,7 @@ object Honors {
         if (st.announced < c.season) announceAwards(c)
         st.closed = c.season
         ensureConferenceBooks(c)
+        st.confBooks = true
         val table = NationalStats.table(c)
         val season = c.season
         val news = mutableListOf<String>()

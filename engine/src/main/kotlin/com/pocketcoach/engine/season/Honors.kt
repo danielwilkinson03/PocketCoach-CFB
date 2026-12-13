@@ -98,7 +98,15 @@ class RecordMark(
     val years: String,
     val detail: String = "",
 ) {
-    companion object { const val FBS = "FBS" }
+    companion object {
+        const val FBS = "FBS"
+        private const val CONF = "conf:"
+
+        /** The book key of a conference's record book ("conf:SEC"). */
+        fun conference(name: String) = CONF + name
+        fun isConference(book: String) = book.startsWith(CONF)
+        fun conferenceOf(book: String) = book.removePrefix(CONF)
+    }
 }
 
 /** A player followed across seasons for career totals, the Ring of Honor and the Hall of Fame. Saved as one short string. */
@@ -155,6 +163,8 @@ class HonorsState(
     var closed: Int = 0,
     /** Teams the user has already been honored by (Ring of Honor as a coach). */
     var coachRings: MutableList<String> = mutableListOf(),
+    /** Conference record books exist (saves from before them are filled once from the school books on load). */
+    var confBooks: Boolean = false,
 )
 
 /**
@@ -547,8 +557,54 @@ object Honors {
     fun toBeat(c: Career, book: String, scope: RecordScope, stat: Stat): Int {
         val mine = current(c, book, scope, stat, null)?.value ?: 0
         val real = if (book == RecordMark.FBS) maxOf(realNational(scope, stat)?.value ?: 0, floor(scope, stat))
-        else history.nationalRecords.filter { it.scope == scope && it.stat == stat && book in it.teamIds }.maxOfOrNull { it.value } ?: 0
+        else realHeldBy(c, book, scope, stat)?.value ?: 0
         return maxOf(mine, real)
+    }
+
+    /** Schools a book covers: one school, or a conference's current members. */
+    private fun bookSchools(c: Career, book: String): Set<String> =
+        if (RecordMark.isConference(book)) RecordMark.conferenceOf(book).let { conf -> c.teamInfo.filter { it.conference == conf }.map { it.id }.toSet() }
+        else setOf(book)
+
+    /** The best real national record held by a player from one of the book's schools. */
+    private fun realHeldBy(c: Career, book: String, scope: RecordScope, stat: Stat): PackRecord? {
+        val schools = bookSchools(c, book)
+        return history.nationalRecords.filter { it.scope == scope && it.stat == stat && it.teamIds.any { id -> id in schools } }.maxByOrNull { it.value }
+    }
+
+    /** The conference record book a school's marks also go into (none for independents). */
+    fun conferenceBook(c: Career, teamId: String): String? =
+        c.info(teamId).conference.takeIf { it.isNotBlank() && it != "Independent" }?.let { RecordMark.conference(it) }
+
+    /** Conferences with a record book, the user's first. */
+    fun conferenceBooks(c: Career): List<String> {
+        val all = c.teams.map { c.info(it.id).conference }.distinct().filter { it.isNotBlank() && it != "Independent" }.sorted()
+        val mine = c.userTeam.conference
+        return (listOfNotNull(mine.takeIf { it in all }) + all.filter { it != mine })
+    }
+
+    /** A record book's name in a sentence: "FBS", "SEC" or "Alabama". */
+    fun bookName(c: Career, book: String): String = when {
+        book == RecordMark.FBS -> "FBS"
+        RecordMark.isConference(book) -> RecordMark.conferenceOf(book)
+        else -> c.info(book).school
+    }
+
+    /**
+     * Fill the conference books once for a save from before they existed: each conference takes the best marks its
+     * current schools already hold in their own books. Safe to call more than once.
+     */
+    fun ensureConferenceBooks(c: Career) {
+        val st = state(c)
+        if (st.confBooks) return
+        val schoolMarks = st.records.filter { it.book != RecordMark.FBS && !RecordMark.isConference(it.book) }
+        // Nothing to copy yet (a new career): the first season close turns the books on.
+        if (schoolMarks.isEmpty()) return
+        st.confBooks = true
+        for (m in schoolMarks.sortedByDescending { it.value }) {
+            val conf = conferenceBook(c, m.book) ?: continue
+            offer(c, conf, m.scope, m.stat, m.teamStat, m.value, m.holder, m.holderTeam, m.years, m.detail)
+        }
     }
 
     /** Set a record if [value] beats it. Returns true when it did. */
@@ -600,6 +656,8 @@ object Honors {
         if (st.closed >= c.season) return
         if (st.announced < c.season) announceAwards(c)
         st.closed = c.season
+        ensureConferenceBooks(c)
+        st.confBooks = true
         val table = NationalStats.table(c)
         val season = c.season
         val news = mutableListOf<String>()
@@ -614,12 +672,18 @@ object Honors {
             val detail = opponentText(c, m.oppId, m.week)
             if (offer(c, teamId, RecordScope.GAME, stat, null, m.value, name, teamId, "$season", detail) && teamId == c.userTeamId) Unit
             if (offer(c, RecordMark.FBS, RecordScope.GAME, stat, null, m.value, name, teamId, "$season", detail)) news += "National record: $name (${c.info(teamId).school}), ${stat.amount(m.value)} in one game."
+            conferenceBook(c, teamId)?.let { conf ->
+                if (offer(c, conf, RecordScope.GAME, stat, null, m.value, name, teamId, "$season", detail) && teamId == c.userTeamId)
+                    news += "${RecordMark.conferenceOf(conf)} record: $name, ${stat.amount(m.value)} in one game."
+            }
         }
         for (m in table.teamPoints.values) {
+            conferenceBook(c, m.teamId)?.let { offer(c, it, RecordScope.GAME, null, TeamStat.GAME_POINTS, m.points, c.info(m.teamId).school, m.teamId, "$season", opponentText(c, m.oppId, m.week)) }
             offer(c, m.teamId, RecordScope.GAME, null, TeamStat.GAME_POINTS, m.points, c.info(m.teamId).school, m.teamId, "$season", opponentText(c, m.oppId, m.week))
             offer(c, RecordMark.FBS, RecordScope.GAME, null, TeamStat.GAME_POINTS, m.points, c.info(m.teamId).school, m.teamId, "$season", opponentText(c, m.oppId, m.week))
         }
         for (m in table.teamMargins.values) {
+            conferenceBook(c, m.teamId)?.let { offer(c, it, RecordScope.GAME, null, TeamStat.MARGIN, m.margin, c.info(m.teamId).school, m.teamId, "$season", opponentText(c, m.oppId, m.week)) }
             offer(c, m.teamId, RecordScope.GAME, null, TeamStat.MARGIN, m.margin, c.info(m.teamId).school, m.teamId, "$season", opponentText(c, m.oppId, m.week))
             offer(c, RecordMark.FBS, RecordScope.GAME, null, TeamStat.MARGIN, m.margin, c.info(m.teamId).school, m.teamId, "$season", opponentText(c, m.oppId, m.week))
         }
@@ -632,8 +696,16 @@ object Honors {
                 news += "School record: ${best.name}, ${s.amount(best[s])} this season."
             if (offer(c, RecordMark.FBS, RecordScope.SEASON, s, null, best[s], best.name, teamId, "$season", ""))
                 news += "National record: ${best.name} (${c.info(teamId).school}), ${s.amount(best[s])} in a season."
+            conferenceBook(c, teamId)?.let { conf ->
+                if (offer(c, conf, RecordScope.SEASON, s, null, best[s], best.name, teamId, "$season", "") && teamId == c.userTeamId)
+                    news += "${RecordMark.conferenceOf(conf)} record: ${best.name}, ${s.amount(best[s])} this season."
+            }
         }
         for (t in c.teams) {
+            conferenceBook(c, t.id)?.let { conf ->
+                offer(c, conf, RecordScope.SEASON, null, TeamStat.WINS, t.wins, c.info(t.id).school, t.id, "$season", "${t.wins}-${t.losses}")
+                offer(c, conf, RecordScope.SEASON, null, TeamStat.POINTS, t.pointsFor, c.info(t.id).school, t.id, "$season", "")
+            }
             offer(c, t.id, RecordScope.SEASON, null, TeamStat.WINS, t.wins, c.info(t.id).school, t.id, "$season", "${t.wins}-${t.losses}")
             offer(c, t.id, RecordScope.SEASON, null, TeamStat.POINTS, t.pointsFor, c.info(t.id).school, t.id, "$season", "")
             offer(c, RecordMark.FBS, RecordScope.SEASON, null, TeamStat.WINS, t.wins, c.info(t.id).school, t.id, "$season", "${t.wins}-${t.losses}")
@@ -663,6 +735,7 @@ object Honors {
                 news += "School record: ${l.name} finishes his career with ${s.amount(v)}."
             if (offer(c, RecordMark.FBS, RecordScope.CAREER, s, null, v, l.name, l.teamId, l.years, ""))
                 news += "National record: ${l.name} (${c.info(l.teamId).school}) now has ${s.amount(v)} in his career."
+            conferenceBook(c, l.teamId)?.let { offer(c, it, RecordScope.CAREER, s, null, v, l.name, l.teamId, l.years, "") }
         }
         // Careers end by the roster, not the stat sheet (linemen and specialists have no stat rows): a senior's career
         // ends with his last season (his fifth, or his fourth if he moves on), and anyone no longer on his school's roster (early to the NFL, the portal) is done.
@@ -801,8 +874,7 @@ object Honors {
         val out = mutableListOf<BookLine>()
         for (s in Stat.RECORDS) {
             val mine = current(c, book, scope, s, null)
-            val real = if (book == RecordMark.FBS) realNational(scope, s)
-            else history.nationalRecords.filter { it.scope == scope && it.stat == s && book in it.teamIds }.maxByOrNull { it.value }
+            val real = if (book == RecordMark.FBS) realNational(scope, s) else realHeldBy(c, book, scope, s)
             when {
                 mine != null && (real == null || mine.value > real.value) -> out += BookLine(s.label, mine.value, mine.holder, c.info(mine.holderTeam).school, mine.years, mine.detail, false, true)
                 real != null -> out += BookLine(s.label, real.value, real.holder, real.school, real.years, if (book != RecordMark.FBS) "National record" else "", true, false)

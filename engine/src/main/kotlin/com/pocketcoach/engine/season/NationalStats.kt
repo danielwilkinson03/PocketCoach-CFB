@@ -87,6 +87,26 @@ class GameMark(val stat: Stat, val value: Int, val key: String, val week: Int, v
 /** A team's single-game scoring mark. */
 class TeamGameMark(val teamId: String, val points: Int, val margin: Int, val oppId: String, val week: Int)
 
+/**
+ * One FBS team's season totals for the league stats page: its own offense, what its defense allowed, sacks and
+ * takeaways. Built with the season table (real box scores for the user's games, score-based ones for the rest).
+ */
+class TeamTotals(val teamId: String) {
+    var games = 0
+    var passYds = 0
+    var rushYds = 0
+    var passTd = 0
+    var rushTd = 0
+    var intsThrown = 0
+    var oppPassYds = 0
+    var oppRushYds = 0
+    var sacks = 0
+    /** Interceptions the defense made (the other side's interceptions thrown). */
+    var takeaways = 0
+    val yards get() = passYds + rushYds
+    val oppYards get() = oppPassYds + oppRushYds
+}
+
 /** Every FBS player's stats this season, plus the best single games. */
 class SeasonTable(
     val rows: Map<String, StatRow>,
@@ -95,6 +115,8 @@ class SeasonTable(
     /** Best scoring game and biggest win per team. */
     val teamPoints: Map<String, TeamGameMark>,
     val teamMargins: Map<String, TeamGameMark>,
+    /** Each FBS team's season totals (offense, yards allowed, sacks, takeaways). */
+    val teamTotals: Map<String, TeamTotals> = emptyMap(),
 ) {
     fun leaders(stat: Stat, n: Int = 10, minGames: Int = 0): List<StatRow> =
         rows.values.filter { it[stat] > 0 && it.games >= minGames }.sortedByDescending { it[stat] }.take(n)
@@ -186,6 +208,21 @@ object NationalStats {
         val margins = HashMap<String, TeamGameMark>()
         val lines = userLines(c)
         val userWeeks = lines.map { it.week }.toSet()
+        val totals = HashMap<String, TeamTotals>()
+        // A side of one game: [pass yds, rush yds, pass TD, rush TD, INT thrown, sacks made].
+        val userSides = HashMap<Pair<Int, String>, IntArray>()
+        fun addSide(week: Int, l: GameLine) {
+            val a = userSides.getOrPut(week to PlayerKeys.team(l.key)) { IntArray(6) }
+            a[0] += l.v[Stat.PASS_YDS.ordinal]; a[1] += l.v[Stat.RUSH_YDS.ordinal]; a[2] += l.v[Stat.PASS_TD.ordinal]
+            a[3] += l.v[Stat.RUSH_TD.ordinal]; a[4] += l.v[Stat.INT_THROWN.ordinal]; a[5] += l.v[Stat.SACKS.ordinal]
+        }
+        fun boxSide(b: OffBox, sacks: Int) = intArrayOf(b.passYds, b.rushYds, b.passTd, b.rushTd, b.ints, sacks)
+        fun tally(teamId: String, mine: IntArray, theirs: IntArray) {
+            val t = totals.getOrPut(teamId) { TeamTotals(teamId) }
+            t.games++
+            t.passYds += mine[0]; t.rushYds += mine[1]; t.passTd += mine[2]; t.rushTd += mine[3]; t.intsThrown += mine[4]; t.sacks += mine[5]
+            t.oppPassYds += theirs[0]; t.oppRushYds += theirs[1]; t.takeaways += theirs[4]
+        }
 
         fun mark(key: String, gameStats: IntArray, week: Int, opp: String) {
             val team = PlayerKeys.team(key)
@@ -206,6 +243,7 @@ object NationalStats {
                 val r = rows.getOrPut(l.key) { StatRow(l.key, l.pos, l.year, l.ovr) }
                 if (counted.add(l.key)) r.games++
                 for (i in l.v.indices) r.v[i] += l.v[i]
+                addSide(week, l)
                 mark(l.key, l.v, week, l.oppId)
             }
         }
@@ -218,7 +256,14 @@ object NationalStats {
                 if (points[id]?.let { pf > it.points } != false) points[id] = TeamGameMark(id, pf, pf - pa, opp, g.week)
                 if (pf > pa && margins[id]?.let { pf - pa > it.margin } != false) margins[id] = TeamGameMark(id, pf, pf - pa, opp, g.week)
             }
-            if (g.involves(c.userTeamId) && g.week in userWeeks) continue
+            if (g.involves(c.userTeamId) && g.week in userWeeks) {
+                // FCS opponents have no box score lines: their side is estimated from the score.
+                val h = userSides[g.week to g.homeId] ?: boxSide(fcsEstimate(hs), 0)
+                val a = userSides[g.week to g.awayId] ?: boxSide(fcsEstimate(aw), 0)
+                if (c.ts(g.homeId) != null) tally(g.homeId, h, a)
+                if (c.ts(g.awayId) != null) tally(g.awayId, a, h)
+                continue
+            }
             val home = if (c.ts(g.homeId) != null) lineup(c, g.homeId) else null
             val away = if (c.ts(g.awayId) != null) lineup(c, g.awayId) else null
             val rng = Random(c.worldSeed xor (c.season * 7919L) xor (g.week * 104729L) xor (g.homeId.hashCode().toLong() shl 16))
@@ -231,8 +276,15 @@ object NationalStats {
             }
             val homeBox = home?.let { offense(rng, it, hs, sink(g.homeId)) }
             val awayBox = away?.let { offense(rng, it, aw, sink(g.awayId)) }
-            if (home != null) defense(rng, home, away, awayBox ?: fcsBox(rng, aw), sink(g.homeId))
-            if (away != null) defense(rng, away, home, homeBox ?: fcsBox(rng, hs), sink(g.awayId))
+            val awayFaced = awayBox ?: fcsBox(rng, aw)
+            val homeFaced = homeBox ?: fcsBox(rng, hs)
+            if (home != null) defense(rng, home, away, awayFaced, sink(g.homeId))
+            if (away != null) defense(rng, away, home, homeFaced, sink(g.awayId))
+            fun sacksBy(teamId: String) = gameStats.entries.sumOf { (k, v) -> if (PlayerKeys.team(k) == teamId) v[Stat.SACKS.ordinal] else 0 }
+            val h = boxSide(homeFaced, sacksBy(g.homeId))
+            val a = boxSide(awayFaced, sacksBy(g.awayId))
+            if (home != null) tally(g.homeId, h, a)
+            if (away != null) tally(g.awayId, a, h)
             // Every starter gets a game played, even without a stat.
             for ((teamId, team) in listOf(g.homeId to home, g.awayId to away)) {
                 if (team == null) continue
@@ -247,7 +299,7 @@ object NationalStats {
                 mark(k, v, g.week, if (team == g.homeId) g.awayId else g.homeId)
             }
         }
-        return SeasonTable(rows, bests, points, margins)
+        return SeasonTable(rows, bests, points, margins, totals)
     }
 
     private data class Quad(val id: String, val pf: Int, val pa: Int, val opp: String)
@@ -256,9 +308,22 @@ object NationalStats {
         listOf(t.qb) + t.starters(Position.RB, 2) + t.wrs + t.tes.take(1) + t.dl + t.lbs + t.cbs.take(2) + t.safeties
 
     /** What an offense did in a game, for the other side's defensive stats. */
-    internal class OffBox(val passAtt: Int, val rushAtt: Int, val ints: Int)
+    internal class OffBox(
+        val passAtt: Int, val rushAtt: Int, val ints: Int,
+        val passYds: Int = 0, val rushYds: Int = 0, val passTd: Int = 0, val rushTd: Int = 0,
+    )
 
-    private fun fcsBox(rng: Random, pts: Int) = OffBox(28 + rng.nextInt(10), 30 + rng.nextInt(10), if (rng.nextDouble() < 0.6) 1 else 0)
+    /** An FCS offense's day, for the FBS side's defensive stats. Yards come from the score alone (no dice), like a real FCS box. */
+    private fun fcsBox(rng: Random, pts: Int): OffBox {
+        val est = fcsEstimate(pts)
+        return OffBox(28 + rng.nextInt(10), 30 + rng.nextInt(10), if (rng.nextDouble() < 0.6) 1 else 0, est.passYds, est.rushYds, est.passTd, est.rushTd)
+    }
+
+    private fun fcsEstimate(pts: Int): OffBox {
+        val total = 190 + pts * 7
+        val tds = (pts * 0.82 / 7).roundToInt()
+        return OffBox(0, 0, 0, (total * 0.56).roundToInt(), total - (total * 0.56).roundToInt(), tds / 2, tds - tds / 2)
+    }
 
     private fun gauss(rng: Random): Double {
         val u1 = rng.nextDouble().coerceAtLeast(1e-9)
@@ -371,7 +436,7 @@ object NationalStats {
             val tdW = recW.map { (p, w) -> p to w * (if (p?.position == Position.TE) 1.25 else 1.0) }.map { (p, w) -> p to if (p == null) (if (untrackedCatches > 0) w else 0.0) else w }
             scoringEvents(rng, passTd, tdW, catchesBy) { add(it, Stat.REC_TD, 1) }
         }
-        return OffBox(att, carries, ints)
+        return OffBox(att, carries, ints, passYds, rushYds, passTd, rushTd)
     }
 
     internal fun defense(rng: Random, d: GameTeam, opp: GameTeam?, box: OffBox, add: (Player, Stat, Int) -> Unit) {

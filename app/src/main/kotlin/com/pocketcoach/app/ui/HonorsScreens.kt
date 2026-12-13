@@ -31,6 +31,9 @@ import com.pocketcoach.engine.season.Award
 import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.Honoree
 import com.pocketcoach.engine.season.Honors
+import com.pocketcoach.engine.season.LeagueStats
+import com.pocketcoach.engine.season.TeamColumn
+import com.pocketcoach.engine.season.TeamStatLine
 import com.pocketcoach.engine.season.NationalStats
 import com.pocketcoach.engine.season.RecordMark
 import com.pocketcoach.engine.season.RecordScope
@@ -40,7 +43,7 @@ import com.pocketcoach.engine.season.StatRow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-enum class HonorsTab(val label: String) { AWARDS("Awards"), LEADERS("Leaders"), RECORDS("Records"), RING("Ring"), HALL("Hall") }
+enum class HonorsTab(val label: String) { AWARDS("Awards"), LEADERS("Stats"), RECORDS("Records"), RING("Ring"), HALL("Hall") }
 
 /** Awards, stat leaders, record books, Rings of Honor and the Hall of Fame. */
 @Composable
@@ -122,7 +125,7 @@ private fun AwardsTab(c: Career) {
     if (seasons.isEmpty()) {
         PcCard(Modifier.fillMaxWidth()) {
             Text("Awards night is in December", style = FoType.title)
-            Text("The ${Award.HEISMAN.short}, every position award, the coaching awards, All-Americans and all-conference teams are announced after the conference title games. Watch the race on the Leaders tab.", style = FoType.small)
+            Text("The ${Award.HEISMAN.short}, every position award, the coaching awards, All-Americans and all-conference teams are announced after the conference title games. Watch the race on the Stats tab.", style = FoType.small)
         }
     } else {
         if (pick !in seasons) pick = seasons.first()
@@ -207,50 +210,147 @@ private fun SeasonAwards(c: Career, s: SeasonHonors) {
     }
 }
 
-// ---------- leaders ----------
+// ---------- league stats ----------
+
+/** All of FBS (null) or one conference, as a row of chips: your conference first. */
+@Composable
+private fun ConferenceChips(c: Career, selected: String?, onPick: (String?) -> Unit) {
+    val confs = remember(c, c.season) { LeagueStats.conferences(c) }
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        MiniChip("All FBS", selected == null, Modifier) { onPick(null) }
+        confs.forEach { conf -> MiniChip(conf, conf == selected, Modifier) { onPick(conf) } }
+    }
+}
 
 @Composable
 private fun LeadersTab(vm: AppViewModel, c: Career) {
+    var conf by rememberSaveable { mutableStateOf<String?>(null) }
+    var teamsView by rememberSaveable { mutableStateOf(false) }
+    ConferenceChips(c, conf) { conf = it }
+    Gap(8.dp)
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        MiniChip("Player leaders", !teamsView, Modifier.weight(1f)) { teamsView = false }
+        MiniChip("Team stats", teamsView, Modifier.weight(1f)) { teamsView = true }
+    }
+    Gap(4.dp)
+    if (teamsView) TeamStatsView(vm, c, conf) else PlayerLeadersView(vm, c, conf)
+}
+
+@Composable
+private fun PlayerLeadersView(vm: AppViewModel, c: Career, conf: String?) {
     var stat by rememberSaveable { mutableStateOf(Stat.PASS_YDS) }
     // Building every team's stats takes a moment the first time, so it runs off the main thread.
-    val data by produceState<Pair<List<Honoree>, List<StatRow>>?>(null, vm.version, stat) {
-        value = withContext(Dispatchers.Default) { Honors.heismanWatch(c, 5) to NationalStats.table(c).leaders(stat, 25) }
-    }
-    SectionLabel("${Award.HEISMAN.short} watch")
-    PcCard(Modifier.fillMaxWidth()) {
-        val watch = data?.first
-        when {
-            watch == null -> Text("Adding up every box score in the country…", style = FoType.small)
-            watch.isEmpty() -> Text("The race starts with week 1.", style = FoType.small)
-            else -> watch.forEachIndexed { i, h -> HonoreeRow(c, h, lead = "${i + 1}.") }
+    val data by produceState<Pair<List<Honoree>, List<StatRow>>?>(null, vm.version, stat, conf) {
+        value = withContext(Dispatchers.Default) {
+            (if (conf == null) Honors.heismanWatch(c, 5) else emptyList()) to LeagueStats.playerLeaders(c, stat, conf, 25)
         }
     }
-    SectionLabel("${c.season} national leaders")
+    if (conf == null) {
+        SectionLabel("${Award.HEISMAN.short} watch")
+        PcCard(Modifier.fillMaxWidth()) {
+            val watch = data?.first
+            when {
+                watch == null -> Text("Adding up every box score in the country…", style = FoType.small)
+                watch.isEmpty() -> Text("The race starts with week 1.", style = FoType.small)
+                else -> watch.forEachIndexed { i, h -> HonoreeRow(c, h, lead = "${i + 1}.") }
+            }
+        }
+    }
+    SectionLabel("${c.season} ${conf ?: "national"} leaders")
     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Stat.RECORDS.forEach { s -> MiniChip(s.short, s == stat, Modifier) { stat = s } }
     }
     PcCard(Modifier.fillMaxWidth().padding(top = 6.dp)) {
-        Text(stat.label, style = FoType.label)
+        Row {
+            Text(stat.label, style = FoType.label, modifier = Modifier.weight(1f))
+            Text("G", style = FoType.label, modifier = Modifier.width(32.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End)
+            Text("Total", style = FoType.label, modifier = Modifier.width(64.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End)
+        }
+        if (data == null) Text("Adding up every box score…", style = FoType.small)
         data?.second?.forEachIndexed { i, r ->
             Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("${i + 1}.", style = FoType.label, modifier = Modifier.width(32.dp))
                 TeamBadge(c.info(r.teamId), size = 24.dp); HGap(8.dp)
-                Text("${r.name} · ${r.pos.label}", style = FoType.body.copy(color = if (r.teamId == c.userTeamId) Fo.Gold else Fo.Text),
-                    modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("%,d".format(r[stat]), style = FoType.bodyStrong)
+                Column(Modifier.weight(1f)) {
+                    Text(r.name, style = FoType.body.copy(color = if (r.teamId == c.userTeamId) Fo.Gold else Fo.Text), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text("${r.pos.label} · ${r.year.label} · ${c.info(r.teamId).abbr}", style = FoType.small.copy(color = Fo.Muted), maxLines = 1)
+                }
+                Text("${r.games}", style = FoType.small, modifier = Modifier.width(32.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End)
+                Text("%,d".format(r[stat]), style = FoType.bodyStrong, modifier = Modifier.width(64.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End)
             }
         }
         if (data?.second?.isEmpty() == true) Text("No games played yet this season.", style = FoType.small)
     }
 }
 
+@Composable
+private fun TeamStatsView(vm: AppViewModel, c: Career, conf: String?) {
+    var col by rememberSaveable { mutableStateOf(TeamColumn.WIN_PCT) }
+    val lines by produceState<List<TeamStatLine>?>(null, vm.version, col, conf) {
+        value = withContext(Dispatchers.Default) { LeagueStats.teams(c, col, conf) }
+    }
+    SectionLabel("${c.season} ${conf ?: "FBS"} team stats")
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        TeamColumn.entries.forEach { t -> MiniChip(t.short, t == col, Modifier) { col = t } }
+    }
+    PcCard(Modifier.fillMaxWidth().padding(top = 6.dp)) {
+        Row {
+            Text(col.label, style = FoType.label, modifier = Modifier.weight(1f))
+            if (col != TeamColumn.WIN_PCT) Text("W-L", style = FoType.label, modifier = Modifier.width(48.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End)
+            Text(col.short, style = FoType.label, modifier = Modifier.width(72.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End)
+        }
+        val list = lines
+        if (list == null) Text("Adding up every box score…", style = FoType.small)
+        list?.forEachIndexed { i, t ->
+            val info = c.info(t.teamId)
+            val mine = t.teamId == c.userTeamId
+            Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("${i + 1}.", style = FoType.label, modifier = Modifier.width(32.dp))
+                TeamBadge(info, size = 24.dp); HGap(8.dp)
+                Column(Modifier.weight(1f)) {
+                    Text(info.school, style = FoType.body.copy(color = if (mine) Fo.Gold else Fo.Text), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (conf == null) Text(t.conference, style = FoType.small.copy(color = Fo.Muted), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                if (col != TeamColumn.WIN_PCT) Text(t.ts.record, style = FoType.small, modifier = Modifier.width(48.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End)
+                Text(if (t.games == 0) "–" else t.shown(col), style = FoType.bodyStrong, modifier = Modifier.width(72.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End)
+            }
+        }
+    }
+    Gap(6.dp)
+    Text("Your games use their real box scores; every other game's numbers are built from its final score and the two rosters.", style = FoType.small.copy(color = Fo.Muted))
+}
+
 // ---------- records ----------
+
+private enum class BookLevel(val label: String) { LEAGUE("League"), CONFERENCE("Conference"), SCHOOL("School") }
 
 @Composable
 private fun RecordsTab(c: Career) {
-    var book by rememberSaveable { mutableStateOf(c.userTeamId) }
+    var level by rememberSaveable { mutableStateOf(BookLevel.SCHOOL) }
+    var school by rememberSaveable { mutableStateOf(c.userTeamId) }
+    val confBooks = remember(c, c.season) { Honors.conferenceBooks(c) }
+    var conf by rememberSaveable { mutableStateOf(confBooks.firstOrNull() ?: "") }
     var scope by rememberSaveable { mutableStateOf(RecordScope.SEASON) }
-    SchoolPicker(c, book, allowFbs = true) { book = it }
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        BookLevel.entries.forEach { l -> MiniChip(l.label, l == level, Modifier.weight(1f)) { level = l } }
+    }
+    Gap(6.dp)
+    when (level) {
+        BookLevel.SCHOOL -> SchoolPicker(c, school, allowFbs = false) { school = it }
+        BookLevel.CONFERENCE -> if (confBooks.isNotEmpty()) {
+            if (conf !in confBooks) conf = confBooks.first()
+            val i = confBooks.indexOf(conf)
+            Stepper(conf,
+                onPrev = { conf = confBooks[(i - 1 + confBooks.size) % confBooks.size] },
+                onNext = { conf = confBooks[(i + 1) % confBooks.size] })
+        }
+        BookLevel.LEAGUE -> Text("All of FBS", style = FoType.title)
+    }
+    val book = when (level) {
+        BookLevel.LEAGUE -> RecordMark.FBS
+        BookLevel.CONFERENCE -> RecordMark.conference(conf)
+        BookLevel.SCHOOL -> school
+    }
     Gap(8.dp)
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         RecordScope.entries.forEach { s -> MiniChip(s.label, s == scope, Modifier.weight(1f)) { scope = s } }
@@ -274,9 +374,13 @@ private fun RecordsTab(c: Career) {
         }
     }
     Gap(8.dp)
+    val since = Honors.state(c).seasons.minOfOrNull { it.season } ?: c.season
     Text(
-        if (book == RecordMark.FBS) "Official NCAA FBS records stand until someone in your career beats them."
-        else "School books start with your career in ${Honors.state(c).seasons.minOfOrNull { it.season } ?: c.season} and include any real national record held by a player from this school.",
+        when (level) {
+            BookLevel.LEAGUE -> "Official NCAA FBS records stand until someone in your career beats them."
+            BookLevel.CONFERENCE -> "Conference books start with your career in $since. Marks count for the conference a school was in that season, and any real national record held by a player from a member school is shown."
+            BookLevel.SCHOOL -> "School books start with your career in $since and include any real national record held by a player from this school."
+        },
         style = FoType.small.copy(color = Fo.Muted),
     )
 }

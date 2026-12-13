@@ -180,7 +180,11 @@ class Choreographer(private val rng: Random) {
         val r get() = slot.player.ratings
     }
 
-    fun render(scene: Scene, firstDownY: Float): PlayAnim {
+    /**
+     * [endLine] is how far the back of the end zone is from the line of scrimmage: nobody moving freely (defenders,
+     * linemen, receivers once their route is over) drifts out the back of the end zone.
+     */
+    fun render(scene: Scene, firstDownY: Float, endLine: Float = Float.MAX_VALUE): PlayAnim {
         val offBodies = scene.off.map { Body(it, true) }
         val defBodies = scene.def.map { Body(it, false) }
         val all = offBodies + defBodies
@@ -313,6 +317,9 @@ class Choreographer(private val rng: Random) {
                 val l = Motion.len(mv)
                 val cap = 11.5f * Motion.DT
                 if (l > cap) { b.pos = p0 + mv * (cap / l); b.vel = b.vel * (cap / l) }
+                // The back of the end zone is a wall: pull up a step inside it.
+                val back = endLine - 0.4f
+                if (b.pos.y > back) { b.pos = Pt(b.pos.x, back); if (b.vel.y > 0f) b.vel = Pt(b.vel.x, 0f) }
             }
 
             if (step % 2 == 0) {

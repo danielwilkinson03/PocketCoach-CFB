@@ -101,6 +101,8 @@ data class PlayContext(
     val defPackage: DefPackage? = null,
     /** Added to the offense's edge by what happened at the line (a missed audible or a busted defensive check). */
     val preSnapEdge: Double = 0.0,
+    /** Passes each player has caught so far this game: a defense that keeps getting beaten by one man keys on him. */
+    val catchesSoFar: (Int) -> Int = { 0 },
 ) {
     val defCall get() = defPlay.category
 }
@@ -439,6 +441,8 @@ class PlayResolver(
         e += 0.15 * (ctx.offense.chemistry - ctx.defense.chemistry)
         // Halftime speeches: a team-wide lift (or drop) and the one thing a "fix" talk worked on.
         e += ctx.offense.liftOff - ctx.defense.liftDef
+        // Good day or bad day: each team's form, fixed at kickoff.
+        e += (ctx.offense.dayForm ?: 0.0) - (ctx.defense.dayForm ?: 0.0)
         e += ctx.offense.fixEdge(true, c.isPass, dc == DefCall.BLITZ) - ctx.defense.fixEdge(false, c.isPass, dc == DefCall.BLITZ)
         return e
     }
@@ -751,7 +755,7 @@ class PlayResolver(
             runReadDelay = if (play.run?.scheme == RunScheme.DRAW) 1.0f else 0.4f,
             highlightKey = carrier.key, deepZones = deepZoneKeys(ctx),
         )
-        return choreo.render(scene, ctx.distance.toFloat())
+        return choreo.render(scene, ctx.distance.toFloat(), endLine(ctx))
     }
 
     /**
@@ -792,6 +796,9 @@ class PlayResolver(
 
     private fun routesFor(ctx: PlayContext, off: List<Slot>, pressCorners: Boolean): List<Route> {
         val play = ctx.call.play
+        // Near the goal line a deep route runs out of field: the receiver settles a yard inside the end line and
+        // works along it (a fade ends in the back corner, a post flattens across the back of the end zone).
+        val routeBack = endLine(ctx) - ROUTE_END_LINE_GAP
         return play.routes.mapNotNull { (k, r) ->
             val s = off.firstOrNull { it.key == k } ?: return@mapNotNull null
             val wide = abs(s.start.x) > 15f
@@ -799,7 +806,7 @@ class PlayResolver(
             // A quarterback running a route (Philly Special) first drifts up behind the tackle, then releases.
             val base = if (k == Slots.QB) Pt(if (ctx.call.flipped) -3.5f else 3.5f, -1.3f) else s.start
             val pts = (if (k == Slots.QB) listOf(base) else emptyList()) +
-                routePoints(r, base, ctx.call.flipped).drop(1).map { Pt(clampX(it.x), it.y) }
+                routePoints(r, base, ctx.call.flipped).drop(1).map { Pt(clampX(it.x), min(it.y, routeBack)) }
             val delay = when {
                 k == Slots.QB -> 1.0f // Philly Special: the QB slips out after the pitch
                 r.depth == 0 && k == Slots.RB -> 0.6f // screens: sell the block first
@@ -942,6 +949,7 @@ class PlayResolver(
             if (MatchupAdjustment.SHADOW_TOP_RECEIVER in dm && isStar && !dp.man) open -= 0.15
             if (feed && isStar) open -= 0.08
             if (chipper != null && r.slot.key == chipper) open -= 0.35
+            open -= keyedOn(ctx, recv)
             val read = if (feed && isStar) -1 else play.reads.indexOf(r.slot.key).let { if (it < 0) 9 else it }
             Option(r, cover, open, read)
         }
@@ -956,7 +964,8 @@ class PlayResolver(
         val noise = 0.3 + (100 - qr.decisions) / 80.0
         val ordered = options.sortedBy { it.read }
         val threshold = 0.35
-        val seen = ordered.map { it to it.open + gauss() * noise * 0.5 }
+        val meanOvr = options.map { it.route.slot.player.overall }.average()
+        val seen = ordered.map { it to it.open + gauss() * noise * 0.5 + (it.route.slot.player.overall - meanOvr) / 10.0 * TALENT_PREF }
         // A back or receiver throwing a trick pass is locked onto his first target.
         val pick = if (nonQbThrower) ordered.first() else seen.firstOrNull { it.second >= threshold && it.first.read < 9 }?.first
             ?: seen.maxBy { it.second - it.first.read * 0.08 }.first
@@ -1015,7 +1024,7 @@ class PlayResolver(
                 chance(0.25) -> {
                     val tThrow = timeToPressure.toFloat().coerceAtLeast(tReady + 0.2f)
                     val side = if (pick.route.slot.start.x < 0) -1f else 1f
-                    val away = Pt(side * 28f, max(2f, pick.route.at(tThrow).y))
+                    val away = Pt(side * 28f, max(2f, min(pick.route.at(tThrow).y, endLine(ctx) - 1f)))
                     passFilm = passFilm?.copy(miss = PassMiss.THROWN_AWAY)
                     return PlayResult(
                         PlayType.INCOMPLETE, 0, "Pressure! ${qb.shortName} throws it away.", clockStops = true, durationSeconds = 5,
@@ -1315,7 +1324,7 @@ class PlayResolver(
                 completed -> carrierPath!!.at(t)
                 interceptReturn != null -> interceptReturn.at(t - tCatch)
                 result == PassResult.THROWN_AWAY -> catchPt
-                else -> lerp(catchPt, catchPt + Pt(0f, 1.5f), ((t - tCatch) / 0.4f).coerceAtMost(1f))
+                else -> lerp(catchPt, Pt(catchPt.x, min(catchPt.y + 1.5f, endLine(ctx) - 0.3f).coerceAtLeast(catchPt.y)), ((t - tCatch) / 0.4f).coerceAtMost(1f))
             }
         }
         val scene = Scene(
@@ -1331,7 +1340,7 @@ class PlayResolver(
             highlightKey = if (completed) carrierKey else target.slot.key,
             passerKey = passerKey,
         )
-        return choreo.render(scene, ctx.distance.toFloat())
+        return choreo.render(scene, ctx.distance.toFloat(), endLine(ctx))
     }
 
     private fun animateSack(
@@ -1355,7 +1364,7 @@ class PlayResolver(
             tWhistle = tSack + 0.15f, endPt = sackPt, isRun = false, rushers = ctx.defPlay.rushers.toSet(), man = man, zones = zones,
             forcedTackler = rusher.key, highlightKey = passerKey, passerKey = passerKey, deepZones = deepZoneKeys(ctx),
         )
-        return choreo.render(scene, ctx.distance.toFloat())
+        return choreo.render(scene, ctx.distance.toFloat(), endLine(ctx))
     }
 
     private fun animateScramble(
@@ -1389,13 +1398,21 @@ class PlayResolver(
             carrierKey = passerKey, tCarry = tFlush, noTackle = td || oob, pushOut = oob, highlightKey = passerKey, passerKey = passerKey,
             deepZones = deepZoneKeys(ctx),
         )
-        return choreo.render(scene, ctx.distance.toFloat())
+        return choreo.render(scene, ctx.distance.toFloat(), endLine(ctx))
     }
 
     // ---------- trick plays ----------
 
     /** How the defense reacts to a trick: [sniffed] = they read it; [bite] > 0 = they over-committed to the fake. */
     private class TrickRead(val sniffed: Boolean, val bite: Double)
+
+    /**
+     * Once one receiver has hurt them, a real defense keeps a man's eyes on him (a safety rolled his way, a linebacker
+     * walling his crossing route), so the ball spreads to the others. Open-ness taken off for each catch past
+     * [KEY_FREE_CATCHES] this game, up to [KEY_MAX]. Keeps 15-catch games as rare as real ones.
+     */
+    internal fun keyedOn(ctx: PlayContext, recv: Player): Double =
+        ((ctx.catchesSoFar(recv.id) - KEY_FREE_CATCHES).coerceAtLeast(0) * KEY_PER_CATCH).coerceAtMost(KEY_MAX)
 
     private fun readTrick(ctx: PlayContext, trick: TrickPlay, def: List<Slot>): TrickRead {
         val back7 = def.filter { it.label == "LB" || it.label == "S" || it.label == "CB" }
@@ -1665,7 +1682,7 @@ class PlayResolver(
             carrierKey = carrier.key, tCarry = tCarry, noTackle = td || oob, pushOut = oob, runReadDelay = 0.3f, highlightKey = carrier.key,
             deepZones = deepZoneKeys(ctx),
         )
-        return choreo.render(scene, ctx.distance.toFloat())
+        return choreo.render(scene, ctx.distance.toFloat(), endLine(ctx))
     }
 
     /** Pre-snap picture without running the play, for the call screen. */
@@ -1687,6 +1704,17 @@ class PlayResolver(
         const val SACK_MAX = 0.30
         /** Seconds before a quick hot route is thrown. */
         const val HOT_TIME = 1.7
+        /** Catches a receiver gets before the defense starts keying on him, open-ness off per catch after that, and its cap. */
+        const val KEY_FREE_CATCHES = 2
+        const val KEY_PER_CATCH = 0.15
+        const val KEY_MAX = 1.0
+        /**
+         * How much a quarterback's eyes lean toward his better players, per 10 overall points above the average of
+         * the receivers on the play: offenses are built to get their best receiver the ball.
+         */
+        const val TALENT_PREF = 0.4
+        /** How far inside the end line (the back of the end zone) a route runner stays. */
+        const val ROUTE_END_LINE_GAP = 1.0f
         /**
          * The short field near the goal line (see [shortField]), at its fullest: a run's average gain drops this many
          * yards and a throw's completion chance this much. Set so about 62% of red zone trips end in a touchdown and

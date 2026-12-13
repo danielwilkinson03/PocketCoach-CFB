@@ -191,6 +191,11 @@ Each snap is simulated player by player, not rolled as one number:
    can beat a bad call; a mismatch in the trenches shows up whatever is called.
 5. **Real chance:** drops, tipped balls, fumbles, penalties and the odd broken
    play, at realistic rates.
+6. **Game-day form:** each team plays a little above or below its ratings on a
+   given Saturday, rolled at kickoff and fixed for the whole game. It never
+   looks at the score, so nothing is scripted: there is no comeback or
+   catch-up help for either side. Sized so final scores land about 15 points
+   around the expected margin and underdogs win as often as real ones (Dec 2026).
 
 The result is a full set of player movements, which is exactly what the dots
 show. Nothing on screen is invented after the fact.

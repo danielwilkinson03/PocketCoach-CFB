@@ -61,6 +61,11 @@ object Rotation {
 
     /** What a player on the sideline gets back per snap. */
     const val SIDELINE_RECOVERY = 2.6
+    /**
+     * Extra energy a running back spends on a carry. Sized so the lead back gets about 58% of the non-quarterback
+     * carries and 200-yard rushing games stay near the real rate (about 2% of team games).
+     */
+    const val RB_CARRY = 8.0
     const val TIMEOUT_RECOVERY = 3.0
     const val QUARTER_RECOVERY = 5.0
     /** Share of the missing energy that comes back at halftime. */
@@ -68,13 +73,14 @@ object Rotation {
 
     /**
      * Energy one snap costs [p]: position, stamina (a 90-stamina player tires about 40% slower than a 50),
-     * coming into the game worn down from the week, a long play, carrying the ball, and heat or thin air.
+     * coming into the game worn down from the week, a long play, carrying the ball (a back's carry costs the most), and heat or thin air.
      */
     fun drain(p: Player, playSeconds: Int, carrier: Boolean, weather: Double): Double {
         val stamina = 1.5 - p.ratings.stamina / 100.0
         val week = 1.3 - 0.3 * p.energy / 100.0
         val length = (0.55 + playSeconds / 12.0).coerceIn(0.7, 1.5)
-        val carry = if (carrier) 2.5 else 0.0
+        // Running backs take a pounding on every carry; a catch-and-run costs less.
+        val carry = if (!carrier) 0.0 else if (p.position == Position.RB) RB_CARRY else 2.5
         return (drainBase(p.position) * length + carry) * stamina * week * weather
     }
 

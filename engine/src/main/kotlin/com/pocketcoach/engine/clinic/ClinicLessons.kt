@@ -201,6 +201,7 @@ object ClinicLessons {
                 "Blowouts and comebacks",
                 listOf(
                     "Talent matters, but like a real Saturday: a great team beats a bad one by about 40 to 50, not by 100.",
+                    "Every team has good days and bad days. Each side's form is set at kickoff and stays the same all game: it never looks at the score, so nothing is scripted. So upsets happen about as often as in real college football: a 3-touchdown underdog wins roughly 1 game in 15.",
                     "Once a game is out of reach (about 35 up in the 3rd quarter or 24 up in the 4th) coaches send in the backups. If it gets close again, the starters come back.",
                     "A team way ahead runs the ball and milks the clock. A team behind late goes to a two-minute drill: quick throws to the sideline so receivers can step out of bounds.",
                 ),
@@ -232,11 +233,13 @@ object ClinicLessons {
                     "Tap Clock above the plays: the clock tray opens in place of the play cards. Only the tools that are legal right now show up. Tap one and the tray closes, or tap ✕ Close.",
                     "Kneel: the quarterback takes a knee and loses a yard. With the clock running, the play clock runs all the way down first, and the clock keeps running after it.",
                     "Spike: a quick snap thrown into the ground. It stops the clock but costs you a down, so it's never offered on 4th down.",
+                    "Timeout is the first button in the tray (on defense it's in the tool row). A head coach calls it. A coordinator asks the head coach for one, like over a real headset: he says yes unless he's saving his last second-half timeout for the final two minutes, or you're ahead late and stopping the clock would only help the other team.",
                 ),
                 Table(listOf(
                     "Spike" to "A few seconds, clock stops, lose a down",
                     "Fake spike" to "Look like a spike, then throw. Works best the first time",
                     "Timeout" to "Head coach: stop the clock now (also saves a delay of game)",
+                    "Ask HC for TO" to "Coordinator: ask the head coach to stop the clock",
                     "Play clock :03 + TO" to "Head coach: burn the play clock, then timeout",
                     "Run to :03 + TO" to "Head coach: burn the game clock to 0:03, then timeout",
                     "Kneel" to "About 40 seconds off a running clock, clock keeps running",
@@ -795,7 +798,7 @@ object ClinicLessons {
             ClinicPage(
                 "Live energy bars",
                 listOf(
-                    "Every player starts the game full and loses energy on each snap he plays. Linemen on defense and running backs tire fastest, quarterbacks slowest. Long plays, carrying the ball, heat and thin air cost more, and a high stamina rating means he tires slower.",
+                    "Every player starts the game full and loses energy on each snap he plays. Linemen on defense and running backs tire fastest, quarterbacks slowest. Long plays, carrying the ball, heat and thin air cost more, and a high stamina rating means he tires slower. A running back's carries wear him down fastest of all, so even a star back usually shares the load with his backup, as in real college games.",
                     "Tired players play worse: a player at half a tank is about 14% worse than when he's fresh. Players get their wind back on the sideline, a little between snaps, at timeouts, quarter breaks and most of it at halftime.",
                     "The Energy button above the play picker shows your most tired position group on the field, in green, gold or red. Tap it to open the depth chart and rotation, with a bar for every group.",
                 ),
@@ -1016,6 +1019,7 @@ object ClinicLessons {
                 "The red zone",
                 listOf(
                     "Inside the 20 the field shrinks. Deep zones can't drop past the end line, so every defender sits closer to every route, windows get tight and throws get contested. Near the goal line the box fills up and runs get stuffed.",
+                    "Routes shrink too: a go or post stops a yard short of the end line and works along it, so a fade near the goal line ends in the back corner of the end zone.",
                     "Expect it to get harder the closer you get: real FBS offenses score a touchdown on about 6 of every 10 trips inside the 20 and kick a field goal on most of the rest. Take the points when 4th and goal is long.",
                 ),
             ),
@@ -1100,6 +1104,7 @@ object ClinicLessons {
                     "Run every 1st down and they load the box on 1st down. Throw every 3rd and long and they drop into two-deep.",
                     "If a formation always means run (or always pass), a sharp defense can check out of its call after you line up.",
                     "Call the same play over and over and defenders start jumping it. On defense, repeat a coverage and their quarterback reads it.",
+                    "Feed one receiver all day and the defense keys on him: after his first couple of catches a safety rolls his way and a linebacker walls his routes, so each extra catch gets harder. Your quarterback spreads the ball around, and his better receivers still get the most looks. Spread it around too, and the keyed-on man opens up the others.",
                 ),
             ),
             ClinicPage(
@@ -1115,6 +1120,11 @@ object ClinicLessons {
                 "You've run from the Pistol every time today. What might the defense do?",
                 listOf("Nothing, it can't see formations", "Check to a run defense after you line up", "Call prevent"), 1,
                 "A formation that always means run is a tell. Throw from it now and then to keep them honest.",
+            ),
+            ClinicQuestion(
+                "Your top receiver has eight catches by halftime. What happens next?",
+                listOf("He keeps getting open just as easily", "The defense keys on him, so the others open up", "He's taken out of the game"), 1,
+                "Defenses adjust to the man hurting them. Each extra catch gets harder, so work the receivers they leave alone.",
             ),
             ClinicQuestion(
                 "What's the best way to keep the computer from reading you?",

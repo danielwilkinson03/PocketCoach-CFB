@@ -179,6 +179,8 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
         const val SUBS = 19
         /** Let the play clock run to :03, then timeout; take a delay of game on purpose; fake spike. */
         const val LATE_TO = 20; const val BURN_DELAY = 21; const val FAKE_SPIKE = 22
+        /** A coordinator asks the computer head coach for a timeout (see [GameSim.askForTimeout]). */
+        const val ASK_TIMEOUT = 23
         /** Special teams (numbers kept apart from other features): the return call ([n] = [ReturnCall]), icing ([flag]). */
         const val RETURN = 40; const val ICE = 41
         /** Hard count on the user's next snap ([flag] on/off); a hard count bluff, then [n] = [HardCountThen]. */
@@ -298,6 +300,7 @@ class GameSim(val setup: GameSetup) {
                     }
                     GameAction.SUBS -> Side.entries.firstOrNull { it.name == a.id }?.let { g.setSubs(it, SubMode.entries[a.n]) }
                     GameAction.LATE_TO -> g.timeoutAtThree()
+                    GameAction.ASK_TIMEOUT -> g.askForTimeout()
                     GameAction.BURN_DELAY -> g.takeDelay()
                     GameAction.FAKE_SPIKE -> g.submitFakeSpike(a.elapsed)
                     GameAction.RETURN -> g.decideReturn(ReturnCall.entries[a.n])
@@ -532,6 +535,11 @@ class GameSim(val setup: GameSetup) {
         // Teams can be reused (a replay builds the game again from the same setup): everyone starts in.
         setup.home.resetForNewGame()
         setup.away.resetForNewGame()
+        // Each team's form today. A what-if from the middle of a game keeps the form its teams were copied with.
+        if (setup.start == null || setup.home.dayForm == null || setup.away.dayForm == null) {
+            val (h, a) = DayForm.roll(setup.seed)
+            setup.home.dayForm = h; setup.away.dayForm = a
+        }
         // MatchupAdjustment adjustments: the user's (or staff's) choices from the week, or the computer staff's picks.
         for ((t, opp) in listOf(setup.home to setup.away, setup.away to setup.home)) {
             t.liveMatchups = t.matchups?.let { MatchupAdjustment.capped(it) }
@@ -1821,6 +1829,30 @@ class GameSim(val setup: GameSetup) {
         return timeoutInner(side)
     }
 
+    /** True when the user is a coordinator who can ask the computer head coach for a timeout right now. */
+    val canAskForTimeout: Boolean
+        get() = phase != Phase.OVER && mode != PlayMode.QUICK_SIM && aiOwnsTimeouts(setup.userSide) && timeouts(setup.userSide) > 0
+
+    /**
+     * A coordinator asks the head coach for a timeout over the headset, the way real coordinators do. The computer
+     * head coach says yes unless it hurts the team ([AiCoach.grantsTimeout]). Returns the head coach's answer for the
+     * screen (the clock stops if he agreed), or null if the user can't ask now (nothing is recorded).
+     */
+    fun askForTimeout(): String? {
+        if (!canAskForTimeout) return null
+        val side = setup.userSide
+        actions += GameAction(GameAction.ASK_TIMEOUT)
+        val no = AiCoach.refuseTimeout(this, side)
+        if (no != null) {
+            val t = "HC: \"$no\""
+            log += t
+            return t
+        }
+        lineUp = null
+        timeoutInner(side, "Coordinator asks for time.")
+        return "HC: \"Take it.\" Timeout, ${team(side).info.abbr}. Clock stopped."
+    }
+
     private fun timeoutInner(side: TeamSide, lead: String? = null): Boolean {
         if (side == TeamSide.HOME) homeTimeouts-- else awayTimeouts--
         clockRunning = false
@@ -2125,6 +2157,7 @@ class GameSim(val setup: GameSetup) {
         offenseIsAway = possession == TeamSide.AWAY && !setup.neutralSite,
         silentCount = offenseSilent(),
         preSnapEdge = lineEdge,
+        catchesSoFar = { id -> playerStats[id]?.rec ?: 0 },
     )
 
     /**
@@ -3384,8 +3417,13 @@ class GameSim(val setup: GameSetup) {
          *    goal line) and completions between the 20s are a touch easier.
          * 26: computer coaches use the full two-point chart through the second half (down 8 included), bold ones
          *    early too, like real FBS teams (about one try every four games).
+         * 27: routes near the goal line stop a yard inside the end line instead of running out the back of the end
+         *    zone, so the catch spot (and how deep the throw counts) fits the field that's left.
+         * 28: the ball spreads around: a defense keys on a receiver who keeps catching passes, quarterbacks lean
+         *    toward their better receivers, and a back's carries tire him faster, so the backup gets his share.
+         * 29: each team rolls a game-day form at kickoff ([DayForm]), so upsets happen as often as in real games.
          */
-        const val RULES_VERSION = 26
+        const val RULES_VERSION = 29
         /** Marks a halftime input that carries matchup adjustments (see [halftimeChanges]). */
         const val MATCHUP_MARK = "MATCHUPS"
 

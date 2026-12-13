@@ -532,6 +532,11 @@ class GameSim(val setup: GameSetup) {
         // Teams can be reused (a replay builds the game again from the same setup): everyone starts in.
         setup.home.resetForNewGame()
         setup.away.resetForNewGame()
+        // Each team's form today. A what-if from the middle of a game keeps the form its teams were copied with.
+        if (setup.start == null || setup.home.dayForm == null || setup.away.dayForm == null) {
+            val (h, a) = DayForm.roll(setup.seed)
+            setup.home.dayForm = h; setup.away.dayForm = a
+        }
         // MatchupAdjustment adjustments: the user's (or staff's) choices from the week, or the computer staff's picks.
         for ((t, opp) in listOf(setup.home to setup.away, setup.away to setup.home)) {
             t.liveMatchups = t.matchups?.let { MatchupAdjustment.capped(it) }
@@ -3386,8 +3391,9 @@ class GameSim(val setup: GameSetup) {
          *    early too, like real FBS teams (about one try every four games).
          * 27: routes near the goal line stop a yard inside the end line instead of running out the back of the end
          *    zone, so the catch spot (and how deep the throw counts) fits the field that's left.
+         * 28: each team rolls a game-day form at kickoff ([DayForm]), so upsets happen as often as in real games.
          */
-        const val RULES_VERSION = 27
+        const val RULES_VERSION = 28
         /** Marks a halftime input that carries matchup adjustments (see [halftimeChanges]). */
         const val MATCHUP_MARK = "MATCHUPS"
 

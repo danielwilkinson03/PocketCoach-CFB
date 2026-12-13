@@ -797,7 +797,7 @@ object ClinicLessons {
             ClinicPage(
                 "Live energy bars",
                 listOf(
-                    "Every player starts the game full and loses energy on each snap he plays. Linemen on defense and running backs tire fastest, quarterbacks slowest. Long plays, carrying the ball, heat and thin air cost more, and a high stamina rating means he tires slower.",
+                    "Every player starts the game full and loses energy on each snap he plays. Linemen on defense and running backs tire fastest, quarterbacks slowest. Long plays, carrying the ball, heat and thin air cost more, and a high stamina rating means he tires slower. A running back's carries wear him down fastest of all, so even a star back usually shares the load with his backup, as in real college games.",
                     "Tired players play worse: a player at half a tank is about 14% worse than when he's fresh. Players get their wind back on the sideline, a little between snaps, at timeouts, quarter breaks and most of it at halftime.",
                     "The Energy button above the play picker shows your most tired position group on the field, in green, gold or red. Tap it to open the depth chart and rotation, with a bar for every group.",
                 ),
@@ -1103,6 +1103,7 @@ object ClinicLessons {
                     "Run every 1st down and they load the box on 1st down. Throw every 3rd and long and they drop into two-deep.",
                     "If a formation always means run (or always pass), a sharp defense can check out of its call after you line up.",
                     "Call the same play over and over and defenders start jumping it. On defense, repeat a coverage and their quarterback reads it.",
+                    "Feed one receiver all day and the defense keys on him: after his first couple of catches a safety rolls his way and a linebacker walls his routes, so each extra catch gets harder. Your quarterback spreads the ball around, and his better receivers still get the most looks. Spread it around too, and the keyed-on man opens up the others.",
                 ),
             ),
             ClinicPage(
@@ -1118,6 +1119,11 @@ object ClinicLessons {
                 "You've run from the Pistol every time today. What might the defense do?",
                 listOf("Nothing, it can't see formations", "Check to a run defense after you line up", "Call prevent"), 1,
                 "A formation that always means run is a tell. Throw from it now and then to keep them honest.",
+            ),
+            ClinicQuestion(
+                "Your top receiver has eight catches by halftime. What happens next?",
+                listOf("He keeps getting open just as easily", "The defense keys on him, so the others open up", "He's taken out of the game"), 1,
+                "Defenses adjust to the man hurting them. Each extra catch gets harder, so work the receivers they leave alone.",
             ),
             ClinicQuestion(
                 "What's the best way to keep the computer from reading you?",

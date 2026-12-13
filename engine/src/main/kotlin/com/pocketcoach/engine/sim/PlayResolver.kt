@@ -101,6 +101,8 @@ data class PlayContext(
     val defPackage: DefPackage? = null,
     /** Added to the offense's edge by what happened at the line (a missed audible or a busted defensive check). */
     val preSnapEdge: Double = 0.0,
+    /** Passes each player has caught so far this game: a defense that keeps getting beaten by one man keys on him. */
+    val catchesSoFar: (Int) -> Int = { 0 },
 ) {
     val defCall get() = defPlay.category
 }
@@ -945,6 +947,7 @@ class PlayResolver(
             if (MatchupAdjustment.SHADOW_TOP_RECEIVER in dm && isStar && !dp.man) open -= 0.15
             if (feed && isStar) open -= 0.08
             if (chipper != null && r.slot.key == chipper) open -= 0.35
+            open -= keyedOn(ctx, recv)
             val read = if (feed && isStar) -1 else play.reads.indexOf(r.slot.key).let { if (it < 0) 9 else it }
             Option(r, cover, open, read)
         }
@@ -959,7 +962,8 @@ class PlayResolver(
         val noise = 0.3 + (100 - qr.decisions) / 80.0
         val ordered = options.sortedBy { it.read }
         val threshold = 0.35
-        val seen = ordered.map { it to it.open + gauss() * noise * 0.5 }
+        val meanOvr = options.map { it.route.slot.player.overall }.average()
+        val seen = ordered.map { it to it.open + gauss() * noise * 0.5 + (it.route.slot.player.overall - meanOvr) / 10.0 * TALENT_PREF }
         // A back or receiver throwing a trick pass is locked onto his first target.
         val pick = if (nonQbThrower) ordered.first() else seen.firstOrNull { it.second >= threshold && it.first.read < 9 }?.first
             ?: seen.maxBy { it.second - it.first.read * 0.08 }.first
@@ -1400,6 +1404,14 @@ class PlayResolver(
     /** How the defense reacts to a trick: [sniffed] = they read it; [bite] > 0 = they over-committed to the fake. */
     private class TrickRead(val sniffed: Boolean, val bite: Double)
 
+    /**
+     * Once one receiver has hurt them, a real defense keeps a man's eyes on him (a safety rolled his way, a linebacker
+     * walling his crossing route), so the ball spreads to the others. Open-ness taken off for each catch past
+     * [KEY_FREE_CATCHES] this game, up to [KEY_MAX]. Keeps 15-catch games as rare as real ones.
+     */
+    internal fun keyedOn(ctx: PlayContext, recv: Player): Double =
+        ((ctx.catchesSoFar(recv.id) - KEY_FREE_CATCHES).coerceAtLeast(0) * KEY_PER_CATCH).coerceAtMost(KEY_MAX)
+
     private fun readTrick(ctx: PlayContext, trick: TrickPlay, def: List<Slot>): TrickRead {
         val back7 = def.filter { it.label == "LB" || it.label == "S" || it.label == "CB" }
         val aw = if (back7.isEmpty()) 70.0 else back7.map { it.player.ratings.awareness }.average()
@@ -1690,6 +1702,15 @@ class PlayResolver(
         const val SACK_MAX = 0.30
         /** Seconds before a quick hot route is thrown. */
         const val HOT_TIME = 1.7
+        /** Catches a receiver gets before the defense starts keying on him, open-ness off per catch after that, and its cap. */
+        const val KEY_FREE_CATCHES = 2
+        const val KEY_PER_CATCH = 0.15
+        const val KEY_MAX = 1.0
+        /**
+         * How much a quarterback's eyes lean toward his better players, per 10 overall points above the average of
+         * the receivers on the play: offenses are built to get their best receiver the ball.
+         */
+        const val TALENT_PREF = 0.4
         /** How far inside the end line (the back of the end zone) a route runner stays. */
         const val ROUTE_END_LINE_GAP = 1.0f
         /**

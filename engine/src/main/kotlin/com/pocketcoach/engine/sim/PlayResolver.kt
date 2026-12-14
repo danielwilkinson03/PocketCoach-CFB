@@ -6,6 +6,7 @@ import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
 import kotlin.math.sign
 import kotlin.random.Random
 
@@ -773,8 +774,19 @@ class PlayResolver(
             fixed[k] = Motion.follow(s.start, routePoints(r, s.start, ctx.call.flipped).drop(1).map { Pt(clampX(it.x), it.y) }, s.player, delay = 0.1f)
             fixedUntil[k] = 1.3f
         }
+        // He runs at full speed into the tackle (or through the sideline) instead of pulling up at the spot.
+        var tContact: Float? = null
+        var tWhistle: Float
+        if (!td) {
+            val f = Motion.finish(fixed[carrier.key]!!, endPt, oob, notBefore = handoffT + 0.2f)
+            fixed[carrier.key] = f.path
+            tContact = f.tContact
+            tWhistle = f.tEnd.coerceAtLeast(1.2f)
+        } else {
+            val p = fixed[carrier.key]!!
+            tWhistle = (p.timeNear(endPt, 0.1f) ?: p.duration).coerceAtLeast(1.2f)
+        }
         val carrierPath = fixed[carrier.key]!!
-        val tWhistle = (carrierPath.timeNear(endPt, 0.1f) ?: carrierPath.duration).coerceAtLeast(1.2f)
         val qbPath = fixed[Slots.QB]!!
         val ball: (Float) -> Pt = { t ->
             when {
@@ -791,7 +803,7 @@ class PlayResolver(
             rushers = ctx.defPlay.rushers.toSet(), man = manFor(ctx, def, receiversOf(off)), zones = zonesFor(ctx, off),
             carrierKey = carrier.key, tCarry = handoffT, noTackle = td || oob, pushOut = oob,
             runReadDelay = if (play.run?.scheme == RunScheme.DRAW) 1.0f else 0.4f,
-            highlightKey = carrier.key, deepZones = deepZoneKeys(ctx),
+            highlightKey = carrier.key, deepZones = deepZoneKeys(ctx), tContact = tContact,
         )
         return choreo.render(scene, ctx.distance.toFloat(), endLine(ctx))
     }
@@ -1256,7 +1268,13 @@ class PlayResolver(
      */
     private fun shownPath(ctx: PlayContext, r: Route, speedScale: Float = 1f, wait: Float = 0f): SampledPath {
         if (r.wps.isEmpty()) return r.path
-        val wps = if (settles(r)) r.wps else {
+        val wps = if (settles(r)) {
+            // He doesn't freeze when he settles: he turns and works back toward the quarterback a step or two, the way
+            // a real receiver comes back to the ball on a hitch, curl or sit.
+            val last = r.wps.last()
+            val back = last + Motion.norm(Pt(0f, -5f) - last) * 1.4f
+            r.wps + Pt(clampX(back.x), back.y)
+        } else {
             val last = r.wps.last()
             val dir = Motion.norm(last - (if (r.wps.size >= 2) r.wps[r.wps.size - 2] else r.slot.start))
             val back = endLine(ctx) - ROUTE_END_LINE_GAP
@@ -1434,12 +1452,27 @@ class PlayResolver(
         val completed = result == PassResult.COMPLETE || result == PassResult.COMPLETE_OOB || result == PassResult.TOUCHDOWN
         var endPt = catchPt
         var tWhistle = tCatch + 0.4f
+        var tContact: Float? = null
         var interceptReturn: SampledPath? = null
+        val tackledOrOut = result == PassResult.COMPLETE || result == PassResult.COMPLETE_OOB
         for (r in routes) {
             if (r === target && completed) {
                 @Suppress("NAME_SHADOWING") val r = Route(r.slot, r.def, targetPath, r.wps, r.delay)
                 val endY = if (result == PassResult.TOUCHDOWN) (100 - ctx.ballOn) + 2f else totalYards.toFloat()
-                var endX = clampX(catchPt.x + (if (abs(catchPt.x) < 20f) catchPt.x.sign * min(4f, (endY - catchPt.y) * 0.25f) else 0f) + (animRng.nextFloat() - 0.5f) * 3f)
+                // He carries on the way he was running: his momentum takes him a few yards that way while he turns
+                // upfield (a slant keeps crossing, an out keeps heading for the sideline), never back against it.
+                val yacLen = (endY - catchPt.y).coerceAtLeast(0f)
+                val speedIn = Motion.len((targetPath.at(tCatch) - targetPath.at(tCatch - 0.1f)) * 10f)
+                // Short of a few yards he goes down along the line he was running, driven down by the tackle.
+                val slope = abs(runDir.x) / max(runDir.y, 0.05f)
+                val stopDist = speedIn * speedIn / (2f * Motion.TACKLE_DECEL)
+                // Hit at the catch: the tackle stops him within a few yards, so his momentum (not a turn) decides where.
+                val hitAtCatch = result == PassResult.COMPLETE && speedIn > 3f && yacLen < stopDist * 1.2f
+                val drift = if (hitAtCatch) {
+                    val d = max(yacLen, min(stopDist, 3.6f) * 0.85f)
+                    runDir.x.sign * min(slope * yacLen, sqrt((d * d - yacLen * yacLen).coerceAtLeast(0f)))
+                } else runDir.x.sign * min(slope * yacLen, speedIn * speedIn / (2f * Motion.accel(r.slot.player)))
+                var endX = clampX(catchPt.x + drift + (animRng.nextFloat() - 0.5f) * min(2f, yacLen * 0.2f))
                 if (result == PassResult.COMPLETE_OOB) endX = 26.6f * (if (catchPt.x == 0f) 1f else catchPt.x.sign)
                 endPt = Pt(endX, max(endY, catchPt.y))
                 val mid = Pt(clampX((catchPt.x + endX) / 2f + (animRng.nextFloat() - 0.5f) * 3f), (catchPt.y + endPt.y) / 2f)
@@ -1452,11 +1485,14 @@ class PlayResolver(
                     val latFrom = ladder.at(tLat)
                     val trail = Motion.follow(latFrom, if (endPt.dist(latFrom) > 6f) listOf(lerp(latFrom, endPt, 0.5f), endPt) else listOf(endPt), ladder.slot.player,
                         startSpeed = Motion.len((ladder.at(tLat) - ladder.at(tLat - 0.1f)) * 10f) * 0.8f)
-                    val full = concat(ladder.path, tLat, trail)
+                    val trailed = concat(ladder.path, tLat, trail)
+                    val fin = if (tackledOrOut) Motion.finish(trailed, endPt, result == PassResult.COMPLETE_OOB, notBefore = tLat + 0.2f) else null
+                    val full = fin?.path ?: trailed
                     fixed[ladder.slot.key] = full
                     carrierKey = ladder.slot.key
                     tCarry = tLat + 0.2f + latFrom.dist(catchPt) / 14f
-                    tWhistle = (full.timeNear(endPt, 0.1f) ?: full.duration).coerceAtLeast(tCarry + 0.3f)
+                    tWhistle = (fin?.tEnd ?: full.timeNear(endPt, 0.1f) ?: full.duration).coerceAtLeast(tCarry + 0.3f)
+                    tContact = fin?.tContact?.coerceAtLeast(tCarry)
                     continue
                 }
                 val yacWps = when {
@@ -1467,11 +1503,16 @@ class PlayResolver(
                 // He carries his momentum through the catch: caught in stride, he bends upfield in a curve rather
                 // than stopping and turning on a dime.
                 val v0 = runDir * (speedAtCatch * 0.9f)
-                val yac = if (speedAtCatch > 3f) Motion.carry(catchPt, v0, yacWps, r.slot.player, maxY = max(endPt.y, endLine(ctx) - 0.6f))
+                val yac = if (hitAtCatch) Motion.driveDown(catchPt, endPt, speedAtCatch * 0.95f)
+                else if (speedAtCatch > 3f) Motion.carry(catchPt, v0, yacWps, r.slot.player, maxY = max(endPt.y, endLine(ctx) - 0.6f), tackled = result == PassResult.COMPLETE)
                 else Motion.follow(catchPt, yacWps, r.slot.player, startSpeed = speedAtCatch * 0.85f)
-                val full = concat(r.path, tCatch, yac)
+                val caught = concat(r.path, tCatch, yac)
+                // After the catch he runs at full speed into the tackle or through the sideline, not easing to a stop.
+                val fin = if (tackledOrOut && endPt.dist(catchPt) > 0.3f) Motion.finish(caught, endPt, result == PassResult.COMPLETE_OOB, notBefore = tCatch + 0.1f) else null
+                val full = fin?.path ?: caught
                 fixed[r.slot.key] = full
-                tWhistle = (full.timeNear(endPt, 0.1f) ?: full.duration).coerceAtLeast(tCatch + 0.3f)
+                tWhistle = (fin?.tEnd ?: full.timeNear(endPt, 0.1f) ?: full.duration).coerceAtLeast(tCatch + 0.3f)
+                tContact = fin?.tContact?.coerceAtLeast(tCatch)
             } else if (r !== ladder || !completed) {
                 fixed[r.slot.key] = if (r === target) targetPath else shown[r] ?: r.path
             }
@@ -1486,7 +1527,12 @@ class PlayResolver(
         // Receivers stop running their routes when the ball is caught or falls incomplete.
         val untilFree = if (completed) tCatch else tCatch + 0.3f
         val limited = fixed.mapValues { (k, p) ->
-            if (k == passerKey || k in extra || (completed && (k == target.slot.key || k == carrierKey))) p else limit(p, untilFree)
+            when {
+                k == passerKey || k in extra || (completed && (k == target.slot.key || k == carrierKey)) -> p
+                // A receiver whose route is over keeps working (see Choreographer.workOpen) rather than standing still.
+                k == target.slot.key -> limit(p, untilFree)
+                else -> limit(p, min(untilFree, max(0.6f, p.duration - 0.25f)))
+            }
         }
         val ballFrom = qbPath.at(tThrow)
         val catcherPath = if (completed) fixed[target.slot.key] else null
@@ -1514,7 +1560,7 @@ class PlayResolver(
             interceptorKey = if (result == PassResult.INTERCEPTED) cover.key else null, interceptReturn = interceptReturn,
             coverKey = if (result == PassResult.THROWN_AWAY) null else cover.key,
             noTackle = !completed || result != PassResult.COMPLETE, pushOut = result == PassResult.COMPLETE_OOB,
-            coverSep = coverSep, deepZones = deepZoneKeys(ctx),
+            coverSep = coverSep, deepZones = deepZoneKeys(ctx), tContact = tContact,
             runReadDelay = if (ctx.call.concept == OffConcept.PLAY_ACTION || ctx.call.concept == OffConcept.TRICK) 0.9f else 0.45f,
             highlightKey = if (completed) carrierKey else target.slot.key,
             passerKey = passerKey,
@@ -1560,12 +1606,14 @@ class PlayResolver(
         val endPt = Pt(endX, endY)
         val qb = off.first { it.key == passerKey }
         val run = Motion.follow(at, listOf(escape) + (if (oob) toSideline(escape, endY, side) else listOf(endPt)), qb.player, startSpeed = 1f)
-        val qbFull = concat(qbPath, tFlush, run)
+        val scrambled = concat(qbPath, tFlush, run)
+        val fin = if (td) null else Motion.finish(scrambled, endPt, oob, notBefore = tFlush + 0.2f)
+        val qbFull = fin?.path ?: scrambled
         val fixed = mutableMapOf<String, SampledPath>()
         for ((k, p) in extra) fixed[k] = limit(p, tFlush + 0.8f)
         fixed[passerKey] = qbFull
         for (r in routes) fixed[r.slot.key] = limit(r.path, tFlush + 0.8f)
-        val tWhistle = (qbFull.timeNear(endPt, 0.1f) ?: qbFull.duration)
+        val tWhistle = fin?.tEnd ?: (qbFull.timeNear(endPt, 0.1f) ?: qbFull.duration)
         val snapTo = off.first { it.key == Slots.QB }.start
         val scene = Scene(
             off = off, def = def, defPlay = ctx.defPlay, fixed = fixed,
@@ -1575,7 +1623,7 @@ class PlayResolver(
             },
             tWhistle = tWhistle, endPt = endPt, isRun = false, rushers = ctx.defPlay.rushers.toSet(), man = man, zones = zones,
             carrierKey = passerKey, tCarry = tFlush, noTackle = td || oob, pushOut = oob, highlightKey = passerKey, passerKey = passerKey,
-            deepZones = deepZoneKeys(ctx),
+            deepZones = deepZoneKeys(ctx), tContact = fin?.tContact,
         )
         return choreo.render(scene, ctx.distance.toFloat(), endLine(ctx))
     }
@@ -1841,7 +1889,16 @@ class PlayResolver(
             }
         }
         fixed[Slots.QB] = qbPath
-        fixed[carrier.key] = carrierPath
+        var tContact: Float? = null
+        var carried = carrierPath
+        var tEnd: Float? = null
+        if (!td) {
+            val f = Motion.finish(carrierPath, endPt, oob, notBefore = handoffs.last().second + 0.2f)
+            carried = f.path; tContact = f.tContact; tEnd = f.tEnd
+            val last = handoffs.removeAt(handoffs.lastIndex)
+            handoffs += carried to last.second
+        }
+        fixed[carrier.key] = carried
         for ((k, r) in play.routes) {
             val s = off.firstOrNull { it.key == k } ?: continue
             if (fixed.containsKey(k)) continue
@@ -1849,7 +1906,7 @@ class PlayResolver(
             until[k] = 1.6f
         }
         val tCarry = handoffs.last().second
-        val tWhistle = (carrierPath.timeNear(endPt, 0.1f) ?: carrierPath.duration).coerceAtLeast(tCarry + 0.8f)
+        val tWhistle = (tEnd ?: carrierPath.timeNear(endPt, 0.1f) ?: carrierPath.duration).coerceAtLeast(tCarry + 0.8f)
         val ball: (Float) -> Pt = { t ->
             if (t < 0.2f) lerp(center, qb.start, t / 0.2f)
             else handoffs.last { it.second <= t || it === handoffs.first() }.first.at(t)
@@ -1859,7 +1916,7 @@ class PlayResolver(
             ball = ball, tWhistle = tWhistle, endPt = endPt, isRun = true, holeX = -holeX * 0.5f,
             rushers = ctx.defPlay.rushers.toSet(), man = manFor(ctx, def, receiversOf(off)), zones = zonesFor(ctx, off),
             carrierKey = carrier.key, tCarry = tCarry, noTackle = td || oob, pushOut = oob, runReadDelay = 0.3f, highlightKey = carrier.key,
-            deepZones = deepZoneKeys(ctx),
+            deepZones = deepZoneKeys(ctx), tContact = tContact,
         )
         return choreo.render(scene, ctx.distance.toFloat(), endLine(ctx))
     }

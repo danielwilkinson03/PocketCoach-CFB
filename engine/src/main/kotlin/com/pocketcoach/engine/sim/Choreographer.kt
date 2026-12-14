@@ -43,6 +43,8 @@ class SampledPath(val dt: Float, val pts: List<Pt>, val validUntil: Float = Floa
 
 object Motion {
     const val DT = 0.05f
+    /** How hard a tackle stops a running ball carrier (yards per second per second). */
+    const val TACKLE_DECEL = 14f
 
     fun topSpeed(p: Player): Float = 4.8f + p.ratings.speed * 0.055f
     fun accel(p: Player): Float = 5f + p.ratings.acceleration * 0.07f
@@ -108,7 +110,11 @@ object Motion {
      * legs allow, so a turn becomes a curve instead of a corner (a receiver caught in stride bends upfield).
      * Passes each middle point within a stride and stops at the last one.
      */
-    fun carry(start: Pt, v0: Pt, waypoints: List<Pt>, p: Player, maxTime: Float = 14f, maxY: Float = Float.MAX_VALUE): SampledPath {
+    fun carry(
+        start: Pt, v0: Pt, waypoints: List<Pt>, p: Player, maxTime: Float = 14f, maxY: Float = Float.MAX_VALUE,
+        /** He's tackled at the last point: he only gets slowed down by the hit, which can stop him hard and short. */
+        tackled: Boolean = false,
+    ): SampledPath {
         val top = topSpeed(p)
         val acc = accel(p) * 1.15f
         val pts = ArrayList<Pt>()
@@ -124,11 +130,13 @@ object Motion {
             val d = pos.dist(target)
             if (last && d < 0.08f) { pts += target; break }
             if (!last && d < 1.2f) { leg++; continue }
-            val speedWanted = if (last) min(top, sqrt(2f * acc * d) + 0.3f) else top
+            val stop = if (last && tackled) TACKLE_DECEL else acc
+            val speedWanted = if (last) min(top, sqrt(2f * stop * d) + 0.3f) else top
             val want = norm(target - pos) * speedWanted
             var dv = want - vel
             val l = len(dv)
-            if (l > acc * DT) dv = dv * (acc * DT / l)
+            val lim = (if (speedWanted < len(vel)) max(acc, stop) else acc) * DT
+            if (l > lim) dv = dv * (lim / l)
             vel = vel + dv
             val step = vel * DT
             pos = if (last && len(step) >= d) target else pos + step
@@ -137,6 +145,106 @@ object Motion {
             t += DT
         }
         return SampledPath(DT, pts)
+    }
+
+    /** Hit as he catches it: he's driven straight from [from] to [to], slowing evenly from [v] to a stop. */
+    fun driveDown(from: Pt, to: Pt, v: Float): SampledPath {
+        val l = from.dist(to)
+        if (l < 0.05f || v < 0.5f) return SampledPath(DT, listOf(from, to, to))
+        val a = v * v / (2f * l)
+        val pts = ArrayList<Pt>()
+        var t = 0f
+        while (t < v / a) { pts += lerp(from, to, ((v * t - 0.5f * a * t * t) / l).coerceAtMost(1f)); t += DT }
+        pts += to; pts += to
+        return SampledPath(DT, pts)
+    }
+
+    /** A ball carrier's path finished the way real ones end: see [finish]. */
+    class Finish(val path: SampledPath, val tEnd: Float, val tContact: Float)
+
+    /**
+     * Ends a ball carrier's [path] at [end] the way real tracking data does. The paths are built with a runner easing
+     * to a stop at the spot, which looks like him pulling up to wait for the tackler. Instead he keeps the speed he had
+     * when he started slowing right up to the hit, then is driven down over the last yard or two ([Finish.tContact] is
+     * the hit, [Finish.tEnd] the whistle). Going out of bounds ([outOfBounds]) he runs through the sideline at speed and
+     * pulls up beyond it, turning upfield along the boundary.
+     */
+    fun finish(path: SampledPath, end: Pt, outOfBounds: Boolean, notBefore: Float = 0f): Finish {
+        val dt = path.dt
+        val pts = path.pts
+        val n0 = (notBefore / dt).toInt().coerceIn(1, pts.size - 1)
+        val k = ((n0 until pts.size).firstOrNull { pts[it].dist(end) < 0.12f } ?: (pts.size - 1)).coerceAtLeast(n0)
+        val head = pts.subList(0, k + 1)
+        val s = FloatArray(head.size)
+        for (i in 1 until head.size) s[i] = s[i - 1] + head[i].dist(head[i - 1])
+        fun sp(i: Int) = if (i < 1) 0f else (s[i] - s[i - 1]) / dt
+        val total = s[k]
+        // Where he started braking for the spot.
+        var b = k
+        while (b > n0 && sp(b) <= sp(b - 1) + 0.02f) b--
+        val vb = sp(b)
+        if (total < 0.3f || vb < 1.5f) return Finish(path, k * dt, k * dt)
+        fun posAt(arc: Float): Pt {
+            var i = 0
+            while (i < head.size - 1 && s[i + 1] < arc) i++
+            if (i >= head.size - 1) return head.last()
+            val seg = s[i + 1] - s[i]
+            return if (seg < 1e-4f) head[i + 1] else lerp(head[i], head[i + 1], ((arc - s[i]) / seg).coerceIn(0f, 1f))
+        }
+        val out = ArrayList<Pt>(k + 60)
+        if (outOfBounds) {
+            out.addAll(head.subList(0, b + 1))
+            var arc = s[b]
+            while (arc + vb * dt < total) { arc += vb * dt; out += posAt(arc) }
+            val tEnd = out.size * dt
+            out += end
+            // Through the sideline and pulling up beyond it, drifting upfield along the boundary.
+            val dir = Motion.norm(head[k] - head[k - 1])
+            var vel = norm(Pt(dir.x, max(dir.y, 0.6f))) * vb
+            var pos = end
+            val side = if (end.x >= 0f) 1f else -1f
+            // (The spot is where he crossed; he pulls up within a step or two of it, so the ball stays near the spot.)
+            while (len(vel) > 0.3f) {
+                val v = len(vel)
+                vel = vel * (max(0f, v - 15f * dt) / v)
+                pos = pos + vel * dt
+                if (abs(pos.x) > 27.4f) { pos = Pt(27.4f * side, pos.y); vel = Pt(0f, vel.y) }
+                if (pos.y > end.y + 1.3f) { pos = Pt(pos.x, end.y + 1.3f); vel = Pt(vel.x, min(vel.y, 0f)) }
+                out += pos
+            }
+            out += pos
+            val p = SampledPath(dt, out, path.validUntil)
+            val tContact = (p.pts.indexOfFirst { abs(it.x) >= 25.2f }.takeIf { it >= 0 }?.let { it * dt } ?: tEnd).coerceIn(tEnd - 0.5f, tEnd - 0.1f)
+            return Finish(p, tEnd, tContact)
+        }
+        // A hard hit stops a runner in a yard or two; a slow runner just falls forward.
+        val fall = (vb * vb / 26f).coerceIn(0.5f, 1.8f).coerceAtMost(total * 0.6f)
+        val cS = total - fall
+        val startIdx: Int
+        val v0: Float
+        if (cS <= s[b]) {
+            startIdx = (0..k).first { s[it] >= cS }.coerceAtLeast(n0)
+            v0 = max(sp(startIdx), 0.5f)
+            out.addAll(head.subList(0, startIdx + 1))
+        } else {
+            startIdx = b
+            out.addAll(head.subList(0, b + 1))
+            var arc = s[b]
+            while (arc + vb * dt < cS) { arc += vb * dt; out += posAt(arc) }
+            out += posAt(cS)
+            v0 = vb
+        }
+        val tContact = (out.size - 1) * dt
+        val from = if (cS <= s[b]) s[startIdx] else cS
+        val left = (total - from).coerceAtLeast(0.05f)
+        val decel = v0 * v0 / (2f * left)
+        val tStop = v0 / decel
+        var t = dt
+        while (t < tStop) { out += posAt(from + v0 * t - 0.5f * decel * t * t); t += dt }
+        out += end
+        val tEnd = (out.size - 1) * dt
+        out += end
+        return Finish(SampledPath(dt, out, path.validUntil), tEnd, tContact)
     }
 
     fun norm(p: Pt): Pt {
@@ -151,7 +259,7 @@ object Motion {
  * The script of a decided play. Offensive players listed in [fixed] follow those exact paths
  * (QB, route runners, the ball carrier). Everyone else is moved by the choreographer.
  */
-class Scene(
+data class Scene(
     val off: List<Slot>,
     val def: List<Slot>,
     val defPlay: DefPlay,
@@ -199,6 +307,11 @@ class Scene(
     val pushOut: Boolean = false,
     /** Deep zone defenders stay on top of vertical routes (they carry them). */
     val deepZones: Set<String> = emptySet(),
+    /**
+     * When the tackler hits the ball carrier (he's still running at full speed until then), or on a run out of
+     * bounds when the pursuer gets to him and drives him out. Null: the tackle happens at the whistle.
+     */
+    val tContact: Float? = null,
 )
 
 class Choreographer(private val rng: Random) {
@@ -216,6 +329,11 @@ class Choreographer(private val rng: Random) {
         var shedAt = Float.MAX_VALUE
         var blockTarget: Body? = null
         var released = false
+        /** Offset from the ball carrier once the tackler has hold of him. */
+        var glue: Pt? = null
+        /** Got to the ball carrier too soon and missed him: overruns until this time. */
+        var missUntil = -1f
+        var missed = false
         val key get() = slot.key
         val label get() = slot.label
         val r get() = slot.player.ratings
@@ -226,6 +344,43 @@ class Choreographer(private val rng: Random) {
      * linemen, receivers once their route is over) drifts out the back of the end zone.
      */
     fun render(scene: Scene, firstDownY: Float, endLine: Float = Float.MAX_VALUE): PlayAnim {
+        // One draw from the shared dice per play, so a second pass replays the same defense.
+        val seed = rng.nextLong()
+        dice = Random(seed)
+        val first = pass(scene, firstDownY, endLine)
+        val late = first.second
+        val carrier = scene.carrierKey
+        val path = carrier?.let { scene.fixed[it] }
+        val tc = scene.tContact
+        // Nobody can physically get to him by the hit (he broke into the open and a pursuer is chasing him down):
+        // instead of pulling up to wait, he runs the rest a touch slower so the chase ends where the play says.
+        if (late < 0.12f || path == null || tc == null || scene.interceptorKey != null || tc - scene.tCarry < 0.4f) return first.first
+        val span = tc - scene.tCarry
+        val k = (span / (span + late * 1.15f)).coerceAtLeast(0.72f)
+        val shift = span / k - span
+        val ease = min(0.5f, span * 0.5f)
+        // Clock warp: full speed at the catch / handoff, easing down to [k] over [ease] seconds.
+        fun warp(t: Float): Float {
+            val u = t - scene.tCarry
+            if (u <= 0f) return t
+            return scene.tCarry + if (u < ease) u - (1f - k) * u * u / (2f * ease) else ease - (1f - k) * ease / 2f + (u - ease) * k
+        }
+        val n = ((path.duration + shift) / path.dt).toInt() + 2
+        val warped = SampledPath(path.dt, List(n) { i -> path.at(warp(i * path.dt)) }, path.validUntil)
+        val ball = scene.ball
+        val again = scene.copy(
+            fixed = scene.fixed + (carrier to warped), ball = { t -> ball(warp(t)) },
+            tWhistle = scene.tWhistle + shift, tContact = tc + shift,
+        )
+        dice = Random(seed)
+        return pass(again, firstDownY, endLine).first
+    }
+
+    private var dice: Random = rng
+
+    /** One run of the play. Also returns how late the tackler got to the ball carrier after the hit should have come. */
+    private fun pass(scene: Scene, firstDownY: Float, endLine: Float): Pair<PlayAnim, Float> {
+        var arrived = Float.MAX_VALUE
         val offBodies = scene.off.map { Body(it, true) }
         val defBodies = scene.def.map { Body(it, false) }
         val all = offBodies + defBodies
@@ -243,13 +398,14 @@ class Choreographer(private val rng: Random) {
 
         // Tackle / sack: chosen defender beats his man in time to arrive.
         var tackler: Body? = scene.forcedTackler?.let { byKeyD[it] }
+        val tContact = (scene.tContact ?: scene.tWhistle).coerceAtMost(scene.tWhistle)
         val leadIn = 0.9f
 
         // Blocking assignments.
         assignBlocks(scene, offBodies, defBodies)
 
         // Reaction delays per defender.
-        val react = defBodies.associateWith { 0.15f + (100 - it.r.awareness) / 300f + rng.nextFloat() * 0.12f }
+        val react = defBodies.associateWith { 0.15f + (100 - it.r.awareness) / 300f + dice.nextFloat() * 0.12f }
 
         val tracks = all.associateWith { ArrayList<Pt>(steps / 2 + 2) }
         val ballPts = ArrayList<Pt>(steps / 2 + 2)
@@ -275,11 +431,15 @@ class Choreographer(private val rng: Random) {
                 (scene.catchPt?.y ?: 5f) < 1f -> max(0.3f, scene.tThrow - 0.8f)
                 else -> scene.tThrow
             }
-            if (tackler == null && scene.interceptorKey == null && (!scene.noTackle || scene.pushOut) && carrierPath != null && t >= tPick && t < scene.tWhistle) {
-                val endAt = scene.endPt
-                tackler = defBodies.minByOrNull { d ->
+            // Until the ball carrier has it, the pick is redone every step (on a long pass the man who'll get there
+            // first changes while the ball is in the air).
+            val repick = scene.forcedTackler == null && tackler != null && t < scene.tCarry && tackler.glue == null
+            if ((tackler == null || repick) && scene.interceptorKey == null && (!scene.noTackle || scene.pushOut) && carrierPath != null && t >= tPick && t < scene.tWhistle) {
+                // The defender who can get to the spot of the hit first makes it.
+                val hitAt = carrierPath(tContact)
+                tackler = defBodies.filter { !it.missed }.minByOrNull { d ->
                     val shed = if (d.engagedWith != null) ((d.shedAt - t).coerceIn(0f, 2f) * 0.5f + 0.3f) else 0f
-                    d.pos.dist(endAt) / d.top + shed + (if (d.key == scene.coverKey) -0.25f else 0f)
+                    eta(d, hitAt) + shed + (if (d.key == scene.coverKey) -0.25f else 0f)
                 }
             }
 
@@ -315,8 +475,20 @@ class Choreographer(private val rng: Random) {
                 if (b === tackler && carrierPath != null && scene.forcedTackler == null && t >= tPick &&
                     !(beforeCatch && b.key == scene.coverKey && scene.coverSep != null)
                 ) {
-                    tackle(b, scene, t, carrierPath)
+                    tackle(b, scene, t, carrierPath, tContact)
+                    if (b.glue != null && arrived == Float.MAX_VALUE) arrived = t
                     continue
+                }
+                // Anyone else who gets to the ball carrier before the hit the play calls for misses him: he dives,
+                // overruns or bounces off, then gets up and chases again (a broken tackle).
+                if (!b.offense && carrierNow != null && scene.interceptorKey == null && b.key != scene.coverKey.takeIf { beforeCatch }) {
+                    if (t < b.missUntil) { overrun(b); continue }
+                    if (!b.missed && b.engagedWith == null && b !== tackler && t < tContact - 0.15f && b.pos.dist(carrierNow) < 1.0f) {
+                        b.missed = true
+                        b.missUntil = t + 0.55f + dice.nextFloat() * 0.3f
+                        overrun(b)
+                        continue
+                    }
                 }
                 // Forced tackler / sacker: sheds and closes in the last moments.
                 if (b === tackler && carrierNow != null || (b === tackler && scene.forcedTackler != null && !scene.isRun && scene.carrierKey == null)) {
@@ -380,35 +552,74 @@ class Choreographer(private val rng: Random) {
         val trackList = all.map { b ->
             Track(b.label, b.offense, tracks[b]!!, highlight != null && b.offense && b.key == highlight)
         }
-        return PlayAnim(0.1f, trackList, ballPts, firstDownY)
+        val late = if (tackler == null || scene.tContact == null) 0f else (arrived.coerceAtMost(scene.tWhistle + 0.6f) - (scene.tContact ?: 0f)).coerceAtLeast(0f)
+        return PlayAnim(0.1f, trackList, ballPts, firstDownY) to late
     }
 
     // ---------- behaviours ----------
 
     /**
-     * Pursuit to the tackle: aim where the carrier will be by the time we get there, stay a little off him until the
-     * end (so he isn't dragged for ten yards), shed a block when it's time to go, and arrive as the whistle blows.
+     * Pursuit to the tackle: he runs a pursuit angle to the spot where he meets the ball carrier and gets there as the
+     * carrier does (a man with time to spare breaks down in front of him instead), then wraps him up and rides him to
+     * the ground. On a push out of bounds he comes from the field side and drives him out.
      */
-    private fun tackle(b: Body, scene: Scene, t: Float, carrierPath: (Float) -> Pt) {
-        val tLeft = (scene.tWhistle - t).coerceAtLeast(0.05f)
+    private fun tackle(b: Body, scene: Scene, t: Float, carrierPath: (Float) -> Pt, tContact: Float) {
         val now = carrierPath(t)
-        val toEnd = b.pos.dist(scene.endPt)
+        val sideSign = if (scene.endPt.x >= 0f) 1f else -1f
+        if (b.glue == null && t >= tContact - 0.03f && b.pos.dist(now) > 1.4f) {
+            // Late to the spot: he closes flat out and wraps up as soon as he gets there (never snaps onto him).
+            if (b.engagedWith != null) release(b)
+            steer(b, now, 11.2f, boost = 2f, arrive = false)
+            return
+        }
+        if (t >= tContact - 0.03f || b.glue != null) {
+            if (b.engagedWith != null) release(b)
+            if (b.glue == null) {
+                val off = b.pos - now
+                val l = Motion.len(off)
+                b.glue = when {
+                    scene.pushOut -> Pt(-sideSign * 0.75f, -0.15f)
+                    l < 0.3f -> Motion.norm(now - carrierPath(t - 0.1f)).let { if (Motion.len(it) < 0.5f) Pt(0f, 0.7f) else it * 0.7f }
+                    else -> off * (min(l, 0.9f).coerceAtLeast(0.6f) / l)
+                }
+            }
+            val p = now + b.glue!!
+            b.vel = (p - b.pos) * (1f / Motion.DT)
+            b.pos = p
+            return
+        }
+        val hit = carrierPath(tContact)
+        val aim = if (scene.pushOut) hit + Pt(-sideSign * 0.75f, -0.15f) else hit + Motion.norm(b.pos - hit) * 0.6f
+        val tLeft = (tContact - t).coerceAtLeast(0.05f)
         if (b.engagedWith != null) {
-            if (toEnd / (b.top * 1.05f) + 0.25f < tLeft) { engaged(b, scene, t); return }
+            if (eta(b, aim) + 0.3f < tLeft) { engaged(b, scene, t); return }
             release(b)
         }
-        val tti = (b.pos.dist(now) / b.top).coerceAtMost(tLeft)
-        val aimT = (t + tti).coerceAtMost(scene.tWhistle)
-        var aim = carrierPath(aimT)
-        if (scene.pushOut) {
-            // Come from the field side and run him out.
-            aim = aim + Pt(-(if (scene.endPt.x >= 0f) 1f else -1f) * 1.0f, -0.4f)
+        val need = b.pos.dist(aim) / tLeft
+        if (need < b.top * 0.55f) {
+            // Time to spare: he squares up on the spot and mirrors the carrier's angle, ready to hit.
+            val lean = Motion.norm(now - aim) * min(0.8f, now.dist(aim) * 0.1f)
+            steer(b, aim + lean, b.top * 0.6f, boost = 1.4f)
+        } else {
+            // Flat out on the angle: he gets there at speed, not slowing to wait.
+            steer(b, aim, need.coerceAtMost(11.2f), boost = 1.8f, arrive = false)
         }
-        val gap = min(b.pos.dist(aim), 0.7f + tLeft * 2.2f)
-        val dir = Motion.norm(b.pos - aim).let { if (Motion.len(it) < 0.5f) Pt(0f, 1f) else it }
-        val goal = aim + dir * gap
-        val need = b.pos.dist(goal) / (aimT - t).coerceAtLeast(0.15f)
-        steer(b, goal, max(b.top, need).coerceAtMost(11.2f), boost = 1.6f)
+    }
+
+    /** A missed tackle: he keeps going the way he was, slowing as he goes to the turf or gathers himself. */
+    private fun overrun(b: Body) {
+        val v = Motion.len(b.vel)
+        val nv = max(0f, v - 7f * Motion.DT)
+        b.vel = if (v > 0f) b.vel * (nv / v) else b.vel
+        b.pos = b.pos + b.vel * Motion.DT
+        b.engagedWith = null
+    }
+
+    /** Seconds for [b] to get to [p] flat out, counting the time to get up to speed from how he's moving now. */
+    private fun eta(b: Body, p: Pt): Float {
+        val dir = Motion.norm(p - b.pos)
+        val along = b.vel.x * dir.x + b.vel.y * dir.y
+        return b.pos.dist(p) / b.top + (b.top - along.coerceAtLeast(0f)) / (2f * b.acc)
     }
 
     private fun assignBlocks(scene: Scene, off: List<Body>, def: List<Body>) {
@@ -449,7 +660,7 @@ class Choreographer(private val rng: Random) {
         val block = if (scene.isRun) (if (o.label == "OL") o.r.runBlock else o.r.blocking) else (if (o.label == "OL") o.r.passBlock else o.r.blocking)
         val beat = if (scene.isRun) (d.r.blockShedding + d.r.runStop) / 2 else (d.r.passRush + d.r.blockShedding) / 2
         val base = 1.6f + (block - beat) / 30f
-        return (base * (0.6f + rng.nextFloat() * 0.9f)).coerceIn(0.5f, 4.5f)
+        return (base * (0.6f + dice.nextFloat() * 0.9f)).coerceIn(0.5f, 4.5f)
     }
 
     private fun release(b: Body) {
@@ -473,7 +684,7 @@ class Choreographer(private val rng: Random) {
         val drift = Motion.norm(dir) * ((if (scene.isRun) oPush - dPush else dPush - oPush) / 60f + 0.35f)
         val pairCenter = lerp(b.pos, other.pos, 0.5f)
         val want = pairCenter + Motion.norm(b.pos - other.pos) * 0.5f + drift * Motion.DT * 2f
-        val shuffle = Pt((rng.nextFloat() - 0.5f) * 0.4f, (rng.nextFloat() - 0.5f) * 0.2f)
+        val shuffle = Pt((dice.nextFloat() - 0.5f) * 0.4f, (dice.nextFloat() - 0.5f) * 0.2f)
         steer(b, want + shuffle, 2.2f)
     }
 
@@ -513,7 +724,7 @@ class Choreographer(private val rng: Random) {
                     // Scramble drill: work back toward the QB's side to give him a target.
                     steer(b, Pt(lerp(b.pos, carrier, 0.3f).x, max(carrier.y + 6f, b.pos.y - 3f)), b.top * 0.6f)
                 } else {
-                    coast(b)
+                    workOpen(b, scene, t, qb, def)
                 }
                 return
             }
@@ -528,6 +739,27 @@ class Choreographer(private val rng: Random) {
                 steer(b, free?.pos?.let { lerp(it, qb, 0.3f) } ?: Pt(b.slot.start.x * 0.9f, qb.y + 2.5f), b.top * 0.5f)
             }
         }
+    }
+
+    /**
+     * A receiver whose route is run but who isn't getting the ball keeps working like a real one: he throttles down in
+     * a hole in the zone and drifts away from the nearest defender, or turns and works back toward the ball once it's
+     * thrown, instead of standing still.
+     */
+    private fun workOpen(b: Body, scene: Scene, t: Float, qb: Pt, def: List<Body>) {
+        val thrown = scene.tThrow != null && t >= scene.tThrow
+        if (thrown && scene.catchPt != null) {
+            // Ball's up to someone else: drift toward it to block or recover.
+            val toward = scene.catchPt + Motion.norm(b.pos - scene.catchPt) * 4f
+            steer(b, toward, b.top * 0.5f)
+            return
+        }
+        val near = def.minByOrNull { it.pos.dist(b.pos) }
+        val away = near?.let { Motion.norm(b.pos - it.pos) } ?: Pt(0f, 0f)
+        // Mostly across the field, a little back toward the quarterback; never out of bounds or past the end line.
+        var dir = Pt(away.x * 1.0f + (if (abs(b.pos.x) > 22f) -b.pos.x.sign() else 0f), away.y * 0.3f - 0.25f)
+        if (Motion.len(dir) < 0.2f) dir = Pt(if (b.pos.x > qb.x) -1f else 1f, -0.3f)
+        steer(b, b.pos + Motion.norm(dir) * 3f, b.top * 0.38f, boost = 0.8f)
     }
 
     private fun moveDefense(b: Body, scene: Scene, t: Float, carrier: Pt?, byKey: Map<String, Body>, react: Float) {
@@ -580,7 +812,7 @@ class Choreographer(private val rng: Random) {
             val recv = byKey[manKey]
             if (recv != null) {
                 val lag = 0.12f + (100 - b.r.manCoverage) / 260f
-                val fixed = scene.fixed[manKey]
+                val fixed = scene.fixed[manKey]?.takeIf { t - lag <= it.validUntil }
                 val seen = fixed?.at((t - lag).coerceAtLeast(0f)) ?: recv.pos
                 val inside = if (seen.x > 0) -0.7f else 0.7f
                 // A cover man runs with his receiver: a slower corner gives up a step, not ten yards.
@@ -593,14 +825,14 @@ class Choreographer(private val rng: Random) {
         if (zone != null) {
             // Drop to the landmark, then sit on the nearest threat in the area.
             val threat = scene.off.filter { scene.fixed.containsKey(it.key) && it.key != scene.passerKey }
-                .map { scene.fixed[it.key]!!.at(t) }
+                .mapNotNull { byKey[it.key]?.pos }
                 .filter { it.dist(zone) < 8f }
                 .minByOrNull { it.dist(zone) }
             var spot = if (threat != null && b.pos.dist(zone) < 4f) lerp(zone, threat + Pt(0f, 1f), 0.45f) else zone
             if (b.key in scene.deepZones) {
                 // Deep zone: stay deeper than the deepest receiver in his area (carry the vertical).
                 val vert = scene.off.filter { scene.fixed.containsKey(it.key) && it.key != scene.passerKey }
-                    .map { scene.fixed[it.key]!!.at(t) }
+                    .mapNotNull { byKey[it.key]?.pos }
                     .filter { abs(it.x - zone.x) < 11f && it.y > zone.y - 5f }
                     .maxByOrNull { it.y }
                 if (vert != null) spot = Pt(lerp(zone, vert, 0.55f).x, max(zone.y, vert.y + 2.5f))
@@ -643,10 +875,10 @@ class Choreographer(private val rng: Random) {
     }
 
     /** Arrive-style steering with acceleration and speed limits. */
-    private fun steer(b: Body, target: Pt, maxSpeed: Float, boost: Float = 1f) {
+    private fun steer(b: Body, target: Pt, maxSpeed: Float, boost: Float = 1f, arrive: Boolean = true) {
         val to = target - b.pos
         val dist = Motion.len(to)
-        val wantSpeed = min(maxSpeed, dist * 2.6f)
+        val wantSpeed = if (arrive) min(maxSpeed, dist * 2.6f) else min(maxSpeed, dist / Motion.DT)
         val desired = Motion.norm(to) * wantSpeed
         var dv = desired - b.vel
         val dvl = Motion.len(dv)

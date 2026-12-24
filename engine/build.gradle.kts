@@ -22,4 +22,7 @@ dependencies {
 
 tasks.test {
     useJUnit()
+    // Run test classes side by side, one per processor core: one at a time took about 23 minutes on GitHub.
+    // Classes are spread over separate processes, so a test must not share files with, or depend on, another class.
+    maxParallelForks = Runtime.getRuntime().availableProcessors().coerceAtLeast(1)
 }

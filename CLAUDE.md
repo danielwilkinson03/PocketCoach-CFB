@@ -10,7 +10,7 @@ A college football coaching sim for Android phones. The player runs full seasons
 - Sound: none. Game-day crowd, band, fight songs and the PA/radio lines were removed in December 2026 at the owner's request; games are silent and vibration (`Haptics`) carries the feel. Don't add audio back without asking him.
 
 ## Commands
-- Engine tests (works in the cloud sandbox, no Android SDK needed): `./gradlew -PengineOnly=true :engine:test`
+- Engine tests (works in the cloud sandbox, no Android SDK needed): `./gradlew -PengineOnly=true :engine:test` (test classes run on up to 4 cores at once; the whole suite takes about half an hour there, so re-run only what failed with `--tests`)
 - Full tests + debug APK (needs the Android SDK): `./gradlew :engine:test :app:assembleDebug`
 - Screenshots of game screens (Paparazzi, needs the Android SDK): `./gradlew :app:recordPaparazziDebug`. CI pushes the images to the `ci-screenshots` branch, one folder per branch name, so they can be viewed with `git fetch origin ci-screenshots`. `CallScreenFit.kt` draws every in-game call screen (offense, defense, at the line, 4th down, special teams) at Pixel 9 Pro size and at its Largest display and font settings, and fails if anything would need scrolling at default settings: check them after any game-screen layout change.
 - The cloud sandbox cannot download the Android SDK (Google's download host is blocked), so APKs are built by GitHub Actions (`.github/workflows/android.yml`) on every push (except to `data-refresh/` branches and `ci-screenshots`). Check the result with `gh api repos/danielwilkinson03/PocketCoach-CFB/commits/<sha>/check-runs`.

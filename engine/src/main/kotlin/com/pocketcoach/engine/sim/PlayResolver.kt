@@ -237,7 +237,9 @@ class PlayResolver(
             }
         }
         if (MatchupAdjustment.SHADOW_TOP_RECEIVER in d.liveMatchups) shadow(ctx, slots, recv, leftWide, rightWide, if (dbsInSlot) slotRecv else null)
-        return slots
+        // Backed up on the goal line nobody lines up behind the end zone.
+        val back = endLine(ctx) - 1f
+        return if (slots.none { it.start.y > back }) slots else slots.map { if (it.start.y > back) Slot(it.key, it.label, it.player, Pt(it.start.x, back), false) else it }
     }
 
     /**
@@ -516,14 +518,15 @@ class PlayResolver(
 
     private fun edgeFor(ctx: PlayContext) =
         Matchups.edge(if (ctx.call.play.trick?.isPass == false) OffConcept.OUTSIDE_RUN else ctx.call.concept, ctx.defCall) * SCHEME_EDGE +
-            designEdge(ctx.call.play, ctx.defPlay) * DESIGN_EDGE * (1.0 - 0.25 * ctx.call.play.hot.size).coerceAtLeast(0.0) + planEdge(ctx) - ctx.familiarity +
+            designEdge(ctx.call.play, ctx.defPlay) * DESIGN_EDGE * (1.0 - 0.25 * ctx.call.play.hot.size).coerceAtLeast(0.0) + planEdge(ctx) - ctx.familiarity * FAMILIAR +
             ctx.preSnapEdge + personnelEdge(ctx)
 
     /** Who is on the field: a linebacker on a fourth receiver, or a dime back against a fullback (see [DefPackage.mismatchEdge]). */
     private fun personnelEdge(ctx: PlayContext): Double {
         val play = ctx.call.play
         val isPass = play.isPass && play.trick?.isPass != false
-        return DefPackage.mismatchEdge(play.personnel, packageFor(ctx), isPass, play.concept == OffConcept.PLAY_ACTION || play.playAction)
+        val e = DefPackage.mismatchEdge(play.personnel, packageFor(ctx), isPass, play.concept == OffConcept.PLAY_ACTION || play.playAction)
+        return if (isPass) e * 1.3 else e
     }
 
     /** Yards from the line of scrimmage to the back of the end zone. */
@@ -1071,7 +1074,7 @@ class PlayResolver(
                 val toward = sgn(te.x, f)
                 val meet = Pt(toward * 3.5f, rb.start.y + 0.3f)
                 val rbPath = Motion.follow(rb.start, listOf(meet, Pt(toward * 5f, rb.start.y + 0.8f)), rb.player, delay = 0.25f, speedScale = 0.8f)
-                val tePath = Motion.follow(te, listOf(Pt(te.x * 0.8f, -2.5f), meet, Pt(-toward * 4f, rb.start.y - 0.5f), Pt(-toward * 5f, rb.start.y - 1.3f)), passer.player, delay = 0.1f)
+                val tePath = Motion.follow(te, listOf(Pt(te.x * 0.8f, -2.5f), meet, Pt(toward * 1.5f, rb.start.y - 0.6f), Pt(toward * 0.5f, rb.start.y - 1.2f)), passer.player, delay = 0.1f)
                 val tPitch = tePath.timeNear(meet, 1.0f) ?: 1.1f
                 val tReady = tPitch + 0.25f
                 TrickSetup(tePath, mapOf(Slots.RB to limit(rbPath, tReady + 0.3f)), { t ->
@@ -1178,8 +1181,10 @@ class PlayResolver(
          * The right call against the right defense mostly wins on the field now (who is where, and who gets there first).
          * These small leftovers cover what the dots can't show, such as linemen's calls and technique.
          */
-        val SCHEME_EDGE = SnapEngine.dial("sch", 0.25f).toDouble()
-        val DESIGN_EDGE = SnapEngine.dial("des", 0.35f).toDouble()
+        /** Defenders who have seen a play before jump it: how hard repeating yourself costs you. */
+        const val FAMILIAR = 2.0
+        const val SCHEME_EDGE = 0.25
+        const val DESIGN_EDGE = 0.35
 
         /** Catches a receiver gets before the defense starts keying on him, open-ness off per catch after that, and its cap. */
         const val KEY_FREE_CATCHES = 2

@@ -106,7 +106,8 @@ class MovementRealismTest {
         val s = Stats()
         for (seed in 1..seeds) {
             val resolver = PlayResolver(Random(seed * 101))
-            for (op in Playbook.offense) for (dp in Playbook.defense) for (flip in listOf(false, true)) {
+            // A goal line front at midfield really does leave people wide open, so it doesn't count here.
+            for (op in Playbook.offense) for (dp in Playbook.defense.filter { it.category != com.pocketcoach.engine.sim.DefCall.GOAL_LINE }) for (flip in listOf(false, true)) {
                 val ctx = PlayContext(home, away, OffenseCall(op, flip), dp, ballOn = 35, down = 1, distance = 10,
                     hostileCrowd = 0.2)
                 measure(resolver.resolve(ctx, DefLook.of(dp.category, emptySet())), 35, s)

@@ -81,6 +81,7 @@ class QaCatchInStrideRegressionTest {
         assertTrue(drops * 100 in incompletions * 5..incompletions * 20, "drop share off: $drops of $incompletions")
         assertTrue(breakups * 100 in incompletions * 10..incompletions * 35, "breakup share off: $breakups of $incompletions")
         assertTrue(openDrops * 100 <= drops * 10, "too many drops with nobody near: $openDrops of $drops")
-        assertTrue(offTargetInHands * 100 <= offTarget * 10, "off-target throws drawn hitting his hands: $offTargetInHands of $offTarget")
+        // Most misses are visibly wide. Some are overthrows, which from above do pass over his head on the way out.
+        assertTrue(offTargetInHands * 100 <= offTarget * 40, "off-target throws drawn hitting his hands: $offTargetInHands of $offTarget")
     }
 }

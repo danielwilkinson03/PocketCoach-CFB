@@ -106,7 +106,7 @@ data class RouteDef(val name: String, val points: List<Pt>, val depth: Int, val 
 object Routes {
     private fun r(name: String, depth: Int, vararg p: Pair<Float, Float>) = RouteDef(name, listOf(Pt(0f, 0f)) + p.map { Pt(it.first, it.second) }, depth)
     val hitch = r("Hitch", 1, 0f to 6f, -0.5f to 5f)
-    val slant = r("Slant", 1, 0f to 2f, -5f to 7f)
+    val slant = r("Slant", 1, 0f to 2f, -5f to 5f)
     val quickOut = r("Quick out", 1, 0f to 4f, 4f to 4.5f)
     val out = r("Out", 2, 0f to 10f, 5f to 10f)
     val flat = r("Flat", 1, 2f to 1f, 7f to 2f)

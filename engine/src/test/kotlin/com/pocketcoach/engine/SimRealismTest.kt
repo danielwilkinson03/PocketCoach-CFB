@@ -237,7 +237,7 @@ class SimRealismTest {
         check("sacks", 1.6..2.6)
         check("turnovers", 1.0..1.6)
         check("rzScore%", 78.0..92.0)
-        // The short field (PlayResolver.RZ_RUN / RZ_COMP) brought this down from about 71% to about 62% (real 62.1%).
+        // Real FBS teams score a touchdown on 62.1% of red-zone trips.
         check("rzTd%", 56.0..68.0)
     }
 

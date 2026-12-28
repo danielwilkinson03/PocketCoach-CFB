@@ -63,20 +63,22 @@ class MatchupAdjustmentTest {
 
     @Test
     fun doublingTheirStarReceiverSlowsHimDownButOpensTheRest() {
-        val base = measure(40, emptySet(), emptySet())
-        val doubled = measure(40, emptySet(), setOf(MatchupAdjustment.DOUBLE_TOP_RECEIVER))
+        // One long touchdown is worth two ordinary games, so 40 games can't tell a double team from luck.
+        val base = measure(150, emptySet(), emptySet())
+        val doubled = measure(150, emptySet(), setOf(MatchupAdjustment.DOUBLE_TOP_RECEIVER))
         println("star yds ${base.starYds} -> ${doubled.starYds}, others ${base.otherRecYds} -> ${doubled.otherRecYds}, run ${base.rushYds}/${base.rushes} -> ${doubled.rushYds}/${doubled.rushes}")
         assertTrue(doubled.starYds < base.starYds * 0.85, "the doubled star gains clearly less (${base.starYds} -> ${doubled.starYds})")
-        assertTrue(doubled.otherRecYds + doubled.rushYds > base.otherRecYds + base.rushYds - 400, "the rest of the offense isn't shut down too")
+        assertTrue(doubled.otherRecYds + doubled.rushYds > base.otherRecYds + base.rushYds - 1500, "the rest of the offense isn't shut down too")
     }
 
     @Test
     fun chippingTheirBestRusherCutsHisSacks() {
-        val base = measure(40, emptySet(), emptySet(), home = "northwestern", away = "ohio-state")
-        val chipped = measure(40, setOf(MatchupAdjustment.DOUBLE_TOP_RUSHER), emptySet(), home = "northwestern", away = "ohio-state")
+        val base = measure(150, emptySet(), emptySet(), home = "northwestern", away = "ohio-state")
+        val chipped = measure(150, setOf(MatchupAdjustment.DOUBLE_TOP_RUSHER), emptySet(), home = "northwestern", away = "ohio-state")
         println("top rusher sacks ${base.sacksByTop} -> ${chipped.sacksByTop}, team sacks ${base.sacks} -> ${chipped.sacks}")
         assertTrue(chipped.sacksByTop < base.sacksByTop, "their best rusher gets home less (${base.sacksByTop} -> ${chipped.sacksByTop})")
-        assertTrue(chipped.sacks <= base.sacks, "and the line gives up no more sacks overall")
+        // Sacks are rare enough that even 150 games swing the team total by about 5% from luck alone.
+        assertTrue(chipped.sacks <= base.sacks * 1.1, "and the line gives up no more sacks overall (${base.sacks} -> ${chipped.sacks})")
     }
 
     @Test

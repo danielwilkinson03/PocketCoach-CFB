@@ -41,10 +41,12 @@ class SnapEngineTest {
 
     @Test
     fun theDefensiveCallMatters() {
-        val t = SnapMeasure.table(2)
+        val t = SnapMeasure.table(12) // a rare call like prevent needs this many to rise above luck
         fun ypp(o: String, d: String) = t.getValue("$o|$d").ypp
         assertTrue(ypp("INSIDE_RUN", "TWO_DEEP") > ypp("INSIDE_RUN", "RUN_STUFF") + 1.0, "a light box should be easier to run on")
         assertTrue(ypp("DEEP_SHOT", "BLITZ") > ypp("DEEP_SHOT", "PREVENT"), "deep shots should beat a blitz more than prevent")
+        val long = { d: String -> t.getValue("DEEP_SHOT|$d").let { it.big.toDouble() / it.n } }
+        assertTrue(long("BLITZ") > long("PREVENT") * 3, "prevent should take away the long ball a blitz gives up")
         assertTrue(ypp("SCREEN", "BLITZ") > ypp("SCREEN", "MAN_PRESS"), "screens should beat the blitz")
         assertTrue(ypp("QUICK_PASS", "RUN_STUFF") > ypp("QUICK_PASS", "MAN_PRESS"), "quick throws should beat a loaded box")
     }

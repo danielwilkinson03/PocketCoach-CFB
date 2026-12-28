@@ -155,7 +155,7 @@ class SnapEngine(private val rng: Random) {
         /** A runner this close makes a blocked defender fight to get off right now. */
         private const val NEAR = 1.2f
         /** Yards of extra room a receiver needs before the quarterback throws to him in a double team. */
-        private const val DOUBLED = 0.8f
+        private const val DOUBLED = 1.1f
         /** Chance that an average tackler brings down an average runner when he gets there, and how close he has to get. */
         private const val TACKLE = 0.825f
         private const val TACKLE_REACH = 1.3f
@@ -167,6 +167,8 @@ class SnapEngine(private val rng: Random) {
         /** How far off an average quarterback's throws land, scaled by distance. */
         private const val THROW_MISS = 2.85f
         /** Receivers' share of top speed while running a route: they run it under control. */
+        /** Seconds after the snap when zone defenders stop guarding grass and each take the nearest open man. */
+        private const val PLASTER = 2.7f
         private const val ROUTE_PACE = 0.9f
 
         /** A throw that got there, for measuring against real tracking numbers. Only tests set [onThrow]. */
@@ -234,7 +236,8 @@ class SnapEngine(private val rng: Random) {
                     val k = ((edge - last.x) / d.x).coerceAtLeast(0f)
                     val at = Pt(edge, min(last.y + d.y * k, backY - 1f))
                     if (k > 1f) all += at
-                    all += Pt(edge, min(at.y + 14f, backY - 1f))
+                    // A flat, swing or bubble is a short route: he turns up a few yards and looks for the ball, he doesn't become a deep man.
+                    all += Pt(edge, min(at.y + (if (def.depth <= 1 && last.y < 3f) 5f else 14f), backY - 1f))
                 } else all += Pt(far.x, min(far.y, backY - 1f))
             }
             val rr = b.r.routeRunning
@@ -848,6 +851,8 @@ class SnapEngine(private val rng: Random) {
         val lead = if (al < 4f) 0.3f else 0f
         lx = evx + ux * long - uy * wide + ax / al * lead
         ly = min(evy + uy * long + ux * wide + ay / al * lead, plan.backY + 2f)
+        // A man who has sat down in his spot steps back to meet the ball instead of waiting on it.
+        if (r.speed() < 2.4f && dist > 4f) { val back = min(1.7f, evAir * 2.6f); lx -= ux * back; ly -= uy * back }
         if (abs(long) + abs(wide) < 1.5f) lx = lx.coerceIn(-24.8f, 24.8f)
         fx = q.x; fy = q.y; tAir0 = t; tAir1 = t + airTime(q.dist(lx, ly), q.r.throwPower)
         tThrow = t; target = r; ballMode = 2; hasBall = null; passThrown = true; eyes = r
@@ -892,7 +897,7 @@ class SnapEngine(private val rng: Random) {
         val reachP = if (rd < 1f) 1f else 0.6f - (rd - 1f) * 0.8f
         if (!chance(reachP)) return incomplete(PassMiss.OFF_TARGET)
         val contested = if (cd < 1.8f) (1.8f - cd) * 0.16f else 0f
-        val p = 0.955f + (hands * r.fresh - 74f) / 330f - contested - plan.catchLoss * 0.8f + plan.edge * 0.01f
+        val p = 0.963f + (hands * r.fresh - 74f) / 330f - contested - plan.catchLoss * 0.8f + plan.edge * 0.01f
         if (!chance(p)) return incomplete(PassMiss.DROPPED)
         caught = true
         take(r)
@@ -938,7 +943,10 @@ class SnapEngine(private val rng: Random) {
             wantLadder = false
             val mate = o.filter { it !== c && it.route != null && it.y < c.y + 1.5f || (it !== c && it.route != null && it.dist(c) < 6f) }.minByOrNull { it.dist(c) }
             if (mate != null && mate.dist(c) < 10f && wrapped == null) {
-                if (chance(0.07f + (100 - c.r.awareness) / 1000f)) return dead(SnapEnd.LADDER_LOOSE, c.y)
+                if (chance(0.07f + (100 - c.r.awareness) / 1000f)) {
+                    // The pitch hits the turf right there.
+                    return dead(SnapEnd.LADDER_LOOSE, c.y).also { carrier = null; hasBall = null; ballMode = 3; loosex = 0f; loosey = -2f }
+                }
                 laddered = mate; carrier = null; ballMode = 1; pitchTo = mate; fx = c.x; fy = c.y; tAir0 = t; tAir1 = t + 0.15f + c.dist(mate) / 14f
             }
         }
@@ -1595,25 +1603,28 @@ class SnapEngine(private val rng: Random) {
     private fun underZone(b: Body, z: Pt, q: Body) {
         if (t < 0.12f + b.react * 0.3f) return
         // Drop to his landmark with his eyes on the quarterback, then lean on the nearest route in his area.
-        var a: Body? = null; var best = 8.5f
+        val plaster = t > PLASTER
+        var a: Body? = null; var best = if (plaster) 14f else if (t > 1.2f) 10.5f else 8.5f // once the routes declare he stretches to whoever is left
         for (r in o) {
             if (r.route == null || r === q) continue
             val fx = r.x + r.vx * 0.3f; val fy = r.y + r.vy * 0.3f
             val dx = fx - z.x; val dy = fy - z.y
-            val s = sqrt(dx * dx + dy * dy) * 0.65f + r.dist(b) * 0.35f + (if (fy < 1f) 2f else 0f)
+            var s = sqrt(dx * dx + dy * dy) * 0.65f + r.dist(b) * 0.35f + (if (fy < 1f) 2f else 0f)
+            // Late in the down zone turns into "plaster": find the man nobody else has and go get him.
+            if (plaster) for (f in d) if (f !== b && f.lock == null && f.dist(r) < min(4f, r.dist(b))) { s += 5f; break }
             if (s < best) { best = s; a = r }
         }
         var tx = z.x; var ty = z.y
         if (a != null) {
             // Somebody coming through his window gets walled off; he only covers grass while nobody's near.
-            val k = if (a.dist(b) < 5.5f || plan.matchZone && t > 1.4f) 0.88f else 0.6f
+            val k = if (plaster) 0.94f else if (a.dist(b) < 5.5f || plan.matchZone && t > 1.4f) 0.88f else 0.68f
             val n = max(0, step - (b.react / DT).toInt())
             val gx = a.hx[n] + a.vx * b.react * 0.6f; val gy = a.hy[n] + a.vy * b.react * 0.6f
             // Underneath and inside of him, in the throwing lane.
             tx += (gx + (if (gx > q.x) -0.7f else 0.7f) - tx) * k; ty += (min(gy - 0.4f, z.y + 6f) - ty) * k
         }
         eyes?.let { tx += (it.x - tx).coerceIn(-8f, 8f) * 0.1f }
-        b.goTo(tx, min(ty, plan.backY - 1f), b.top * 0.82f)
+        b.goTo(tx, min(ty, plan.backY - 1f), b.top * (if (plaster) 0.94f else 0.82f))
     }
 
     /** Ball's in the air: whoever can get there breaks on it, the rest rally to where the catch will be. */

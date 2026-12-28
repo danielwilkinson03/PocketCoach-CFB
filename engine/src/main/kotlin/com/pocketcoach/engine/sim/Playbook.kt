@@ -601,7 +601,7 @@ object DefPlays {
 
     val all = listOf(
         DefPlay("c3_sky", "Cover 3 Sky", DefCall.BASE_ZONE, false, front4, cover3, "Three deep, four under. Safe against the deep ball."),
-        DefPlay("c3_buzz", "Cover 3 Buzz", DefCall.BASE_ZONE, false, front4, cover3 + ("SS" to z(6f, 8f)), "Safety buzzes to the hook. Tougher on crossers."),
+        DefPlay("c3_buzz", "Cover 3 Buzz", DefCall.BASE_ZONE, false, front4, cover3 + ("SS" to z(6f, 8f)) + ("NB" to z(13f, 5f, flat = true)), "Safety buzzes to the hook. Tougher on crossers."),
         DefPlay("c3_match", "Cover 3 Match", DefCall.BASE_ZONE, false, front4, cover3 + ("LB_M" to z(0f, 10f)), "Zone that turns into man once routes declare."),
         DefPlay("c2_zone", "Cover 2", DefCall.TWO_DEEP, false, front4, cover2, "Two deep halves, corners sink the flats."),
         DefPlay("tampa2", "Tampa 2", DefCall.TWO_DEEP, false, front4, tampa2, "Middle linebacker runs the deep middle."),
@@ -615,8 +615,8 @@ object DefPlays {
             "Five-man pressure with zone behind it. An end drops into coverage."),
         DefPlay("nickel_blitz", "Nickel Blitz", DefCall.BLITZ, true, front4 + listOf("NB"), mapOf("FS" to z(0f, 18f, true)), "Slot corner comes off the edge."),
         DefPlay("pinch", "Run Blitz Pinch", DefCall.RUN_STUFF, false, front4 + listOf("LB_M"), cover3, "Line slants inside, linebacker shoots the gap."),
-        DefPlay("stunt_fill", "Stunt and Fill", DefCall.RUN_STUFF, false, front4, cover3 + ("SS" to z(3f, 4f)), "Twist up front, safety fills the alley."),
-        DefPlay("robber_44", "4-4 Robber", DefCall.RUN_STUFF, false, front4, cover3 + ("SS" to z(2f, 3f)) + ("NB" to z(4f, 4f)), "Eight in the box to stuff the run."),
+        DefPlay("stunt_fill", "Stunt and Fill", DefCall.RUN_STUFF, false, front4, cover3 + ("SS" to z(3f, 4f)) + ("NB" to z(12f, 5f, flat = true)), "Twist up front, safety fills the alley."),
+        DefPlay("robber_44", "4-4 Robber", DefCall.RUN_STUFF, false, front4, cover3 + ("SS" to z(2f, 3f)) + ("NB" to z(11f, 4f, flat = true)), "Eight in the box to stuff the run."),
         DefPlay("prevent", "Prevent", DefCall.PREVENT, false, listOf("DT_L", "DT_R", "DE_R"), prevent, "Three rush, everyone deep. Give up the short stuff."),
         DefPlay("gl_62", "Goal Line 6-2", DefCall.GOAL_LINE, true, front4 + listOf("LB_W"), emptyMap(), "Heavy front for the goal line."),
         DefPlay("gl_zone", "Goal Line Zone", DefCall.GOAL_LINE, false, front4, mapOf("CB_L" to z(-10f, 4f), "CB_R" to z(10f, 4f), "FS" to z(0f, 6f), "SS" to z(5f, 3f), "LB_W" to z(-4f, 3f), "LB_M" to z(0f, 3f), "NB" to z(4f, 3f)), "Zone wall at the goal line."),

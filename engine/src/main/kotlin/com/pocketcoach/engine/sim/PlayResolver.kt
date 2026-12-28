@@ -529,7 +529,7 @@ class PlayResolver(
         val play = ctx.call.play
         val isPass = play.isPass && play.trick?.isPass != false
         val e = DefPackage.mismatchEdge(play.personnel, packageFor(ctx), isPass, play.concept == OffConcept.PLAY_ACTION || play.playAction)
-        return if (isPass) e * 1.3 else e
+        return if (isPass) e * 1.9 else e
     }
 
     /** Yards from the line of scrimmage to the back of the end zone. */

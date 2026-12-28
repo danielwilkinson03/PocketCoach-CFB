@@ -10,7 +10,7 @@ play call, the defensive call and the ratings into jobs before the snap, and the
   top speed, and changing direction costs speed. Routes round off, pursuit overruns, nobody turns on a dime.
 - **Eyes.** Defenders see things late. A man defender reacts to where the receiver was a beat ago, so a sharp break opens a
   window. Play action, options and counters work by giving linebackers a wrong first read.
-- **Coverage.** Zone defenders drop to a landmark, pass receivers along and break on the throw. Man defenders press or
+- **Coverage.** Zone defenders drop to a landmark, pass receivers along and break on the throw. If the play drags past about 2.7 seconds they "plaster": each takes the nearest man nobody else has. Man defenders press or
   backpedal, then run in the hip pocket. Traffic from crossing routes slows them.
 - **Quarterback.** He works through his reads as routes come open, feels the rush, slides in the pocket, throws it away,
   scrambles or gets sacked. The ball is thrown to where the receiver will be, with a real miss distance.

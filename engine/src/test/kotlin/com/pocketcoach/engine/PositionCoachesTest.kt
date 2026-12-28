@@ -111,13 +111,19 @@ class PositionCoachesTest {
 
     @Test
     fun greatDevelopersHelpGrowthWithoutBreakingBalance() {
-        val weak = career("texas", Role.HC, 21).also { setAll(it, 40) }
-        val great = career("texas", Role.HC, 21).also { setAll(it, 95) }
-        val before = weak.roster.toList()
-        playSeason(weak)
-        playSeason(great)
-        val w = avgGain(before, weak.roster)
-        val g = avgGain(before, great.roster)
+        // Three seasons: how much one roster grows in one season also depends on the breaks of twelve games.
+        var w = 0.0; var g = 0.0
+        val seeds = listOf(21L, 22L, 23L)
+        for (seed in seeds) {
+            val weak = career("texas", Role.HC, seed).also { setAll(it, 40) }
+            val great = career("texas", Role.HC, seed).also { setAll(it, 95) }
+            val before = weak.roster.toList()
+            playSeason(weak)
+            playSeason(great)
+            val a = avgGain(before, weak.roster); val b = avgGain(before, great.roster)
+            println("seed $seed weak %.2f great %.2f".format(a, b))
+            w += a / seeds.size; g += b / seeds.size
+        }
         println("In-season gain: weak position coaches %.2f, great %.2f".format(w, g))
         assertTrue(g > w, "better coaches grow players faster")
         // About half again as much growth (1.8 to 2.6 points here); the gap moves with the roster's mix of young players.

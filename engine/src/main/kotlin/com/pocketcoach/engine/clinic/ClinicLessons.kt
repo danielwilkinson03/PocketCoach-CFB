@@ -32,7 +32,7 @@ object ClinicLessons {
     private val lessons: List<ClinicLesson> by lazy {
         listOf(
             welcome, savesSettings, gameDay, callingPlays, atTheLine, personnel, formations, clockManagement, hardCount, callSheet, gameSubs, gameRotation, weather, replayChallenges, createPlay, replayAndStats,
-            safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
+            safeties, tells, disguises, beatingLooks, watchTheDots, trickPlays, selfScout,
             callingDefense, bigDecisions, specialTeams, halftimeLockerRoom, otherSideline, reportCard, quickPlay, historicMoments,
             week, captains, filmRoom, injuries, matchups, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, positionChanges, signingDay, boosters, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, bowlSeason, rulesCommittee, realignment, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
         )
@@ -1055,7 +1055,7 @@ object ClinicLessons {
             ClinicPage(
                 "The call matchup",
                 listOf(
-                    "Every snap starts with your call against theirs. This chart is the game's real table: green favors the offense, red favors the defense.",
+                    "Your call against theirs decides where everyone starts and what job he has. This chart shows who that usually favors: green the offense, red the defense.",
                     "Talent still matters: an elite receiver can win against a perfect call, and a mismatch up front shows up whatever you call.",
                 ),
                 ClinicVisual.MatchupChart,
@@ -1091,6 +1091,48 @@ object ClinicLessons {
                 "4th and goal from the 9 in the first quarter. Usual smart call?",
                 listOf("Go for it", "Kick the field goal", "Fake the kick"), 1,
                 "The red zone squeezes the field, so 9 yards on one snap is a long shot. Take the three points early.",
+            ),
+        ),
+    )
+
+    private val watchTheDots = ClinicLesson(
+        id = "watch_the_dots", chapter = ClinicChapter.READING, title = "Watch the dots, pick the next call",
+        summary = "The play is decided by how all 22 players move.", forRole = "Everyone",
+        pages = listOf(
+            ClinicPage(
+                "Nothing is decided at the snap",
+                listOf(
+                    "All 22 players move on their own once the ball is snapped. The yardage is whatever happens out there: who gets open, who holds his block, who takes a good angle.",
+                    "Speed, strength and skill ratings show up as real movement. A faster receiver pulls away, and a better lineman stays on his man longer.",
+                ),
+            ),
+            ClinicPage(
+                "On a pass, watch the defenders",
+                listOf(
+                    "A man defender reacts a beat late to a sharp break, so slants, outs and double moves open a window. Crossing routes make him run around traffic.",
+                    "Zone defenders drop to a spot and wait. Send two receivers at one of them, or sit a route down between them.",
+                    "Deep routes need time. If the pocket caves in before the receiver gets there, call something quicker.",
+                ),
+            ),
+            ClinicPage(
+                "On a run, watch the edge",
+                listOf(
+                    "One defender keeps the edge on every wide run. If he gets walled off, the corner comes up to replace him.",
+                    "On option plays one end is left unblocked. If he crashes on the back, the quarterback keeps it. If he stays home, the back gets it.",
+                    "Use Replay to see who was free. The same look next time is your chance.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your deep routes keep coming open just after the quarterback is hit. Best answer?",
+                listOf("A quicker pass or a screen", "The same deep shot again", "A longer play fake"), 0,
+                "The routes are fine but there's no time for them. Get the ball out sooner, or make the rush pay with a screen.",
+            ),
+            ClinicQuestion(
+                "On your zone read, the unblocked end crashes hard on the running back. Who should have the ball?",
+                listOf("The running back", "The quarterback"), 1,
+                "The end left his side open. A quarterback who reads it right pulls the ball and runs there.",
             ),
         ),
     )

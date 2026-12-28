@@ -7,7 +7,7 @@ import kotlin.random.Random
 /**
  * Measures what happens on single snaps (no clock, no score): gains by concept and by defensive call, how much the call
  * matters, and how the dots move, for comparing with published tracking numbers (see docs/design/play-movement.md).
- * Used by [SnapEngineTest]; `SNAP_TABLE=1` there prints the full tables.
+ * Used by [SnapEngineTest]; run [main] for the full tables.
  */
 object SnapMeasure {
     private val pack = DataPackLoader.load()

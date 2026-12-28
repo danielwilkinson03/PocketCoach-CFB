@@ -496,10 +496,18 @@ object Playbook {
             v("pa_shot", Formation.STRONG_I, Formation.SINGLEBACK),
             // QB runs and option
             v("zone_read", Formation.SHOTGUN, Formation.PISTOL, Formation.GUN_TREY, Formation.BUNCH),
-            v("speed_option", Formation.SHOTGUN, Formation.GUN_SPLIT),
+            v("speed_option", Formation.SHOTGUN, Formation.GUN_SPLIT).map(::backToTheOption),
             v("qb_power", Formation.DOUBLES, Formation.GUN_TREY),
             v("inverted_veer", Formation.DOUBLES, Formation.PISTOL),
         ).flatten()
+    }
+
+    /** On a speed option from the gun the back lines up on the side the play is going, so he's out ahead for the pitch. */
+    private fun backToTheOption(p: OffPlay): OffPlay {
+        val at = p.lineup().getValue(Slots.RB)
+        val hole = p.run!!.holeX
+        if (at.at.x * hole >= 0f) return p
+        return p.copy(spots = formationSpots(p.formation) + (Slots.RB to FormationSpot(at.label, Pt(-at.at.x, at.at.y))))
     }
 
     /** Every play: the original playbook, the new designs, then their formation versions. */

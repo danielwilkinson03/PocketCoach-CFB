@@ -106,7 +106,7 @@ data class RouteDef(val name: String, val points: List<Pt>, val depth: Int, val 
 object Routes {
     private fun r(name: String, depth: Int, vararg p: Pair<Float, Float>) = RouteDef(name, listOf(Pt(0f, 0f)) + p.map { Pt(it.first, it.second) }, depth)
     val hitch = r("Hitch", 1, 0f to 6f, -0.5f to 5f)
-    val slant = r("Slant", 1, 0f to 2f, -5f to 7f)
+    val slant = r("Slant", 1, 0f to 2f, -5f to 5f)
     val quickOut = r("Quick out", 1, 0f to 4f, 4f to 4.5f)
     val out = r("Out", 2, 0f to 10f, 5f to 10f)
     val flat = r("Flat", 1, 2f to 1f, 7f to 2f)
@@ -127,8 +127,8 @@ object Routes {
     val swing = r("Swing", 1, 3f to -1f, 7f to 0.5f)
     val bubble = r("Bubble", 0, 2f to -1f, 5f to -0.5f)
     val tunnel = r("Tunnel", 0, -2f to -0.5f, -6f to -1f)
-    val rbScreen = r("Screen", 0, 2f to -2f, 5f to -2.5f)
-    val teScreen = r("Screen", 0, 1f to -1.5f, 4f to -1.5f)
+    val rbScreen = r("Screen", 0, 2f to -1f, 5.5f to -0.3f)
+    val teScreen = r("Screen", 0, 1f to -1.5f, 4f to -1f)
     val release = r("Release", 1, 0f to 7f)
     val fade = r("Fade", 3, 1.5f to 10f, 3f to 32f)
     val outUp = r("Out & up", 3, 0f to 6f, 3f to 6.5f, 4f to 30f)
@@ -496,10 +496,18 @@ object Playbook {
             v("pa_shot", Formation.STRONG_I, Formation.SINGLEBACK),
             // QB runs and option
             v("zone_read", Formation.SHOTGUN, Formation.PISTOL, Formation.GUN_TREY, Formation.BUNCH),
-            v("speed_option", Formation.SHOTGUN, Formation.GUN_SPLIT),
+            v("speed_option", Formation.SHOTGUN, Formation.GUN_SPLIT).map(::backToTheOption),
             v("qb_power", Formation.DOUBLES, Formation.GUN_TREY),
             v("inverted_veer", Formation.DOUBLES, Formation.PISTOL),
         ).flatten()
+    }
+
+    /** On a speed option from the gun the back lines up on the side the play is going, so he's out ahead for the pitch. */
+    private fun backToTheOption(p: OffPlay): OffPlay {
+        val at = p.lineup().getValue(Slots.RB)
+        val hole = p.run!!.holeX
+        if (at.at.x * hole >= 0f) return p
+        return p.copy(spots = formationSpots(p.formation) + (Slots.RB to FormationSpot(at.label, Pt(-at.at.x, at.at.y))))
     }
 
     /** Every play: the original playbook, the new designs, then their formation versions. */
@@ -552,7 +560,22 @@ data class DefPlay(
     val blurb: String = "",
     /** Drawn defenses can be tied to one personnel package; null = whatever matches the offense. */
     val pkg: DefPackage? = null,
-)
+) {
+    /**
+     * Where a defender's zone is when the offense's strong side is [strength] (+1 right, -1 left). Safeties and
+     * linebackers line up by the strong side, so theirs mirror. Corners and linemen always play their own side of the
+     * field: against a left-handed formation each takes the job his partner across the field would have had.
+     */
+    fun zoneAt(key: String, strength: Float): Pt? {
+        val own = zones[key]?.at ?: return null
+        if (strength >= 0f) return own
+        val partner = when {
+            key.startsWith("CB_") || key.startsWith("DE_") || key.startsWith("DT_") -> key.dropLast(1) + (if (key.endsWith("L")) "R" else "L")
+            else -> return Pt(-own.x, own.y)
+        }
+        return zones[partner]?.at?.let { Pt(-it.x, it.y) } ?: own
+    }
+}
 
 object DefPlays {
     private val front4 = listOf("DE_L", "DT_L", "DT_R", "DE_R")
@@ -578,7 +601,7 @@ object DefPlays {
 
     val all = listOf(
         DefPlay("c3_sky", "Cover 3 Sky", DefCall.BASE_ZONE, false, front4, cover3, "Three deep, four under. Safe against the deep ball."),
-        DefPlay("c3_buzz", "Cover 3 Buzz", DefCall.BASE_ZONE, false, front4, cover3 + ("SS" to z(6f, 8f)), "Safety buzzes to the hook. Tougher on crossers."),
+        DefPlay("c3_buzz", "Cover 3 Buzz", DefCall.BASE_ZONE, false, front4, cover3 + ("SS" to z(6f, 8f)) + ("NB" to z(13f, 5f, flat = true)), "Safety buzzes to the hook. Tougher on crossers."),
         DefPlay("c3_match", "Cover 3 Match", DefCall.BASE_ZONE, false, front4, cover3 + ("LB_M" to z(0f, 10f)), "Zone that turns into man once routes declare."),
         DefPlay("c2_zone", "Cover 2", DefCall.TWO_DEEP, false, front4, cover2, "Two deep halves, corners sink the flats."),
         DefPlay("tampa2", "Tampa 2", DefCall.TWO_DEEP, false, front4, tampa2, "Middle linebacker runs the deep middle."),
@@ -592,8 +615,8 @@ object DefPlays {
             "Five-man pressure with zone behind it. An end drops into coverage."),
         DefPlay("nickel_blitz", "Nickel Blitz", DefCall.BLITZ, true, front4 + listOf("NB"), mapOf("FS" to z(0f, 18f, true)), "Slot corner comes off the edge."),
         DefPlay("pinch", "Run Blitz Pinch", DefCall.RUN_STUFF, false, front4 + listOf("LB_M"), cover3, "Line slants inside, linebacker shoots the gap."),
-        DefPlay("stunt_fill", "Stunt and Fill", DefCall.RUN_STUFF, false, front4, cover3 + ("SS" to z(3f, 4f)), "Twist up front, safety fills the alley."),
-        DefPlay("robber_44", "4-4 Robber", DefCall.RUN_STUFF, false, front4, cover3 + ("SS" to z(2f, 3f)) + ("NB" to z(4f, 4f)), "Eight in the box to stuff the run."),
+        DefPlay("stunt_fill", "Stunt and Fill", DefCall.RUN_STUFF, false, front4, cover3 + ("SS" to z(3f, 4f)) + ("NB" to z(12f, 5f, flat = true)), "Twist up front, safety fills the alley."),
+        DefPlay("robber_44", "4-4 Robber", DefCall.RUN_STUFF, false, front4, cover3 + ("SS" to z(2f, 3f)) + ("NB" to z(11f, 4f, flat = true)), "Eight in the box to stuff the run."),
         DefPlay("prevent", "Prevent", DefCall.PREVENT, false, listOf("DT_L", "DT_R", "DE_R"), prevent, "Three rush, everyone deep. Give up the short stuff."),
         DefPlay("gl_62", "Goal Line 6-2", DefCall.GOAL_LINE, true, front4 + listOf("LB_W"), emptyMap(), "Heavy front for the goal line."),
         DefPlay("gl_zone", "Goal Line Zone", DefCall.GOAL_LINE, false, front4, mapOf("CB_L" to z(-10f, 4f), "CB_R" to z(10f, 4f), "FS" to z(0f, 6f), "SS" to z(5f, 3f), "LB_W" to z(-4f, 3f), "LB_M" to z(0f, 3f), "NB" to z(4f, 3f)), "Zone wall at the goal line."),

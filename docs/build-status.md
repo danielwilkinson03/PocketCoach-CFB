@@ -3,6 +3,12 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Plays decided by movement (December 2026, rules version 31)
+- Dots used to be drawn to match a result rolled in advance. Now the 22 players' movement decides the result: coverage, blocking, the quarterback's reads, running lanes and tackles all happen on the field (`sim/SnapEngine.kt`, design in `docs/design/play-movement.md`).
+- Fixed on the way: cornerbacks crossed the field to the wrong zone when the offense was flipped to the left, which left deep receivers free.
+- Games left half-finished in an older build restart from kickoff; careers are untouched.
+- Simplified: kicks, punts and returns still use the older rolled results; kneels and spikes have no dots.
+
 ## Special teams calls (December 2026)
 - As head coach you set the return before every punt and kickoff (return left, middle or right, fair catch, punt block on punts, hands team on kickoffs), pick a pooch or coffin-corner punt past midfield, and can ice the other team's kicker before a big kick. Computer coaches do all of these too. Blocked and muffed punts, roughing the kicker and return touchdowns can happen. Rules version 23 (half-finished games restart). Clinic lesson "Special teams calls".
 ## Features without their own entry until now (listed December 2026)

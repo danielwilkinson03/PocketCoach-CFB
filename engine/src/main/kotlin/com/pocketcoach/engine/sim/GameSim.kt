@@ -327,8 +327,7 @@ class GameSim(val setup: GameSetup) {
     fun defPlay(id: String): DefPlay = customDef[id] ?: Playbook.def(id)
     val customOffense: List<OffPlay> = customOff.values.toList()
     val customDefense: List<DefPlay> = customDef.values.toList()
-    private val animRng = SwappableRandom(Random(setup.seed))
-    private val resolver = PlayResolver(rng, if (setup.separateAnimRng) animRng else rng)
+    private val resolver = PlayResolver(rng)
     /** True while sim-to-end runs, so the instant result stays instant. */
     private var fastForward = false
     /** Advice has its own dice so asking for it never changes what happens on the field. */
@@ -2223,7 +2222,6 @@ class GameSim(val setup: GameSetup) {
             moment(MomentKind.SNAP, possession.other(), false, def.id, user && possession != setup.userSide)
         }
         val makeAnim = withAnimation || (setup.recordAnims && setup.separateAnimRng && !fastForward && (setup.animateOnly < 0 || setup.animateOnly == plays.size))
-        if (setup.separateAnimRng) animRng.inner = Random(setup.seed * 31 + plays.size * 7919L + 17)
         val beforeDown = down
         val beforeDistance = distance
         val clockBefore = clock
@@ -2569,7 +2567,8 @@ class GameSim(val setup: GameSetup) {
         // Tackles on runs and catches: credited to a likely defender (linebackers and safeties most often).
         var tackler: Int? = null
         if (!fumbled && (r.type == PlayType.RUN || r.type == PlayType.SCRAMBLE || r.type == PlayType.PASS_COMPLETE) && !td) {
-            tackler = creditTackle(r.type == PlayType.PASS_COMPLETE, r.yards)
+            // Whoever made it on the field; nobody did when he stepped out untouched, so the nearest type of man gets it.
+            tackler = r.tacklerId ?: creditTackle(r.type == PlayType.PASS_COMPLETE, r.yards)
             tackler?.let { line(it).tackles++ }
         }
         when (play) {
@@ -2733,7 +2732,6 @@ class GameSim(val setup: GameSetup) {
         val beforeBall = ballOn
         val b = snapshot(false)
         val makeAnim = withAnimation || (setup.recordAnims && setup.separateAnimRng && !fastForward && (setup.animateOnly < 0 || setup.animateOnly == plays.size))
-        if (setup.separateAnimRng) animRng.inner = Random(setup.seed * 31 + plays.size * 7919L + 17)
         val pkg = packageFor(off, def, user)
         userPackage = null; userTempo = null
         // The try is a snap: a hard count set for it is used up here, not carried to the next drive.
@@ -3431,8 +3429,11 @@ class GameSim(val setup: GameSetup) {
          * 29: each team rolls a game-day form at kickoff ([DayForm]), so upsets happen as often as in real games.
          * 30: the bigger playbook: 8 more formations, new designs and formation versions of old ones, which the
          *    computer coaches call too.
+         * 31: plays are decided by the 22 players moving ([SnapEngine]): blocks, reads, throws and tackles happen on
+         *    the field instead of being rolled first and drawn afterwards. Corners play their own side against
+         *    left-handed formations.
          */
-        const val RULES_VERSION = 30
+        const val RULES_VERSION = 31
         /** Marks a halftime input that carries matchup adjustments (see [halftimeChanges]). */
         const val MATCHUP_MARK = "MATCHUPS"
 

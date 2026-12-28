@@ -193,7 +193,9 @@ This is the heart of the game. What you see before the snap is real information.
   what you prepared for.
 
 ## How a play is decided
-Each snap is simulated player by player, not rolled as one number:
+Each snap is played out by all 22 players moving at once, not rolled as one
+number (rebuilt December 2026, details in `play-movement.md`). The yardage is not
+known until somebody makes the tackle. What goes into it:
 
 1. **The call matchup:** your call against their call (for example a deep shot
    against a blitz is good; a screen against a blitz is good; an inside run
@@ -213,8 +215,8 @@ Each snap is simulated player by player, not rolled as one number:
    catch-up help for either side. Sized so final scores land about 15 points
    around the expected margin and underdogs win as often as real ones (Dec 2026).
 
-The result is a full set of player movements, which is exactly what the dots
-show. Nothing on screen is invented after the fact.
+The dots are the play itself: a receiver is open because his defender is late,
+a run breaks because a gap opened. Nothing on screen is drawn to fit a result.
 
 ## Showing the play (decided, see also look-and-feel.md)
 - Every play animates as **moving dots on the field** reflecting the real result.

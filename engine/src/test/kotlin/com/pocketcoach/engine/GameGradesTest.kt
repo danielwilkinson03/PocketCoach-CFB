@@ -104,15 +104,15 @@ class GameGradesTest {
         val sim = GameSim(SeasonEngine.gameSetup(c, PlayMode.QUICK_SIM, true, true))
         sim.simToEnd()
         val us = sim.userSide
-        // Down 4 with 0:40 left, 4th & 2 at midfield: punting loses, going for it is the only chance.
+        // Down 2 with 1:00 left, 4th & 2 at midfield: punting loses, going for it can still set up a winning kick.
         val start = com.pocketcoach.engine.sim.GameStart(
-            quarter = 4, clock = 40, homeScore = if (us == com.pocketcoach.engine.sim.TeamSide.HOME) 20 else 24,
-            awayScore = if (us == com.pocketcoach.engine.sim.TeamSide.HOME) 24 else 20, possession = us, ballOn = 50, down = 4, distance = 2,
+            quarter = 4, clock = 60, homeScore = if (us == com.pocketcoach.engine.sim.TeamSide.HOME) 22 else 24,
+            awayScore = if (us == com.pocketcoach.engine.sim.TeamSide.HOME) 24 else 22, possession = us, ballOn = 50, down = 4, distance = 2,
             homeTimeouts = 0, awayTimeouts = 0,
         )
-        // 60 what-if games: with 30, a 17% vs 0% gap could fall inside the luck margin and read as only "Good".
+        // 150 what-if games: with 60, a small gap could fall inside the luck margin and read as only "Good".
         fun grade(choice: String) = CallGrader.gradeMoment(sim,
-            com.pocketcoach.engine.sim.CallMoment(MomentKind.FOURTH, us, true, start, choice, false, true, "Q4 0:40", 0), 60)!!
+            com.pocketcoach.engine.sim.CallMoment(MomentKind.FOURTH, us, true, start, choice, false, true, "Q4 1:00", 0), 150)!!
         val go = grade("GO"); val punt = grade("PUNT")
         println("Go: ${go.text} (${go.score}); Punt: ${punt.text} (${punt.score})")
         assertTrue(go.score > punt.score)

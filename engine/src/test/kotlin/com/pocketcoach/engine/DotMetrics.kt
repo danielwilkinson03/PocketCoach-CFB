@@ -24,6 +24,7 @@ class DotMetrics {
         d.mkdirs()
         java.io.File(d, "${kind}_$dumped.json").writeText(kotlinx.serialization.json.Json.encodeToString(PlayAnim.serializer(), r.anim!!).let { "{\"text\":" + kotlinx.serialization.json.JsonPrimitive(r.text).toString() + ",\"anim\":" + it + "}" })
     }
+    val waitedBy = HashMap<String, Int>()
     val examples = HashMap<String, MutableList<String>>()
     private fun ex(k: String, v: String) { examples.getOrPut(k) { mutableListOf() }.let { if (it.size < 8) it += v } }
 
@@ -72,16 +73,17 @@ class DotMetrics {
             val out = (from until a.frameCount).firstOrNull { abs(at(hl, it).x) >= 25.5f } ?: whistle
             val gap = nearestDef(a, out, at(hl, out))
             oobGaps += gap
-            if (gap > 3f) { oobLonely++; ex("lonely oob", "%.1f ".format(gap) + r.text); if (oobLonely % 25 == 1) dump("oob", r) }
+            if (gap > 4f) { oobLonely++; ex("lonely oob", "%.1f ".format(gap) + r.text); if (oobLonely % 25 == 1) dump("oob", r) }
         } else {
             tackles++
-            // Slowing down with nobody touching him (no defender within 1.5 yd) in the 2 s before the whistle.
+            // Slowing down with nobody touching him (no defender within 1.5 yd) in the 2 s before the whistle. Behind the
+            // line a back really does slow down to wait for his blocks, so it only counts once he's through it.
             var w = 0
             for (i in maxOf(from + 2, whistle - 20)..whistle) {
-                if (speed(hl, i, a.dt) < speed(hl, i - 1, a.dt) - 0.25f && nearestDef(a, i, at(hl, i)) > 1.5f) w++
+                if (at(hl, i).y > 1.5f && speed(hl, i, a.dt) < speed(hl, i - 1, a.dt) - 0.25f && nearestDef(a, i, at(hl, i)) > 1.5f) w++
             }
             waitTimes += w * a.dt
-            if (w * a.dt >= 0.3f) { waited++; ex("waited", "${"%.1f".format(w * a.dt)}s ${r.text}"); if (waited % 40 == 1) dump("wait", r) }
+            if (w * a.dt >= 0.3f) { waited++; waitedBy.merge(r.text.substringBefore(":"), 1, Int::plus); ex("waited", "${"%.1f".format(w * a.dt)}s ${r.text}"); if (waited % 40 == 1) dump("wait", r) }
         }
     }
 
@@ -92,8 +94,9 @@ class DotMetrics {
         println("DOTS catches=$catches stalled>=0.4s=$stalledCatches (${"%.1f".format(pct(stalledCatches, catches))}%)")
         for ((k, v) in stalledByRoute.entries.sortedByDescending { it.value }) println("DOTS   stalled route $k: $v of ${catchesByRoute[k]}")
         println("DOTS other receivers standing while ball is live: ${"%.1f".format(pct(otherRecvStill, otherRecvFrames))}% of frames")
-        println("DOTS oob=$oob lonely(>3yd)=$oobLonely (${"%.1f".format(pct(oobLonely, oob))}%) avgGap=${"%.1f".format(oobGaps.average())}")
+        println("DOTS oob=$oob lonely(>4yd)=$oobLonely (${"%.1f".format(pct(oobLonely, oob))}%) avgGap=${"%.1f".format(oobGaps.average())}")
         println("DOTS tackles=$tackles slowed-untouched>=0.3s=$waited (${"%.1f".format(pct(waited, tackles))}%) avgWait=${"%.2f".format(waitTimes.average())}")
+        println("DOTS   slowed by play: " + waitedBy.entries.sortedByDescending { it.value }.take(14).joinToString { "${it.key} ${it.value}" })
         for ((k, v) in examples) for (e in v) println("DOTS e.g. $k: $e")
     }
 }

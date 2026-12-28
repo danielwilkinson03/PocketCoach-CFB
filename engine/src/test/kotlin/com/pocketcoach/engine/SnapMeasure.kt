@@ -82,6 +82,14 @@ object SnapMeasure {
                     println("%-14s".format(d) + listOf("c3_sky", "c2_zone", "tampa2", "c4", "c1_press", "c1_robber", "2_man", "c0_blitz", "fire_zone", "nickel_blitz", "pinch", "robber_44", "prevent").joinToString("") { "%7.1f".format(t["$d|$it"]!!.ypp) })
                 }
             }
+            // One design against one call, many times, both ways round: "one <play> <def> [n]".
+            "one" -> {
+                val o = team("texas", 100_000); val d = team("texas", 200_000); val dp = Playbook.defense.first { it.id == a[2] }
+                for (pl in Playbook.offense.filter { it.design == a[1] }) for (flip in listOf(false, true)) {
+                    val t = Tally(); val rng = Random(9); repeat(a.getOrElse(3) { "300" }.toInt()) { t.add(snap(rng, o, d, pl, dp, flip)) }
+                    println("%-24s flip=%-5s %s".format(pl.id, flip, t))
+                }
+            }
             "edge" -> for (e in listOf(-1.0, 0.0, 1.0)) { val t = table(4, e); println("edge $e RUN ${t["RUN"]}\n          PASS ${t["PASS"]}") }
             "talent" -> for ((o, d) in listOf("texas" to "kent-state", "ohio-state" to "michigan", "kent-state" to "texas", "kent-state" to "kent-state")) {
                 val t = table(3, 0.0, o, d); println("$o v $d RUN ${t["RUN"]}\n          PASS ${t["PASS"]}") }
@@ -124,10 +132,10 @@ object SnapMeasure {
             }
             // One line per snap: result, then every track, then the ball; for drawing the play and looking at it.
             "film" -> {
-                val o = team("texas", 100_000); val d = team("ohio-state", 200_000)
+                val o = team("texas", 100_000); val d = team(a.getOrElse(4) { "ohio-state" }, 200_000)
                 val pl = Playbook.offense.first { it.id == a[1] || it.design == a[1] }; val dp = Playbook.defense.first { it.id == a[2] }
                 for (seed in 0 until a.getOrElse(3) { "6" }.toInt()) {
-                    val r = snap(Random(seed), o, d, pl, dp, false, anim = true); val an = r.anim ?: continue
+                    val r = snap(Random(seed), o, d, pl, dp, a.getOrElse(5) { "" } == "flip", anim = true); val an = r.anim ?: continue
                     println(r.type.name + " " + r.yards + " " + r.text + "\t" + an.tracks.joinToString("|") { t -> t.label + ";" + (if (t.offense) 1 else 0) + ";" + t.points.joinToString(" ") { "%.2f,%.2f".format(it.x, it.y) } } +
                         "\t" + an.ball.joinToString(" ") { "%.2f,%.2f".format(it.x, it.y) })
                 }

@@ -187,7 +187,7 @@ object PlayArt {
                     ArtLine(label, start, listOf(start, mid, target), ArtKind.RUSH, if (start.y > 2f) "Blitz" else "Rush")
                 }
                 zone != null -> {
-                    val at = Pt(zone.at.x * strength, zone.at.y)
+                    val at = play.zoneAt(key, strength)!!
                     ArtLine(label, start, listOf(start, at), when { zone.deep -> ArtKind.ZONE_DEEP; zone.flat -> ArtKind.ZONE_FLAT; else -> ArtKind.ZONE_UNDER },
                         when { zone.deep -> "Deep"; zone.flat -> "Flat"; else -> "Hook" })
                 }

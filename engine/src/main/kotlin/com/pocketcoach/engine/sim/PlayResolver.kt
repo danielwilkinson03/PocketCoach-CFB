@@ -267,7 +267,7 @@ class PlayResolver(
         val str = strength(off)
         // Deep zones can't sit past the end line: in the red zone the whole coverage squeezes into the end zone.
         val back = endLine(ctx) - 1.5f
-        return ctx.defPlay.zones.mapValues { (_, z) -> Pt(z.at.x * str, min(z.at.y, back)) }
+        return ctx.defPlay.zones.keys.associateWith { k -> ctx.defPlay.zoneAt(k, str)!!.let { Pt(it.x, min(it.y, back)) } }
     }
 
     /** Man assignments for the real call: defender key -> receiver key. */

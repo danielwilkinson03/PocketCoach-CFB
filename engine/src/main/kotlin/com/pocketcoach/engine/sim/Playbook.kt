@@ -552,7 +552,22 @@ data class DefPlay(
     val blurb: String = "",
     /** Drawn defenses can be tied to one personnel package; null = whatever matches the offense. */
     val pkg: DefPackage? = null,
-)
+) {
+    /**
+     * Where a defender's zone is when the offense's strong side is [strength] (+1 right, -1 left). Safeties and
+     * linebackers line up by the strong side, so theirs mirror. Corners and linemen always play their own side of the
+     * field: against a left-handed formation each takes the job his partner across the field would have had.
+     */
+    fun zoneAt(key: String, strength: Float): Pt? {
+        val own = zones[key]?.at ?: return null
+        if (strength >= 0f) return own
+        val partner = when {
+            key.startsWith("CB_") || key.startsWith("DE_") || key.startsWith("DT_") -> key.dropLast(1) + (if (key.endsWith("L")) "R" else "L")
+            else -> return Pt(-own.x, own.y)
+        }
+        return zones[partner]?.at?.let { Pt(-it.x, it.y) } ?: own
+    }
+}
 
 object DefPlays {
     private val front4 = listOf("DE_L", "DT_L", "DT_R", "DE_R")

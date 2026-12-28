@@ -515,8 +515,8 @@ class PlayResolver(
     }
 
     private fun edgeFor(ctx: PlayContext) =
-        Matchups.edge(if (ctx.call.play.trick?.isPass == false) OffConcept.OUTSIDE_RUN else ctx.call.concept, ctx.defCall) * 0.8 +
-            designEdge(ctx.call.play, ctx.defPlay) * (1.0 - 0.25 * ctx.call.play.hot.size).coerceAtLeast(0.0) + planEdge(ctx) - ctx.familiarity +
+        Matchups.edge(if (ctx.call.play.trick?.isPass == false) OffConcept.OUTSIDE_RUN else ctx.call.concept, ctx.defCall) * SCHEME_EDGE +
+            designEdge(ctx.call.play, ctx.defPlay) * DESIGN_EDGE * (1.0 - 0.25 * ctx.call.play.hot.size).coerceAtLeast(0.0) + planEdge(ctx) - ctx.familiarity +
             ctx.preSnapEdge + personnelEdge(ctx)
 
     /** Who is on the field: a linebacker on a fourth receiver, or a dime back against a fullback (see [DefPackage.mismatchEdge]). */
@@ -644,7 +644,7 @@ class PlayResolver(
     }
 
     /** Game-clock seconds for a snap that lasted [live] seconds: the officials' whistle and spot take a moment. */
-    private fun clockFor(live: Float): Int = (live + 1.2f).roundToInt().coerceIn(3, 14)
+    private fun clockFor(live: Float): Int = (live + 1.7f).roundToInt().coerceIn(3, 14)
 
     private fun freshness(ctx: PlayContext): (Slot) -> Float = { s -> (if (s.offense) ctx.offense else ctx.defense).freshness(s.player).toFloat() }
 
@@ -1174,6 +1174,13 @@ class PlayResolver(
     }
 
     companion object {
+        /**
+         * The right call against the right defense mostly wins on the field now (who is where, and who gets there first).
+         * These small leftovers cover what the dots can't show, such as linemen's calls and technique.
+         */
+        val SCHEME_EDGE = SnapEngine.dial("sch", 0.25f).toDouble()
+        val DESIGN_EDGE = SnapEngine.dial("des", 0.35f).toDouble()
+
         /** Catches a receiver gets before the defense starts keying on him, open-ness off per catch after that, and its cap. */
         const val KEY_FREE_CATCHES = 2
         const val KEY_PER_CATCH = 0.15

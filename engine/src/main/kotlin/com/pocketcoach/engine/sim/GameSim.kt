@@ -328,7 +328,7 @@ class GameSim(val setup: GameSetup) {
     val customOffense: List<OffPlay> = customOff.values.toList()
     val customDefense: List<DefPlay> = customDef.values.toList()
     private val animRng = SwappableRandom(Random(setup.seed))
-    private val resolver = PlayResolver(rng, if (setup.separateAnimRng) animRng else rng)
+    private val resolver = PlayResolver(rng)
     /** True while sim-to-end runs, so the instant result stays instant. */
     private var fastForward = false
     /** Advice has its own dice so asking for it never changes what happens on the field. */
@@ -2569,7 +2569,8 @@ class GameSim(val setup: GameSetup) {
         // Tackles on runs and catches: credited to a likely defender (linebackers and safeties most often).
         var tackler: Int? = null
         if (!fumbled && (r.type == PlayType.RUN || r.type == PlayType.SCRAMBLE || r.type == PlayType.PASS_COMPLETE) && !td) {
-            tackler = creditTackle(r.type == PlayType.PASS_COMPLETE, r.yards)
+            // Whoever made it on the field; nobody did when he stepped out untouched, so the nearest type of man gets it.
+            tackler = r.tacklerId ?: creditTackle(r.type == PlayType.PASS_COMPLETE, r.yards)
             tackler?.let { line(it).tackles++ }
         }
         when (play) {

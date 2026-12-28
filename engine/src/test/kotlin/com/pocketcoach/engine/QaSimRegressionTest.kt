@@ -240,7 +240,7 @@ class QaSimRegressionTest {
     @Test
     fun endZoneInterceptionsAreTouchbacksAndTextMatchesResult() {
         var picks = 0; var touchbacks = 0
-        for (seed in 0 until 700L) {
+        for (seed in 0 until 1000L) {
             val g = GameSim(setup(TeamSide.AWAY, true, true, true, seed, GameStart(2, 500, 7, 7, TeamSide.AWAY, 88)))
             g.pending()
             val o = g.submitOffense(if (seed % 2 == 0L) "fades" else "four_verts", false, Tempo.NORMAL, 3)

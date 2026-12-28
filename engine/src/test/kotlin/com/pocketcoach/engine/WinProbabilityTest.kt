@@ -28,8 +28,8 @@ class WinProbabilityTest {
     fun chartIsCalibrated() {
         val rng = Random(21)
         val buckets = Array(10) { IntArray(2) }
-        // 500 games: with 250 the 10-point buckets swing by about 5 points from luck alone.
-        repeat(500) { i ->
+        // 1,500 games: every snap of a game shares one result, so with 500 the middle buckets still swing by 5-8 points from luck alone.
+        repeat(1500) { i ->
             val g = game(i, rng)
             g.simToEnd()
             val won = g.homeScore > g.awayScore

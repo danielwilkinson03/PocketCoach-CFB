@@ -122,6 +122,8 @@ class PlayResolver(
 ) {
     /** The pass matchups of the snap being resolved (target, cover man, rush), for [SnapFilm]. */
     private var passFilm: SnapFilm? = null
+    /** How much of the rating gaps counts on this snap (see [SnapEngine.squeeze]). */
+    private var squeeze = 0f
 
     private fun chance(p: Double) = rng.nextDouble() < p
 
@@ -335,6 +337,7 @@ class PlayResolver(
 
         val off = offenseSlots(ctx)
         val def = defenseSlots(ctx, look, off)
+        squeeze = SnapEngine.squeeze(off, def)
         val play = ctx.call.play
         passFilm = null
         val result = (if (play.isPass) pass(ctx, off, def) else run(ctx, off, def)).let { r ->
@@ -670,7 +673,7 @@ class PlayResolver(
         val base = if (s.key == Slots.QB) Pt(if (ctx.call.flipped) -3.5f else 3.5f, -1.3f) else s.start
         val pts = (if (s.key == Slots.QB) listOf(base) else emptyList()) +
             routePoints(r, base, ctx.call.flipped).drop(1).map { Pt(clampX(it.x), min(it.y, routeBack)) }
-        return SnapEngine.runRoute(s, r, pts.ifEmpty { listOf(Pt(s.start.x, s.start.y + 0.5f)) }, delay, endLine(ctx), ctx.conditions.footing.toFloat())
+        return SnapEngine.runRoute(s, r, pts.ifEmpty { listOf(Pt(s.start.x, s.start.y + 0.5f)) }, delay, endLine(ctx), squeeze, ctx.conditions.footing.toFloat())
     }
 
     private fun routesFor(ctx: PlayContext, off: List<Slot>, chipper: String?): List<LiveRoute> {
@@ -1173,6 +1176,7 @@ class PlayResolver(
     fun preSnapPicture(ctx: PlayContext, look: DefLook): List<Triple<String, Boolean, Pt>> {
         val off = offenseSlots(ctx)
         val def = defenseSlots(ctx, look, off)
+        squeeze = SnapEngine.squeeze(off, def)
         return off.map { Triple(it.label, true, it.start) } + def.map { Triple(it.label, false, it.start) }
     }
 

@@ -140,9 +140,10 @@ class SnapEngine(private val rng: Random) {
         private const val MAX_STEP = 0.56f
 
         // ---- the numbers that matter most, tuned against real FBS box scores and published tracking averages (docs/design/play-movement.md) ----
-        /** Ratings are squeezed toward this level by this much before a snap (see [onField]). */
+        /** Ratings are squeezed toward this level by this much before a snap (see [onField]), and more in a mismatch (see [squeeze]). */
         private const val LEVEL = 82f
-        private const val GAP = 0.19f
+        private const val GAP = 0.44f
+        private const val MISMATCH = 16.0
         /** Chance per second that an average rusher beats an average pass block. */
         private const val PASS_WIN = 0.27f
         /** Chance per second that an average front-seven man gets off an average run block. */
@@ -153,10 +154,10 @@ class SnapEngine(private val rng: Random) {
         private const val ARM = 0.28f
         /** A runner this close makes a blocked defender fight to get off right now. */
         private const val NEAR = 1.2f
-        /** Chance that an average tackler brings down an average runner when he gets there, and how close he has to get. */
         /** Yards of extra room a receiver needs before the quarterback throws to him in a double team. */
         private const val DOUBLED = 0.8f
-        private const val TACKLE = 0.835f
+        /** Chance that an average tackler brings down an average runner when he gets there, and how close he has to get. */
+        private const val TACKLE = 0.825f
         private const val TACKLE_REACH = 1.3f
         /** Yards of daylight a quarterback wants before he throws in rhythm, and how much more he wants per yard past nine. */
         private const val SEP_NEED = 2.6f
@@ -164,7 +165,7 @@ class SnapEngine(private val rng: Random) {
         private const val QUICK_NEED = 1.6f
         private const val DEEP_NEED = 0.09f
         /** How far off an average quarterback's throws land, scaled by distance. */
-        private const val THROW_MISS = 3.05f
+        private const val THROW_MISS = 2.85f
         /** Receivers' share of top speed while running a route: they run it under control. */
         private const val ROUTE_PACE = 0.9f
 
@@ -175,12 +176,20 @@ class SnapEngine(private val rng: Random) {
         private fun sq(v: Int, k: Float) = (LEVEL + (v - LEVEL) * k).roundToInt()
 
         /**
+         * How much of the rating gaps shows up on this snap. Mismatches have diminishing returns: a much better team wins
+         * easily, but it doesn't score every time it touches the ball.
+         */
+        fun squeeze(off: List<Slot>, def: List<Slot>): Float {
+            val gap = (off.sumOf { it.player.overall } / off.size.toDouble() - def.sumOf { it.player.overall } / def.size.toDouble()) / MISMATCH
+            return (GAP / sqrt(1.0 + gap * gap)).toFloat()
+        }
+
+        /**
          * Ratings as they play out on one snap. A 60 and a 90 are both college players: 22 men beating each other adds up
          * fast, so the gaps are narrowed here until talent wins about as often, and by about as much, as it does on real
          * Saturdays.
          */
-        fun onField(r: Ratings): Ratings {
-            val k = GAP
+        fun onField(r: Ratings, k: Float): Ratings {
             return r.copy(
                 speed = sq(r.speed, k * 0.9f), acceleration = sq(r.acceleration, k * 0.9f), strength = sq(r.strength, k), agility = sq(r.agility, k), awareness = sq(r.awareness, k),
                 throwPower = sq(r.throwPower, k), shortAccuracy = sq(r.shortAccuracy, k), deepAccuracy = sq(r.deepAccuracy, k), decisions = sq(r.decisions, k),
@@ -200,8 +209,8 @@ class SnapEngine(private val rng: Random) {
          * how sharp it is and how good a route runner he is, then accelerates out of it. Settling routes work back to
          * the ball; the rest keep running until told otherwise.
          */
-        fun runRoute(slot: Slot, def: RouteDef, wps: List<Pt>, delay: Float, backY: Float, footing: Float = 1f): LiveRoute {
-            val b = Body(slot, true, 1f, footing)
+        fun runRoute(slot: Slot, def: RouteDef, wps: List<Pt>, delay: Float, backY: Float, k: Float, footing: Float = 1f): LiveRoute {
+            val b = Body(slot, true, 1f, k, footing)
             // A back slipping out for a screen ends up a few yards behind the line, not level with the quarterback.
             val toLine = def.name == "Screen" && slot.start.y < -2f
             val last = if (toLine) Pt(wps.last().x, max(wps.last().y, -3.6f)) else wps.last()
@@ -273,9 +282,9 @@ class SnapEngine(private val rng: Random) {
     }
 
     /** One player. */
-    class Body(val slot: Slot, val offense: Boolean, val fresh: Float, footing: Float = 1f) {
+    class Body(val slot: Slot, val offense: Boolean, val fresh: Float, k: Float, footing: Float = 1f) {
         val p: Player get() = slot.player
-        val r = onField(slot.player.ratings)
+        val r = onField(slot.player.ratings, k)
         val key = slot.key
         var x = slot.start.x; var y = slot.start.y
         var vx = 0f; var vy = 0f
@@ -393,8 +402,9 @@ class SnapEngine(private val rng: Random) {
 
     fun play(plan: SnapPlan, firstDownY: Float, record: Boolean): SnapOutcomeRaw {
         this.plan = plan
-        o = Array(plan.off.size) { Body(plan.off[it], true, plan.freshness(plan.off[it]), plan.footing) }
-        d = Array(plan.def.size) { Body(plan.def[it], false, plan.freshness(plan.def[it]), plan.footing) }
+        val k = squeeze(plan.off, plan.def)
+        o = Array(plan.off.size) { Body(plan.off[it], true, plan.freshness(plan.off[it]), k, plan.footing) }
+        d = Array(plan.def.size) { Body(plan.def[it], false, plan.freshness(plan.def[it]), k, plan.footing) }
         for (b in o) b.script = plan.script[b.key]
         for (b in d) { b.rusher = b.key in plan.rushers; b.manKey = plan.man[b.key]; b.zone = plan.zones[b.key]; b.deep = b.key in plan.deepZones }
         everyone = o + d
@@ -1607,16 +1617,19 @@ class SnapEngine(private val rng: Random) {
     }
 
     /** Ball's in the air: whoever can get there breaks on it, the rest rally to where the catch will be. */
+    /** A screen needs grass behind the rush: near the goal line nobody is dropping deep, so everybody sees it right away. */
+    private val screenSell get() = ((plan.goalY - 5f) / 15f).coerceIn(0f, 1f) * 2f - 1f
+
     private fun onTheBall(b: Body) {
         val left = tAir1 - t
         if (b.rusher && b.key != plan.spy) {
             // He was let through on purpose and finds out late.
-            if (plan.screen && t - tThrow < b.react + 0.35f) { b.drive(b.vx * 0.8f, b.vy * 0.8f); return }
+            if (plan.screen && t - tThrow < b.react + 0.35f * screenSell) { b.drive(b.vx * 0.8f, b.vy * 0.8f); return }
             if (ly < 3f && !throwAway) b.goTo(lx, ly, b.top * 0.8f) else b.goTo(lx, ly, b.top * 0.55f)
             return
         }
         if (throwAway) { b.drive(b.vx * 0.6f, b.vy * 0.6f); return }
-        if (t - tThrow < (if (b.deep) b.react * 0.7f else b.react) + (if (plan.screen) 0.2f else 0f)) {
+        if (t - tThrow < (if (b.deep) b.react * 0.7f else b.react) + (if (plan.screen) 0.2f * screenSell else 0f)) {
             val r = byOOrNull(b.manKey)
             if (r != null) coverMan(b, passerBody) else b.drive(b.vx, b.vy)
             return

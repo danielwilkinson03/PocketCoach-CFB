@@ -2,7 +2,6 @@ package com.pocketcoach.engine
 
 import com.pocketcoach.engine.data.DataPackLoader
 import com.pocketcoach.engine.sim.*
-import kotlin.math.abs
 import kotlin.random.Random
 
 /**
@@ -86,6 +85,53 @@ object SnapMeasure {
             "edge" -> for (e in listOf(-1.0, 0.0, 1.0)) { val t = table(4, e); println("edge $e RUN ${t["RUN"]}\n          PASS ${t["PASS"]}") }
             "talent" -> for ((o, d) in listOf("texas" to "kent-state", "ohio-state" to "michigan", "kent-state" to "texas", "kent-state" to "kent-state")) {
                 val t = table(3, 0.0, o, d); println("$o v $d RUN ${t["RUN"]}\n          PASS ${t["PASS"]}") }
+            // Who makes the tackles on runs, and where; plus gains by design.
+            "runs" -> {
+                val o = team("texas", 100_000); val d = team("texas", 200_000); val rng = Random(3); SnapEngine.DBG = java.util.TreeMap()
+                val who = sortedMapOf<String, Int>(); val hist = sortedMapOf<Int, Int>(); val by = linkedMapOf<String, Tally>()
+                for (i in 0 until a.getOrElse(1) { "3" }.toInt()) for (p in Playbook.offense) for (dp in Playbook.defense) {
+                    if (p.isPass || p.trick != null || dp.category == DefCall.PREVENT || dp.category == DefCall.GOAL_LINE) continue
+                    val r = snap(rng, o, d, p, dp, i % 2 == 1)
+                    val pos = d.players.firstOrNull { it.id == r.tacklerId }?.position?.name ?: if (r.outOfBounds) "OOB" else "TD"
+                    val z = if (r.yards <= 0) "a<=0" else if (r.yards < 8) "b1-7" else if (r.yards < 20) "c8-19" else "d20+"
+                    who.merge("$z $pos", 1, Int::plus); hist.merge(r.yards.coerceIn(-6, 30), 1, Int::plus)
+                    by.getOrPut(p.design) { Tally() }.add(r)
+                }
+                val n = hist.values.sum(); println(SnapEngine.DBG!!.entries.joinToString(" ") { "${it.key}:%.1f".format(it.value * 100.0 / n) })
+                println(hist.entries.joinToString(" ") { "${it.key}:%.1f".format(it.value * 100.0 / n) }); println(who.entries.joinToString(" ") { "${it.key}:%.1f".format(it.value * 100.0 / n) })
+                for ((k, v) in by) println("%-16s ypp=%.1f <=0 %.0f%% 20+ %.0f%%".format(k, v.ypp, v.stuff * 100.0 / v.n, v.big * 100.0 / v.n))
+            }
+            // Pass plays: throw time, depth of target, result by design.
+            "passes" -> {
+                val o = team("texas", 100_000); val d = team("texas", 200_000); val rng = Random(3)
+                val by = linkedMapOf<String, Tally>(); val hist = sortedMapOf<Int, Int>(); val how = sortedMapOf<String, Int>(); var n = 0
+                SnapEngine.LOG = ArrayList()
+                for (i in 0 until a.getOrElse(1) { "3" }.toInt()) for (p in Playbook.offense) for (dp in Playbook.defense) {
+                    if (!p.isPass || p.trick != null || dp.category == DefCall.PREVENT || dp.category == DefCall.GOAL_LINE || dp.category == DefCall.RUN_STUFF) continue
+                    val r = snap(rng, o, d, p, dp, i % 2 == 1); n++
+                    if (r.type == PlayType.PENALTY) continue
+                    val k = r.type.name + (if (r.type == PlayType.INCOMPLETE) " " + r.film?.miss else "")
+                    how.merge(k, 1, Int::plus)
+                    if (r.type == PlayType.PASS_COMPLETE) hist.merge(r.yards.coerceIn(-8, 40), 1, Int::plus)
+                    by.getOrPut(p.design) { Tally() }.add(r)
+                }
+                println(how.entries.joinToString(" ") { "${it.key}:%.1f".format(it.value * 100.0 / n) }); println(hist.entries.joinToString(" ") { "${it.key}:%.1f".format(it.value * 100.0 / n) })
+                val log = SnapEngine.LOG!!.filter { !it.screen }
+                fun q(f: (SnapEngine.Companion.Log) -> Float) = log.map(f).sorted().let { l -> "mean %.2f p10 %.2f p50 %.2f p90 %.2f".format(l.average(), l[l.size / 10], l[l.size / 2], l[l.size * 9 / 10]) }
+                println("time to throw ${q { it.time }}\nair yards ${q { it.air }}\nseparation at arrival ${q { it.sep }}\nyac ${q { if (it.caught) it.yac else 0f }}\ntight (<1 yd) %.1f%%".format(log.count { it.sep < 1f } * 100.0 / log.size))
+                for ((k, l) in log.groupBy { it.route }.entries.sortedBy { -it.value.size }) if (l.size > 20) println("  %-14s n=%d air %.1f sep %.1f yac %.1f catch %.0f%% pressured %.0f%%".format(k, l.size, l.map { it.air }.average(), l.map { it.sep }.average(), l.filter { it.caught }.map { it.yac }.average(), l.count { it.caught } * 100.0 / l.size, l.count { it.pressured } * 100.0 / l.size))
+                for ((k, v) in by) println("%-16s %s".format(k, v))
+            }
+            // One line per snap: result, then every track, then the ball; for drawing the play and looking at it.
+            "film" -> {
+                val o = team("texas", 100_000); val d = team("ohio-state", 200_000)
+                val pl = Playbook.offense.first { it.id == a[1] || it.design == a[1] }; val dp = Playbook.defense.first { it.id == a[2] }
+                for (seed in 0 until a.getOrElse(3) { "6" }.toInt()) {
+                    val r = snap(Random(seed), o, d, pl, dp, false, anim = true); val an = r.anim ?: continue
+                    println(r.type.name + " " + r.yards + " " + r.text + "\t" + an.tracks.joinToString("|") { t -> t.label + ";" + (if (t.offense) 1 else 0) + ";" + t.points.joinToString(" ") { "%.2f,%.2f".format(it.x, it.y) } } +
+                        "\t" + an.ball.joinToString(" ") { "%.2f,%.2f".format(it.x, it.y) })
+                }
+            }
             "games" -> println(RealismMeasure.measure(a.getOrElse(1) { "200" }.toInt()))
         }
     }

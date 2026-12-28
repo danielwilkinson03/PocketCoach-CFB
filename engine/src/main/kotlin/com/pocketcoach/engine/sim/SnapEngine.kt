@@ -138,10 +138,18 @@ class SnapEngine(private val rng: Random) {
 
         // ---- dials, tuned against real FBS and tracking averages ----
         /** Chance per second that an average rusher beats an average pass block early, and how it climbs. */
-        const val PASS_WIN = 0.13f
-        const val RUN_SHED = 0.42f
-        const val TACKLE = 0.80f
-        const val SEP_NEED = 1.35f
+        var DBG: java.util.TreeMap<String, Int>? = null
+        class Log(val time: Float, val air: Float, val sep: Float, val route: String, val caught: Boolean, val pressured: Boolean, val screen: Boolean, val yac: Float)
+        var LOG: ArrayList<Log>? = null
+        val TUNE = (System.getProperty("tune") ?: "").split(",").filter { "=" in it }.associate { it.substringBefore("=") to it.substringAfter("=").toFloat() }
+        fun dial(k: String, v: Float) = TUNE[k] ?: v
+        val PASS_WIN = dial("pw", 0.27f)
+        val RUN_SHED = dial("shed", 0.08f)
+        val TACKLE = dial("tk", 0.80f)
+        val SEP_NEED = dial("sep", 2f)
+        val DRIVE = dial("drv", 0.7f)
+        val ARM = dial("arm", 0.28f)
+        val NEAR = dial("near", 1.5f)
 
         fun gauss(r: Random): Float {
             val u1 = r.nextDouble().coerceAtLeast(1e-9)
@@ -191,12 +199,12 @@ class SnapEngine(private val rng: Random) {
                         val turn = sqrt(((1f - (a.x * c.x + a.y * c.y)) / 2f).coerceIn(0f, 1f)) // sin(half the turn)
                         if (turn < 0.1f) b.top else min(b.top, b.cut * (0.17f + rr * 0.0012f) / turn)
                     } else if (settles) 0.4f else b.top
-                    val v = min(b.top, sqrt(corner * corner + 2f * b.cut * 0.75f * max(0f, dist - 0.25f)))
+                    val v = min(b.top * dial("rt", 0.9f), sqrt(corner * corner + 2f * b.cut * 0.75f * max(0f, dist - 0.25f)))
                     if (dist < 0.3f + b.speed() * 0.045f) {
                         if (i == wps.size - 2 || (wps.size == 1 && i == 0)) tBreak = t
                         if (settles && i == wps.size - 1) tBreak = t - 0.05f
                         i++
-                    } else b.drive(dx / dist * v, dy / dist * v)
+                    } else b.drive(dx / dist * v, dy / dist * v, 0.82f)
                 } else if (t >= delay) b.drive(0f, 0f)
                 if (abs(b.x) > 25.2f) { b.x = 25.2f * b.x.sign; b.vx = 0f }
                 if (b.y > backY - 0.9f) { b.y = backY - 0.9f; b.vy = min(0f, b.vy) }
@@ -205,7 +213,7 @@ class SnapEngine(private val rng: Random) {
             // Straight routes "come open" once he's had time to run past somebody.
             if (tBreak < 0f || wps.size == 1) tBreak = if (settles) tBreak.coerceAtLeast(0.6f) else delay + when {
                 def.depth >= 3 -> 2.0f
-                def.depth == 0 -> 0.8f
+                def.depth == 0 -> 1.35f
                 else -> 1.1f
             } else if (!settles) tBreak += 0.25f
             return LiveRoute(slot, def, SampledPath(DT, pts), tBreak, settles)
@@ -214,7 +222,7 @@ class SnapEngine(private val rng: Random) {
         private val SETTLE = setOf("Hitch", "Stick", "Curl", "Comeback", "Sit", "Release")
 
         /** Seconds a throw of [d] yards is in the air: about 20 yards a second, a little faster for a strong arm on a line. */
-        fun airTime(d: Float, power: Int): Float = 0.12f + d / (18.5f + (power - 70) * 0.05f + (if (d < 16f) 2.5f else 0f))
+        fun airTime(d: Float, power: Int): Float = 0.12f + d / (18.5f + (power - 70) * 0.05f + (if (d < 16f) 2.5f else 0f)) + max(0f, d - 22f) * 0.012f
     }
 
     /** One player. */
@@ -248,6 +256,12 @@ class SnapEngine(private val rng: Random) {
         var bias = 0f
         var threat: Body? = null
         var lane = 0f
+        var slipped = false
+        /** The end left unblocked on an option: does he chase the back, or stay home for the quarterback? */
+        var crashes = false
+        var fooled = 0f
+        /** Reached out of a block for the runner and missed: no second grab until then. */
+        var armT = 0f
         val hx = FloatArray(MAX_STEPS + 2); val hy = FloatArray(MAX_STEPS + 2)
 
         fun speed() = sqrt(vx * vx + vy * vy)
@@ -352,6 +366,7 @@ class SnapEngine(private val rng: Random) {
             step++; t += DT
         }
         val res = out ?: dead(SnapEnd.INCOMPLETE, by)
+        if (tThrow > 0f && !throwAway) LOG?.add(Log(tThrow, ly, sepAt, target?.route?.def?.name ?: "?", caught, pressured, plan.screen, res.y - ly))
         if (!record) return res.first(null)
         // A second of everybody pulling up after the whistle.
         val live = step
@@ -417,6 +432,7 @@ class SnapEngine(private val rng: Random) {
         ).let { if (end == SnapEnd.INTERCEPTED) SnapOutcomeRaw(end, intY, td, oob, t, null, it.target, picker?.slot, null, null, pressured, it.rusher, null, ly, intY - y, touchback, pitched, null, it.throwTime, null) else it }
 
     private var cover: Body? = null
+    private var sepAt = 0f
 
     private fun reset() {
         carrier = null; dir = 1f; wrapped = null; passThrown = false; hasBall = null; ballMode = 0; pitchTo = null; target = null; throwAway = false
@@ -490,16 +506,20 @@ class SnapEngine(private val rng: Random) {
             Exchange.KEEP -> if (t >= (if (run.scheme == RunScheme.DRAW) 0.95f else 0.3f)) take(qb)
             Exchange.TOSS -> if (t >= 0.45f) { ballMode = 1; pitchTo = back; fx = qb.x; fy = qb.y; tAir0 = t; tAir1 = t + 0.15f + qb.dist(back) / 16f }
             Exchange.HANDOFF, Exchange.READ -> {
-                val close = qb.dist(back) < 0.95f && t > 0.4f
+                val close = qb.dist(back) < 0.95f && t > (if (run.exchange == Exchange.READ) 0.65f else 0.45f)
                 val tMax = if (run.scheme == RunScheme.DRAW) 1.9f else 1.3f
                 if (run.exchange == Exchange.READ && !keepDecided && (close || t > tMax)) {
                     keepDecided = true
                     // He reads the man left unblocked: if he crashes on the back, pull it.
                     val key = readKey
-                    val crash = key != null && key.vx * -sign(key.slot.start.x) > 1.2f && key.y < 1.8f
+                    val crash = key != null && key.crashes
                     val right = chance(0.62f + qb.r.decisions / 330f)
                     qbKeeps = if (right) crash else !crash
-                    if (qbKeeps) { take(qb); aimAngle = -sign(run.holeX) * 0.9f; return null }
+                    if (!crash && key != null) key.out = max(key.out, t + 0.3f + rng.nextFloat() * 0.35f) // he sat on the keep
+                    if (qbKeeps) {
+                        // The end who took the back keeps going after him for a beat before he sees it.
+                        if (crash) key!!.fooled = t + 0.55f + rng.nextFloat() * 0.35f
+                        take(qb); aimAngle = -sign(run.holeX) * 0.9f; return null }
                 }
                 if (close || t > tMax) take(back)
             }
@@ -523,6 +543,7 @@ class SnapEngine(private val rng: Random) {
 
     private var tSet = 0f
     private var readAt = 0
+    private var hurrySince = -1f
     private var readSince = 0f
     private lateinit var order: List<Body>
     private var eyes: Body? = null
@@ -531,8 +552,10 @@ class SnapEngine(private val rng: Random) {
         order = plan.reads.mapNotNull { k -> o.firstOrNull { it.key == k && it.route != null && it !== passer } } +
             o.filter { it.route != null && it.key !in plan.reads && it !== passer }
         val drop = plan.passerPath
-        tSet = max(plan.tReady, drop?.let { it.duration * 0.92f } ?: 0.8f)
-        readAt = 0; readSince = 0f; eyes = order.firstOrNull()
+        // His feet are part of the read: one, three, five and seven step timing.
+        val deep = drop?.let { passer.slot.start.y - it.pts.last().y } ?: 0f
+        tSet = max(plan.tReady, max(drop?.let { it.duration * 0.92f } ?: 0.8f, if (passer.slot.start.y < -2.5f) 0.85f + deep * 0.4f else 0.5f + deep * 0.3f))
+        readAt = 0; readSince = 0f; hurrySince = -1f; eyes = order.firstOrNull()
     }
 
     private fun predictX(r: Body, dt: Float): Float {
@@ -597,7 +620,7 @@ class SnapEngine(private val rng: Random) {
             }
         }
         val feel = 0.42f + q.r.awareness / 450f
-        val hurried = tHit < feel
+        val hurried = tHit < feel && t > 0.9f
         if (hurried && !plan.screen && near != null && t > 0.6f) { pressured = true; pressMan = near }
         if (t < plan.tReady) return null
         if (step % 2 != 0) return null
@@ -617,7 +640,9 @@ class SnapEngine(private val rng: Random) {
         val dec = q.r.decisions
         val fuzz = 0.35f + (100 - dec) / 45f
         fun see(r: Body) = openness(q, r) + r.bias * fuzz + plan.preferred(r.slot) - plan.keyedOn(r.slot)
-        val anticipate = 0.05f + dec / 400f
+        /** The longer the throw, the more daylight he wants before he lets it go in rhythm. */
+        fun needFor(y: Float) = SEP_NEED + max(0f, y - 9f) * dial("deep", 0.09f) + (if (y < 1f) 0.8f else 0f)
+        val anticipate = dec / 600f
         val early = hurried && t < tSet
         if (!early && t < tSet - 0.05f) {
             // Quick hot throw: out as soon as he turns.
@@ -629,15 +654,19 @@ class SnapEngine(private val rng: Random) {
         if (hurried) {
             // Feels it: best thing he can see right now, or run, or eat it.
             var b: Body? = null; var bs = -9f
-            for (r in order) {
+            // With a man in his face he only finds who he's already looking at; the outlet takes another beat.
+            if (hurrySince < 0f) hurrySince = t
+            val scan = if (t - hurrySince > dial("find", 0.6f) - dec / 400f) order.size else readAt + 1
+            for ((i, r) in order.withIndex()) {
+                if (i >= scan && r.key !in plan.hot) break
                 val late = r.route!!.tBreak - t
                 if (late > 0.55f && r.route!!.def.depth >= 2) continue
                 val s = see(r) - 0.02f * evy - (if (late > 0.2f) 0.6f else 0f)
                 if (s > bs) { bs = s; b = r }
             }
             // Moving out of trouble is a decision he makes once per scare.
-            if (bs > 0.75f && b != null) return launch(q, b)
-            if (tHit < 0.3f && chance(0.6f)) {
+            if (bs > 0.75f && b != null && chance(dial("calm", 0.05f) + dec / 500f)) return launch(q, b)
+            if (tHit < 0.3f && chance(0.4f)) {
                 if (canRun(q)) { scramble(q); return null }
                 if (bs > 0.0f && b != null && chance(0.75f)) return launch(q, b)
                 if (chance(0.2f + dec / 500f) && t > 1.5f) return throwItAway(q)
@@ -656,9 +685,9 @@ class SnapEngine(private val rng: Random) {
             eyes = r
             val due = r.route!!.tBreak - anticipate
             if (t >= due) {
-                if (see(r) > SEP_NEED - 0.018f * evy) return launch(q, r)
-                if (t - max(readSince, due) > 0.28f) { readAt++; readSince = t }
-            } else if (due - t > 0.6f && readAt + 1 < inPlan && order[readAt + 1].route!!.tBreak < r.route!!.tBreak - 0.3f && see(order[readAt + 1]) > SEP_NEED + 1f) {
+                if (see(r) > needFor(evy)) return launch(q, r)
+                if (t - max(readSince, due) > dial("dwell", 0.36f)) { readAt++; readSince = t }
+            } else if (due - t > 0.6f && readAt + 1 < inPlan && order[readAt + 1].route!!.tBreak - anticipate <= t && see(order[readAt + 1]) > SEP_NEED + 1f) {
                 return launch(q, order[readAt + 1])
             }
             return null
@@ -668,7 +697,7 @@ class SnapEngine(private val rng: Random) {
         val since = t - readSince
         for (r in order) {
             if (r.route!!.tBreak - 0.3f > t) continue
-            val s = see(r) - (if (evy < 3f) 0.25f else 0f)
+            val s = see(r) - (if (evy < 3f) 0.25f else 0f) - max(0f, evy - 12f) * 0.09f
             if (s > bs) { bs = s; b = r }
         }
         eyes = b ?: eyes
@@ -721,7 +750,7 @@ class SnapEngine(private val rng: Random) {
         val rating = (if (deep) q.r.deepAccuracy else q.r.shortAccuracy) * q.fresh - plan.accuracyLoss(evy.toInt()) + plan.edge * 2.5f -
             (if (pressured) 9f else 0f) - (if (q.speed() > 3.5f) 5f else 0f)
         // Miss distance: grows with the length of the throw and shrinks with accuracy.
-        val sigma = (0.16f + dist * 0.027f) * exp((74f - rating) / 34f)
+        val sigma = dial("sg", 1.7f) * (0.16f + dist * 0.027f) * exp((74f - rating) / 34f)
         val ux = (evx - q.x) / max(dist, 0.1f); val uy = (evy - q.y) / max(dist, 0.1f)
         val long = gauss(rng) * sigma * 1.25f; val wide = gauss(rng) * sigma * 0.85f
         // Ball placement: away from the nearest man.
@@ -741,7 +770,7 @@ class SnapEngine(private val rng: Random) {
         val r = target!!
         var c: Body? = null; var cd = 99f
         for (b in d) { val x = b.dist(lx, ly); if (x < cd) { cd = x; c = b } }
-        cover = c
+        cover = c; sepAt = c?.dist(r) ?: 9f
         fun incomplete(m: PassMiss): SnapOutcomeRaw {
             ballMode = 3; hasBall = null
             val f = if (m == PassMiss.DROPPED) 0.2f else 0.25f
@@ -766,7 +795,7 @@ class SnapEngine(private val rng: Random) {
         val hands = max(r.r.catching, if (r.key == Slots.QB) 62 else 0)
         val reachP = if (rd < 0.75f) 1f else 1f - (rd - 0.75f) / 0.7f * 0.75f
         if (!chance(reachP)) return incomplete(PassMiss.OFF_TARGET)
-        val contested = if (cd < 1.8f) (1.8f - cd) * 0.07f else 0f
+        val contested = if (cd < 1.8f) (1.8f - cd) * dial("cont", 0.12f) else 0f
         val p = 0.945f + (hands * r.fresh - 74f) / 330f - contested - plan.catchLoss * 0.8f + plan.edge * 0.01f
         if (!chance(p)) return incomplete(PassMiss.DROPPED)
         caught = true
@@ -835,9 +864,11 @@ class SnapEngine(private val rng: Random) {
             var best = -1e9f; var bestA = aimAngle
             val vision = if (c.offense) c.r.vision * c.fresh + plan.edge * 6f else 55f
             val blur = (105f - vision) / 100f * 0.75f
+            // Getting north matters more the longer he's been at it: nobody dances behind the line for long.
+            val north = dial("n0", 1.9f) + (if (behind) min(since, 1.4f) * dial("n1", 2.6f) else 0f)
             for (a in angles) {
                 val sx = sin(a); val sy = cos(a) * dir
-                var s = cos(a) * 1.7f
+                var s = cos(a) * north
                 if (sp > 1.5f) s -= (1f - (c.vx * sx + c.vy * sy) / sp) * 0.75f * (sp / c.top)
                 if (abs(a - aimAngle) < 0.1f) s += 0.25f
                 for (k in 0..2) {
@@ -845,25 +876,24 @@ class SnapEngine(private val rng: Random) {
                     val w = if (k == 0) 1.9f else if (k == 1) 1.25f else 0.55f
                     val px = c.x + sx * v * tau; val py = c.y + sy * v * tau
                     for (f in foes) {
-                        if (t < f.out) continue
+                        if (t < f.out || t < f.fooled) continue
                         val m = min(tau, 0.3f)
                         val dx = f.x + f.vx * m - px; val dy = f.y + f.vy * m - py
                         val locked = f.lock != null
-                        val reach = if (locked) 0.35f else f.top * 0.72f * max(0f, tau - 0.2f)
+                        val reach = if (locked) 0.1f else f.top * 0.72f * max(0f, tau - 0.2f)
                         val r2 = dx * dx + dy * dy
                         if (r2 > (reach + 4f) * (reach + 4f)) continue
                         val gap = sqrt(r2) - reach - 0.6f
-                        s -= w * (if (locked) 0.8f else 1f) * (if (gap < 0f) 1f + min(-gap, 4f) * 0.12f else 1f / (1f + gap * gap * 1.6f))
+                        s -= w * (if (locked) dial("lk", 0.5f) else 1f) * (if (gap < 0f) 1f + min(-gap, 4f) * 0.12f else 1f / (1f + gap * gap * 1.6f))
                     }
-                    if (k == 0) for (f in pals) if (f !== c && f.dist(px, py) < 0.8f) s -= 0.55f
+                    if (k == 0) for (f in pals) if (f !== c && f.dist(px, py) < 0.8f) s -= 0.35f
                     val ex = abs(px) - (HALF_WIDTH - 0.8f)
                     if (ex > 0f) s -= if (plan.getOut && c.offense) (if (k == 0) -0.8f else 0f) else if (plan.stayIn && c.offense) 3.5f * w else 1.4f * w
                 }
                 if (behind) {
-                    val hx = run!!.holeX - c.x; val hy = 1.2f - c.y
+                    val hx = (if (qbKeeps) -sign(run!!.holeX) * 6.5f else run!!.holeX) - c.x; val hy = 2.5f - c.y
                     val hl = max(0.3f, sqrt(hx * hx + hy * hy))
-                    val want = if (qbKeeps) 0f else (hx * sx + hy * sy) / hl
-                    s += want * 2.1f
+                    s += (hx * sx + hy * sy) / hl * 2.1f
                 } else if (plan.getOut && c.offense && abs(c.x) > 12f) s += sx * sign(c.x) * 0.7f
                 s += gauss(rng) * blur * 0.35f
                 if (s > best) { best = s; bestA = a }
@@ -871,7 +901,7 @@ class SnapEngine(private val rng: Random) {
             aimAngle = bestA
         }
         // Patient behind the line, then he hits it.
-        val pace = if (behind && run!!.scheme != RunScheme.OUTSIDE && c.y < -1.2f && !run.push) 0.68f else if (behind && c.y < -1.5f) 0.84f else 1f
+        val pace = if (behind && run!!.scheme != RunScheme.OUTSIDE && c.y < -1.2f && !run.push) 0.8f else if (behind && c.y < -1.5f) 0.92f else 1f
         val turn = abs(aimAngle)
         val v = c.top * pace * (if (turn > 1.2f && !behind) 0.82f else 1f)
         c.drive(sin(aimAngle) * v, cos(aimAngle) * dir * v)
@@ -905,6 +935,7 @@ class SnapEngine(private val rng: Random) {
         val s = if (run.holeX == 0f) 1f else sign(run.holeX)
         if (run.exchange == Exchange.READ) readKey = d.filter { it.slot.label == "DL" && it.x * s < 0f }.maxByOrNull { abs(it.x) }
         if (run.exchange == Exchange.PITCH) pitchBack = byOOrNull(Slots.RB)?.takeIf { it.key != Slots.QB }
+        readKey?.let { it.crashes = it.lane > 0f || plan.category == DefCall.RUN_STUFF || plan.category == DefCall.BLITZ }
         val front = d.filter { (it.slot.label == "DL" || it.slot.label == "LB" || (it.y < 7f && abs(it.x) < 9f)) && it !== readKey }.toMutableList()
         val gap = run.scheme == RunScheme.GAP
         val shift = if (gap) -s * 0.7f else s * 0.9f
@@ -945,8 +976,12 @@ class SnapEngine(private val rng: Random) {
     private fun tryLock(b: Body, m: Body): Boolean {
         if (b.lock != null || m.lock != null || t < b.noBlock || t < b.out || t < m.out || m === carrier) return false
         if (b.dist(m) > 1.05f) return false
+        // Fast flow is hard to reach: on a wide run a backer is often already past the lineman climbing to him.
+        val run = plan.run
+        val slipWide = if (run == null || abs(run.holeX) < 5f || run.scheme == RunScheme.GAP) (if (run != null && b.key in run.pullers) -0.08f else 0f)
+        else if (run.exchange == Exchange.TOSS) 0.42f else if (run.exchange == Exchange.PITCH) 0f else 0.12f
         // In space a defender can slip a block before it ever lands.
-        if (m.slot.label != "DL" && m.speed() > 2.5f && chance(0.22f + (beatRating(m, false) - blockRating(b, false)) / 200f)) { b.noBlock = t + 0.7f; b.out = t + 0.35f; return false }
+        if (m.slot.label != "DL" && m.speed() > 2.5f && chance(0.13f + slipWide + (beatRating(m, false) - blockRating(b, false)) / 200f)) { b.noBlock = t + 0.7f; b.out = t + 0.35f; m.slipped = true; return false }
         b.lock = m; m.lock = b; b.lockT = t; m.lockT = t
         return true
     }
@@ -978,14 +1013,16 @@ class SnapEngine(private val rng: Random) {
             val flow = when (run?.scheme) { RunScheme.OUTSIDE -> 2.1f; RunScheme.ZONE -> 0.9f; else -> 0.2f } * (if (dt < 1.1f) 1f else 0.4f)
             val ref = if (c != null && c.y > -2f) c.x else run?.holeX ?: 0f
             val side = if (abs(m.x - ref) < 0.15f) (if (m.x >= 0f) 1f else -1f) else sign(m.x - ref)
-            val drv = (0.42f + diff / 30f).coerceIn(-0.9f, 1.9f) + (if (run?.push == true) 0.4f else 0f)
+            val drv = (DRIVE + diff / 30f).coerceIn(-0.9f, 1.9f) + (if (run?.push == true) 0.4f else 0f)
             wx = s * flow + side * (0.45f + diff / 60f).coerceIn(0f, 1.1f); wy = drv * dir
             haz = RUN_SHED * exp(-diff / 18f) * (if (dt < 0.35f) 0.3f else 1f)
             if (c != null) {
                 val cd = m.dist(c)
-                if (cd < 3f) haz *= 1.9f
-                if ((c.y - m.y) * dir > 1f) haz *= 3.5f
-                if (b.slot.label == "WR") haz *= 1.2f
+                if (cd < 3f) haz *= NEAR; if (m.slot.label == "LB") haz *= 1.6f
+                if ((c.y - m.y) * dir > 1f || cd > 9f) haz = max(haz * 2f, dial("past", 2.2f)) // the ball is past him: he turns and runs, and the block is over
+                // Outflanked on a wide run, he can run over the top of the block instead of fighting through it.
+                if (abs(c.x) > 5f && (c.x - m.x) * sign(c.x) > 1f) haz *= if (m.slot.label != "DL") dial("over", 4f) else 1.7f
+                if (b.slot.label == "WR") haz *= dial("wr", 3f)
             }
         }
         // Ease into the push so nobody jerks.
@@ -1006,7 +1043,7 @@ class SnapEngine(private val rng: Random) {
         val f = if (dl > lim) lim / dl else 1f
         b.x += dx * f; b.y += dy * f
         b.vx = (b.x - ox) / DT; b.vy = (b.y - oy) / DT
-        if (chance(haz * DT)) { unlock(m, if (pass) 0.5f else 0.4f); if (pass) { m.vx *= 1.4f; m.vy *= 1.4f } }
+        if (chance(haz * DT)) { unlock(m, if (pass) 0.5f else 0.4f); if (!pass) m.out = t + 0.15f; if (pass) { m.vx *= 1.4f; m.vy *= 1.4f } }
     }
 
     // ---- offense ----
@@ -1111,8 +1148,8 @@ class SnapEngine(private val rng: Random) {
         if (f != null && (f.dist(b) < 12f || ol)) {
             // Cut him off between his man and the ball.
             val mx = f.x + (c.x - f.x) * 0.25f; val my = f.y + (c.y - f.y) * 0.25f
-            b.goTo(mx, my, b.top * 0.88f, arrive = false)
-        } else b.goTo(c.x, c.y + 5f, b.top * 0.7f)
+            b.goTo(mx, my, b.top * (if (ol && f.dist(b) > 9f) 0.6f else 0.88f), arrive = false)
+        } else b.goTo(c.x, c.y + 5f, b.top * (if (ol) 0.5f else 0.7f))
     }
 
     private fun pocket(q: Body) {
@@ -1169,6 +1206,12 @@ class SnapEngine(private val rng: Random) {
             val dr = run.scheme == RunScheme.DRAW
             if (dr && t < 0.75f) { b.drive(0f, 0f); return }
             if (run.exchange == Exchange.TOSS) { b.goTo(run.holeX, b.slot.start.y + 1.5f, b.top * 0.85f, arrive = false); return }
+            // Beside the quarterback in the gun he waits a beat, then runs across his face to take it on the move.
+            if (abs(b.slot.start.y - q.slot.start.y) < 1.8f) {
+                val x = q.x - b.slot.start.x.let { sign(if (it == 0f) -s else it) } * 1.2f
+                if (t < 0.32f) return
+                b.goTo(x, q.y + 1f, b.top * 0.7f, arrive = false); return
+            }
             if (t < 0.12f) return
             b.goTo(q.x + s * 0.2f, q.y + 0.1f, b.top * (if (dr) 0.5f else 0.62f), arrive = false); return
         }
@@ -1224,20 +1267,23 @@ class SnapEngine(private val rng: Random) {
         if (b.lock != null) return // moved by his blocker's grapple
         val c = carrier
         if (t < b.out) { val v = b.speed(); val k = max(0f, 1f - 6f * DT / max(v, 0.3f)); b.vx *= k; b.vy *= k; b.x += b.vx * DT; b.y += b.vy * DT; return }
+        if (t < b.fooled) { val back = byO(plan.run!!.carrier); b.goTo(back.x, back.y, b.top * 0.8f, arrive = false); if (t + DT >= b.fooled) b.out = t + 0.3f; return }
         if (c != null && !c.offense) { if (c !== b) lead2(b, c); return }
         if (ballMode == 2) { onTheBall(b); return }
         if (c != null) {
             val since = t - tCarry
             val delay = if (plan.isPass) (if (caught) 0.05f else b.react * 0.8f) else 0f
             val sawRun = if (plan.isPass) since > delay else t > b.read
-            if (sawRun) { chase(b, c); return }
+            if (sawRun) {
+                if (!plan.isPass && c.y < 0.3f && b.slot.label != "DL" && b.key !in plan.rushers && b.y > 0.5f && b.dist(c) > (if (abs(c.x) > 5f) dial("force", 7f) else 2.2f)) fit(b, c) else chase(b, c)
+                return
+            }
         }
         if (!plan.isPass) {
             if (b.key in plan.rushers || b.slot.label == "DL") {
                 // Up the field into his gap until he finds the ball.
                 if (b === readKey) {
-                    val commit = b.lane > 0f || plan.category == DefCall.RUN_STUFF || plan.category == DefCall.BLITZ
-                    if (t > 0.35f) { if (commit) b.goTo(ballX() * 0.7f, -2.5f, b.top * 0.8f, arrive = false) else b.goTo(b.slot.start.x, 0.2f, 2.5f) } else b.goTo(b.x, 0.2f, 3f)
+                    if (t > 0.35f) { if (b.crashes) b.goTo(ballX() * 0.7f, -1.6f, b.top * 0.75f, arrive = false) else b.goTo(b.slot.start.x, 0.2f, 2.5f) } else b.goTo(b.x, 0.2f, 3f)
                     return
                 }
                 b.goTo(b.slot.start.x * 0.92f, -1.4f, b.top * 0.7f, arrive = false); return
@@ -1249,7 +1295,7 @@ class SnapEngine(private val rng: Random) {
         if (b.key in plan.rushers && b.key != plan.spy) { rush(b, q); return }
         // Sold on the run fake.
         if (plan.fake > 0f && b.slot.label != "DL") {
-            val hold = plan.fake * (if (b.slot.label == "LB") 1f else if (b.slot.label == "S") (if (b.key in plan.biters) 1.5f else 0.6f) else 0.15f) * (0.75f + b.react)
+            val hold = dial("bite", 0.7f) * plan.fake * (if (b.slot.label == "LB") 1f else if (b.slot.label == "S") (if (b.key in plan.biters) 1.5f else 0.6f) else 0.15f) * (0.75f + b.react)
             if (t > 0.25f && t < 0.25f + hold) {
                 if (b.y > 1.5f) b.goTo(b.x + (q.x - b.x) * 0.2f, 0.5f, 3.4f, arrive = false) else b.drive(0f, 0f)
                 return
@@ -1341,11 +1387,13 @@ class SnapEngine(private val rng: Random) {
             val l = sqrt(wx * wx + wy * wy); if (l > b.top) { wx *= b.top / l; wy *= b.top / l }
             b.drive(wx, wy); return
         }
-        val cushion = if (a == null) 9f else b.y - a.y
+        val cushion = if (a == null) 9f else b.y - a.y - max(0f, a.vy - max(0f, b.vy)) * 0.8f
         var tx = z.x; var ty = z.y
-        if (n > 0) tx = z.x + (sumx / n - z.x) * 0.62f
-        else if (eyes != null) tx += (eyes!!.x - z.x).coerceIn(-6f, 6f) * 0.2f
-        if (a != null) ty = max(z.y - 2f, a.y + (if (n > 1) 4f else 2.8f))
+        if (n > 0) { tx = z.x + (sumx / n - z.x) * 0.62f; if (n > 1) eyes?.let { tx += (it.x - tx).coerceIn(-7f, 7f) * 0.35f } }
+        else if (eyes != null) tx += (eyes!!.x - z.x).coerceIn(-8f, 8f) * 0.35f
+        // He plays the speed of the route, not just where it is now: a man running at him full tilt has him bailing early.
+        val runBy = if (a == null) 0f else a.y + max(0f, a.vy) * dial("bail", 0.95f)
+        if (a != null) ty = max(z.y - 2f, runBy + (if (n > 1) 3.5f else 2.4f))
         ty = min(ty, plan.backY - 1.2f)
         // Pedal while the cushion is big, turn and run when it isn't.
         val v = if (cushion > 5f) b.top * 0.58f else b.top
@@ -1380,7 +1428,7 @@ class SnapEngine(private val rng: Random) {
         val left = tAir1 - t
         if (b.key in plan.rushers && b.key != plan.spy) { if (ly < 3f && !throwAway) b.goTo(lx, ly, b.top * 0.8f) else b.goTo(lx, ly, b.top * 0.55f); return }
         if (throwAway) { b.drive(b.vx * 0.6f, b.vy * 0.6f); return }
-        if (t - tThrow < b.react) {
+        if (t - tThrow < (if (b.key in plan.deepZones) b.react * 0.7f else b.react)) {
             val r = byOOrNull(plan.man[b.key])
             if (r != null) coverMan(b, passerBody) else b.drive(b.vx, b.vy)
             return
@@ -1399,10 +1447,23 @@ class SnapEngine(private val rng: Random) {
         val run = plan.run!!
         val lag = max(0, step - (plan.ballLag / DT).toInt())
         val lagx = bhx[lag]
-        val seen = if (plan.scriptBall != null || run.exchange == Exchange.PITCH) lagx + (bhx[lag] - bhx[max(0, lag - 4)]) * 3f else if (carrier != null) carrier!!.x + carrier!!.vx * 0.3f else run.holeX * 0.6f
+        val seen = if (plan.scriptBall != null || run.exchange == Exchange.PITCH) lagx + (bhx[lag] - bhx[max(0, lag - 4)]) * 3f else if (carrier != null) carrier!!.x + carrier!!.vx * 0.3f else if (run.pullers.size == 2 && abs(run.holeX) < 5f) -run.holeX * 1.2f // counter: the first steps all go the wrong way
+        else run.holeX * (if (run.exchange == Exchange.TOSS) 1f else 0.6f)
         val tx = seen + (b.x - seen) * 0.25f
         val deep = b.slot.label == "S" && b.slot.start.y > 9f
         b.goTo(tx, if (deep) 6f else 1.6f, b.top * (if (deep) 0.7f else 0.75f))
+    }
+
+    /**
+     * The runner hasn't reached the line yet: linebackers and safeties flow with him and fill, they don't dive into the
+     * backfield. Backers fit at the line in front of him, safeties and corners keep their depth and their leverage.
+     */
+    private fun fit(b: Body, c: Body) {
+        val wide = abs(c.x) > 6f
+        val lead = c.x + (c.vx * (if (b.slot.label == "LB") 0.55f else 0.7f)).coerceIn(-2.6f, 2.6f)
+        val depth = when (b.slot.label) { "LB" -> if (wide) 1.2f else dial("fit", 2.4f); "S" -> if (b.slot.start.y > 9f) 7.5f else 3.2f; else -> 2.5f }
+        val spread = (b.x - lead).coerceIn(-9f, 9f) * (if (b.slot.label == "LB" || wide) 0.3f else 0.5f)
+        b.goTo(lead + spread + b.lane, depth, b.top * (if (wide) dial("wfit", 0.85f) else if (b.slot.label == "LB") 0.8f else 0.7f))
     }
 
     /** Pursuit: run to where he will be, keeping the right shoulder free, and come under control before the hit. */
@@ -1412,7 +1473,7 @@ class SnapEngine(private val rng: Random) {
         val dx = c.x - b.x; val dy = c.y - b.y
         val dist = sqrt(dx * dx + dy * dy)
         // Time to meet him: solve |d + v t| = s t.
-        val s = b.top * 0.96f
+        val s = b.top * (if ((b.y - c.y) * dir > 1f) 0.88f else 0.97f)
         val vv = c.vx * c.vx + c.vy * c.vy
         val dv = dx * c.vx + dy * c.vy
         val a = vv - s * s
@@ -1421,7 +1482,7 @@ class SnapEngine(private val rng: Random) {
             if (disc < 0f) 1.8f else { val q1 = (-dv - sqrt(disc)) / a; val q2 = (-dv + sqrt(disc)) / a; if (q1 > 0f && (q2 < 0f || q1 < q2)) q1 else if (q2 > 0f) q2 else 1.8f }
         }
         tm = min(tm, 2.4f)
-        val k = if (dist > 3f) 0.9f else 0.75f
+        val k = if (dist > 1.6f) 1f else 0.8f
         var ax = c.x + c.vx * tm * k; var ay = c.y + c.vy * tm * k
         if (dist > 4f) {
             // Everyone keeps his own lane so the runner can't cut back through empty grass.
@@ -1431,7 +1492,7 @@ class SnapEngine(private val rng: Random) {
         ax = ax.coerceIn(-26.4f, 26.4f)
         // Break down in front of him in the open field.
         val front = (b.y - c.y) * dir > 0.8f
-        val v = if (front && dist < 4.5f && dist > 1.6f && !plan.run.let { it?.push == true }) b.top * 0.74f else b.top
+        val v = if (front && dist < 4.5f && dist > 1.6f && abs(dx) < 1.6f && !plan.run.let { it?.push == true }) b.top * 0.74f else b.top
         b.goTo(ax, ay, v, arrive = false)
     }
 
@@ -1469,9 +1530,9 @@ class SnapEngine(private val rng: Random) {
     private fun tackles(c: Body) {
         val foes = if (c.offense) d else o
         for (f in foes) {
-            if (t < f.out) continue
+            if (t < f.out || t < f.armT || t < f.fooled) continue
             val dist = f.dist(c)
-            if (dist > (if (f.lock != null) 0.85f else 1.0f)) continue
+            if (dist > (if (f.lock != null) 0.85f else dial("rng", 1.15f))) continue
             if (t - tCarry < 0.1f && c.offense && !caught) continue
             var help = 0
             for (g in foes) if (g !== f && t >= g.out && g.lock == null && g.dist(c) < 2.2f) help++
@@ -1481,13 +1542,14 @@ class SnapEngine(private val rng: Random) {
             val sp = c.speed()
             val chasing = (f.y - c.y) * dir < -0.4f
             var p = TACKLE + (tkl - evade * c.fresh) / 170f + help * 0.07f - (if (sp > 6.5f) (sp - 6.5f) * 0.02f else 0f) - (if (chasing) 0.06f else 0f) - plan.edge * 0.02f * dir
-            if (f.lock != null) p *= 0.42f
+            if (f.lock != null) p *= ARM / 0.8f
             if (plan.run?.push == true) p += 0.05f
             if (chance(p.coerceIn(0.12f, 0.97f))) {
                 wrapped = f; tWrap = t
+                if (DBG != null && c.y < 1f && !plan.isPass) DBG!!.merge((plan.run!!.holeX.toInt().toString()+plan.run!!.scheme.name.take(2)+plan.run!!.exchange.name.take(2)+plan.run!!.pullers.size+" ") + (if (f === readKey) "KEY" else if (f.lock != null) "arm" else if (f.lockT > 0f) "shed" else if (f.slipped) "slip" else "free") + f.slot.label, 1, Int::plus)
                 f.lock?.let { it.lock = null }; f.lock = null
                 val drive = (c.r.strength - f.r.strength) / 300f + (if (plan.run?.push == true) 0.12f else 0f)
-                fallFor = (0.34f + rng.nextFloat() * 0.28f + drive).coerceIn(0.25f, 0.8f)
+                fallFor = (dial("fall", 0.45f) + rng.nextFloat() * 0.4f + drive).coerceIn(0.3f, 1.1f)
                 // The hit takes some of his speed away at once, more if it's square.
                 val square = if (chasing) 0.92f else if (sp > 1f && (f.y - c.y) * dir > 0.4f) 0.62f else 0.78f
                 c.vx *= square; c.vy *= square
@@ -1495,7 +1557,7 @@ class SnapEngine(private val rng: Random) {
                 return
             }
             // Missed: he slides off and the runner loses a step.
-            f.lock?.let { unlock(f, 0f) }
+            if (f.lock != null) { f.armT = t + 0.6f; c.vx *= 0.9f; c.vy *= 0.9f; continue }
             f.out = t + 0.75f + rng.nextFloat() * 0.5f
             c.vx *= 0.8f; c.vy *= 0.8f
         }

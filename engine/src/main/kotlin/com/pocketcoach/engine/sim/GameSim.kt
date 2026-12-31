@@ -3432,7 +3432,8 @@ class GameSim(val setup: GameSetup) {
          * 31: plays are decided by the 22 players moving ([SnapEngine]): blocks, reads, throws and tackles happen on
          *    the field instead of being rolled first and drawn afterwards. Corners play their own side against
          *    left-handed formations.
-         * 32: on a speed option the defender with the pitch runs with the back, so fewer of them break long.
+         * 32: on a speed option the defender with the pitch runs with the back, so fewer of them break long;
+         *    a scramble longer than 14 seconds keeps its yards instead of being ruled a throwaway.
          */
         const val RULES_VERSION = 32
         /** Marks a halftime input that carries matchup adjustments (see [halftimeChanges]). */

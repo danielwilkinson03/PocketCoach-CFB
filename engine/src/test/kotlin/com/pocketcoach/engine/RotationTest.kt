@@ -103,9 +103,9 @@ class RotationTest {
 
     @Test
     fun hurryUpWearsOutTheDefense() {
-        fun theirDefenseEnergy(tempo: Tempo): Double {
+        fun theirDefenseEnergyOnce(tempo: Tempo, seed: Long): Double {
             val c = career(Role.OC)
-            val setup = SeasonEngine.gameSetup(c, PlayMode.FULL, true, false)
+            val setup = SeasonEngine.gameSetup(c, PlayMode.FULL, true, false).copy(seed = seed)
             val sim = GameSim(setup)
             val them = sim.team(setup.userSide.other())
             var sum = 0.0
@@ -117,8 +117,11 @@ class RotationTest {
             }
             return sum / n
         }
+        // Eight games, not one: who has to go hurry-up late in a single close game can hide the effect.
+        fun theirDefenseEnergy(tempo: Tempo) = (99L..106L).map { theirDefenseEnergyOnce(tempo, it) }.average()
         val normal = theirDefenseEnergy(Tempo.NORMAL)
         val hurry = theirDefenseEnergy(Tempo.HURRY)
+        println("their defense: energy %.1f at normal tempo, %.1f at hurry-up".format(normal, hurry))
         assertTrue(hurry < normal - 2, "a hurry-up offense keeps the defense on the field tired ($hurry vs $normal)")
     }
 

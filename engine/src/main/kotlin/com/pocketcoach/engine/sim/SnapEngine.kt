@@ -136,7 +136,8 @@ class SnapEngine(private val rng: Random) {
     companion object {
         const val DT = 0.05f
         const val HALF_WIDTH = 26.65f
-        private const val MAX_STEPS = 320
+        /** Room for 20 seconds: a quarterback who scrambles around and then breaks a long one needs more than 14. */
+        private const val MAX_STEPS = 430
         private const val MAX_STEP = 0.56f
 
         // ---- the numbers that matter most, tuned against real FBS box scores and published tracking averages (docs/design/play-movement.md) ----
@@ -441,6 +442,7 @@ class SnapEngine(private val rng: Random) {
             bhx[step] = bx; bhy[step] = by
             // Ball first, then everyone moves, then contact.
             out = advance(qb, passer)
+            if (out == null && step == MAX_STEPS - 31) out = timeUp()
             if (out == null) {
                 for (b in o) if (b !== carrier || wrapped != null) moveOffense(b, passer) else runWithBall(b)
                 for (b in d) if (b !== carrier || wrapped != null) moveDefense(b, passer) else runWithBall(b)
@@ -923,14 +925,24 @@ class SnapEngine(private val rng: Random) {
 
     private val angles = floatArrayOf(0f, 0.32f, -0.32f, 0.66f, -0.66f, 1.02f, -1.02f, 1.42f, -1.42f)
 
+    /** What the play is if the man with the ball goes down now. */
+    private fun endFor(c: Body) = when {
+        !c.offense -> SnapEnd.INTERCEPTED
+        sacked != null -> SnapEnd.SACK
+        caught -> SnapEnd.COMPLETE
+        scrambling -> if (c.y < -0.5f && wrapped != null) SnapEnd.SACK else SnapEnd.SCRAMBLE
+        else -> SnapEnd.RUN
+    }
+
+    /** The recording is full (almost never): whoever has the ball is down where he is and keeps his yards. */
+    private fun timeUp(): SnapOutcomeRaw {
+        val c = carrier ?: return dead(SnapEnd.INCOMPLETE, by)
+        val end = endFor(c)
+        return dead(end, c.y, tackler = nearest(c), sacker = if (end == SnapEnd.SACK) nearest(c) else null)
+    }
+
     private fun carried(c: Body): SnapOutcomeRaw? {
-        val end = when {
-            !c.offense -> SnapEnd.INTERCEPTED
-            sacked != null -> SnapEnd.SACK
-            caught -> SnapEnd.COMPLETE
-            scrambling -> if (c.y < -0.5f && wrapped != null) SnapEnd.SACK else SnapEnd.SCRAMBLE
-            else -> SnapEnd.RUN
-        }
+        val end = endFor(c)
         if (dir > 0f && c.y >= plan.goalY && sacked == null) return dead(end, plan.goalY, td = true)
         if (dir < 0f && c.y <= plan.goalY - 100f) return dead(end, plan.goalY - 100f, td = true)
         if (abs(c.x) >= HALF_WIDTH) {

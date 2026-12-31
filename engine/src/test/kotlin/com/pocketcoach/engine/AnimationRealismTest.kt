@@ -31,6 +31,7 @@ class AnimationRealismTest {
             val r = resolver.resolve(ctx, DefLook.of(dp.category, emptySet()))
             val a = r.anim ?: continue
             plays++
+            // This also caught a scramble that ran out of recording time 60 yards downfield and was ruled a throwaway.
             // 1) No teleporting: nobody covers more than 1.25 yards in a tenth of a second (12.5 yd/s).
             for (t in a.tracks) for (i in 1 until t.points.size) {
                 val d = t.points[i].dist(t.points[i - 1])

@@ -1,5 +1,11 @@
 package com.pocketcoach.app.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -188,14 +194,7 @@ fun OffseasonScreen(vm: AppViewModel) {
     val st = Recruiting.state(c)
     Column(Modifier.fillMaxSize()) {
         ScreenHeader("${c.season + 1} offseason: ${c.offseasonStep.label}", onBack = null, right = { SmallButton("News") { vm.go(Screen.News(Screen.Offseason)) } })
-        // Calendar strip.
-        Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            listOf(OffseasonStep.PORTAL_KEEP, OffseasonStep.PORTAL, OffseasonStep.SIGNING, OffseasonStep.SPRING, OffseasonStep.DRAFT, OffseasonStep.SUMMER).forEach { s ->
-                val now = s == c.offseasonStep
-                val done = s.ordinal < c.offseasonStep.ordinal
-                MiniChip((if (done) "✓ " else "") + (if (s == OffseasonStep.DRAFT) "Draft" else s.label.substringBefore(" ")), now, Modifier.weight(1f)) {}
-            }
-        }
+        OffseasonSteps(c.offseasonStep)
         if (com.pocketcoach.engine.season.PositionChanges.windowOpen(c)) {
             val n = c.positionMoves.count { it.season == c.season }
             SmallButton("Position changes" + if (n > 0) " ($n this offseason)" else "", Modifier.fillMaxWidth().padding(horizontal = 10.dp)) { vm.go(Screen.Positions()) }
@@ -684,4 +683,26 @@ internal fun androidx.compose.foundation.layout.ColumnScope.SummerContent(
         }
     }
     Box(Modifier.padding(14.dp)) { BigButton("Finish summer, start the ${c.season + 1} season", Modifier.fillMaxWidth(), gold = true) { next() } }
+}
+
+/** The offseason calendar strip: six steps in one row, small enough that "✓ Summer" fits whole. */
+@Composable
+internal fun OffseasonSteps(step: OffseasonStep) {
+    val names = listOf(
+        OffseasonStep.PORTAL_KEEP to "Keep", OffseasonStep.PORTAL to "Portal", OffseasonStep.SIGNING to "Sign",
+        OffseasonStep.SPRING to "Spring", OffseasonStep.DRAFT to "Draft", OffseasonStep.SUMMER to "Summer",
+    )
+    Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        names.forEach { (s, name) ->
+            val now = s == step
+            Box(
+                Modifier.weight(1f).heightIn(min = 34.dp).clip(PanelShape).background(if (now) Fo.Text else Fo.Navy)
+                    .border(1.dp, if (now) Fo.Text else Fo.Line, PanelShape).padding(horizontal = 1.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text((if (s.ordinal < step.ordinal) "✓ " else "") + name, maxLines = 1,
+                    style = FoType.small.copy(fontSize = 12.sp, color = if (now) Fo.Navy else Fo.Text2, fontWeight = FontWeight.Medium))
+            }
+        }
+    }
 }

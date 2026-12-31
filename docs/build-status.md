@@ -5,7 +5,7 @@ Update this file whenever a feature lands or a stub is replaced.
 
 ## Version 1.0.0, the first official release (December 31 2026, rules version 32)
 - The game now has official releases for friends on GitHub, next to the test builds. New versions install over old ones and keep careers; the build server proves that on an emulated phone before anything is published. The title screen shows the version and has "Check for updates", which opens the download page in the browser.
-- Final QA: thousands of random games and dozens of career seasons played by script without a crash, every screen picture looked over. Fixed: speed options broke long too often against blitzes; the preview show's picks table and the conference buttons cut off words; "a OL" now reads "an OL".
+- Final QA: thousands of random games and dozens of career seasons played by script without a crash, every screen picture looked over. Fixed: speed options broke long too often against blitzes; the preview show's picks table, the conference buttons and the offseason steps cut off words; the clock and battery icons were dark on dark when the phone is in light mode; "a OL" now reads "an OL".
 - Games left half-finished in an older build restart from kickoff; careers are untouched.
 
 ## Plays decided by movement (December 2026, rules version 31)

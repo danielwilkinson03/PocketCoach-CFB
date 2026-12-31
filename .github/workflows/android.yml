@@ -12,11 +12,42 @@ permissions:
   contents: write
 
 jobs:
+  # The whole engine test suite. Nothing is published unless it passes.
   build:
     if: github.event_name != 'pull_request' || startsWith(github.head_ref, 'data-refresh/')
     runs-on: ubuntu-latest
-    # The full engine suite alone takes about 28 minutes on GitHub, so 30 cut every build off before the APK.
     timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Run the engine tests
+        run: |
+          set -o pipefail
+          ./gradlew :engine:test 2>&1 | tee build.log
+
+      - name: Report compile errors as annotations
+        if: failure()
+        run: |
+          grep -E "^e: |FAILED|What went wrong|error:" build.log | head -40 | while IFS= read -r line; do
+            echo "::error::${line}"
+          done
+          grep -A6 "What went wrong" build.log | head -30 | while IFS= read -r line; do
+            echo "::error::${line}"
+          done
+
+  # Both APKs: the debug one for testing and the release one friends install. Same app id, same key.
+  # Never rename this workflow file: the version code is its run number, and a new file would start again at 1.
+  apk:
+    if: github.event_name != 'pull_request' || startsWith(github.head_ref, 'data-refresh/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -54,10 +85,10 @@ jobs:
             echo "No DEBUG_KEYSTORE_B64 secret: this build uses a one-off debug key."
           fi
 
-      - name: Run tests and build debug APK
+      - name: Build the APKs
         run: |
           set -o pipefail
-          ./gradlew :engine:test :app:assembleDebug 2>&1 | tee build.log
+          ./gradlew :app:assembleDebug :app:assembleRelease 2>&1 | tee build.log
 
       - name: Report compile errors as annotations
         if: failure()
@@ -78,35 +109,117 @@ jobs:
           EXPECTED_SHA256: "f91bcad2f6cb34bd173f16a9290811d280ff8a42affe1b95158807426fefd89c"
         run: |
           APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          APK_SHA=$("$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | grep -m1 'certificate SHA-256 digest' | sed 's/.*digest: *//')
-          echo "APK certificate SHA-256: $APK_SHA"
-          if [ "$APK_SHA" != "$KEY_SHA256" ]; then
-            echo "::error::The APK is not signed with the fixed debug key ($APK_SHA, expected $KEY_SHA256)."
-            exit 1
-          fi
-          if [ -n "$EXPECTED_SHA256" ] && [ "$APK_SHA" != "$EXPECTED_SHA256" ]; then
-            echo "::error::The DEBUG_KEYSTORE_B64 secret holds a different key than before ($APK_SHA, expected $EXPECTED_SHA256). Phones with the old build would refuse this update."
-            exit 1
-          fi
-          echo "The APK is signed with the fixed debug key."
+          for KIND in debug release; do
+            APK_SHA=$("$APKSIGNER" verify --print-certs "app/build/outputs/apk/$KIND/app-$KIND.apk" | grep -m1 'certificate SHA-256 digest' | sed 's/.*digest: *//')
+            echo "$KIND APK certificate SHA-256: $APK_SHA"
+            if [ "$APK_SHA" != "$KEY_SHA256" ]; then
+              echo "::error::The $KIND APK is not signed with the fixed key ($APK_SHA, expected $KEY_SHA256)."
+              exit 1
+            fi
+            if [ -n "$EXPECTED_SHA256" ] && [ "$APK_SHA" != "$EXPECTED_SHA256" ]; then
+              echo "::error::The DEBUG_KEYSTORE_B64 secret holds a different key than before ($APK_SHA, expected $EXPECTED_SHA256). Phones with the old build would refuse this update."
+              exit 1
+            fi
+          done
+          echo "Both APKs are signed with the fixed key."
 
-      - name: Upload APK
+      - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
-          name: pocketcoach-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: pocketcoach-apks
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
 
-      - name: Publish latest debug APK as a GitHub release (main only)
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        env:
-          GH_TOKEN: ${{ github.token }}
+  # Installs the version people have now on an emulated phone, updates it to this build and opens old careers.
+  update-test:
+    needs: apk
+    if: github.event_name != 'pull_request' || startsWith(github.head_ref, 'data-refresh/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocketcoach-apks
+          path: apks
+      - name: Get the version people have now
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk PocketCoachCFB-debug.apk
+          BASE="https://github.com/$GITHUB_REPOSITORY/releases"
+          curl -fsSL --retry 3 -o old.apk "$BASE/latest/download/PocketCoachCFB.apk" \
+            || curl -fsSL --retry 5 --retry-all-errors --retry-delay 20 -o old.apk "$BASE/download/latest-debug/PocketCoachCFB-debug.apk"
+      - name: Start an emulated phone
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          BIN="$ANDROID_HOME/cmdline-tools/latest/bin"
+          IMAGE="system-images;android-34;google_apis;x86_64"
+          yes | "$BIN/sdkmanager" --install emulator platform-tools "$IMAGE" > sdk.log 2>&1 || { tail -20 sdk.log; exit 1; }
+          echo no | "$BIN/avdmanager" create avd -n phone -k "$IMAGE" -d pixel_6
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
+          timeout 300 "$ANDROID_HOME/platform-tools/adb" wait-for-device
+          timeout 400 "$ANDROID_HOME/platform-tools/adb" shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+      - name: Update the old version to this one and open the careers
+        run: tools/ci/update_test.sh old.apk apks/release/app-release.apk engine/src/test/resources/saves /tmp/update-shots
+      - name: Push the phone pictures to ci-screenshots
+        if: always()
+        continue-on-error: true
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            rm -rf /tmp/shots-branch
+            git fetch --depth=1 origin +refs/heads/ci-screenshots:refs/remotes/origin/ci-screenshots
+            git worktree prune
+            git worktree add --detach /tmp/shots-branch refs/remotes/origin/ci-screenshots
+            rm -rf /tmp/shots-branch/update-test; mkdir -p /tmp/shots-branch/update-test
+            cp /tmp/update-shots/*.png /tmp/shots-branch/update-test/
+            git -C /tmp/shots-branch add -A
+            git -C /tmp/shots-branch commit -q -m "Update test pictures at $GITHUB_SHA"
+            git -C /tmp/shots-branch push origin HEAD:refs/heads/ci-screenshots && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+  # main only, and only when the tests and the update test passed.
+  publish:
+    needs: [build, apk, update-test]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocketcoach-apks
+          path: apks
+      # A new versionName in app/build.gradle.kts means a new official release. Friends always find the newest at
+      # https://github.com/<repo>/releases/latest and the file is always called PocketCoachCFB.apk.
+      - name: Publish the official release if this version has none yet
+        run: |
+          AAPT=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt | sort -V | tail -1)
+          VERSION=$("$AAPT" dump badging apks/release/app-release.apk | sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p")
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            echo "Version $VERSION is already released."
+          else
+            NOTES="docs/releases/$VERSION.md"
+            [ -f "$NOTES" ] || { echo "::error::Write $NOTES (what's new, in plain English) to release $VERSION."; exit 1; }
+            cp apks/release/app-release.apk PocketCoachCFB.apk
+            gh release create "v$VERSION" PocketCoachCFB.apk --target "$GITHUB_SHA" --latest --title "PocketCoach CFB $VERSION" --notes-file "$NOTES"
+          fi
+      - name: Publish latest debug APK
+        if: always()
+        run: |
+          cp apks/debug/app-debug.apk PocketCoachCFB-debug.apk
           gh release delete latest-debug --yes --cleanup-tag || true
           gh release create latest-debug PocketCoachCFB-debug.apk \
             --prerelease \
             --title "Latest debug build" \
-            --notes "Debug build of main at ${GITHUB_SHA}. For testing on a phone with adb install -r."
+            --notes "Test build of main at ${GITHUB_SHA}. Friends: use the official release instead."
 
   screenshots:
     # Renders game screens on the build server and pushes the images to the ci-screenshots branch,

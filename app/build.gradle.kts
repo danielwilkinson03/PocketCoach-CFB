@@ -19,7 +19,8 @@ android {
         // Every build from GitHub Actions gets a higher versionCode than the one before it (100 + the run number),
         // so the phone always sees a new APK as an update of the installed one. Local builds stay at 3.
         versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()?.let { 100 + it } ?: 3
-        versionName = "0.3.0"
+        // The version people see. Raising it on main (with a docs/releases/<version>.md) publishes a new official release.
+        versionName = "1.0.0"
     }
 
     // The fixed debug key. CI decodes the DEBUG_KEYSTORE_B64 repository secret to a file and passes its path in
@@ -44,7 +45,12 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
         }
+        // The build friends install. NEVER change its application id (the odd ".debug" ending included) or its signing
+        // key: Android only installs an update over the old app, keeping saves, when both are the same as before.
+        // They match the test builds on purpose, so either kind installs over the other.
         release {
+            signingConfig = signingConfigs.getByName("debug")
+            applicationIdSuffix = ".debug"
             isMinifyEnabled = false
         }
     }

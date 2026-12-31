@@ -19,7 +19,10 @@ enum class Position(val label: String, val group: PositionGroup, val side: Side)
     CB("CB", PositionGroup.DB, Side.DEFENSE),
     S("S", PositionGroup.DB, Side.DEFENSE),
     K("K", PositionGroup.ST, Side.SPECIAL),
-    P("P", PositionGroup.ST, Side.SPECIAL),
+    P("P", PositionGroup.ST, Side.SPECIAL);
+
+    /** The label with "a" or "an" as it is said out loud: "an OL", "an LB", "a QB". */
+    val withArticle: String get() = (if (label.first() in "AEFHILMNORSX") "an " else "a ") + label
 }
 
 @Serializable

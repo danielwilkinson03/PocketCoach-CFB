@@ -107,7 +107,7 @@ private fun PlayerMoveScreen(vm: AppViewModel, c: Career, p: Player) {
                 SectionLabel("Move to a new position")
                 when {
                     block != null -> Text(block, style = FoType.small)
-                    options.isEmpty() -> Text("Your staff can't move a ${p.position.label} anywhere you coach.", style = FoType.small)
+                    options.isEmpty() -> Text("Your staff can't move ${p.position.withArticle} anywhere you coach.", style = FoType.small)
                 }
                 if (block == null) options.forEach { (to, _) ->
                     val pv = PositionChanges.preview(c, p, to) ?: return@forEach

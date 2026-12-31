@@ -345,7 +345,7 @@ object Fans {
             if (p.stars >= 4) {
                 move(c, if (p.stars == 5) 4 else 2, "$desc ${p.name} committed")
                 fanPost(c, cast[if (p.stars == 5) Persona.BOOSTER else Persona.DIEHARD]!!,
-                    if (p.stars == 5) "A FIVE-star ${p.position.label}. The staff is cooking on the trail. Welcome home, ${p.player.firstName}." else "Huge get. ${p.name} is a ${p.position.label} who plays right away. $tag", 1, r, p.stars - 1)
+                    if (p.stars == 5) "A FIVE-star ${p.position.label}. The staff is cooking on the trail. Welcome home, ${p.player.firstName}." else "Huge get. ${p.name} is ${p.position.withArticle} who plays right away. $tag", 1, r, p.stars - 1)
             }
         }
         // A commit who has since picked someone else.

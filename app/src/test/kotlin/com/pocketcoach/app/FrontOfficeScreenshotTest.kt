@@ -172,6 +172,16 @@ class FrontOfficeScreenshotTest {
         paparazzi.snapshot { Studio(c) { DepthChartContent(c, act, Position.OL) } }
     }
 
+    /** The offseason calendar strip at its first and last step: every word must fit. */
+    @Test
+    fun offseasonSteps() {
+        val c = SeasonEngine.newCareer(DataPackLoader.load(), CareerMode.PICK_ANY, "ohio-state", Role.HC, Difficulty.NORMAL, 5L)
+        paparazzi.snapshot { Studio(c) { androidx.compose.foundation.layout.Column {
+            com.pocketcoach.app.ui.OffseasonSteps(com.pocketcoach.engine.season.OffseasonStep.PORTAL)
+            com.pocketcoach.app.ui.OffseasonSteps(com.pocketcoach.engine.season.OffseasonStep.SUMMER)
+        } } }
+    }
+
     /** Conferences: James Madison's real move to the American waiting, with Accept / Veto. */
     @Test
     fun conferences() {

@@ -136,7 +136,8 @@ class SnapEngine(private val rng: Random) {
     companion object {
         const val DT = 0.05f
         const val HALF_WIDTH = 26.65f
-        private const val MAX_STEPS = 320
+        /** Room for 20 seconds: a quarterback who scrambles around and then breaks a long one needs more than 14. */
+        private const val MAX_STEPS = 430
         private const val MAX_STEP = 0.56f
 
         // ---- the numbers that matter most, tuned against real FBS box scores and published tracking averages (docs/design/play-movement.md) ----
@@ -441,6 +442,7 @@ class SnapEngine(private val rng: Random) {
             bhx[step] = bx; bhy[step] = by
             // Ball first, then everyone moves, then contact.
             out = advance(qb, passer)
+            if (out == null && step == MAX_STEPS - 31) out = timeUp()
             if (out == null) {
                 for (b in o) if (b !== carrier || wrapped != null) moveOffense(b, passer) else runWithBall(b)
                 for (b in d) if (b !== carrier || wrapped != null) moveDefense(b, passer) else runWithBall(b)
@@ -923,14 +925,24 @@ class SnapEngine(private val rng: Random) {
 
     private val angles = floatArrayOf(0f, 0.32f, -0.32f, 0.66f, -0.66f, 1.02f, -1.02f, 1.42f, -1.42f)
 
+    /** What the play is if the man with the ball goes down now. */
+    private fun endFor(c: Body) = when {
+        !c.offense -> SnapEnd.INTERCEPTED
+        sacked != null -> SnapEnd.SACK
+        caught -> SnapEnd.COMPLETE
+        scrambling -> if (c.y < -0.5f && wrapped != null) SnapEnd.SACK else SnapEnd.SCRAMBLE
+        else -> SnapEnd.RUN
+    }
+
+    /** The recording is full (almost never): whoever has the ball is down where he is and keeps his yards. */
+    private fun timeUp(): SnapOutcomeRaw {
+        val c = carrier ?: return dead(SnapEnd.INCOMPLETE, by)
+        val end = endFor(c)
+        return dead(end, c.y, tackler = nearest(c), sacker = if (end == SnapEnd.SACK) nearest(c) else null)
+    }
+
     private fun carried(c: Body): SnapOutcomeRaw? {
-        val end = when {
-            !c.offense -> SnapEnd.INTERCEPTED
-            sacked != null -> SnapEnd.SACK
-            caught -> SnapEnd.COMPLETE
-            scrambling -> if (c.y < -0.5f && wrapped != null) SnapEnd.SACK else SnapEnd.SCRAMBLE
-            else -> SnapEnd.RUN
-        }
+        val end = endFor(c)
         if (dir > 0f && c.y >= plan.goalY && sacked == null) return dead(end, plan.goalY, td = true)
         if (dir < 0f && c.y <= plan.goalY - 100f) return dead(end, plan.goalY - 100f, td = true)
         if (abs(c.x) >= HALF_WIDTH) {
@@ -1101,6 +1113,12 @@ class SnapEngine(private val rng: Random) {
         b.goTo(s * max(4.5f, x * s + 1f + max(0f, vx * s) * 0.35f).coerceAtMost(24.5f), 1.8f, b.top * 0.9f)
     }
 
+    /** What the edge man stays outside of: the ball, or on a speed option, the back waiting for the pitch. */
+    private fun edgeX(s: Float): Float {
+        val p = pitchBack ?: return ballX()
+        return if (plan.run?.exchange == Exchange.PITCH) max(ballX() * s, p.x * s) * s else ballX()
+    }
+
     /** Crack and replace: when the man with the edge is walled off inside, the corner on that side leaves his receiver and takes it. */
     private fun replaces(b: Body, c: Body): Boolean {
         if (b.slot.label != "CB" || c.x * b.x < 0f || c.y > 6f || abs(c.x) < 2.5f || b.dist(c) > 14f) return false
@@ -1123,8 +1141,9 @@ class SnapEngine(private val rng: Random) {
         val run = plan.run
         val slipWide = if (run == null || abs(run.holeX) < 5f || run.scheme == RunScheme.GAP) (if (run != null && b.key in run.pullers) -0.08f else 0f)
         else if (run.exchange == Exchange.TOSS) 0.42f else if (run.exchange == Exchange.PITCH) 0.2f else 0.18f
-        // In space a defender can slip a block before it ever lands.
-        if (m.slot.label != "DL" && m.speed() > 2.5f && chance(0.13f + slipWide + (if (m === force[0] || m === force[1]) 0.25f else 0f) + (beatRating(m, false) - blockRating(b, false)) / 200f)) { b.noBlock = t + 0.7f; b.out = t + 0.35f; return false }
+        // In space a defender can slip a block before it ever lands. On a speed option the man with the pitch is running
+        // away from the line, so a lineman climbing to him rarely gets there.
+        if (m.slot.label != "DL" && m.speed() > 2.5f && chance(0.13f + slipWide + (if (m === force[0] || m === force[1]) (if (run?.exchange == Exchange.PITCH && b.slot.label == "OL") 0.55f else 0.25f) else 0f) + (beatRating(m, false) - blockRating(b, false)) / 200f)) { b.noBlock = t + 0.7f; b.out = t + 0.35f; return false }
         // A corner who sees the run coming to his side replaces the edge: he goes underneath the receiver's block.
         val c = carrier
         if (b.slot.label == "WR" && c != null && replaces(m, c) && chance(0.6f)) { b.noBlock = t + 0.8f; return false }
@@ -1473,7 +1492,7 @@ class SnapEngine(private val rng: Random) {
                 }
                 b.goTo(b.slot.start.x * 0.92f, -1.4f, b.top * 0.7f, arrive = false); return
             }
-            if (t > (if (sd != 0f && plan.run!!.exchange == Exchange.PITCH) min(b.read, 0.4f) else b.read)) { if (sd != 0f) setEdge(b, sd, ballX(), 0f) else chaseBall(b); return }
+            if (t > (if (sd != 0f && plan.run!!.exchange == Exchange.PITCH) min(b.read, 0.4f) else b.read)) { if (sd != 0f) setEdge(b, sd, edgeX(sd), 0f) else chaseBall(b); return }
             if (b.manKey != null && b.slot.label == "CB") { coverMan(b, q); return }
             b.goTo(b.slot.start.x, b.slot.start.y - (if (b.slot.label == "LB") 0.6f else 0f), 1.6f); return
         }

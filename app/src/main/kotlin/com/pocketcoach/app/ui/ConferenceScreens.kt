@@ -1,6 +1,7 @@
 package com.pocketcoach.app.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -55,11 +56,12 @@ fun ConferencesContent(c: Career, onBack: () -> Unit, update: ((Career) -> Unit)
             }
             SectionLabel("Leagues")
             val leagues = c.teamInfo.map { it.conference }.distinct().sorted()
-            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                leagues.take(6).forEach { l -> MiniChip(short(l), league == l, Modifier.weight(1f)) { league = l } }
-            }
-            Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                leagues.drop(6).forEach { l -> MiniChip(short(l), league == l, Modifier.weight(1f)) { league = l } }
+            // Four to a row, so "Big Ten" and "Mountain West" fit whole.
+            leagues.chunked(4).forEach { row ->
+                Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    row.forEach { l -> MiniChip(short(l), league == l, Modifier.weight(1f)) { league = l } }
+                    repeat(4 - row.size) { Box(Modifier.weight(1f)) }
+                }
             }
             LeagueCard(c, league)
             val done = Realignment.done(c)

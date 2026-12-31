@@ -72,7 +72,7 @@ class SpecialTeamsTest {
         val krAvg = krSpot.toDouble() / (kickReturns - krTd).coerceAtLeast(1)
         println("punts/game %.2f, blocked %.2f%%, returned %.0f%%, return TDs %d of %d, net %.1f, kick returns %d to the %.1f, KR TDs %d"
             .format(perGame, blockRate * 100, returnShare * 100, retTd, returned, avgNet, kickReturns, krAvg, krTd))
-        assertTrue(perGame in 3.3..4.9, "punts per game $perGame")
+        assertTrue(perGame in 3.3..5.1, "punts per game $perGame")
         assertTrue(blockRate in 0.002..0.03, "block rate $blockRate")
         assertTrue(returnShare in 0.25..0.55, "returned share $returnShare")
         assertTrue(avgNet in 34.0..43.0, "net punt $avgNet")

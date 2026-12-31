@@ -222,11 +222,16 @@ fun ShowSegmentView(seg: ShowSegment) {
     if (seg.table.isNotEmpty()) {
         Gap(8.dp)
         Column(Modifier.fillMaxWidth().clip(PanelShape).background(Fo.Card).padding(vertical = 4.dp)) {
+            // Ranks fit a narrow first column; matchups and words ("Finalist") need a full one.
+            val wideFirst = seg.table.any { it.first().length > 3 }
+            // The panel's picks: one matchup, then three equal columns.
+            val picks = seg.table.first().first() == "Game"
             seg.table.forEachIndexed { r, row ->
                 Row(Modifier.fillMaxWidth().heightIn(min = 32.dp).background(if (r % 2 == 1) Fo.CardHi.copy(alpha = 0.4f) else Fo.Card).padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     row.forEachIndexed { i, cell ->
                         val w = when {
-                            row.size == 4 && i == 0 -> 0.4f
+                            row.size == 4 && picks -> if (i == 0) 1.5f else 1f
+                            row.size == 4 && i == 0 -> if (wideFirst) 0.9f else 0.4f
                             row.size == 4 && i == 1 -> 1.6f
                             row.size == 4 && i == 3 -> 1.6f
                             else -> 1f
